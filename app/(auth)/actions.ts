@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { adminClient, appUrl, authClient, hatPasswort } from "@/lib/supabase-auth";
+import { adminClient, appUrl, authClient, authKonfiguriert, hatPasswort } from "@/lib/supabase-auth";
 
 /** Antwort einer Formular-Aktion: Fehlertext, eingegebene Werte (bleiben stehen) oder Erfolg. */
 export type FormStatus = { fehler?: string; email?: string; name?: string; gesendet?: boolean; info?: string };
@@ -9,6 +9,7 @@ export type FormStatus = { fehler?: string; email?: string; name?: string; gesen
 const MIN_PASSWORT = 8;
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const NICHT_EINGERICHTET: FormStatus = { fehler: "Login ist noch nicht eingerichtet (Supabase-Schlüssel fehlt). Versuch es später nochmal." };
 const ZU_VIELE = "Zu viele Versuche. Warte kurz und versuch es dann nochmal.";
 
 function istRateLimit(e: { status?: number; code?: string } | null) {
@@ -16,6 +17,7 @@ function istRateLimit(e: { status?: number; code?: string } | null) {
 }
 
 export async function anmelden(_: FormStatus, form: FormData): Promise<FormStatus> {
+  if (!authKonfiguriert()) return { ...NICHT_EINGERICHTET, email: text(form, "email") || undefined };
   const email = text(form, "email");
   const password = String(form.get("passwort") ?? "");
   if (!emailOk(email) || !password) return { email, fehler: "Bitte E-Mail und Passwort eingeben." };
@@ -31,6 +33,7 @@ export async function anmelden(_: FormStatus, form: FormData): Promise<FormStatu
 }
 
 export async function registrieren(_: FormStatus, form: FormData): Promise<FormStatus> {
+  if (!authKonfiguriert()) return { ...NICHT_EINGERICHTET, email: text(form, "email") || undefined };
   const name = text(form, "name");
   const email = text(form, "email");
   const password = String(form.get("passwort") ?? "");
@@ -56,6 +59,7 @@ export async function registrieren(_: FormStatus, form: FormData): Promise<FormS
 }
 
 export async function passwortVergessen(_: FormStatus, form: FormData): Promise<FormStatus> {
+  if (!authKonfiguriert()) return { ...NICHT_EINGERICHTET, email: text(form, "email") || undefined };
   const email = text(form, "email");
   if (!emailOk(email)) return { email, fehler: "Bitte gib eine gültige E-Mail ein." };
   const supabase = await authClient();
@@ -68,6 +72,7 @@ export async function passwortVergessen(_: FormStatus, form: FormData): Promise<
 }
 
 export async function neuesPasswort(_: FormStatus, form: FormData): Promise<FormStatus> {
+  if (!authKonfiguriert()) return { ...NICHT_EINGERICHTET, email: text(form, "email") || undefined };
   const password = String(form.get("passwort") ?? "");
   const wiederholt = String(form.get("passwort2") ?? "");
   if (password.length < MIN_PASSWORT) return { fehler: `Das Passwort braucht mindestens ${MIN_PASSWORT} Zeichen.` };
@@ -81,6 +86,7 @@ export async function neuesPasswort(_: FormStatus, form: FormData): Promise<Form
 }
 
 export async function passwortAendern(_: FormStatus, form: FormData): Promise<FormStatus> {
+  if (!authKonfiguriert()) return { ...NICHT_EINGERICHTET, email: text(form, "email") || undefined };
   const alt = String(form.get("aktuell") ?? "");
   const password = String(form.get("passwort") ?? "");
   const wiederholt = String(form.get("passwort2") ?? "");
@@ -97,6 +103,7 @@ export async function passwortAendern(_: FormStatus, form: FormData): Promise<Fo
 }
 
 export async function mitAnbieter(form: FormData) {
+  if (!authKonfiguriert()) redirect("/login?fehler=anbieter");
   const anbieter = form.get("anbieter") === "apple" ? "apple" : "google";
   const supabase = await authClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
@@ -108,12 +115,14 @@ export async function mitAnbieter(form: FormData) {
 }
 
 export async function abmelden() {
+  if (!authKonfiguriert()) redirect("/login");
   const supabase = await authClient();
   await supabase.auth.signOut();
   redirect("/login");
 }
 
 export async function kontoLoeschen(_: FormStatus, form: FormData): Promise<FormStatus> {
+  if (!authKonfiguriert()) return { ...NICHT_EINGERICHTET, email: text(form, "email") || undefined };
   const supabase = await authClient();
   const { data } = await supabase.auth.getUser();
   if (!data.user) redirect("/login");
