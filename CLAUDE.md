@@ -49,7 +49,10 @@ Nicht zu zweit auf demselben Branch committen.
 - **Profil** (Etappe 4, [docs/profil.md](docs/profil.md)): Garn-Geschichte aus echten Daten (verarbeitet, Vorrat, Projekte,
   «Am liebsten»), Grössentabelle mit eigenen Massen, Weg zum Konto. Maschenproben und Laden-Modus sind gestrichen.
 
-**Noch offen:** Migration `0002_lofi_mvp.sql` im Supabase-SQL-Editor ausführen und im Browser durchtesten, Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
+- **Test-Link** ([docs/veroeffentlichen.md](docs/veroeffentlichen.md)): https://yarnit-eight.vercel.app, Vercel-Projekt
+  `yarnit`, neu veröffentlichen mit `npx vercel deploy --prod`. Migration 0002 ist in Supabase ausgeführt.
+
+**Noch offen:** Redirect-URL des Test-Links in Supabase eintragen (braucht Owner-Rechte), alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen
