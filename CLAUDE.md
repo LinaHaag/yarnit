@@ -33,12 +33,15 @@ Nicht zu zweit auf demselben Branch committen.
 - **Login** (`app/(auth)/`, [docs/login.md](docs/login.md)): Anmelden, Registrieren, Passwort vergessen/neu, Konto,
   mit Supabase Auth (E-Mail & Passwort; Knöpfe für Apple/Google sind im Code, die Anbieter
   müssen in Supabase eingerichtet sein). Man muss angemeldet sein, um die App zu nutzen.
-- **Design «Hell & Klar»:** UI weiss, Türkis = Hauptaktion, Pink = aktiv, Pastell nur für Inhalte (Wolle, Projekte).
-  Bausteine in `app/scan/ui.tsx`. Ein Wollknäuel für die ganze App: `app/scan/knaeuel.tsx` (Sticker-Stil).
-  Login und Registrieren haben eine Woll-Szene als Kopf (`app/(auth)/login-kopf.tsx`).
+- **Lo-Fi im Code** (Etappen auf Branches `feature/lofi-1…4`, [docs/design-lofi.md](docs/design-lofi.md)): Die App sieht
+  bewusst aus wie der Lo-Fi in Figma (grau, Inter, nur Handy), das finale Design kommt später. Bausteine in `app/ui/`,
+  Tab-Bar mit «+». Login ist überall Pflicht (`proxy.ts`, `sitzung()` in `lib/daten.ts`). Alle Entscheide vom 11.12.2026:
+  [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md), Abschnitt «Entscheide für den Lo-Fi im Code».
+- **Eigenes Material** (Etappe 1, [docs/material.md](docs/material.md)): Garn nach Nadelstärke, Garnprofil, Sammlungen,
+  Favoriten, Zubehör; Scanner legt Garn ins Material, «Ohne Strichcode erfassen». Tabellen in
+  `supabase/migrations/0002_lofi_mvp.sql` (muss im Supabase-SQL-Editor laufen), Fotos im privaten Bucket `yarnit`.
 
-**Noch offen:** Projekte, Patterns, eigenes Material («Volle Knäuel / Angebrochen», «Nachkaufen»), «Passt zu»,
-Tab-Bar, Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
+**Noch offen:** Patterns (Etappe 2), Projekte mit Arbeitsmodus (Etappe 3), Profil (Etappe 4), Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen

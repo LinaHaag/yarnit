@@ -1,0 +1,107 @@
+import { describe, expect, it } from "vitest";
+import {
+  abhaken,
+  abzugVorschlag,
+  aktuellerAbschnitt,
+  eigeneNadelnImBereich,
+  fortschritt,
+  gruppiereGarne,
+  nadelGruppe,
+  passendeGarne,
+  verfuegbarkeit,
+  zaehlen,
+} from "./rechnen";
+import type { Abschnitt, StashYarn, Werkzeug } from "./typen";
+
+const garn = (x: Partial<StashYarn>): StashYarn => ({
+  id: Math.random().toString(36),
+  barcode: null, brand: "Drops", name: "Alpaca", colorName: "Grau", colorCode: null, colorHex: null,
+  weightClass: 3, grams: 50, meters: 100, fiber: [], needleMm: { min: 4, max: 4 }, skeins: 3,
+  dyeLot: null, photoPath: null, favorite: false, createdAt: "", updatedAt: "", ...x,
+});
+const nadel = (category: Werkzeug["category"], sizeMm: number): Werkzeug => ({
+  id: String(sizeMm), category, name: null, sizeMm, cableCm: null, count: 1, variants: [], variantKind: null, photoPath: null,
+});
+
+describe("nadelGruppe", () => {
+  it("teilt nach der Mitte der Nadelstärke ein", () => {
+    expect(nadelGruppe({ min: 2.5, max: 3 }).name).toBe("Dünn");
+    expect(nadelGruppe({ min: 3.5, max: 4.5 }).name).toBe("Mittel");
+    expect(nadelGruppe({ min: 5, max: 5 }).name).toBe("Eher dick");
+    expect(nadelGruppe({ min: 8, max: 8 }).name).toBe("Dick");
+    expect(nadelGruppe(null).name).toBe("Ohne Nadelangabe");
+  });
+});
+
+describe("gruppiereGarne", () => {
+  it("fasst Farben einer Garnsorte zusammen", () => {
+    const g = gruppiereGarne([garn({ colorName: "Grau" }), garn({ colorName: "Natur", skeins: 5 }), garn({ name: "Kid-Silk", needleMm: { min: 3, max: 3 } })]);
+    expect(g.map((x) => x.gruppe.name)).toEqual(["Dünn", "Mittel"]);
+    expect(g[1].sorten[0].farben.map((f) => f.colorName)).toEqual(["Natur", "Grau"]);
+  });
+});
+
+describe("passendeGarne", () => {
+  it("rechnet nur mit Metern, wenn das Pattern sie nennt", () => {
+    const y = garn({ skeins: 3, meters: 100 });
+    expect(passendeGarne({ weightClass: 3, meters: null }, [y])[0].menge).toBe("unbekannt");
+    expect(passendeGarne({ weightClass: 3, meters: 250 }, [y])[0].menge).toBe("reicht");
+    const zuWenig = passendeGarne({ weightClass: 3, meters: 400 }, [y])[0];
+    expect(zuWenig.menge).toBe("zu-wenig");
+    expect(zuWenig.fehltMeter).toBe(100);
+    expect(zuWenig.fehltGramm).toBe(50);
+  });
+  it("ignoriert andere Garndicken", () => {
+    expect(passendeGarne({ weightClass: 5, meters: 100 }, [garn({})])).toEqual([]);
+  });
+});
+
+describe("verfuegbarkeit", () => {
+  const p = { yarns: [{ id: "a", label: "Garn A", role: null, weightClass: 3, grams: 100, meters: 250 }], needles: { type: "haekelnadel" as const, min: 3.5, max: 4.5 }, technique: "haekeln" as const };
+  it("alles da mit Garn und Nadel", () => {
+    expect(verfuegbarkeit(p, [garn({})], [nadel("haekelnadel", 4)]).allesDa).toBe(true);
+  });
+  it("nicht alles da ohne passende Nadel", () => {
+    expect(verfuegbarkeit(p, [garn({})], [nadel("stricknadel", 4)]).allesDa).toBe(false);
+    expect(eigeneNadelnImBereich(p.needles, p.technique, [nadel("haekelnadel", 4), nadel("haekelnadel", 6)])).toEqual([4]);
+  });
+  it("sagt, wie viel fehlt", () => {
+    const v = verfuegbarkeit(p, [garn({ skeins: 1 })], [nadel("haekelnadel", 4)]);
+    expect(v.allesDa).toBe(false);
+    expect(v.fehlt).toEqual({ label: "Garn A", gramm: 75 });
+  });
+});
+
+describe("Fortschritt und Zähler", () => {
+  const abschnitte: Abschnitt[] = [
+    { id: "a", title: "R1", text: "", repeats: 6, rounds: 2 },
+    { id: "b", title: "Zusammensetzen", text: "" },
+  ];
+  it("zählt Wiederholungen anteilig", () => {
+    expect(fortschritt(abschnitte, { a: { repeatsDone: 3 } })).toBeCloseTo(0.25);
+    expect(fortschritt(abschnitte, { a: { done: true } })).toBe(0.5);
+  });
+  it("Zähler springt nach der letzten Runde auf 0 und zählt die Wiederholung", () => {
+    let s = zaehlen(abschnitte[0], undefined, 1);
+    expect(s.round).toBe(1);
+    s = zaehlen(abschnitte[0], s, 1);
+    expect(s).toEqual({ done: false, repeatsDone: 1, round: 0 });
+  });
+  it("hakt nach der letzten Wiederholung ab", () => {
+    const s = zaehlen(abschnitte[0], { repeatsDone: 5, round: 1 }, 1);
+    expect(s.done).toBe(true);
+    expect(aktuellerAbschnitt(abschnitte, { a: s })?.abschnitt.id).toBe("b");
+  });
+  it("Abhaken geht auch ohne Zählen", () => {
+    expect(abhaken(abschnitte[1], undefined, true).done).toBe(true);
+    expect(aktuellerAbschnitt(abschnitte, { a: { done: true }, b: { done: true } })).toBeNull();
+  });
+});
+
+describe("abzugVorschlag", () => {
+  it("rechnet Gramm in Knäuel um, aufgerundet auf halbe", () => {
+    expect(abzugVorschlag(120, null, { grams: 50, meters: 100, skeins: 4 })).toBe(2.5);
+    expect(abzugVorschlag(null, 250, { grams: 50, meters: 100, skeins: 4 })).toBe(2.5);
+    expect(abzugVorschlag(500, null, { grams: 50, meters: 100, skeins: 4 })).toBe(4);
+  });
+});

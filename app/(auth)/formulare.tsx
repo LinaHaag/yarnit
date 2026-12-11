@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { Feld, eingabeClass } from "@/app/scan/ui";
+import { Feld, eingabeClass } from "@/app/ui/bausteine";
 import { anmelden, neuesPasswort, passwortVergessen, registrieren, type FormStatus } from "./actions";
 import { Absenden, Anbieter, Meldung, PasswortEingabe, Postfach, Trenner } from "./bausteine";
 import { LoginKopf } from "./login-kopf";
 
 const START: FormStatus = {};
-const linkClass = "font-semibold text-text-marke";
+const linkClass = "font-semibold text-ink";
 
 export function LoginFormular({ hinweis }: { hinweis?: { typ: "fehler" | "erfolg"; text: string } }) {
   const [status, aktion] = useActionState(anmelden, START);

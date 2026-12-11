@@ -1,55 +1,31 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import { Button, Icon, eingabeClass } from "@/app/scan/ui";
+import { Button, Icon, Kopfzeile, eingabeClass } from "@/app/ui/bausteine";
+import { Seite } from "@/app/ui/seite";
 import { mitAnbieter } from "./actions";
-import { WollSzene } from "./login-kopf";
 
-/** Handy-Spalte wie beim Scanner. Optional mit Kopfzeile und Zurück-Link, auf Wunsch über der kompakten Woll-Szene. */
+/**
+ * Handy-Spalte im Lo-Fi-Stil. Optional mit Kopfzeile (Zurück, Titel). Login-Flows ohne Tab-Bar;
+ * das Konto gehört zum Profil und hat die Tab-Bar (ohne aktiven Tab).
+ */
 export function AuthSeite({
   titel,
   zurueck,
-  szene = false,
+  tabBar = false,
   children,
 }: {
   titel?: string;
   zurueck?: string;
-  szene?: boolean;
+  tabBar?: boolean;
   children: ReactNode;
 }) {
-  const kopfzeile = titel && (
-    <header className={`flex items-center gap-1 px-1 py-2 ${szene ? "absolute inset-x-0 top-0" : ""}`}>
-      {zurueck ? (
-        <Link
-          href={zurueck}
-          aria-label="Zurück"
-          className={`flex size-11 items-center justify-center rounded-full text-text-primaer ${szene ? "bg-hintergrund-flaeche/70" : ""}`}
-        >
-          <Icon name="back" />
-        </Link>
-      ) : (
-        <span className="size-11" />
-      )}
-      <h1 className="flex-1 text-center text-base leading-6 font-semibold text-text-primaer">{titel}</h1>
-      <span className="size-11" />
-    </header>
-  );
   return (
-    <div className="flex flex-1 justify-center bg-hintergrund-gedaempft">
-      <div className="flex min-h-dvh w-full max-w-[430px] flex-col bg-hintergrund-seite">
-        {szene ? (
-          <div className="relative">
-            <WollSzene kompakt />
-            {kopfzeile}
-          </div>
-        ) : (
-          kopfzeile
-        )}
-        <main className="flex flex-1 flex-col gap-4 px-4 pt-2 pb-6">{children}</main>
-      </div>
-    </div>
+    <Seite tabBar={tabBar}>
+      {titel && <Kopfzeile titel={titel} zurueck={zurueck} />}
+      <div className="flex flex-1 flex-col gap-4 px-4 pt-2 pb-6">{children}</div>
+    </Seite>
   );
 }
 
@@ -90,7 +66,7 @@ export function PasswortEingabe({
       <button
         type="button"
         onClick={() => setSichtbar((s) => !s)}
-        className="absolute inset-y-0 right-1 cursor-pointer px-3 text-sm font-semibold text-text-marke"
+        className="absolute inset-y-0 right-1 cursor-pointer px-3 text-sm font-semibold text-ink"
       >
         {sichtbar ? "Verbergen" : "Zeigen"}
       </button>
@@ -112,9 +88,9 @@ export function Meldung({ typ = "fehler", children }: { typ?: "fehler" | "erfolg
 export function Trenner() {
   return (
     <div className="flex items-center gap-3 text-sm text-text-hinweis" aria-hidden>
-      <span className="h-px flex-1 bg-line" />
+      <span className="h-px flex-1 bg-grau-200" />
       oder
-      <span className="h-px flex-1 bg-line" />
+      <span className="h-px flex-1 bg-grau-200" />
     </div>
   );
 }
@@ -143,14 +119,14 @@ export function Postfach({ text, children }: { text: ReactNode; children?: React
   return (
     <div className="flex flex-1 flex-col gap-4">
       <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-        <span className="flex size-20 items-center justify-center rounded-full bg-tuerkis-weich text-3xl text-text-marke" aria-hidden>
-          ✓
+        <span className="flex size-16 items-center justify-center rounded-full bg-grau-100" aria-hidden>
+          <Icon name="check" />
         </span>
         <h2 className="text-2xl leading-8 font-semibold text-text-primaer">Schau in dein Postfach</h2>
         <p className="text-base leading-6 text-text-sekundaer">{text}</p>
       </div>
       {children}
-      <p className="rounded-s bg-hintergrund-zart px-3 py-2.5 text-sm text-text-hinweis">Keine Mail? Schau im Spam-Ordner nach.</p>
+      <p className="flex items-center gap-2 rounded-s bg-grau-100 px-3 py-2.5 text-sm text-text-hinweis"><Icon name="info" size={16} /> Keine Mail? Schau im Spam-Ordner nach.</p>
     </div>
   );
 }

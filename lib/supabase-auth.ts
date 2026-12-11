@@ -71,3 +71,10 @@ export async function appUrl(): Promise<string> {
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   return `${proto}://${host}`;
 }
+
+/** Für API-Routen: angemeldete Person oder eine 401-Antwort. */
+export async function apiPerson(): Promise<{ person: User; antwort?: never } | { person?: never; antwort: Response }> {
+  const person = authKonfiguriert() ? await aktuellePerson() : null;
+  if (!person) return { antwort: Response.json({ error: "Bitte melde dich an." }, { status: 401 }) };
+  return { person };
+}

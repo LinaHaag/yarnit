@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { BottomSheet, Button, Feld, eingabeClass } from "@/app/scan/ui";
+import { BottomSheet, Button, Feld, eingabeClass } from "@/app/ui/bausteine";
 import { abmelden, kontoLoeschen, passwortAendern, type FormStatus } from "../actions";
 import { Absenden, Meldung, PasswortEingabe } from "../bausteine";
 
