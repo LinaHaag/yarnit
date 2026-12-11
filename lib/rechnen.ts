@@ -211,3 +211,6 @@ export function abzugVorschlag(bedarfGramm: number | null, bedarfMeter: number |
   // Auf halbe Knäuel aufrunden, nie mehr als vorhanden.
   return Math.min(y.skeins, Math.ceil(knaeuel * 2) / 2);
 }
+
+/** Kurze Namen der Garndicke (Klassen 0–7) für Chips und Tags. */
+export const DICKE_KURZ = ["Lace", "Fingering", "Sport", "DK", "Aran", "Chunky", "Super Bulky", "Jumbo"] as const;

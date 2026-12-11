@@ -116,7 +116,7 @@ export type Pattern = {
   sourceName: string | null;
   sourceFile: string | null;
   sourcePhotos: string[];
-  sourceMeta: { seiten?: number; bytes?: number };
+  sourceMeta: { seiten?: number; bytes?: number; dauer?: number };
   info: string | null;
   yarns: PatternGarn[];
   needles: PatternNadeln | null;

@@ -40,8 +40,11 @@ Nicht zu zweit auf demselben Branch committen.
 - **Eigenes Material** (Etappe 1, [docs/material.md](docs/material.md)): Garn nach Nadelstärke, Garnprofil, Sammlungen,
   Favoriten, Zubehör; Scanner legt Garn ins Material, «Ohne Strichcode erfassen». Tabellen in
   `supabase/migrations/0002_lofi_mvp.sql` (muss im Supabase-SQL-Editor laufen), Fotos im privaten Bucket `yarnit`.
+- **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter) und
+  Meine Patterns (eigene + gemerkte), Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-
+  Beschreibung, Fotos anhängen, manuell), Editor für Anleitung in Abschnitten.
 
-**Noch offen:** Patterns (Etappe 2), Projekte mit Arbeitsmodus (Etappe 3), Profil (Etappe 4), Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
+**Noch offen:** Projekte mit Arbeitsmodus (Etappe 3), Profil (Etappe 4), Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen

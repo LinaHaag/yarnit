@@ -12,6 +12,7 @@ Den Kurzüberblick (was schon gebaut ist, was offen ist, Einrichten) gibt es in 
 | [login.md](login.md) | Login: Umsetzung im Code (Supabase Auth, Seiten, Einrichten), Entscheidung E-Mail & Passwort (Variante A), Lo-Fi in Figma (Abschnitt «10 · Login»: Anmelden, Fehler, Registrieren, Passwort zurücksetzen), offene Punkte |
 | [design-lofi.md](design-lofi.md) | Look im Moment: Lo-Fi im Code (grau, Inter, nur Handy), Bausteine in `app/ui/`, Tab-Bar |
 | [material.md](material.md) | Eigenes Material: Garn nach Nadelstärke, Garnprofil, Sammlungen, Zubehör, Entscheide, Daten |
+| [patterns.md](patterns.md) | Patterns: Entdecken / Meine Patterns, Herz, Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-Beschreibung, Fotos, manuell) |
 | [scanner.md](scanner.md) | Wolle scannen: Recherche zu Wolldatenbanken (Ravelry, Open Products Facts, Wollshops u. a.), Startbestand mit 667 echten Strichcodes, Speicher in Supabase, Ablauf, Umsetzung, Design (Hell & Klar) |
 
 Neue Kontext-Datei? Lege sie hier im Ordner an (z. B. `ziele.md`, `features.md`, `architektur.md`) und trage sie in die Tabelle oben ein.
