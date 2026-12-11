@@ -1,6 +1,7 @@
 # Projektkontext
 
 Hier sammeln wir den Kontext zu Yarnit, für das Team und für Claude. Jede Datei behandelt ein Thema und wird aktuell gehalten, sobald sich etwas ändert.
+Den Kurzüberblick (was schon gebaut ist, was offen ist, Einrichten) gibt es in [`CLAUDE.md`](../CLAUDE.md), Abschnitt «Stand des Projekts».
 
 ## Übersicht
 
