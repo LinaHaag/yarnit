@@ -43,8 +43,11 @@ Nicht zu zweit auf demselben Branch committen.
 - **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter) und
   Meine Patterns (eigene + gemerkte), Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-
   Beschreibung, Fotos anhängen, manuell), Editor für Anleitung in Abschnitten.
+- **Projekte** (Etappe 3, [docs/projekte.md](docs/projekte.md)): Übersicht (Karussell), Projekt eröffnen aus Pattern oder
+  von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus, Abschliessen mit
+  Garn-Abzug; Home zeigt «Weiter mit» samt Rundenzähler.
 
-**Noch offen:** Projekte mit Arbeitsmodus (Etappe 3), Profil (Etappe 4), Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
+**Noch offen:** Profil (Etappe 4), Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen

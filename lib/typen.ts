@@ -151,6 +151,8 @@ export type Projekt = {
   sourceUrl: string | null;
   sourceName: string | null;
   sourceFile: string | null;
+  sourcePhotos: string[];
+  sourceMeta: Pattern["sourceMeta"];
   info: string | null;
   yarns: ProjektGarn[];
   needles: (PatternNadeln & { chosenMm?: number | null }) | null;

@@ -126,6 +126,8 @@ create table if not exists public.projects (
   source_url   text,
   source_name  text,
   source_file  text,
+  source_photos jsonb not null default '[]'::jsonb,
+  source_meta  jsonb not null default '{}'::jsonb,
   info         text,
   yarns        jsonb not null default '[]'::jsonb,  -- [{ label, role, weightClass, grams, meters, stashYarnId, plannedGrams }]
   needles      jsonb,                               -- { type, min, max, chosenMm }

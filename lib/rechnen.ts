@@ -8,6 +8,7 @@ import type {
   NadelBereich,
   PatternGarn,
   PatternNadeln,
+  Projekt,
   StashYarn,
   Technik,
   Werkzeug,
@@ -214,3 +215,12 @@ export function abzugVorschlag(bedarfGramm: number | null, bedarfMeter: number |
 
 /** Kurze Namen der Garndicke (Klassen 0–7) für Chips und Tags. */
 export const DICKE_KURZ = ["Lace", "Fingering", "Sport", "DK", "Aran", "Chunky", "Super Bulky", "Jumbo"] as const;
+
+/** Wo man steht, z. B. «Granny-Square R3, Square 4 von 6». */
+export function standText(p: Pick<Projekt, "sections" | "state">): string | null {
+  const a = aktuellerAbschnitt(p.sections, p.state);
+  if (!a) return p.sections.length ? "Alles abgehakt" : null;
+  const s = p.state[a.abschnitt.id];
+  const w = Math.max(1, a.abschnitt.repeats ?? 1);
+  return w > 1 ? `${a.abschnitt.title}, ${a.abschnitt.repeatLabel || "Wiederholung"} ${Math.min(w, (s?.repeatsDone ?? 0) + 1)} von ${w}` : a.abschnitt.title;
+}

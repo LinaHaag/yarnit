@@ -32,6 +32,8 @@ export function PatternEditor({
   onSpeichern,
   onZurueck,
   bildUrl = null,
+  extra,
+  ohneBeschreibung = false,
 }: {
   start: PatternEingabe;
   titel?: string;
@@ -43,6 +45,10 @@ export function PatternEditor({
   onSpeichern: (p: PatternEingabe) => Promise<string | null>;
   onZurueck: () => void;
   bildUrl?: string | null;
+  /** Zusätzliche Felder unter der Liste (z. B. Kommentar im Projekt). */
+  extra?: ReactNode;
+  /** Projekte haben keine Kurzbeschreibung (dafür einen Kommentar). */
+  ohneBeschreibung?: boolean;
 }) {
   const [p, setP] = useState<PatternEingabe>(start);
   const [offen, setOffen] = useState<Set<Zeile>>(new Set(start.title ? [] : ["name"]));
@@ -97,9 +103,9 @@ export function PatternEditor({
               <EditZeile label="Objekt" wert={p.object ? <Tag>{p.object}</Tag> : null} {...zeile("objekt")}>
                 <ChipWahl label="Objekt" leer optionen={OBJEKTE.map((o) => ({ wert: o as string, label: o }))} wert={p.object} onChange={(o) => set({ object: o })} />
               </EditZeile>
-              <EditZeile label="Kurzbeschreibung" wert={p.description} {...zeile("beschreibung")}>
+              {!ohneBeschreibung && <EditZeile label="Kurzbeschreibung" wert={p.description} {...zeile("beschreibung")}>
                 <textarea className={`${eingabeClass()} min-h-24 py-2`} value={p.description ?? ""} onChange={(e) => set({ description: e.target.value || null })} aria-label="Kurzbeschreibung" />
-              </EditZeile>
+              </EditZeile>}
 
               {p.yarns.map((g, i) => (
                 <EditZeile
@@ -188,6 +194,7 @@ export function PatternEditor({
             </div>
           )}
         </div>
+        {extra}
         <FehlerText fehler={fehler} />
       </div>
       <div className="sticky bottom-0 border-t border-grau-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">

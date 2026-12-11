@@ -230,8 +230,8 @@ export async function meineOrdner(db: Db): Promise<Ordner[]> {
 type ProjektRow = {
   id: string; pattern_id: string | null; name: string; status: Projekt["status"]; technique: Projekt["technique"];
   object: string | null; comment: string | null; image_path: string | null; source_kind: Projekt["sourceKind"];
-  source_url: string | null; source_name: string | null; source_file: string | null; info: string | null;
-  yarns: ProjektGarn[]; needles: Projekt["needles"]; materials: Projekt["materials"]; sections: Abschnitt[];
+  source_url: string | null; source_name: string | null; source_file: string | null; source_photos: string[];
+  source_meta: Projekt["sourceMeta"]; info: string | null; yarns: ProjektGarn[]; needles: Projekt["needles"]; materials: Projekt["materials"]; sections: Abschnitt[];
   state: Projekt["state"]; used_grams: number; finished_at: string | null; created_at: string; updated_at: string;
 };
 export const projektAusZeile = (r: ProjektRow): Projekt => ({
@@ -247,6 +247,8 @@ export const projektAusZeile = (r: ProjektRow): Projekt => ({
   sourceUrl: r.source_url,
   sourceName: r.source_name,
   sourceFile: r.source_file,
+  sourcePhotos: r.source_photos ?? [],
+  sourceMeta: r.source_meta ?? {},
   info: r.info,
   yarns: r.yarns ?? [],
   needles: r.needles,
