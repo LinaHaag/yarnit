@@ -6,6 +6,7 @@ Hier sammeln wir den Kontext zu Yarnit, für das Team und für Claude. Jede Date
 
 | Datei | Inhalt |
 |---|---|
+| [`anforderungen.md`](anforderungen.md) | Anforderungen als User Stories (35 Stück) mit Akzeptanzkriterien, Priorität und Status. Themen: Sicherheit, Datenschutz, Responsive UX, Barrierefreiheit, Dokumentation, Versionierung, Qualitätssicherung, Zuverlässigkeit, Performance und Beispiel-Funktionen. Die Übersichtstabelle hat eine Spalte **Progress** (`Open`, `In Progress`, `Blocked`, `Done`). Dort tragt ihr den Fortschritt ein. |
 | [funktionen-machbarkeit.md](funktionen-machbarkeit.md) | Funktionen aus dem Lo-Fi: Machbarkeit, Umsetzung, Workarounds (Fokus KI), offene Entscheidungen |
 | [scanner.md](scanner.md) | Wolle scannen: Recherche zu Wolldatenbanken (Ravelry, Open Products Facts u. a.), vorgeschlagener Ablauf |
 

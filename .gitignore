@@ -48,3 +48,6 @@ next-env.d.ts
 # werden beim Installieren aus node_modules kopiert (scripts/copy-vendor-assets.mjs)
 /public/zxing/
 /public/tesseract/
+
+# claude code (persönliche lokale Einstellungen)
+.claude/settings.local.json
