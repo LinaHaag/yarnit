@@ -5,10 +5,73 @@
   --foreground: #171717;
 }
 
+/*
+ * Design-Tokens nach dem Konzept «Yarnet · Hell & Klar» (Design Library · Key-Elemente).
+ * Regel: UI bleibt weiss. Pastell nur als Fläche für Inhalte (Projekt, Wolle, Pattern) und für Fortschritt.
+ * Türkis = Hauptaktion, Pink = aktiver Zustand, Gelb/Lila = Kategorien.
+ * Die semantischen Namen (marke-primaer, text-hinweis …) bleiben, damit der Code gleich bleibt.
+ */
+@theme {
+  /* Palette aus dem Konzept */
+  --color-ink: #1e2130;
+  --color-ink-muted: #a0a6b2;
+  --color-line: #eef1f5;
+  --color-surface-alt: #f4f6f9;
+  --color-tuerkis: #7dd3dc;
+  --color-tuerkis-weich: #e5f6f8;
+  --color-pink: #f09fb6;
+  --color-pink-weich: #ffe9ef;
+  --color-gelb: #f9d762;
+  --color-gelb-weich: #fef6d8;
+  --color-lila: #e6b5f2;
+  --color-lila-weich: #f7ebf8;
+  --color-violett: #8d8fd9;
+  --color-gruen: #86d67e;
+
+  /* Semantik */
+  --color-marke-primaer: #7dd3dc;
+  --color-marke-primaer-hover: #6cc6cf;
+  --color-marke-weich: #e5f6f8;
+  --color-marke-akzent: #f09fb6;
+
+  --color-hintergrund-seite: #ffffff;
+  --color-hintergrund-flaeche: #ffffff;
+  --color-hintergrund-zart: #f4f6f9;
+  --color-hintergrund-gedaempft: #eef1f5;
+  --color-hintergrund-kamera: #1e2130;
+
+  --color-text-primaer: #1e2130;
+  /* Etwas dunkler als inkMuted, damit Fliesstext lesbar bleibt (Kontrast). */
+  --color-text-sekundaer: #5b6170;
+  --color-text-hinweis: #767c89;
+  --color-text-marke: #2a8691;
+  --color-text-auf-primaer: #1e2130;
+  --color-text-auf-dunkel: #ffffff;
+
+  --color-rahmen-standard: #eef1f5;
+  --color-rahmen-feld: #c9ced8;
+  --color-rahmen-fokus: #7dd3dc;
+
+  --color-deaktiviert-flaeche: #eef1f5;
+  --color-deaktiviert-text: #a0a6b2;
+
+  --color-status-erfolg: #2f7d3a;
+  --color-status-fehler: #c2343b;
+  --color-status-warnung: #8a5a00;
+  --color-status-erfolg-weich: #ecf8ea;
+  --color-status-fehler-weich: #ffe9ef;
+  --color-status-warnung-weich: #fef6d8;
+
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 24px;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-work-sans);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,5 +85,20 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Wollknäuel dreht sich langsam (Ladezustand). Ohne Bewegung bei reduzierter Bewegung. */
+@keyframes knaeuel-drehen {
+  to { transform: rotate(360deg); }
+}
+.knaeuel-drehen { animation: knaeuel-drehen 6s linear infinite; }
+/* Wollknäuel schweben leicht (Login-Kopf). */
+@keyframes knaeuel-schweben {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-6deg); }
+}
+.knaeuel-schweben { animation: knaeuel-schweben 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .knaeuel-drehen, .knaeuel-schweben, .animate-spin { animation: none; }
 }
