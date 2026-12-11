@@ -93,6 +93,12 @@ body {
   to { transform: rotate(360deg); }
 }
 .knaeuel-drehen { animation: knaeuel-drehen 6s linear infinite; }
+/* Wollknäuel schweben leicht (Login-Kopf). */
+@keyframes knaeuel-schweben {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-6deg); }
+}
+.knaeuel-schweben { animation: knaeuel-schweben 6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .knaeuel-drehen, .animate-spin { animation: none; }
+  .knaeuel-drehen, .knaeuel-schweben, .animate-spin { animation: none; }
 }

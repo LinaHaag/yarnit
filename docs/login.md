@@ -53,6 +53,18 @@ Erreichbar über «···» oben rechts im Profil.
 | Startseite | `app/page.tsx` | Vorläufig: «Hallo …», Links zu Scanner und Konto, bis «01 Home» gebaut ist. |
 
 Look «Hell & Klar» mit den Bausteinen aus `app/scan/ui.tsx` (Türkis-Button, Felder, Bottom-Sheet).
+**Woll-Szene auf Anmelden und Registrieren (11.12.2026):** `app/(auth)/login-kopf.tsx` statt einzelnem Knäuel: Pastell-Fläche mit vier
+Wollknäueln in den Markenfarben (Türkis, Pink, Gelb, Lila) und gehäkeltem Rand (Picots) als Übergang zum weissen
+Formular. Die Knäuel sind im Sticker-Stil gezeichnet (`app/scan/knaeuel.tsx`, nach einer Vorlage von Lara
+vom 11.12.2026): dunkle Umrandung, Stränge in zwei Tönen der Farbe, Band quer darüber, loser Faden, beim grossen
+Knäuel zwei Stricknadeln. Eigene Zeichnung, keine Kopie der Vorlage. Seit 11.12.2026 ist das
+das einzige `Knaeuel` der App (Startseite, Scanner, Login, Registrieren); das alte schlichte Knäuel ist entfernt. Die Knäuel schweben leicht (`.knaeuel-schweben` in `app/globals.css`, aus bei «Bewegung reduzieren»).
+Rein dekorativ (`aria-hidden`); Felder, Knöpfe, Texte und Reihenfolge sind unverändert, auf dem Handy (375 × 812) passt
+weiterhin alles bis «Registrieren» auf einen Bildschirm. Pastell nur im Kopf, weil er Wolle zeigt (Regel aus «Hell & Klar»).
+Registrieren nutzt die kompakte Fassung (`<AuthSeite szene>`, 120 px): Die Kopfzeile (Zurück, «Konto erstellen») liegt
+über der Szene, damit Platz gespart wird. Auf dem Handy bleiben «Konto erstellen», Apple und Google sichtbar; der
+Hinweis zu den Nutzungsbedingungen und «Schon ein Konto? Anmelden» brauchen etwa 60 px Scrollen (vorher fast null).
+Zurück zum Login geht auch über den Pfeil oben.
 Der Scanner ist noch **nicht** hinter dem Login.
 
 **Sicherheit (Stand 11.12.2026):**

@@ -6,6 +6,9 @@ import { LoginFormular } from "../formulare";
 
 export const metadata: Metadata = { title: "Anmelden – Yarnit" };
 
+// Wer schon angemeldet ist, wird vor dem Rendern weitergeleitet: es gibt keine sinnvolle statische Hülle.
+export const instant = false;
+
 const HINWEISE = {
   link: { typ: "fehler", text: "Der Link ist abgelaufen oder ungültig. Fordere einen neuen an." },
   anbieter: { typ: "fehler", text: "Die Anmeldung mit Apple / Google hat nicht geklappt. Versuch es nochmal." },

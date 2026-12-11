@@ -2,6 +2,9 @@ import Link from "next/link";
 import { buttonClass, Knaeuel } from "@/app/scan/ui";
 import { aktuellePerson } from "@/lib/supabase-auth";
 
+/** Liest die Sitzung aus den Cookies, wird bei jedem Aufruf neu gerendert. */
+export const instant = false;
+
 /** Vorläufige Startseite, bis «01 Home» gebaut ist. */
 export default async function Home() {
   const person = await aktuellePerson();

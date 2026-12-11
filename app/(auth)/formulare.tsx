@@ -2,28 +2,19 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { Feld, Knaeuel, eingabeClass } from "@/app/scan/ui";
+import { Feld, eingabeClass } from "@/app/scan/ui";
 import { anmelden, neuesPasswort, passwortVergessen, registrieren, type FormStatus } from "./actions";
 import { Absenden, Anbieter, Meldung, PasswortEingabe, Postfach, Trenner } from "./bausteine";
+import { LoginKopf } from "./login-kopf";
 
 const START: FormStatus = {};
 const linkClass = "font-semibold text-text-marke";
-
-function Logo({ text }: { text: string }) {
-  return (
-    <div className="flex flex-col items-center gap-2 pt-8 pb-2 text-center">
-      <Knaeuel size={80} farbe="#7dd3dc" />
-      <h1 className="text-[28px] leading-9 font-semibold text-text-primaer">Yarnit</h1>
-      <p className="text-base leading-6 text-text-sekundaer">{text}</p>
-    </div>
-  );
-}
 
 export function LoginFormular({ hinweis }: { hinweis?: { typ: "fehler" | "erfolg"; text: string } }) {
   const [status, aktion] = useActionState(anmelden, START);
   return (
     <>
-      <Logo text="Schön, dass du da bist. Melde dich an, um dein Garn und deine Projekte zu sehen." />
+      <LoginKopf text="Schön, dass du da bist. Melde dich an, um dein Garn und deine Projekte zu sehen." />
       {hinweis && !status.fehler && <Meldung typ={hinweis.typ}>{hinweis.text}</Meldung>}
       <form action={aktion} className="flex flex-col gap-4" noValidate>
         <Feld label="E-Mail">

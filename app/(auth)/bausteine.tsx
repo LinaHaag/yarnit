@@ -5,24 +5,47 @@ import { useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { Button, Icon, eingabeClass } from "@/app/scan/ui";
 import { mitAnbieter } from "./actions";
+import { WollSzene } from "./login-kopf";
 
-/** Handy-Spalte wie beim Scanner. Optional mit Kopfzeile und Zurück-Link. */
-export function AuthSeite({ titel, zurueck, children }: { titel?: string; zurueck?: string; children: ReactNode }) {
+/** Handy-Spalte wie beim Scanner. Optional mit Kopfzeile und Zurück-Link, auf Wunsch über der kompakten Woll-Szene. */
+export function AuthSeite({
+  titel,
+  zurueck,
+  szene = false,
+  children,
+}: {
+  titel?: string;
+  zurueck?: string;
+  szene?: boolean;
+  children: ReactNode;
+}) {
+  const kopfzeile = titel && (
+    <header className={`flex items-center gap-1 px-1 py-2 ${szene ? "absolute inset-x-0 top-0" : ""}`}>
+      {zurueck ? (
+        <Link
+          href={zurueck}
+          aria-label="Zurück"
+          className={`flex size-11 items-center justify-center rounded-full text-text-primaer ${szene ? "bg-hintergrund-flaeche/70" : ""}`}
+        >
+          <Icon name="back" />
+        </Link>
+      ) : (
+        <span className="size-11" />
+      )}
+      <h1 className="flex-1 text-center text-base leading-6 font-semibold text-text-primaer">{titel}</h1>
+      <span className="size-11" />
+    </header>
+  );
   return (
     <div className="flex flex-1 justify-center bg-hintergrund-gedaempft">
       <div className="flex min-h-dvh w-full max-w-[430px] flex-col bg-hintergrund-seite">
-        {titel && (
-          <header className="flex items-center gap-1 px-1 py-2">
-            {zurueck ? (
-              <Link href={zurueck} aria-label="Zurück" className="flex size-11 items-center justify-center rounded-full text-text-primaer">
-                <Icon name="back" />
-              </Link>
-            ) : (
-              <span className="size-11" />
-            )}
-            <h1 className="flex-1 text-center text-base leading-6 font-semibold text-text-primaer">{titel}</h1>
-            <span className="size-11" />
-          </header>
+        {szene ? (
+          <div className="relative">
+            <WollSzene kompakt />
+            {kopfzeile}
+          </div>
+        ) : (
+          kopfzeile
         )}
         <main className="flex flex-1 flex-col gap-4 px-4 pt-2 pb-6">{children}</main>
       </div>

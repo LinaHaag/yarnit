@@ -26,5 +26,5 @@ Stand: 11.12.2026. Ausführliche Bewertung aller Funktionen aus dem Lo-Fi (Figma
 1. Nur Web-App (PWA) oder zusätzlich nativer Wrapper (Scan auf iPhone, Teilen-Menü, offline)?
 2. YouTube im ersten Release: nur Beschreibung/Kapitel/eigene Marker oder zweiter KI-Anbieter mit Video?
 3. Führende Fortschritts-Logik: Reihenzähler oder abgehakte Reihen (Lo-Fi, offene Frage 7)?
-4. Backend/Datenbank-Anbieter.
+4. ~~Backend/Datenbank-Anbieter.~~ Entschieden am 11.12.2026: **Supabase** (Postgres, Region Europa), Hosting geplant auf Vercel. Details: [scanner.md](scanner.md).
 5. Strichcode-Strategie (eigene, ggf. gemeinsame Liste). Recherche und Vorschlag: [scanner.md](scanner.md).

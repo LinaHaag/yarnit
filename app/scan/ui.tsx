@@ -4,6 +4,8 @@
  */
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
+export { Knaeuel } from "./knaeuel";
+
 export type IconName =
   | "ai" | "back" | "edit" | "flash" | "minus" | "more" | "plus" | "scan" | "warn" | "x";
 
@@ -199,31 +201,6 @@ export function Ring({
       </div>
       <span className={`text-xs leading-4 ${hell ? "text-text-auf-dunkel/85" : "text-text-hinweis"}`}>{label}</span>
     </div>
-  );
-}
-
-/** Wollknäuel-Illustration (einfaches SVG), Farbe frei wählbar. */
-export function Knaeuel({ size = 120, farbe = "#9a9ea8", className = "" }: { size?: number; farbe?: string; className?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 120 120" aria-hidden className={className}>
-      <circle cx="56" cy="56" r="44" fill={farbe} />
-      <circle cx="56" cy="56" r="44" fill="url(#knaeuel-licht)" />
-      <circle cx="56" cy="56" r="45.5" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="3" />
-      <g fill="none" stroke="#000" strokeOpacity="0.18" strokeWidth="2.5" strokeLinecap="round">
-        <path d="M20 40c20-8 48-6 70 10" />
-        <path d="M14 58c24-10 56-6 82 12" />
-        <path d="M22 82c18-8 40-8 60 2" />
-        <path d="M40 14c-10 22-10 54 4 84" />
-        <path d="M66 13c10 20 12 50-2 84" />
-      </g>
-      <path d="M92 84c8 6 10 14 20 18" fill="none" stroke={farbe} strokeWidth="3" strokeLinecap="round" />
-      <defs>
-        <radialGradient id="knaeuel-licht" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.12" />
-        </radialGradient>
-      </defs>
-    </svg>
   );
 }
 

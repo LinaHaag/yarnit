@@ -63,11 +63,12 @@ nicht die KI (Grundsatz aus [funktionen-machbarkeit.md](funktionen-machbarkeit.m
 | Kamera-Erlaubnis | `app/scan/barcode-camera.tsx` | Die Seite fragt beim Öffnen direkt nach der Kamera. Ist sie blockiert oder fragt der Browser nicht: Knopf «Kamera erlauben» (fragt direkt im Klick, wie Safari es verlangt) und Hinweis auf die Website-Einstellungen. Eigene Meldungen für «keine Kamera» und «Kamera von anderer App belegt». |
 | Garndicke | `lib/garndicke.ts` | Wird **nicht eingetippt**, sondern aus der Nadelstärke berechnet (Mitte von «von–bis», Grenzen nach Craft Yarn Council) und angezeigt, z. B. «Dünn · Sockenwolle». Ohne Nadel gilt ein Wort von der Banderole (DK, Aran …), sonst bleibt sie leer. Grund: Die Stärke-Klasse steht auf vielen europäischen Banderolen nicht, die Nadel fast immer. Tests: `lib/garndicke.test.ts`. |
 | Datenmodell | `lib/yarn-schema.ts` | Pro Strichcode: Marke, Name, Farbname, Farbnummer, Farbton (`colorHex`, optional), Garndicke (Feld `weightClass`, Klasse 0–7), Gramm, Meter, Faser (Material + %), Nadel mm (von–bis). Partie (Dye Lot) wird gelesen und angezeigt, aber **nicht** gespeichert: sie gilt nur für ein Knäuel, nicht für alle mit demselben Strichcode. |
-| Startbestand | `data/garne-startbestand.json`, `lib/startbestand.ts` | 667 echte Strichcodes, siehe «Startbestand» unten. Wird nur gelesen. |
-| Speicher | `lib/yarn-store.ts`, `GET /api/yarns/:barcode`, `POST /api/yarns` | **Vorläufig** eine JSON-Datei `.data/yarns.json` (nicht in Git). Wird ersetzt, sobald der Datenbank-Anbieter feststeht; nur diese Datei ändert sich. Ein Strichcode kann nur einmal angelegt werden (409), auch wenn er im Startbestand steht. Suchen und Listen schauen zuerst in die eigene Datei, dann in den Startbestand. Wird ein Garn aus dem Startbestand korrigiert, landet die Korrektur in der eigenen Datei und hat Vorrang. Feld `source`: `label-photo` (von einer Nutzerin erfasst) oder `startbestand`, dazu beim Startbestand `sourceUrl`. |
+| Startbestand | `data/garne-startbestand.json`, `lib/startbestand.ts` | 667 echte Strichcodes, siehe «Startbestand» unten. Mit Supabase einmal per `npm run import-startbestand` importiert, ohne Supabase direkt aus der Datei gelesen. |
+| Speicher | `lib/yarn-store.ts` (wählt), `lib/yarn-store-supabase.ts`, `lib/yarn-store-datei.ts`, `GET /api/yarns/:barcode`, `POST /api/yarns` | **Supabase** (seit 11.12.2026), wenn `SUPABASE_URL` und `SUPABASE_SECRET_KEY` gesetzt sind. Sonst lokal ohne Konto: JSON-Datei `.data/yarns.json` (nicht in Git) plus Startbestand. Ein Strichcode kann nur einmal angelegt werden (409). Jede Korrektur wird in Supabase mit Stand davor/danach in `yarn_changes` festgehalten. Feld `source`: `label-photo` (von einer Nutzerin erfasst) oder `startbestand`, dazu beim Startbestand `sourceUrl`. |
+| Supabase | `supabase/migrations/0001_yarns.sql`, `npm run import-startbestand` | Projekt «yarnit» (Organisation «Yarnit», Region Europa, Gratis-Plan). Tabellen `yarns` und `yarn_changes`, RLS an ohne Policies, Rechte nur für `service_role`: Browser und öffentlicher Schlüssel kommen nicht an die Daten, nur unser Server mit dem Secret Key. Der Import lädt den Startbestand und überschreibt nichts, was schon in Supabase ist (darf mehrfach laufen). Eingerichtet und Startbestand (667) importiert am 11.12.2026. |
 | Export | `npm run export-yarns -- <ordner>` | Schreibt `yarns/<strichcode>.json` pro Garn und `index.json` in den Ordner (Standard `./export`, nicht in Git). Gedacht für einen Checkout des öffentlichen Repos. Exportiert nur die eigene Datei, **nicht** den Startbestand. |
 
-Einrichten: nichts nötig. Optional Claude: `ANTHROPIC_API_KEY` in `.env.local` (Vorlage `.env.example`), kostet pro neu
+Einrichten: lokal nichts nötig (ohne Supabase-Schlüssel läuft alles über `.data/yarns.json`). Für die gemeinsame Datenbank: `SUPABASE_URL` und `SUPABASE_SECRET_KEY` (Supabase → Project Settings → API Keys → Secret keys) in `.env.local`. Den Secret Key nie in den Browser-Code, ins Git oder in Chats. Optional Claude: `ANTHROPIC_API_KEY` in `.env.local` (Vorlage `.env.example`), kostet pro neu
 erfasstem Garn ca. 1 Cent.
 Kamera geht nur über https oder `localhost`; zum Testen auf dem Handy braucht es https.
 
@@ -93,6 +94,12 @@ Damit schon beim ersten Scan etwas gefunden wird: **667 Garne mit echtem Strichc
 
 ## Design (11.12.2026)
 
+**Figma (Lo-Fi, Abschnitt «03 · Scan-Flow Wolle»)** zeigt seit 11.12.2026 genau diesen umgesetzten Ablauf in 8 Screens mit
+Annotation: 1 Kamera · 2 Garn nicht gefunden · 3 Banderole wird gelesen · 4 Ergebnis prüfen · 5 Nadelstärke wählen ·
+6 Farbe & Zusammensetzung · 7 Gefunden / Gespeichert · 8 Angaben bearbeiten. Die früheren Varianten A/C und «Scan
+fehlgeschlagen» sind dort entfernt; sie liegen im Figma-Versionsverlauf unter «Vor Update: 03 · Scan-Flow Wolle».
+Der Lo-Fi bleibt grau; Farben und Look stehen unten.
+
 **Ablauf** nach der Figma-Datei «Yarn it!», Seite «Lo-Fi», Abschnitt **03 · Scan-Flow Wolle**.
 **Aussehen** nach dem Designkonzept **«Yarnet · Hell & Klar»** (Screenshot «Design Library · Key-Elemente», von Lara am
 11.12.2026 geteilt). Es ersetzt den lila Look der Figma-Seite «Design Library». Das Konzept liegt noch nicht als Figma-Seite
@@ -117,7 +124,8 @@ vor; Farben und Schrift sind aus dem Screenshot abgelesen.
 - **Abweichungen für Lesbarkeit:** `inkMuted` (#A0A6B2) ist auf Weiss zu blass für Text. Hinweistext ist darum etwas
   dunkler (#767C89). Auf der pinken Fläche steht dunkler statt weisser Text.
 - **Icons:** die Lo-Fi-Icons als SVG in `public/design/`, per CSS-Maske eingefärbt. Wollknäuel als einfaches SVG im Code
-  (`Knaeuel` in `app/scan/ui.tsx`), da es die Illustrationen aus dem Konzept noch nicht als Datei gibt.
+  (`Knaeuel` in `app/scan/knaeuel.tsx`, Sticker-Stil mit dunkler Umrandung und Strängen in zwei Tönen der Garnfarbe,
+  seit 11.12.2026; siehe `docs/login.md`), da es die Illustrationen aus dem Konzept noch nicht als Datei gibt.
 
 Noch nicht umgesetzt: «Volle Knäuel / Angebrochen» und «Nachkaufen» (gehören zum eigenen Material, das es noch nicht gibt),
 «Passt zu», Modus-Schalter «Erfassen / Laden-Modus», Tab-Bar. Die Farbe des Knäuels und des Farbpunkts kommt aus dem **Farbnamen** (`lib/garnfarbe.ts`): Farbwörter auf
@@ -131,7 +139,8 @@ Auf «Gefunden» gibt es keinen Hinweis «Kennen wir schon» mehr, nur nach dem 
 ## Offen
 
 - Öffentliches GitHub-Repo für die Wolldaten anlegen (Konto/Organisation klären) und Lizenz wählen (z. B. ODbL oder CC BY 4.0).
-- Datenbank-Anbieter (ersetzt `.data/yarns.json`), danach den Export regelmässig automatisch laufen lassen.
+- Live gehen: Vercel-Projekt anlegen, `SUPABASE_URL` und `SUPABASE_SECRET_KEY` dort als Umgebungsvariablen eintragen.
+- Export (`npm run export-yarns`) liest noch `.data/yarns.json`, nicht Supabase. Umstellen, sobald das öffentliche Repo steht.
 - Korrigieren geht jetzt, aber ohne Login, Verlauf oder Rate Limit: jede:r kann Angaben überschreiben. Vor dem Live-Gang Schutz vor Missbrauch und einen Änderungsverlauf einbauen.
 - Texterkennung bisher nur mit gezeichneten Test-Banderolen geprüft; mit echten Handyfotos (gewölbt, glänzend) testen und Regeln nachschärfen.
 

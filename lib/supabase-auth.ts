@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient, type User } from "@supabase/supabase-js";
+import { io } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { AUTH_COOKIE_OPTIONS } from "./auth-cookies";
 
@@ -40,6 +41,8 @@ export async function authClient() {
 export async function aktuellePerson() {
   if (!authKonfiguriert()) return null;
   const supabase = await authClient();
+  // getUser() prüft den Ablauf der Sitzung mit Date.now(): darf nicht im Prerender laufen.
+  await io();
   const { data } = await supabase.auth.getUser();
   return data.user;
 }
