@@ -13,6 +13,7 @@ Den Kurzüberblick (was schon gebaut ist, was offen ist, Einrichten) gibt es in 
 | [design-lofi.md](design-lofi.md) | Look im Moment: Lo-Fi im Code (grau, Inter, nur Handy), Bausteine in `app/ui/`, Tab-Bar |
 | [material.md](material.md) | Eigenes Material: Garn nach Nadelstärke, Garnprofil, Sammlungen, Zubehör, Entscheide, Daten |
 | [patterns.md](patterns.md) | Patterns: Entdecken / Meine Patterns, Herz, Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-Beschreibung, Fotos, manuell) |
+| [profil.md](profil.md) | Profil: Statistik aus echten Daten, Grössentabelle mit eigenen Massen, Weg zum Konto |
 | [projekte.md](projekte.md) | Projekte: Übersicht, Projekt eröffnen (3 Schritte), Detail mit Abhaken, Rundenzähler und Notizen, Arbeitsmodus, Abschliessen mit Garn-Abzug |
 | [scanner.md](scanner.md) | Wolle scannen: Recherche zu Wolldatenbanken (Ravelry, Open Products Facts, Wollshops u. a.), Startbestand mit 667 echten Strichcodes, Speicher in Supabase, Ablauf, Umsetzung, Design (Hell & Klar) |
 
