@@ -6,6 +6,6 @@ Hier sammeln wir den Kontext zu Yarnit, für das Team und für Claude. Jede Date
 
 | Datei | Inhalt |
 |---|---|
-| [`anforderungen.csv`](anforderungen.csv) | Anforderungen als User Stories (35 Stück) mit Akzeptanzkriterien, Priorität und Status. Themen: Sicherheit, Datenschutz, Responsive UX, Barrierefreiheit, Dokumentation, Versionierung, Qualitätssicherung, Zuverlässigkeit, Performance und Beispiel-Funktionen. Alle Einträge sind noch im Status „Draft“. |
+| [`anforderungen.md`](anforderungen.md) | Anforderungen als User Stories (35 Stück) mit Akzeptanzkriterien, Priorität und Status. Themen: Sicherheit, Datenschutz, Responsive UX, Barrierefreiheit, Dokumentation, Versionierung, Qualitätssicherung, Zuverlässigkeit, Performance und Beispiel-Funktionen. Die Übersichtstabelle hat eine Spalte **Progress** (`Open`, `In Progress`, `Blocked`, `Done`). Dort tragt ihr den Fortschritt ein. |
 
 Neue Kontext-Datei? Lege sie hier im Ordner an (z. B. `ziele.md`, `features.md`, `architektur.md`) und trage sie in die Tabelle oben ein.
