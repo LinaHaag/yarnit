@@ -3,11 +3,13 @@ import Scanner from "./scanner";
 
 export const metadata: Metadata = { title: "Wolle scannen – Yarnit" };
 
+/** Mobile-first: auf breiten Bildschirmen als Handy-Spalte in der Mitte. */
 export default function ScanPage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 py-8">
-      <h1 className="text-2xl font-semibold">Wolle scannen</h1>
-      <Scanner />
-    </main>
+    <div className="flex flex-1 justify-center bg-hintergrund-gedaempft">
+      <div className="flex w-full max-w-[430px] flex-col">
+        <Scanner />
+      </div>
+    </div>
   );
 }

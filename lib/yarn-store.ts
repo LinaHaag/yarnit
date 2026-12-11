@@ -57,3 +57,18 @@ export function addYarn(entry: Yarn): Promise<boolean> {
   writeQueue = run.catch(() => {});
   return run;
 }
+
+/** Korrigiert ein gespeichertes Garn. Strichcode und createdAt bleiben. Gibt null zurück, wenn es das Garn nicht gibt. */
+export function updateYarn(barcode: string, fields: Omit<Yarn, "barcode" | "createdAt" | "updatedAt" | "source">): Promise<Yarn | null> {
+  const run = writeQueue.then(async () => {
+    const db = await load();
+    const prev = db[barcode];
+    if (!prev) return null;
+    const next: Yarn = { ...prev, ...fields, barcode, updatedAt: new Date().toISOString() };
+    db[barcode] = next;
+    await persist(db);
+    return next;
+  });
+  writeQueue = run.catch(() => {});
+  return run;
+}

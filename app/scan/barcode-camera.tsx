@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BarcodeDetector, prepareZXingModule } from "barcode-detector/ponyfill";
+import { Icon } from "./ui";
 
 let zxingPrepared = false;
 function prepareOnce() {
   if (zxingPrepared) return;
   zxingPrepared = true;
-  // .wasm von unserem Server statt vom CDN laden (siehe scripts/copy-zxing-wasm.mjs).
+  // .wasm von unserem Server statt vom CDN laden (siehe scripts/copy-vendor-assets.mjs).
   prepareZXingModule({
     overrides: {
       locateFile: (file: string, prefix: string) => (file.endsWith(".wasm") ? `/zxing/${file}` : prefix + file),
@@ -15,17 +16,52 @@ function prepareOnce() {
   });
 }
 
-type Props = { onDetected: (code: string) => void };
+/** Warum die Kamera nicht läuft. `erneut`: ob ein Knopf «Kamera erlauben» Sinn ergibt. */
+export type CameraProblem = { text: string; erneut: boolean; hilfe?: string };
 
-/** Kamerabild mit laufender Strichcode-Erkennung (EAN-13, EAN-8, UPC-A). */
-export default function BarcodeCamera({ onDetected }: Props) {
+export const VIDEO: MediaStreamConstraints = { video: { facingMode: { ideal: "environment" } }, audio: false };
+
+/** Übersetzt einen getUserMedia-Fehler in eine verständliche Meldung. */
+export function cameraProblem(err: unknown): CameraProblem {
+  const name = (err as { name?: string })?.name;
+  if (name === "NotAllowedError" || name === "SecurityError")
+    return {
+      text: "Yarnit darf die Kamera noch nicht benutzen.",
+      erneut: true,
+      hilfe: "Fragt der Browser nicht nach? Erlaube die Kamera in den Website-Einstellungen (Symbol links neben der Adresse) und lade die Seite neu.",
+    };
+  if (name === "NotFoundError" || name === "OverconstrainedError")
+    return { text: "Keine Kamera gefunden. Du kannst den Strichcode eintippen.", erneut: false };
+  if (name === "NotReadableError")
+    return { text: "Die Kamera wird gerade von einer anderen App benutzt. Schliess sie und tippe auf «Kamera erlauben».", erneut: true };
+  return { text: "Kein Zugriff auf die Kamera. Tippe auf «Kamera erlauben» oder gib den Strichcode ein.", erneut: true };
+}
+
+type Props = {
+  onDetected: (code: string) => void;
+  /** Kamera nicht verfügbar: Grund für die Anzeige im Bottom Sheet. */
+  onUnavailable: (problem: CameraProblem) => void;
+  /** Ob das Gerät eine Taschenlampe hat (nur dann zeigen wir den Blitz-Knopf). */
+  onTorchSupport: (supported: boolean) => void;
+  torch: boolean;
+};
+
+/** Kamerabild mit laufender Strichcode-Erkennung (EAN-13, EAN-8, UPC-A) und Scan-Rahmen. */
+export default function BarcodeCamera({ onDetected, onUnavailable, onTorchSupport, torch }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const onDetectedRef = useRef(onDetected);
-  const [error, setError] = useState<string | null>(null);
+  const trackRef = useRef<MediaStreamTrack | null>(null);
+  const callbacks = useRef({ onDetected, onUnavailable, onTorchSupport });
+  const [running, setRunning] = useState(false);
 
   useEffect(() => {
-    onDetectedRef.current = onDetected;
-  }, [onDetected]);
+    callbacks.current = { onDetected, onUnavailable, onTorchSupport };
+  }, [onDetected, onUnavailable, onTorchSupport]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!running || !track) return;
+    track.applyConstraints({ advanced: [{ torch } as MediaTrackConstraintSet] }).catch(() => {});
+  }, [torch, running]);
 
   useEffect(() => {
     let stream: MediaStream | null = null;
@@ -34,16 +70,17 @@ export default function BarcodeCamera({ onDetected }: Props) {
 
     async function start() {
       if (!navigator.mediaDevices?.getUserMedia) {
-        setError("Dieser Browser gibt keinen Kamerazugriff (nur über https oder localhost möglich).");
+        callbacks.current.onUnavailable({
+          text: "Dieser Browser gibt keinen Kamerazugriff (nur über https oder localhost möglich). Du kannst den Strichcode eintippen.",
+          erneut: false,
+        });
         return;
       }
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" } },
-          audio: false,
-        });
-      } catch {
-        setError("Kein Zugriff auf die Kamera. Du kannst den Strichcode unten eintippen.");
+        // Fragt beim ersten Mal direkt nach der Erlaubnis.
+        stream = await navigator.mediaDevices.getUserMedia(VIDEO);
+      } catch (err) {
+        callbacks.current.onUnavailable(cameraProblem(err));
         return;
       }
       if (stopped) return stream.getTracks().forEach((t) => t.stop());
@@ -51,6 +88,11 @@ export default function BarcodeCamera({ onDetected }: Props) {
       const video = videoRef.current!;
       video.srcObject = stream;
       await video.play().catch(() => {});
+      const track = stream.getVideoTracks()[0] ?? null;
+      trackRef.current = track;
+      const caps = (track?.getCapabilities?.() ?? {}) as MediaTrackCapabilities & { torch?: boolean };
+      callbacks.current.onTorchSupport(!!caps.torch);
+      setRunning(true);
 
       prepareOnce();
       const detector = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a"] });
@@ -61,7 +103,7 @@ export default function BarcodeCamera({ onDetected }: Props) {
           try {
             const [hit] = await detector.detect(video);
             if (hit?.rawValue && !stopped) {
-              onDetectedRef.current(hit.rawValue);
+              callbacks.current.onDetected(hit.rawValue);
               return;
             }
           } catch {
@@ -81,13 +123,15 @@ export default function BarcodeCamera({ onDetected }: Props) {
     };
   }, []);
 
-  if (error) {
-    return <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{error}</p>;
-  }
   return (
-    <div className="relative overflow-hidden rounded-xl bg-black">
-      <video ref={videoRef} className="aspect-[4/3] w-full object-cover" muted playsInline />
-      <div className="pointer-events-none absolute inset-x-8 top-1/2 h-24 -translate-y-1/2 rounded-lg border-2 border-white/80" />
+    <div className="relative flex flex-1 items-center justify-center overflow-hidden">
+      <video
+        ref={videoRef}
+        className={`absolute inset-0 size-full object-cover transition-opacity ${running ? "opacity-100" : "opacity-0"}`}
+        muted
+        playsInline
+      />
+      <Icon name="scan" size={200} className="relative text-text-auf-dunkel" />
     </div>
   );
 }

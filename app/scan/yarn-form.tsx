@@ -2,230 +2,388 @@
 
 import { useState } from "react";
 import { normalizeGtin } from "@/lib/gtin";
-import { WEIGHT_CLASSES, type LabelReading, type Yarn, type YarnLine } from "@/lib/yarn-schema";
+import { type LabelReading, type Yarn, type YarnLine } from "@/lib/yarn-schema";
 import type { ReadingSource } from "./scanner";
+import { Icon, Badge, Button, Feld, Kopf, Schritte, eingabeClass } from "./ui";
+import { Karte, KartenZeile, formatFarbe, formatFaser, formatLauflaenge, formatNadel } from "./yarn-card";
+import { GARNDICKE, NADELGROESSEN, garndickeAusNadel, naechsteNadelgroesse } from "@/lib/garndicke";
+import { Zahlenrad } from "./zahlenrad";
 
 type Props = {
   barcode: string | null;
   reading: LabelReading;
   source: ReadingSource;
+  photoUrl: string | null;
   lines: YarnLine[];
   onSaved: (yarn: Yarn) => void;
   onCancel: () => void;
+  /** Gesetzt: ein gespeichertes Garn wird korrigiert (PUT statt POST, Strichcode fest). */
+  bearbeiten?: boolean;
 };
 
+/** Gespeichertes Garn als Startwerte fürs Formular. */
+export const readingFromYarn = (y: Yarn): LabelReading => ({
+  brand: y.brand, name: y.name, colorName: y.colorName, colorCode: y.colorCode, dyeLot: null,
+  weightClass: y.weightClass, grams: y.grams, meters: y.meters, fiber: y.fiber, needleMm: y.needleMm, barcode: y.barcode,
+});
+
 type FiberRow = { material: string; percent: string };
+type Zeile = "code" | "name" | "farbe" | "nadel" | "lauflaenge" | "faser";
 
 const num = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", ".")));
 const str = (v: string) => (v.trim() === "" ? null : v.trim());
-const toText = (v: number | null | undefined) => (v == null ? "" : String(v));
+const toText = (v: number | null | undefined) => (v == null ? "" : String(v).replace(".", ","));
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
-const SOURCE_NOTE: Record<ReadingSource, string> = {
-  claude: "Von Claude ausgelesen. Bitte prüfen und korrigieren. Leere Felder waren nicht lesbar.",
-  ocr: "Automatisch erkannt (Texterkennung). Das klappt nicht immer: bitte alles genau prüfen und ergänzen.",
-  manual: "Bitte die Angaben von der Banderole abtippen.",
+const SOURCE_BADGE: Record<ReadingSource, { typ: "ki" | "info"; text: string } | null> = {
+  claude: { typ: "ki", text: "Von der KI gelesen · bitte prüfen" },
+  ocr: { typ: "info", text: "Texterkennung · bitte prüfen" },
+  manual: null,
 };
 
-/** Formular mit den von Claude gelesenen Werten. Erst nach Prüfen und «Speichern» geht das Garn in die Datenbank. */
-export default function YarnForm({ barcode, reading, source, lines, onSaved, onCancel }: Props) {
-  const [code, setCode] = useState(barcode ?? "");
+/** Sagt, was am Strichcode nicht stimmt, oder null wenn er gültig ist. */
+export function barcodeProblem(code: string): string | null {
+  if (normalizeGtin(code)) return null;
+  const digits = code.replace(/\D/g, "");
+  if (digits.length === 0) return "Strichcode fehlt. Bitte die Ziffern unter dem Strichcode abtippen.";
+  if ([8, 12, 13, 14].includes(digits.length))
+    return "Eine Ziffer stimmt nicht. Bitte mit den Ziffern unter dem Strichcode vergleichen.";
+  return `Der Strichcode hat ${digits.length} Ziffern, üblich sind 13 (oder 8). Bitte nochmals abtippen.`;
+}
+
+/** Ergebnis-Seite (Figma: Scan-Flow Variante C). Erst nach Prüfen und «Speichern» geht das Garn in die Datenbank. */
+export default function YarnForm({ barcode, reading, source, photoUrl, lines, onSaved, onCancel, bearbeiten = false }: Props) {
+  const [code, setCode] = useState(barcode ?? reading.barcode ?? "");
   const [brand, setBrand] = useState(reading.brand ?? "");
   const [name, setName] = useState(reading.name ?? "");
   const [colorName, setColorName] = useState(reading.colorName ?? "");
   const [colorCode, setColorCode] = useState(reading.colorCode ?? "");
-  const [weightClass, setWeightClass] = useState(toText(reading.weightClass));
+  // Garndicke von der Banderole (z. B. «DK»). Gilt nur, solange keine Nadel eingetragen ist.
+  const [dickeVonBanderole, setDickeVonBanderole] = useState<number | null>(reading.weightClass);
   const [grams, setGrams] = useState(toText(reading.grams));
   const [meters, setMeters] = useState(toText(reading.meters));
-  const [needleMin, setNeedleMin] = useState(toText(reading.needleMm?.min));
-  const [needleMax, setNeedleMax] = useState(toText(reading.needleMm?.max));
+  // Nadel über zwei Zahlenräder «von» und «bis». «bis» = null heisst: nur eine Grösse.
+  const [nadelVon, setNadelVon] = useState<number | null>(rundeNadel(reading.needleMm?.min));
+  const [nadelBis, setNadelBis] = useState<number | null>(bisAus(reading.needleMm));
   const [fibers, setFibers] = useState<FiberRow[]>(
     reading.fiber.length ? reading.fiber.map((f) => ({ material: f.material, percent: String(f.percent) })) : [{ material: "", percent: "" }],
   );
+
+  // Felder, die offen (zum Tippen) sind. Von Hand: alle. Sonst nur die leeren Pflichtfelder.
+  const [offen, setOffen] = useState<Set<Zeile>>(() => {
+    if (source === "manual") return new Set<Zeile>(["code", "name", "farbe", "lauflaenge", "faser"]);
+    const s = new Set<Zeile>();
+    if (!barcode) s.add("code");
+    if (!reading.brand || !reading.name) s.add("name");
+    return s;
+  });
+  const oeffne = (z: Zeile) => setOffen((s) => new Set(s).add(z));
+  const schliesse = (z: Zeile) =>
+    setOffen((s) => {
+      const n = new Set(s);
+      n.delete(z);
+      return n;
+    });
+
+  const [codeFehler, setCodeFehler] = useState<string | null>(null);
+  const [nameFehler, setNameFehler] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   // Vorschläge: bekannte Marken, Namen dieser Marke, und ob es die Garnlinie schon gibt.
   const brands = [...new Set(lines.map((l) => l.brand))];
   const namesOfBrand = lines.filter((l) => same(l.brand, brand)).map((l) => l.name);
-  const knownLine = lines.find((l) => same(l.brand, brand) && same(l.name, name));
-  const weight = WEIGHT_CLASSES.find((w) => String(w.id) === weightClass);
+  const knownLine = bearbeiten ? undefined : lines.find((l) => same(l.brand, brand) && same(l.name, name));
+
+  const nadel = nadelVon == null ? null : { min: nadelVon, max: Math.max(nadelBis ?? nadelVon, nadelVon) };
+  const dickeAusNadel = garndickeAusNadel(nadel);
+  const dicke = dickeAusNadel ?? dickeVonBanderole;
+  const faser = fibers
+    .filter((f) => f.material.trim() && f.percent.trim())
+    .map((f) => ({ material: f.material.trim(), percent: Number(f.percent.replace(",", ".")) }));
 
   function applyLine(line: YarnLine) {
     setBrand(line.brand);
     setName(line.name);
-    setWeightClass(toText(line.weightClass));
+    setDickeVonBanderole(line.weightClass);
     setGrams(toText(line.grams));
     setMeters(toText(line.meters));
-    setNeedleMin(toText(line.needleMm?.min));
-    setNeedleMax(toText(line.needleMm?.max));
+    setNadelVon(rundeNadel(line.needleMm?.min));
+    setNadelBis(bisAus(line.needleMm));
     setFibers(line.fiber.length ? line.fiber.map((f) => ({ material: f.material, percent: String(f.percent) })) : [{ material: "", percent: "" }]);
   }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!normalizeGtin(code)) return setError("Bitte einen gültigen Strichcode angeben (Ziffern unter dem Strichcode).");
-    if (!brand.trim() || !name.trim()) return setError("Marke und Name sind Pflicht.");
+    const cf = barcodeProblem(code);
+    const nf = !brand.trim() || !name.trim() ? "Hersteller und Name fehlen. Bitte von der Banderole abtippen." : null;
+    setCodeFehler(cf);
+    setNameFehler(nf);
+    if (cf) oeffne("code");
+    if (nf) oeffne("name");
+    if (cf || nf) return;
 
-    const min = num(needleMin);
-    const max = num(needleMax) ?? min;
     const body = {
       barcode: code,
       brand: brand.trim(),
       name: name.trim(),
       colorName: str(colorName),
       colorCode: str(colorCode),
-      weightClass: weightClass === "" ? null : Number(weightClass),
+      weightClass: dicke,
       grams: num(grams),
       meters: num(meters),
-      needleMm: min == null ? null : { min, max: max ?? min },
-      fiber: fibers
-        .filter((f) => f.material.trim() && f.percent.trim())
-        .map((f) => ({ material: f.material.trim(), percent: Number(f.percent.replace(",", ".")) })),
+      needleMm: nadel,
+      fiber: faser,
     };
 
     setSaving(true);
     setError(null);
-    const res = await fetch("/api/yarns", {
-      method: "POST",
+    const res = await fetch(bearbeiten ? `/api/yarns/${code}` : "/api/yarns", {
+      method: bearbeiten ? "PUT" : "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
-    });
-    const data = await res.json().catch(() => ({}));
+    }).catch(() => null);
+    const data = res ? await res.json().catch(() => ({})) : {};
     setSaving(false);
-    if (!res.ok) return setError(data.error ?? "Speichern fehlgeschlagen.");
+    if (!res?.ok) return setError(data.error ?? "Speichern hat nicht geklappt. Bitte nochmals versuchen.");
     onSaved(data.yarn as Yarn);
   }
 
-  const field = "rounded-lg border border-zinc-300 px-3 py-2 w-full";
-  return (
-    <form onSubmit={submit} className="flex flex-col gap-3">
-      <p className="text-zinc-600">{SOURCE_NOTE[source]}</p>
-      {reading.dyeLot && (
-        <p className="text-sm text-zinc-500">Partie {reading.dyeLot} (wird nicht gespeichert, gilt nur für dein Knäuel)</p>
-      )}
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+  const badge = SOURCE_BADGE[source];
+  const input = eingabeClass();
 
-      <Label text="Strichcode">
-        <input className={`${field} font-mono`} inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} readOnly={!!barcode} />
-      </Label>
-      <Label text="Marke *">
-        <input className={field} list="brand-options" value={brand} onChange={(e) => setBrand(e.target.value)} />
-        <datalist id="brand-options">
-          {brands.map((b) => (
-            <option key={b} value={b} />
-          ))}
-        </datalist>
-      </Label>
-      <Label text="Name *">
-        <input className={field} list="name-options" value={name} onChange={(e) => setName(e.target.value)} />
-        <datalist id="name-options">
-          {namesOfBrand.map((n) => (
-            <option key={n} value={n} />
-          ))}
-        </datalist>
-      </Label>
-      {knownLine && (
-        <div className="flex items-center justify-between gap-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
-          <span>
-            «{knownLine.name}» kennen wir schon (andere Farbe). Stärke, Gewicht, Lauflänge, Faser und Nadel übernehmen?
-          </span>
-          <button type="button" className="shrink-0 rounded-md bg-emerald-700 px-3 py-1.5 text-white" onClick={() => applyLine(knownLine)}>
-            Übernehmen
-          </button>
-        </div>
-      )}
-      <div className="grid grid-cols-2 gap-3">
-        <Label text="Farbnummer">
-          <input className={field} value={colorCode} onChange={(e) => setColorCode(e.target.value)} />
-        </Label>
-        <Label text="Farbname">
-          <input className={field} value={colorName} onChange={(e) => setColorName(e.target.value)} />
-        </Label>
-      </div>
-      <Label text="Stärke">
-        <select className={field} value={weightClass} onChange={(e) => setWeightClass(e.target.value)}>
-          <option value="">unbekannt</option>
-          {WEIGHT_CLASSES.map((w) => (
-            <option key={w.id} value={w.id}>
-              {w.id} – {w.name}
-            </option>
-          ))}
-        </select>
-      </Label>
-      <div className="grid grid-cols-2 gap-3">
-        <Label text="Gewicht (g)">
-          <input className={field} inputMode="decimal" value={grams} onChange={(e) => setGrams(e.target.value)} />
-        </Label>
-        <Label text="Lauflänge (m)">
-          <input className={field} inputMode="decimal" value={meters} onChange={(e) => setMeters(e.target.value)} />
-        </Label>
-        <Label text="Nadel von (mm)">
-          <input className={field} inputMode="decimal" value={needleMin} onChange={(e) => setNeedleMin(e.target.value)} />
-        </Label>
-        <Label text="Nadel bis (mm)">
-          <input className={field} inputMode="decimal" value={needleMax} onChange={(e) => setNeedleMax(e.target.value)} />
-        </Label>
-      </div>
-      {weight && needleMin === "" && needleMax === "" && (
-        <p className="flex items-center justify-between gap-3 text-sm text-zinc-600">
-          <span>
-            Üblich für Stärke {weight.id}: {weight.needleMm.min}–{weight.needleMm.max} mm (Craft Yarn Council)
-          </span>
+  return (
+    <form onSubmit={submit} noValidate className="flex min-h-dvh flex-col bg-hintergrund-seite">
+      <Kopf titel={bearbeiten ? "Angaben bearbeiten" : "Ergebnis"} onZurueck={onCancel} />
+      <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-4">
+        {bearbeiten ? (
+          <p className="text-sm leading-5 text-text-sekundaer">
+            Korrigiere, was nicht stimmt, oder ergänze fehlende Angaben. Die Änderung gilt für alle, die diesen Strichcode scannen.
+          </p>
+        ) : (
+          <Schritte aktiv={1} />
+        )}
+
+        {photoUrl && (
+          // eslint-disable-next-line @next/next/no-img-element -- lokales Foto (blob:), kein Next-Image nötig
+          <img src={photoUrl} alt="Foto der Banderole" className="h-24 w-full rounded-m border border-rahmen-standard object-cover" />
+        )}
+        {badge && (
+          <div className="flex flex-wrap gap-2">
+            <Badge typ={badge.typ} icon="ai">
+              {badge.text}
+            </Badge>
+          </div>
+        )}
+        {error && (
+          <p role="alert" className="rounded-m bg-status-fehler-weich p-3 text-sm leading-5 text-status-fehler">
+            ⚠ {error}
+          </p>
+        )}
+
+        <Karte>
+          {offen.has("name") ? (
+            <div className="flex flex-col gap-3 py-3">
+              <Feld label="Hersteller" fehler={nameFehler && !brand.trim() ? nameFehler : null}>
+                <input className={eingabeClass(!!nameFehler && !brand.trim())} list="brand-options" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="z. B. Schachenmayr" />
+                <datalist id="brand-options">
+                  {brands.map((b) => (
+                    <option key={b} value={b} />
+                  ))}
+                </datalist>
+              </Feld>
+              <Feld label="Name" fehler={nameFehler && !name.trim() ? nameFehler : null}>
+                <input className={eingabeClass(!!nameFehler && !name.trim())} list="name-options" value={name} onChange={(e) => setName(e.target.value)} placeholder="z. B. Merino Extrafine 120" />
+                <datalist id="name-options">
+                  {namesOfBrand.map((n) => (
+                    <option key={n} value={n} />
+                  ))}
+                </datalist>
+              </Feld>
+            </div>
+          ) : (
+            <KartenZeile label="Hersteller · Name" wert={brand && name ? `${brand} · ${name}` : null} onBearbeiten={() => oeffne("name")} />
+          )}
+
+          {knownLine && (
+            <div className="my-2 flex flex-col gap-2 rounded-m bg-hintergrund-zart p-3">
+              <p className="text-sm leading-5 text-text-primaer">
+                <strong className="font-semibold">«{knownLine.name}» kennen wir schon</strong> (andere Farbe). Nadel, Lauflänge und Faser übernehmen?
+              </p>
+              <Button type="button" stil="sekundaer" className="self-start" onClick={() => applyLine(knownLine)}>
+                Übernehmen
+              </Button>
+            </div>
+          )}
+
+          {offen.has("farbe") ? (
+            <div className="grid grid-cols-2 gap-3 py-3">
+              <Feld label="Farbnummer">
+                <input className={input} value={colorCode} onChange={(e) => setColorCode(e.target.value)} placeholder="z. B. 0977" />
+              </Feld>
+              <Feld label="Farbname">
+                <input className={input} value={colorName} onChange={(e) => setColorName(e.target.value)} placeholder="z. B. Salbei" />
+              </Feld>
+            </div>
+          ) : (
+            <KartenZeile label="Farbe" wert={formatFarbe(str(colorCode), str(colorName))} onBearbeiten={() => oeffne("farbe")} />
+          )}
+
+          {/* Nadelstärke: Zeile antippen öffnet die Zahlenräder, «Fertig» schliesst sie wieder. */}
           <button
             type="button"
-            className="shrink-0 underline"
-            onClick={() => {
-              setNeedleMin(String(weight.needleMm.min));
-              setNeedleMax(String(weight.needleMm.max));
-            }}
+            aria-expanded={offen.has("nadel")}
+            onClick={() => (offen.has("nadel") ? schliesse("nadel") : oeffne("nadel"))}
+            className="flex w-full cursor-pointer items-center gap-2 py-2 text-left"
           >
-            Übernehmen
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-xs leading-4 font-medium tracking-[0.2px] text-text-hinweis">Nadelstärke</span>
+              <span className={`text-base leading-6 ${nadel ? "text-text-primaer" : "text-text-hinweis italic"}`}>
+                {formatNadel(nadel) ?? "Antippen zum Wählen"}
+              </span>
+            </span>
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full text-text-sekundaer">
+              {offen.has("nadel") ? <span className="text-sm font-semibold text-text-marke">Fertig</span> : <Icon name="edit" size={20} />}
+            </span>
           </button>
-        </p>
-      )}
+          {offen.has("nadel") && (
+            <div className="flex flex-col gap-2 pb-3">
+              <div className="flex gap-3 rounded-l bg-white p-2">
+                <Zahlenrad
+                  label="von"
+                  werte={NADEL_VON}
+                  wert={nadelVon}
+                  format={(w) => (w == null ? "–" : formatMm(w))}
+                  onChange={(w) => {
+                    setNadelVon(w);
+                    if (w == null || (nadelBis != null && nadelBis <= w)) setNadelBis(null);
+                  }}
+                />
+                <span className="self-center pt-5 text-lg text-text-hinweis">–</span>
+                <Zahlenrad
+                  label="bis"
+                  werte={NADEL_BIS}
+                  wert={nadelBis}
+                  format={(w) => (w == null ? "–" : formatMm(w))}
+                  onChange={(w) => {
+                    if (w != null && (nadelVon == null || w < nadelVon)) setNadelVon(w);
+                    setNadelBis(w);
+                  }}
+                />
+              </div>
+              <span className="text-xs leading-4 text-text-hinweis">
+                Drehen oder antippen. Steht nur eine Grösse auf der Banderole, lass «bis» auf «–».
+              </span>
+            </div>
+          )}
 
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-sm text-zinc-600">Faser</legend>
-        {fibers.map((f, i) => (
-          <div key={i} className="flex gap-2">
-            <input
-              className={`${field} w-20`}
-              inputMode="decimal"
-              placeholder="%"
-              value={f.percent}
-              onChange={(e) => setFibers(fibers.map((x, j) => (j === i ? { ...x, percent: e.target.value } : x)))}
-            />
-            <input
-              className={field}
-              placeholder="z. B. Merino"
-              value={f.material}
-              onChange={(e) => setFibers(fibers.map((x, j) => (j === i ? { ...x, material: e.target.value } : x)))}
-            />
-          </div>
-        ))}
-        <button type="button" className="self-start text-sm text-zinc-600 underline" onClick={() => setFibers([...fibers, { material: "", percent: "" }])}>
-          + Faser
-        </button>
-      </fieldset>
+          <KartenZeile label="Garndicke">
+            {dicke != null ? (
+              <>
+                <span className="text-base leading-6 text-text-primaer">{GARNDICKE[dicke]}</span>
+                <span className="text-xs leading-4 text-text-hinweis">
+                  {dickeAusNadel != null ? `Aus der Nadelstärke ${formatNadel(nadel)}` : "Von der Banderole"}
+                </span>
+              </>
+            ) : (
+              <span className="text-base leading-6 text-text-hinweis italic">Ergibt sich aus der Nadelstärke</span>
+            )}
+          </KartenZeile>
 
-      <div className="mt-2 flex gap-3">
-        <button disabled={saving} className="flex-1 rounded-lg bg-zinc-900 px-4 py-3 text-white disabled:opacity-50">
-          {saving ? "Speichere …" : "Speichern"}
-        </button>
-        <button type="button" className="rounded-lg border border-zinc-300 px-4 py-3" onClick={onCancel}>
-          Abbrechen
-        </button>
+          {reading.dyeLot && (
+            <KartenZeile label="Färbepartie">
+              <span className="text-base leading-6 text-text-primaer">Partie {reading.dyeLot}</span>
+              <span className="text-xs leading-4 text-text-hinweis">Gilt nur für dein Knäuel, wird nicht gespeichert.</span>
+            </KartenZeile>
+          )}
+
+          {offen.has("lauflaenge") ? (
+            <div className="grid grid-cols-2 gap-3 py-3">
+              <Feld label="Gewicht (g)">
+                <input className={input} inputMode="decimal" value={grams} onChange={(e) => setGrams(e.target.value)} placeholder="z. B. 50" />
+              </Feld>
+              <Feld label="Lauflänge (m)">
+                <input className={input} inputMode="decimal" value={meters} onChange={(e) => setMeters(e.target.value)} placeholder="z. B. 125" />
+              </Feld>
+            </div>
+          ) : (
+            <KartenZeile label="Lauflänge" wert={formatLauflaenge(num(grams), num(meters))} onBearbeiten={() => oeffne("lauflaenge")} />
+          )}
+
+          {offen.has("faser") ? (
+            <fieldset className="flex flex-col gap-2 py-3">
+              <legend className="mb-1 text-sm leading-5 font-semibold text-text-primaer">Faser</legend>
+              {fibers.map((f, i) => (
+                <div key={i} className="flex gap-2">
+                  <input
+                    aria-label="Anteil in Prozent"
+                    className={`${input} w-20 shrink-0`}
+                    inputMode="decimal"
+                    placeholder="%"
+                    value={f.percent}
+                    onChange={(e) => setFibers(fibers.map((x, j) => (j === i ? { ...x, percent: e.target.value } : x)))}
+                  />
+                  <input
+                    aria-label="Material"
+                    className={input}
+                    placeholder="z. B. Merino"
+                    value={f.material}
+                    onChange={(e) => setFibers(fibers.map((x, j) => (j === i ? { ...x, material: e.target.value } : x)))}
+                  />
+                </div>
+              ))}
+              <Button type="button" stil="text" className="self-start px-0" onClick={() => setFibers([...fibers, { material: "", percent: "" }])}>
+                + Faser hinzufügen
+              </Button>
+            </fieldset>
+          ) : (
+            <KartenZeile label="Faser" wert={formatFaser(faser)} onBearbeiten={() => oeffne("faser")} />
+          )}
+
+          {offen.has("code") ? (
+            <div className="py-3">
+              <Feld label="Strichcode" hinweis="Die Ziffern unter dem Strichcode, meist 13." fehler={codeFehler}>
+                <input
+                  className={`${eingabeClass(!!codeFehler)} font-mono`}
+                  inputMode="numeric"
+                  value={code}
+                  onChange={(e) => {
+                    setCode(e.target.value);
+                    if (codeFehler) setCodeFehler(barcodeProblem(e.target.value));
+                  }}
+                  placeholder="z. B. 4012184210997"
+                />
+              </Feld>
+            </div>
+          ) : (
+            <KartenZeile
+              label="Strichcode"
+              wert={<span className="font-mono">{code}</span>}
+              onBearbeiten={barcode ? undefined : () => oeffne("code")}
+            />
+          )}
+        </Karte>
+
+        <div className="mt-auto flex flex-col gap-2 pt-2">
+          <Button type="submit" laedt={saving} className="w-full">
+            {bearbeiten ? "Änderungen speichern" : "Speichern"}
+          </Button>
+          <Button type="button" stil="text" className="w-full" onClick={onCancel}>
+            Abbrechen
+          </Button>
+        </div>
       </div>
     </form>
   );
 }
 
-function Label({ text, children }: { text: string; children: React.ReactNode }) {
-  return (
-    <label className="flex flex-col gap-1 text-sm text-zinc-600">
-      {text}
-      {children}
-    </label>
-  );
+const NADEL_VON: readonly (number | null)[] = [null, ...NADELGROESSEN];
+const NADEL_BIS: readonly (number | null)[] = [null, ...NADELGROESSEN];
+const formatMm = (mm: number) => String(mm).replace(".", ",");
+const rundeNadel = (mm: number | null | undefined) => (mm == null ? null : naechsteNadelgroesse(mm));
+/** «bis» nur, wenn die Banderole einen Bereich nennt. */
+function bisAus(n: { min: number; max: number } | null | undefined) {
+  if (!n || n.max <= n.min) return null;
+  const bis = naechsteNadelgroesse(n.max);
+  return bis > naechsteNadelgroesse(n.min) ? bis : null;
 }
