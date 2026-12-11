@@ -18,8 +18,9 @@ Kurzüberblick, damit niemand doppelt baut. Details stehen in den verlinkten Dat
 **Halte diesen Abschnitt aktuell:** Wenn du eine Funktion fertig baust, etwas Grosses umbaust oder eine Entscheidung
 triffst, passe die Liste hier im selben Commit an (Datum oben mitändern).
 
-**Branch:** Die bisherige Arbeit liegt auf `feature/wolle-scannen` (noch nicht in `main`). Neue Arbeit darauf aufbauen
-oder zuerst mergen, sonst fehlt alles unten.
+**Branches:** `main` ist der gemeinsame Stand und enthält alles unten (Scanner, Wolldatenbank, Login seit PR #4).
+Neue Arbeit immer auf einem eigenen Branch von `main` (z. B. `feature/lofi-mvp`), per Pull Request zurück nach `main`.
+Nicht zu zweit auf demselben Branch committen.
 
 **Schon gebaut:**
 - **Wolle scannen** (`app/scan/`, [docs/scanner.md](docs/scanner.md)): Strichcode per Kamera oder eintippen, Banderole
