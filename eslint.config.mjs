@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Aus node_modules kopierte Fremddateien (scripts/copy-vendor-assets.mjs):
+    "public/tesseract/**",
+    "public/zxing/**",
   ]),
 ]);
 

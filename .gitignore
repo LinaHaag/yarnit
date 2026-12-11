@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# Wolldatenbank (lokal) und Export für das öffentliche Repo
+/.data/
+/export/
+
+# werden beim Installieren aus node_modules kopiert (scripts/copy-vendor-assets.mjs)
+/public/zxing/
+/public/tesseract/
