@@ -188,6 +188,12 @@ create policy patterns_schreiben on public.patterns for all to authenticated
 grant select, insert, update, delete on public.patterns to authenticated;
 revoke all on public.patterns from anon;
 
+-- Server-Schlüssel (service_role) darf die Tabellen verwalten, z. B. für die Beispiel-Patterns unten.
+-- Nötig, weil neue Tabellen in diesem Projekt keine Standard-Rechte für service_role bekommen.
+grant all on public.stash_yarns, public.collections, public.collection_yarns, public.tools, public.patterns,
+  public.pattern_likes, public.folders, public.folder_patterns, public.projects, public.project_notes,
+  public.measurements to service_role;
+
 -- ── Fotos und PDFs: privater Storage-Bucket, Ordner pro Person (<user_id>/...) ────────────────────────
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('yarnit', 'yarnit', false, 20971520)
