@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 
 const ZEILE = 40; // Höhe einer Zeile in px
-const SICHTBAR = 5; // sichtbare Zeilen, die mittlere ist gewählt
 
 /**
  * Zahlenrad wie beim Wecker: wischen/scrollen, antippen oder Pfeiltasten.
@@ -15,13 +14,17 @@ export function Zahlenrad<T>({
   wert,
   onChange,
   format,
+  zeilen = 5,
 }: {
   label: string;
   werte: readonly T[];
   wert: T;
   onChange: (wert: T) => void;
   format: (wert: T) => string;
+  /** Sichtbare Zeilen (ungerade), die mittlere ist gewählt. */
+  zeilen?: 3 | 5;
 }) {
+  const rand = ((zeilen - 1) / 2) * ZEILE;
   const ref = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // Solange das Rad sich selbst dreht (nach Antippen oder Wertänderung von aussen), zählt Scrollen nicht als Auswahl.
@@ -76,10 +79,10 @@ export function Zahlenrad<T>({
 
   return (
     <div className="flex flex-1 flex-col items-center gap-1">
-      <span className="text-xs leading-4 font-medium text-text-hinweis">{label}</span>
-      <div className="relative w-full" style={{ height: ZEILE * SICHTBAR }}>
+      {zeilen === 5 && <span className="text-xs leading-4 font-medium text-text-hinweis">{label}</span>}
+      <div className="relative w-full" style={{ height: ZEILE * zeilen }}>
         {/* Auswahl-Band in der Mitte */}
-        <div className="pointer-events-none absolute inset-x-0 rounded-m bg-tuerkis-weich" style={{ top: ZEILE * 2, height: ZEILE }} />
+        <div className="pointer-events-none absolute inset-x-0 rounded-m bg-tuerkis-weich" style={{ top: rand, height: ZEILE }} />
         <div
           ref={ref}
           role="spinbutton"
@@ -97,7 +100,7 @@ export function Zahlenrad<T>({
           onScroll={(e) => beimScrollen(e.currentTarget)}
           className="relative h-full snap-y snap-mandatory overflow-y-scroll rounded-m outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-rahmen-fokus [&::-webkit-scrollbar]:hidden"
           style={{
-            paddingBlock: ZEILE * 2,
+            paddingBlock: rand,
             maskImage: "linear-gradient(transparent, #000 30%, #000 70%, transparent)",
             WebkitMaskImage: "linear-gradient(transparent, #000 30%, #000 70%, transparent)",
           }}

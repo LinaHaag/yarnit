@@ -85,3 +85,12 @@ export function farbeAusName(name: string | null | undefined): string | null {
 
 /** Sehr heller Ton einer Garnfarbe, für Flächen hinter dem Knäuel. */
 export const hellerTon = (hex: string) => mische(hex, "#ffffff", 0.82);
+
+/** Farbfelder zur Auswahl im Formular: typische Wollfarben, hell bis dunkel. */
+export const FARBFELDER = [
+  "#f7f5f0", "#eee3cc", "#d9c4a0", "#9a9ea6", "#45484f", "#26272b",
+  "#d0343c", "#7a1f30", "#f3a9c0", "#ec6fa0", "#f07a62", "#f08a2c",
+  "#f6d046", "#c9a028", "#7a5236", "#b88a58", "#5aa25a", "#9db39a",
+  "#2f5a45", "#3cc0c4", "#1f6a78", "#8ec3ea", "#3a6fc4", "#243a66",
+  "#c3a6dc", "#7a4ab0", "#4a2a48",
+] as const;

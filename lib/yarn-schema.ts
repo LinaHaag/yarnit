@@ -61,12 +61,19 @@ export const labelReading = yarnFields.extend({
 
 export type LabelReading = z.infer<typeof labelReading>;
 
+/** Farbe des Garns als #rrggbb, von Hand gewählt (oder aus dem Farbnamen vorgeschlagen). Nur für die Darstellung. */
+const colorHex = z.string().regex(/^#[0-9a-f]{6}$/i).nullable().optional();
+
 /** Ein gespeichertes Garn in unserer Wolldatenbank. */
 export const yarn = yarnFields.extend({
   barcode: z.string(),
   createdAt: z.string(),
   updatedAt: z.string(),
-  source: z.literal("label-photo"),
+  /** label-photo: von einer Nutzerin erfasst. startbestand: aus data/garne-startbestand.json (Online-Recherche). */
+  source: z.enum(["label-photo", "startbestand"]),
+  /** Woher die Angaben stammen (nur beim Startbestand: die Shop-Seite mit Strichcode und Angaben). */
+  sourceUrl: z.string().url().optional(),
+  colorHex,
 });
 
 export type Yarn = z.infer<typeof yarn>;
@@ -75,6 +82,7 @@ export type Yarn = z.infer<typeof yarn>;
 export const newYarnInput = yarnFields.extend({
   barcode: z.string(),
   weightClass: z.number().int().min(0).max(7).nullable(),
+  colorHex,
 });
 
 /** Eine Garnlinie (Marke + Name) mit den Angaben, die für alle Farben gleich sind. Für Vorschläge im Formular. */

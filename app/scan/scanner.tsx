@@ -369,6 +369,7 @@ export default function Scanner() {
       return (
         <YarnForm
           bearbeiten
+          farbtonStart={step.yarn.colorHex ?? null}
           barcode={step.yarn.barcode}
           reading={readingFromYarn(step.yarn)}
           source="manual"
@@ -387,7 +388,7 @@ export default function Scanner() {
     case "updated": {
       const y = step.yarn;
       const farbe = formatFarbe(y.colorCode, y.colorName);
-      const erkannt = farbeAusName(y.colorName);
+      const erkannt = y.colorHex ?? farbeAusName(y.colorName);
       const farbwert = erkannt ?? "#9a9ea8";
       const flaeche = erkannt ? hellerTon(erkannt) : "#f3ede3"; // ohne Farbe: beige
       return (
@@ -398,8 +399,17 @@ export default function Scanner() {
                 <Icon name="back" />
               </button>
             </div>
-            <div className="flex justify-center">
+            <div className="flex flex-col items-center gap-1">
               <Knaeuel size={132} farbe={farbwert} />
+              {!erkannt && (
+                <button
+                  type="button"
+                  onClick={() => setStep({ kind: "edit", yarn: y, from: step.kind === "found" ? "found" : "saved" })}
+                  className="cursor-pointer rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-text-primaer"
+                >
+                  Farbe wählen
+                </button>
+              )}
             </div>
           </div>
           <div className="flex flex-1 flex-col gap-4 px-4 pt-3 pb-4">
@@ -409,10 +419,9 @@ export default function Scanner() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {farbe && <Chip punkt={farbwert}>{farbe}</Chip>}
-              <Badge typ="erfolg">
-                ✓{" "}
-                {step.kind === "saved" ? "Gespeichert · ab jetzt erkennen alle dieses Garn" : step.kind === "updated" ? "Änderungen gespeichert" : "Kennen wir schon"}
-              </Badge>
+              {step.kind !== "found" && (
+                <Badge typ="erfolg">✓ {step.kind === "saved" ? "Gespeichert · ab jetzt erkennen alle dieses Garn" : "Änderungen gespeichert"}</Badge>
+              )}
             </div>
             <div className="flex justify-around py-1">
               <Ring wert={y.grams != null ? String(y.grams).replace(".", ",") : "–"} label="Gramm" farbe="var(--color-gelb)" anteil={y.grams != null ? 0.8 : 0} />

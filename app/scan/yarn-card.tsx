@@ -70,7 +70,7 @@ export default function YarnCard({ yarn, ohneKennzahlen = false }: { yarn: Yarn;
       <KartenZeile label="Garndicke" wert={formatGarndicke(yarn.weightClass)} leer="Keine Angabe" />
       {!ohneKennzahlen && <KartenZeile label="Nadelstärke" wert={formatNadel(yarn.needleMm)} leer="Keine Angabe" />}
       {!ohneKennzahlen && <KartenZeile label="Lauflänge" wert={formatLauflaenge(yarn.grams, yarn.meters)} leer="Keine Angabe" />}
-      <KartenZeile label="Faser" wert={formatFaser(yarn.fiber)} leer="Keine Angabe" />
+      <KartenZeile label="Zusammensetzung" wert={formatFaser(yarn.fiber)} leer="Keine Angabe" />
       <KartenZeile label="Strichcode" wert={<span className="font-mono">{yarn.barcode}</span>} />
     </Karte>
   );

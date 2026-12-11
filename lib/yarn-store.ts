@@ -1,6 +1,7 @@
 import "server-only";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { startbestand } from "./startbestand";
 import { yarn, type Yarn } from "./yarn-schema";
 
 /**
@@ -13,6 +14,9 @@ const DATA_FILE = process.env.YARN_DATA_FILE ?? path.join(process.cwd(), ".data"
 type Db = Record<string, Yarn>;
 
 let writeQueue: Promise<unknown> = Promise.resolve();
+
+/** Startbestand (nur lesen). Ein Garn in der eigenen Datei mit demselben Strichcode hat Vorrang. */
+const SEED = startbestand();
 
 async function load(): Promise<Db> {
   try {
@@ -38,18 +42,18 @@ async function persist(db: Db): Promise<void> {
 
 export async function getYarn(barcode: string): Promise<Yarn | null> {
   const db = await load();
-  return db[barcode] ?? null;
+  return db[barcode] ?? SEED[barcode] ?? null;
 }
 
 export async function listYarns(): Promise<Yarn[]> {
-  return Object.values(await load());
+  return Object.values({ ...SEED, ...(await load()) });
 }
 
 /** Speichert ein neues Garn. Gibt false zurück, wenn der Strichcode schon existiert. */
 export function addYarn(entry: Yarn): Promise<boolean> {
   const run = writeQueue.then(async () => {
     const db = await load();
-    if (db[entry.barcode]) return false;
+    if (db[entry.barcode] || SEED[entry.barcode]) return false;
     db[entry.barcode] = entry;
     await persist(db);
     return true;
@@ -58,11 +62,14 @@ export function addYarn(entry: Yarn): Promise<boolean> {
   return run;
 }
 
-/** Korrigiert ein gespeichertes Garn. Strichcode und createdAt bleiben. Gibt null zurück, wenn es das Garn nicht gibt. */
+/**
+ * Korrigiert ein gespeichertes Garn. Strichcode, createdAt und source bleiben. Ein Garn aus dem Startbestand
+ * wird dabei in die eigene Datei kopiert. Gibt null zurück, wenn es das Garn nicht gibt.
+ */
 export function updateYarn(barcode: string, fields: Omit<Yarn, "barcode" | "createdAt" | "updatedAt" | "source">): Promise<Yarn | null> {
   const run = writeQueue.then(async () => {
     const db = await load();
-    const prev = db[barcode];
+    const prev = db[barcode] ?? SEED[barcode];
     if (!prev) return null;
     const next: Yarn = { ...prev, ...fields, barcode, updatedAt: new Date().toISOString() };
     db[barcode] = next;
