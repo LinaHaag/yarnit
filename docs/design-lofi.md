@@ -1,6 +1,6 @@
 # Design: Lo-Fi im Code
 
-Stand: 11.12.2026. Entscheid des Teams: **Die App sieht im Moment aus wie der Lo-Fi** (Figma «Yarn it!», Seite «Lo-Fi»),
+Stand: 12.12.2026. Entscheid des Teams: **Die App sieht im Moment aus wie der Lo-Fi** (Figma «Yarn it!», Seite «Lo-Fi»),
 nicht wie das Designkonzept «Hell & Klar». Das finale Visual Design kommt in einem späteren Schritt. Ziel jetzt: den Lo-Fi
 mit echten Daten testen.
 
@@ -28,3 +28,17 @@ Vollbild-Flows ohne Tab-Bar: Login, Scanner, Pattern erfassen, Arbeitsmodus.
 
 Entfernt mit dem Lo-Fi-Look: Wollknäuel-Illustrationen (`app/scan/knaeuel.tsx`), Woll-Szene im Login, `app/scan/ui.tsx`
 (ersetzt durch `app/ui/`).
+
+## Lo-Fi in Figma (abgeglichen am 12.12.2026)
+
+Seite «Lo-Fi - aktiv» entspricht der gebauten App; «Lo-Fi - frozen» ist der alte Stand und bleibt unverändert. Rechts neben
+jedem Screen steht eine Spezifikation (Zweck, Elemente mit Ziel, Zustände und Regeln, Route). Farbige Markierungen:
+
+| Farbe | Bedeutung |
+| --- | --- |
+| Orange «Soll – MVP weicht ab» | Der Lo-Fi zeigt das Ziel, die App kann es noch nicht (v. a. KI-Auslese, 02 und 03) |
+| Violett «Später – noch nicht gebaut» | Apple/Google-Login; Konto: Name und E-Mail ändern, Mitteilungen, Datenschutz, Hilfe |
+| Rot «Offene Frage» | Das Team muss entscheiden; gesammelt in «00 Übersicht» |
+| Grün «Neu ergänzt» | Am 12.12.2026 dazugekommene Screens |
+
+Ändert sich die App, den Screen und seine Spezifikation im selben Zug anpassen.

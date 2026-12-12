@@ -12,7 +12,7 @@ Im Ordner [`docs/`](docs/) sammeln wir den Kontext zum Projekt (z. B. Ziele, Fea
 
 <!-- Weitere Abschnitte folgen. -->
 
-## Stand des Projekts (zuletzt aktualisiert: 11.12.2026)
+## Stand des Projekts (zuletzt aktualisiert: 12.12.2026)
 
 Kurzüberblick, damit niemand doppelt baut. Details stehen in den verlinkten Dateien in `docs/`.
 **Halte diesen Abschnitt aktuell:** Wenn du eine Funktion fertig baust, etwas Grosses umbaust oder eine Entscheidung
@@ -45,14 +45,17 @@ Nicht zu zweit auf demselben Branch committen.
   Beschreibung, Fotos anhängen, manuell), Editor für Anleitung in Abschnitten.
 - **Projekte** (Etappe 3, [docs/projekte.md](docs/projekte.md)): Übersicht (Karussell), Projekt eröffnen aus Pattern oder
   von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus, Abschliessen mit
-  Garn-Abzug; Home zeigt «Weiter mit» samt Rundenzähler.
+  Garn-Abzug; Home zeigt «Weiter mit» und einen eigenen Rundenzähler ohne Projekt (`app/rundenzaehler.tsx`, pro Gerät).
 - **Profil** (Etappe 4, [docs/profil.md](docs/profil.md)): Garn-Geschichte aus echten Daten (verarbeitet, Vorrat, Projekte,
   «Am liebsten»), Grössentabelle mit eigenen Massen, Weg zum Konto. Maschenproben und Laden-Modus sind gestrichen.
 
 - **Test-Link** ([docs/veroeffentlichen.md](docs/veroeffentlichen.md)): https://yarnit-eight.vercel.app, Vercel-Projekt
   `yarnit`, neu veröffentlichen mit `npx vercel deploy --prod`. Migration 0002 ist in Supabase ausgeführt.
 
-**Noch offen:** Redirect-URL des Test-Links in Supabase eintragen (braucht Owner-Rechte), alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
+- **Lo-Fi in Figma** (Seite «Lo-Fi - aktiv», [docs/design-lofi.md](docs/design-lofi.md)): am 12.12.2026 mit der App abgeglichen,
+  mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
+
+**Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. Redirect-URL des Test-Links in Supabase eintragen (braucht Owner-Rechte), alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen

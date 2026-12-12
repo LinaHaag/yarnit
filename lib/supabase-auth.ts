@@ -22,6 +22,8 @@ export function authKonfiguriert(): boolean {
 export async function authClient() {
   if (!authKonfiguriert()) throw new Error("SUPABASE_URL und SUPABASE_PUBLISHABLE_KEY fehlen in .env.local");
   const store = await cookies();
+  // Der Client liest die Sitzung schon beim Erstellen mit Date.now(): darf nicht im Prerender laufen.
+  await io();
   return createServerClient(URL!, PUBLISHABLE!, {
     cookieOptions: AUTH_COOKIE_OPTIONS,
     cookies: {
@@ -41,8 +43,6 @@ export async function authClient() {
 export async function aktuellePerson() {
   if (!authKonfiguriert()) return null;
   const supabase = await authClient();
-  // getUser() prüft den Ablauf der Sitzung mit Date.now(): darf nicht im Prerender laufen.
-  await io();
   const { data } = await supabase.auth.getUser();
   return data.user;
 }

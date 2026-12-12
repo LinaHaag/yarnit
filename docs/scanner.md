@@ -146,6 +146,7 @@ Auf «Gefunden» gibt es keinen Hinweis «Kennen wir schon» mehr, nur nach dem 
 - Öffentliches GitHub-Repo für die Wolldaten anlegen (Konto/Organisation klären) und Lizenz wählen (z. B. ODbL oder CC BY 4.0).
 - Live gehen: Vercel-Projekt anlegen, `SUPABASE_URL` und `SUPABASE_SECRET_KEY` dort als Umgebungsvariablen eintragen.
 - Export (`npm run export-yarns`) liest noch `.data/yarns.json`, nicht Supabase. Umstellen, sobald das öffentliche Repo steht.
+- **Offene Frage ans Team (12.12.2026):** Wer darf die gemeinsamen Garnangaben zu einem Strichcode ändern, und wer prüft Korrekturen? Vor einer grösseren Veröffentlichung entscheiden.
 - Korrigieren geht nur noch angemeldet, aber ohne Rate Limit: jede angemeldete Person kann Angaben der gemeinsamen Wolldatenbank überschreiben. Vor dem Live-Gang Schutz vor Missbrauch einbauen.
 - Texterkennung bisher nur mit gezeichneten Test-Banderolen geprüft; mit echten Handyfotos (gewölbt, glänzend) testen und Regeln nachschärfen.
 

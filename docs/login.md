@@ -84,7 +84,7 @@ Seit Etappe 1 ist auch der Scanner hinter dem Login.
 
 ## Offen
 
-- Muss man die E-Mail bestätigen, bevor man loslegen kann (Supabase «Confirm email»)? Wenn ja, fehlt ein Screen «Bestätige deine E-Mail».
+- Datenschutzerklärung und Nutzungsbedingungen fehlen, «Registrieren» verweist aber darauf. Vor einem grösseren Test klären.
 - Zustand «Link abgelaufen» beim Zurücksetzen (mit «Neuen Link senden») ist noch nicht gezeichnet.
 - Konto löschen: sofort endgültig oder mit Frist zum Wiederherstellen? Export vorher anbieten?
 - Einstieg ins Konto über «···» oder ein Zahnrad?

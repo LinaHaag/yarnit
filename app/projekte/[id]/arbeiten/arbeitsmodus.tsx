@@ -63,7 +63,7 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
           <p className="text-xs text-text-hinweis">Arbeitsmodus</p>
           <p className="truncate font-semibold">{projekt.name}</p>
         </div>
-        <span className="text-sm font-semibold">{Math.round(anteil * 100)} %</span>
+        <span className="shrink-0 text-sm font-semibold whitespace-nowrap">{Math.round(anteil * 100)} %</span>
       </div>
       <div className="pt-3"><Balken anteil={anteil} label="Fortschritt" /></div>
       <div className="flex items-center justify-between pt-3 text-xs text-text-hinweis">

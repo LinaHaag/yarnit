@@ -40,8 +40,11 @@ Vom Team beantwortet, bevor der Lo-Fi gebaut wurde. Details in den Dateien pro B
 - **Fortschritt** kommt nur aus abgehakten Abschnitten (Wiederholungen zählen anteilig). Der **Rundenzähler** ist
   unabhängig davon: pro Abschnitt zählt man Runden; sind alle Wiederholungen gezählt, wird der Abschnitt abgehakt. Man kann
   auch ohne Zählen abhaken. Neue Wiederholung = Runde zurück auf 0.
-- **Home:** «Weiter mit» = zuletzt bearbeitetes laufendes Projekt mit Rundenzähler für den aktuellen Abschnitt; ohne
-  Projekt der Knopf «Neues Projekt beginnen». Slider-Idee gestrichen.
+- **Home:** «Weiter mit» = zuletzt bearbeitetes laufendes Projekt mit aktuellem Abschnitt und Fortschritt; ohne
+  Projekt der Knopf «Neues Projekt beginnen». Slider-Idee gestrichen. **Geändert am 12.12.2026:** Der Rundenzähler auf Home
+  gehört zu keinem Projekt und ist einzeln zurücksetzbar.
+- **KI bleibt das Ziel (12.12.2026):** Pattern erfassen und Banderole lesen sind im Lo-Fi mit KI gezeichnet. Das MVP ohne KI
+  ist eine Abweichung und dort orange markiert.
 - **Projekte:** nur «laufend» und «fertig» (kein «pausiert»). Übersicht Variante B (Karussell). Projekt eröffnen
   Variante B (3 Schritte). Projekt von Null an: nur Name Pflicht. Anleitung und Projekt immer bearbeitbar. Notizen mit
   Fotos. Keine Grössen-Varianten im Pattern (sprengt den Rahmen).

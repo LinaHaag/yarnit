@@ -44,7 +44,7 @@ export default async function ProjekteSeite({ searchParams }: PageProps<"/projek
                         {p.sections.length > 0 && (
                           <span className="flex items-center gap-2">
                             <Balken anteil={f} label={`Fortschritt ${p.name}`} />
-                            <span className="text-sm font-semibold">{Math.round(f * 100)} %</span>
+                            <span className="shrink-0 text-sm font-semibold whitespace-nowrap">{Math.round(f * 100)} %</span>
                           </span>
                         )}
                       </Link>

@@ -9,6 +9,7 @@ import {
   sitzung,
   vorname,
 } from "@/lib/daten";
+import HomeRundenzaehler from "./rundenzaehler";
 import WeiterMit from "./weiter-mit";
 import { zahl } from "@/lib/rechnen";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = { title: "Home – Yarnit" };
 /** Liest die Sitzung aus den Cookies, wird bei jedem Aufruf neu gerendert. */
 export const instant = false;
 
-/** 01 Home: weiterarbeiten, Material, Scannen, Pattern hinzufügen. */
+/** 01 Home: weiterarbeiten, Material, Scannen, Pattern hinzufügen, freier Rundenzähler. */
 export default async function Home() {
   const { person, db } = await sitzung();
   const [garne, zubehoer, projekte] = await Promise.all([
@@ -112,6 +113,8 @@ export default async function Home() {
             <span className="font-medium">Pattern hinzufügen</span>
           </Link>
         </div>
+
+        <HomeRundenzaehler personId={person.id} />
       </div>
     </Seite>
   );
