@@ -140,23 +140,36 @@ export function Feld({ label, hinweis, fehler, children }: { label: string; hinw
   );
 }
 
-export const eingabeClass = (fehler?: boolean) =>
-  `min-h-12 w-full rounded-md bg-white px-4 py-3 text-[15px] leading-5 text-ink outline-none placeholder:text-sand-700 focus:ring-2 focus:ring-ink ${
+/** Klassen für Eingabefelder. `creme`: für Felder in weissen Karten (Library «Feld», Variante Creme). In Sheets automatisch. */
+export const eingabeClass = (fehler?: boolean, creme = false) =>
+  `min-h-12 w-full rounded-md ${creme ? "bg-creme-50" : "bg-white in-[dialog]:bg-creme-50"} px-4 py-3 text-[15px] leading-5 text-ink outline-none placeholder:text-sand-700 focus:ring-2 focus:ring-ink ${
     fehler ? "ring-2 ring-ziegel-600" : "ring-1 ring-sand-100 ring-inset"
   }`;
 
 // ── Kleine Anzeigen ─────────────────────────────────────────────────────────────────────────────────
 
-/** Tag, z. B. «Häkeln», «12 Knäuel». `dunkel`: Status mit Salbei-Punkt (z. B. «Alles da», «Reicht»). */
-export function Tag({ children, dunkel = false, icon, umrandet = false }: { children: ReactNode; dunkel?: boolean; icon?: IconName; umrandet?: boolean }) {
+/**
+ * Tag, z. B. «Häkeln», «12 Knäuel» (Library «Tag»). `dunkel`: Status-Badge mit Salbei-Punkt (z. B. «Alles da», «Reicht»),
+ * `umrandet`: Badge ohne Punkt. Standard ist Creme für weisse Karten; `weiss` für Tags direkt auf dem Creme-Hintergrund.
+ */
+export function Tag({
+  children,
+  dunkel = false,
+  icon,
+  umrandet = false,
+  weiss = false,
+}: {
+  children: ReactNode;
+  dunkel?: boolean;
+  icon?: IconName;
+  umrandet?: boolean;
+  weiss?: boolean;
+}) {
+  const flaeche = weiss ? "bg-white" : "bg-creme-50";
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-1 text-xs leading-4 whitespace-nowrap ${
-        dunkel
-          ? "gap-2 rounded-full bg-salbei-100 px-3 font-semibold text-ink"
-          : umrandet
-            ? "gap-2 rounded-full bg-sand-100 px-3 font-semibold text-ink"
-            : "rounded-sm bg-sand-100 font-medium text-sand-800"
+      className={`inline-flex items-center gap-1 px-2 py-1 text-xs leading-4 whitespace-nowrap ${flaeche} ${
+        dunkel || umrandet ? "gap-2 rounded-full px-3 font-semibold text-ink" : "rounded-sm font-medium text-sand-800"
       }`}
     >
       {dunkel && <span aria-hidden className="size-2 rounded-full bg-salbei-300" />}
@@ -191,6 +204,10 @@ export function Farbpunkt({ farbe, size = 20 }: { farbe?: string | null; size?: 
     </span>
   );
 }
+
+/** Klassen für einen Schalter (Library «Schalter»): `<input type="checkbox" role="switch" className={schalterClass} />`. */
+export const schalterClass =
+  "relative h-8 w-[52px] shrink-0 cursor-pointer appearance-none rounded-full bg-sand-600 transition-colors before:absolute before:top-1 before:left-1 before:size-6 before:rounded-full before:bg-white before:transition-transform checked:bg-ink checked:before:translate-x-5 checked:before:bg-gelb-300";
 
 /** Garnkreis (Hi-Fi): zeigt das Foto des Garns, sonst die beim Erfassen gewählte Farbe. */
 export function Garnkreis({ farbe, foto, size = 36 }: { farbe?: string | null; foto?: string | null; size?: number }) {

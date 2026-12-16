@@ -223,7 +223,7 @@ export function ChipWahl<T extends string | number>({
             role="radio"
             aria-checked={an}
             onClick={() => onChange(an && leer ? null : o.wert)}
-            className={`min-h-11 cursor-pointer rounded-full px-4 text-[13px] text-ink ${an ? "bg-gelb-300 font-semibold" : "bg-white font-medium ring-1 ring-sand-100 ring-inset hover:bg-sand-100"}`}
+            className={`min-h-11 cursor-pointer rounded-full px-4 text-[13px] text-ink ${an ? "bg-gelb-300 font-semibold" : "bg-white font-medium ring-1 ring-sand-100 ring-inset hover:bg-sand-100 in-[dialog]:bg-creme-50 in-[dialog]:ring-0"}`}
           >
             {o.label}
           </button>
@@ -258,9 +258,9 @@ export function Aufklappen({ children, mehr = "Mehr anzeigen", weniger = "Wenige
     <div>
       <div className="relative overflow-hidden" style={offen ? undefined : { maxHeight: hoehe }}>
         {children}
-        {!offen && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white" />}
+        {!offen && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-creme-50" />}
       </div>
-      <button type="button" onClick={() => setOffen((o) => !o)} aria-expanded={offen} className="mt-1 flex min-h-11 cursor-pointer items-center gap-1 text-sm font-semibold">
+      <button type="button" onClick={() => setOffen((o) => !o)} aria-expanded={offen} className="mt-1 flex min-h-11 cursor-pointer items-center gap-1 text-sm font-medium underline underline-offset-4">
         {offen ? weniger : mehr}
         <Icon name={offen ? "auf" : "ab"} size={16} />
       </button>

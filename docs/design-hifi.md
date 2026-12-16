@@ -32,4 +32,13 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
     Garndicke, Sorten mit Farbzeilen, Scannen-Knopf mit gelbem Kreis. Garnprofil, Zubehör und Nadel-Kategorie im neuen Look.
   - `Garnkreis` in `app/ui/bausteine.tsx`: Foto des Garns, sonst die gewählte Farbe.
   - Mit echten Garnen noch nicht im Browser angeschaut (Testkonto war leer).
-- **Nächste Etappen:** Patterns, Projekte, Profil, jeweils Screen für Screen nach Figma.
+- **Etappe 3 – Patterns** (Branch `feature/hifi-3-patterns`, 16.12.2026):
+  - Übersicht: Pattern-Karten weiss mit Bild und rundem Herz (pink = gemerkt), Ordner mit blauem Kreis, Suchfeld als
+    weisse Pille, Filter-Knopf rund. Filter-Sheet mit Creme-Chips und Schalter (`schalterClass`).
+  - Detail: Garn-Karten mit Farbzeilen und Badges («Reicht» Salbei, «Fehlen» Pink), Nadel-Karte, weiteres Material,
+    Original, «Gut zu wissen», Anleitung in Abschnitt-Karten; Aktionsleiste mit Pfeil-Knopf über der Tab-Bar.
+  - Erfassen und Editor: weisse Kacheln mit farbigen Kreisen, Felder in weissen Karten mit Creme-Fläche
+    (`eingabeClass(fehler, creme)`), in Sheets automatisch Creme.
+  - `Tag`: Standard Creme (für weisse Karten), `weiss` für Tags direkt auf dem Creme-Hintergrund.
+  - Vollbild-Flows (Scan, Erfassen, Projekt eröffnen, Bearbeiten) haben jetzt auch den Creme-Hintergrund.
+- **Nächste Etappen:** Projekte, Profil, jeweils Screen für Screen nach Figma.

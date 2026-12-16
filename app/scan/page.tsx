@@ -18,7 +18,7 @@ export default async function ScanPage({ searchParams }: PageProps<"/scan">) {
     : null;
   return (
     <div className="flex flex-1 justify-center">
-      <div className="flex w-full max-w-[430px] flex-col bg-white">
+      <div className="flex w-full max-w-[430px] flex-col bg-creme-50">
         <Scanner startOhneStrichcode={ohne === "1"} startWeitere={linie} />
       </div>
     </div>

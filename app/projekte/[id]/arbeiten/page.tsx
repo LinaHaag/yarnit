@@ -16,7 +16,7 @@ export default async function ArbeitenSeite({ params }: PageProps<"/projekte/[id
   const fotos = await bildLinks(db, notizen.map((n) => n.photoPath));
   return (
     <div className="flex flex-1 justify-center">
-      <div className="flex w-full max-w-[430px] flex-col bg-white">
+      <div className="flex w-full max-w-[430px] flex-col bg-creme-50">
         <Arbeitsmodus projekt={p} notizen={notizen} fotos={fotos} garne={garne} />
       </div>
     </div>

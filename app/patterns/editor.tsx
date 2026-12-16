@@ -80,18 +80,18 @@ export function PatternEditor({
   }
 
   return (
-    <main className="flex min-h-dvh flex-col bg-white">
-      <div className="flex items-center gap-1 px-1 pt-1">
+    <main className="flex min-h-dvh flex-col bg-creme-50">
+      <div className="flex items-center gap-2 px-5 py-2">
         <IconKnopf icon="back" label="Zurück" onClick={onZurueck} />
-        <h1 className="flex-1 pr-11 text-center text-base font-semibold">{titel}</h1>
+        <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">{titel}</h1>
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-28">
+      <div className="flex flex-1 flex-col gap-3 px-5 pt-2 pb-28">
         {mitSchritten && <Schritte aktiv={1} namen={["Quelle", "Ergebnis", "Speichern"]} />}
-        {hinweis && <div className="rounded-md bg-grau-100 px-3 py-2.5 text-sm">{hinweis}</div>}
+        {hinweis && <div className="rounded-lg bg-blau-100 p-4 text-[13px] leading-[18px] text-sand-800">{hinweis}</div>}
 
-        <div className="bg-white divide-y divide-grau-200 rounded-lg px-3">
+        <div className="rounded-lg bg-white px-4 py-2">
           <EditZeile label="Name" wert={p.title || null} {...zeile("name")}>
-            <input className={eingabeClass()} value={p.title} onChange={(e) => set({ title: e.target.value })} placeholder="z. B. Raglan-Pulli «Herbstlaub»" aria-label="Name" />
+            <input className={eingabeClass(false, true)} value={p.title} onChange={(e) => set({ title: e.target.value })} placeholder="z. B. Raglan-Pulli «Herbstlaub»" aria-label="Name" />
           </EditZeile>
 
           {!nurAnleitung && (
@@ -104,7 +104,7 @@ export function PatternEditor({
                 <ChipWahl label="Objekt" leer optionen={OBJEKTE.map((o) => ({ wert: o as string, label: o }))} wert={p.object} onChange={(o) => set({ object: o })} />
               </EditZeile>
               {!ohneBeschreibung && <EditZeile label="Kurzbeschreibung" wert={p.description} {...zeile("beschreibung")}>
-                <textarea className={`${eingabeClass()} min-h-24 py-2`} value={p.description ?? ""} onChange={(e) => set({ description: e.target.value || null })} aria-label="Kurzbeschreibung" />
+                <textarea className={`${eingabeClass(false, true)} min-h-24 py-2`} value={p.description ?? ""} onChange={(e) => set({ description: e.target.value || null })} aria-label="Kurzbeschreibung" />
               </EditZeile>}
 
               {p.yarns.map((g, i) => (
@@ -116,21 +116,21 @@ export function PatternEditor({
                 >
                   <div className="flex flex-col gap-3">
                     <Feld label="Rolle (optional)">
-                      <input className={eingabeClass()} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Hauptfarbe" />
+                      <input className={eingabeClass(false, true)} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Hauptfarbe" />
                     </Feld>
                     <div>
-                      <p className="pb-2 text-xs text-text-hinweis">Garndicke</p>
+                      <p className="pb-2 text-xs text-sand-800">Garndicke</p>
                       <ChipWahl label="Garndicke" leer optionen={DICKE_KURZ.map((d, w) => ({ wert: w, label: d }))} wert={g.weightClass} onChange={(w) => setGarn(i, { weightClass: w })} />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <Feld label="Menge (g)">
-                        <input className={eingabeClass()} inputMode="decimal" defaultValue={g.grams ?? ""} onChange={(e) => setGarn(i, { grams: zahlAus(e.target.value) })} />
+                        <input className={eingabeClass(false, true)} inputMode="decimal" defaultValue={g.grams ?? ""} onChange={(e) => setGarn(i, { grams: zahlAus(e.target.value) })} />
                       </Feld>
                       <Feld label="Lauflänge (m)">
-                        <input className={eingabeClass()} inputMode="decimal" defaultValue={g.meters ?? ""} onChange={(e) => setGarn(i, { meters: zahlAus(e.target.value) })} />
+                        <input className={eingabeClass(false, true)} inputMode="decimal" defaultValue={g.meters ?? ""} onChange={(e) => setGarn(i, { meters: zahlAus(e.target.value) })} />
                       </Feld>
                     </div>
-                    <p className="text-xs text-text-hinweis">Gesamtmenge fürs ganze Pattern. Ohne Lauflänge zeigt die App nicht an, ob dein Garn reicht.</p>
+                    <p className="text-xs text-sand-800">Gesamtmenge fürs ganze Pattern. Ohne Lauflänge zeigt die App nicht an, ob dein Garn reicht.</p>
                     <Button stil="text" className="self-start px-0" onClick={() => set({ yarns: p.yarns.filter((_, j) => j !== i) })}>
                       <Icon name="loeschen" size={16} /> Garn entfernen
                     </Button>
@@ -153,10 +153,10 @@ export function PatternEditor({
                 <NadelEditor wert={p.needles} technik={p.technique} onChange={(n) => set({ needles: n })} />
               </EditZeile>
 
-              <EditZeile label="Weiteres Material" wert={p.materials.length ? <span className="flex flex-wrap gap-1">{p.materials.map((m, i) => <Tag key={i}>{m.name}{m.count ? ` ${m.count}` : ""}</Tag>)}</span> : null} {...zeile("material")}>
+              <EditZeile label="Weiteres Material" wert={p.materials.length ? <span className="flex flex-wrap gap-2">{p.materials.map((m, i) => <Tag key={i}>{m.name}{m.count ? ` ${m.count}` : ""}</Tag>)}</span> : null} {...zeile("material")}>
                 <div className="flex flex-col">
                   {p.materials.map((m, i) => (
-                    <div key={i} className="bg-white flex items-center gap-2 border-b border-grau-200 py-1.5">
+                    <div key={i} className="flex items-center gap-2 border-b border-sand-100 py-1.5">
                       <input aria-label={`Material ${i + 1}`} className="min-h-10 min-w-0 flex-1 bg-transparent text-sm outline-none" value={m.name} placeholder="z. B. Maschenmarkierer" onChange={(e) => set({ materials: p.materials.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} />
                       <Stepper label={m.name || "Anzahl"} wert={m.count ?? 1} min={1} max={999} onChange={(n) => set({ materials: p.materials.map((x, j) => (j === i ? { ...x, count: n } : x)) })} />
                       <IconKnopf icon="x" label="Material entfernen" onClick={() => set({ materials: p.materials.filter((_, j) => j !== i) })} />
@@ -169,14 +169,14 @@ export function PatternEditor({
               </EditZeile>
 
               <EditZeile label="Gut zu wissen (Grösse, Abkürzungen …)" wert={p.info} {...zeile("info")}>
-                <textarea className={`${eingabeClass()} min-h-24 py-2`} value={p.info ?? ""} onChange={(e) => set({ info: e.target.value || null })} aria-label="Gut zu wissen" />
+                <textarea className={`${eingabeClass(false, true)} min-h-24 py-2`} value={p.info ?? ""} onChange={(e) => set({ info: e.target.value || null })} aria-label="Gut zu wissen" />
               </EditZeile>
             </>
           )}
 
           <EditZeile
             label="Anleitung"
-            wert={p.sections.length ? <span className="flex gap-1"><Tag>{p.sections.length} {p.sections.length === 1 ? "Abschnitt" : "Abschnitte"}</Tag>{zeilen > 0 && <Tag>{zeilen} Reihen</Tag>}</span> : null}
+            wert={p.sections.length ? <span className="flex flex-wrap gap-2"><Tag>{p.sections.length} {p.sections.length === 1 ? "Abschnitt" : "Abschnitte"}</Tag>{zeilen > 0 && <Tag>{zeilen} Reihen</Tag>}</span> : null}
             {...zeile("anleitung")}
           >
             <AnleitungEditor abschnitte={p.sections} onChange={(s) => set({ sections: s })} />
@@ -184,8 +184,8 @@ export function PatternEditor({
 
           {!nurAnleitung && p.sourceKind !== "manuell" && (
             <div className="flex flex-col gap-1 py-3">
-              <span className="text-xs text-text-hinweis">Original</span>
-              <span className="flex flex-wrap gap-1">
+              <span className="text-xs text-sand-800">Original</span>
+              <span className="flex flex-wrap gap-2">
                 <Tag>{p.sourceKind === "pdf" ? "PDF" : p.sourceKind === "fotos" ? "Fotos" : p.sourceKind === "video" ? "Video" : "Link"}</Tag>
                 {p.sourceMeta.seiten ? <Tag>{p.sourceMeta.seiten} Seiten</Tag> : null}
                 {p.sourcePhotos.length ? <Tag>{p.sourcePhotos.length} Fotos</Tag> : null}
@@ -208,7 +208,7 @@ export function PatternEditor({
 
 function GarnTags({ g }: { g: PatternGarn }) {
   const t = [g.weightClass != null ? DICKE_KURZ[g.weightClass] : null, g.grams ? `${zahl(g.grams)} g` : null, g.meters ? `${zahl(g.meters, 0)} m` : null].filter(Boolean);
-  return t.length ? <span className="flex gap-1">{t.map((x) => <Tag key={x}>{x}</Tag>)}</span> : null;
+  return t.length ? <span className="flex flex-wrap gap-2">{t.map((x) => <Tag key={x}>{x}</Tag>)}</span> : null;
 }
 
 /** Zugeklappte Zeile mit Wert und Stift; offen mit «Fertig». */
@@ -217,14 +217,14 @@ export function EditZeile({ label, wert, offen, onToggle, children }: { label: s
     <div className="py-1">
       <button type="button" aria-expanded={offen} onClick={onToggle} className="flex min-h-12 w-full cursor-pointer items-center gap-3 text-left">
         <span className="min-w-0 flex-1">
-          <span className="block text-xs text-text-hinweis">{label}</span>
+          <span className="block text-xs text-sand-800">{label}</span>
           {!offen && (
-            <span className="block pt-0.5 text-sm">
-              {wert ? typeof wert === "string" ? <span className="line-clamp-2">{wert}</span> : wert : <span className="text-text-hinweis">Leer – antippen zum Ergänzen</span>}
+            <span className="block pt-1 text-[15px] font-semibold">
+              {wert ? typeof wert === "string" ? <span className="line-clamp-2">{wert}</span> : wert : <span className="font-normal text-sand-700">Leer, antippen zum Ergänzen</span>}
             </span>
           )}
         </span>
-        {offen ? <span className="text-sm font-semibold">Fertig</span> : <Icon name="edit" size={18} />}
+        {offen ? <span className="text-sm font-semibold">Fertig</span> : <Icon name="edit" size={20} />}
       </button>
       {offen && <div className="pb-3">{children}</div>}
     </div>
@@ -236,8 +236,8 @@ function BildZeile({ url, pfad, onChange, onFehler }: { url: string | null; pfad
   return (
     <label className="flex min-h-14 cursor-pointer items-center gap-3 py-2 has-[:focus-visible]:outline-2">
       <span className="min-w-0 flex-1">
-        <span className="block text-xs text-text-hinweis">Bild (optional)</span>
-        <span className="block pt-0.5 text-sm">{laedt ? "Lädt …" : pfad ? "Bild gewählt – antippen zum Ersetzen" : "Kein Bild – antippen zum Hinzufügen"}</span>
+        <span className="block text-xs text-sand-800">Bild (optional)</span>
+        <span className="block pt-1 text-[15px] font-semibold">{laedt ? "Lädt …" : pfad ? "Bild gewählt, antippen zum Ersetzen" : "Kein Bild, antippen zum Hinzufügen"}</span>
       </span>
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element -- signierter Link
@@ -282,13 +282,13 @@ function NadelEditor({ wert, technik, onChange }: { wert: PatternEingabe["needle
       <ChipWahl label="Nadeltyp" optionen={(Object.keys(NADEL_TYP) as NadelTyp[]).map((t) => ({ wert: t, label: NADEL_TYP[t] }))} wert={typ} onChange={(t) => t && setzen(t, von, bis)} />
       <div className="grid grid-cols-2 gap-2">
         <Feld label="von (mm)">
-          <input className={eingabeClass()} inputMode="decimal" value={von} onChange={(e) => { setVon(e.target.value); setzen(typ, e.target.value, bis); }} />
+          <input className={eingabeClass(false, true)} inputMode="decimal" value={von} onChange={(e) => { setVon(e.target.value); setzen(typ, e.target.value, bis); }} />
         </Feld>
         <Feld label="bis (mm)">
-          <input className={eingabeClass()} inputMode="decimal" value={bis} onChange={(e) => { setBis(e.target.value); setzen(typ, von, e.target.value); }} />
+          <input className={eingabeClass(false, true)} inputMode="decimal" value={bis} onChange={(e) => { setBis(e.target.value); setzen(typ, von, e.target.value); }} />
         </Feld>
       </div>
-      <p className="text-xs text-text-hinweis">Steht nur eine Grösse im Pattern, bleibt «bis» leer.</p>
+      <p className="text-xs text-sand-800">Steht nur eine Grösse im Pattern, bleibt «bis» leer.</p>
     </div>
   );
 }
@@ -312,32 +312,32 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
   };
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-xs text-text-hinweis">
+      <p className="text-xs text-sand-800">
         Jeder Abschnitt lässt sich im Projekt abhaken. Mit «Wiederholungen» und «Runden» zählt der Rundenzähler mit (z. B. 6 Squares à 3 Runden).
       </p>
       {abschnitte.map((a, i) => (
-        <fieldset key={a.id} className="flex flex-col gap-2 rounded-lg bg-grau-100 p-3">
+        <fieldset key={a.id} className="flex flex-col gap-2 rounded-lg bg-creme-50 p-3">
           <legend className="sr-only">Abschnitt {i + 1}</legend>
           <div className="flex items-center gap-1">
-            <span className="text-xs text-text-hinweis">Abschnitt {i + 1}</span>
+            <span className="text-xs text-sand-800">Abschnitt {i + 1}</span>
             <span className="flex-1" />
             <IconKnopf icon="auf" label="Nach oben" onClick={() => i > 0 && verschieben(i, -1)} />
             <IconKnopf icon="ab" label="Nach unten" onClick={() => i < abschnitte.length - 1 && verschieben(i, 1)} />
             <IconKnopf icon="loeschen" label={`Abschnitt ${i + 1} löschen`} onClick={() => onChange(abschnitte.filter((_, j) => j !== i))} />
           </div>
-          <input className={`${eingabeClass()} bg-white`} aria-label="Titel" value={a.title} placeholder="z. B. Passe" onChange={(e) => setA(i, { title: e.target.value })} />
-          <textarea className={`${eingabeClass()} min-h-28 bg-white py-2`} aria-label="Text" value={a.text} placeholder="R1: 96 ch, zur Runde schliessen …" onChange={(e) => setA(i, { text: e.target.value })} />
+          <input className={eingabeClass()} aria-label="Titel" value={a.title} placeholder="z. B. Passe" onChange={(e) => setA(i, { title: e.target.value })} />
+          <textarea className={`${eingabeClass()} min-h-28 py-2`} aria-label="Text" value={a.text} placeholder="R1: 96 ch, zur Runde schliessen …" onChange={(e) => setA(i, { text: e.target.value })} />
           <div className="grid grid-cols-2 gap-2">
             <Feld label="Wiederholungen">
-              <input className={`${eingabeClass()} bg-white`} inputMode="numeric" value={a.repeats ?? ""} placeholder="1" onChange={(e) => setA(i, { repeats: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
+              <input className={eingabeClass()} inputMode="numeric" value={a.repeats ?? ""} placeholder="1" onChange={(e) => setA(i, { repeats: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
             </Feld>
             <Feld label="Runden je Wiederholung">
-              <input className={`${eingabeClass()} bg-white`} inputMode="numeric" value={a.rounds ?? ""} placeholder="–" onChange={(e) => setA(i, { rounds: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
+              <input className={eingabeClass()} inputMode="numeric" value={a.rounds ?? ""} placeholder="–" onChange={(e) => setA(i, { rounds: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
             </Feld>
           </div>
           {(a.repeats ?? 1) > 1 && (
             <Feld label="Was wird wiederholt? (optional)">
-              <input className={`${eingabeClass()} bg-white`} value={a.repeatLabel ?? ""} placeholder="z. B. Square" onChange={(e) => setA(i, { repeatLabel: e.target.value || null })} />
+              <input className={eingabeClass()} value={a.repeatLabel ?? ""} placeholder="z. B. Square" onChange={(e) => setA(i, { repeatLabel: e.target.value || null })} />
             </Feld>
           )}
           {/\n\s*\n/.test(a.text) && a.text.length > 300 && (

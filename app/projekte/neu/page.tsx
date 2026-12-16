@@ -15,7 +15,7 @@ export default async function ProjektNeuSeite({ searchParams }: PageProps<"/proj
   const bilder = await bildLinks(db, [...meine.map((p) => p.imagePath), start?.imagePath]);
   return (
     <div className="flex flex-1 justify-center">
-      <div className="flex w-full max-w-[430px] flex-col bg-white">
+      <div className="flex w-full max-w-[430px] flex-col bg-creme-50">
         <ProjektEroeffnen patterns={meine} start={start} garne={garne} zubehoer={zubehoer} bilder={bilder} />
       </div>
     </div>
