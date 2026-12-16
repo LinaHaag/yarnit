@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, Feld, Icon, IconKnopf, eingabeClass } from "@/app/ui/bausteine";
+import { Button, Feld, Icon, IconKnopf, eingabeClass, schalterClass } from "@/app/ui/bausteine";
 import { ChipWahl, Sheet } from "@/app/ui/interaktiv";
 import { FehlerText, LoeschenBestaetigen, Menue, MenueEintrag, useAktion } from "@/app/material/teile";
 import { likeSetzen, ordnerAnlegen, ordnerFuerPattern, ordnerLoeschen, ordnerUmbenennen, patternLoeschen, patternsInOrdner } from "@/app/aktionen/patterns";
@@ -26,10 +26,10 @@ export function HerzKnopf({ id, gemerkt, klein = false }: { id: string; gemerkt:
       aria-label={an ? "Nicht mehr merken" : "Merken"}
       aria-pressed={an}
       onClick={klick}
-      className="absolute top-1 right-1 flex size-11 cursor-pointer items-center justify-center"
+      className="absolute top-3 right-3 flex size-11 cursor-pointer items-center justify-center"
     >
-      <span className="flex size-8 items-center justify-center rounded-full bg-white shadow-sm">
-        <Icon name="herz" size={16} gefuellt={an} />
+      <span className={`flex size-11 items-center justify-center rounded-full ${an ? "bg-pink-300" : "bg-white"}`}>
+        <Icon name="herz" size={20} gefuellt={an} />
       </span>
     </button>
   );
@@ -44,7 +44,7 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
   const aktiv = anzahlFilter(filter);
   const gruppe = (titel: string, inhalt: React.ReactNode) => (
     <div className="flex flex-col gap-2">
-      <p className="text-sm text-text-sekundaer">{titel}</p>
+      <p className="text-[13px] font-medium text-ink">{titel}</p>
       {inhalt}
     </div>
   );
@@ -57,9 +57,9 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
           setOffen(true);
         }}
         aria-label={aktiv ? `Filter (${aktiv} aktiv)` : "Filter & Sortieren"}
-        className={`relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md ${aktiv ? "bg-ink text-white" : "bg-grau-100"}`}
+        className={`relative flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full ${aktiv ? "bg-gelb-300" : "bg-white hover:bg-sand-100"}`}
       >
-        <Icon name="filter" size={18} />
+        <Icon name="filter" size={20} />
       </button>
       <Sheet
         offen={offen}
@@ -78,7 +78,7 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
         }
       >
         <div className="flex flex-col gap-4">
-          <Button stil="text" className="self-end px-0 text-sm" onClick={() => setF({ q: f.q })}>
+          <Button stil="text" className="min-h-0 self-end px-0 py-1 text-sm font-medium hover:bg-transparent" onClick={() => setF({ q: f.q })}>
             Zurücksetzen
           </Button>
           {gruppe("Herkunft", <ChipWahl label="Herkunft" leer optionen={[{ wert: "gemerkt", label: "Gemerkt" }, { wert: "hochgeladen", label: "Hochgeladen" }] as const} wert={f.herkunft ?? null} onChange={(v) => setF({ ...f, herkunft: v ?? undefined })} />)}
@@ -88,14 +88,14 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
           {gruppe("Nadelgrösse", <ChipWahl label="Nadelgrösse" leer optionen={NADEL_STUFEN.map((s) => ({ wert: s.id, label: s.label }))} wert={f.nadel ?? null} onChange={(v) => setF({ ...f, nadel: v ?? undefined })} />)}
           <label className="flex min-h-12 cursor-pointer items-center gap-3">
             <span className="flex-1">
-              <span className="block text-sm font-medium">Nur «Alles da»</span>
-              <span className="block text-xs text-text-hinweis">Garn und Nadel aus deinem Material vorhanden</span>
+              <span className="block text-sm font-semibold">Nur «Alles da»</span>
+              <span className="block text-xs text-sand-800">Garn und Nadel aus deinem Material vorhanden</span>
             </span>
-            <input type="checkbox" role="switch" className="size-5 accent-ink" checked={!!f.allesDa} onChange={(e) => setF({ ...f, allesDa: e.target.checked || undefined })} />
+            <input type="checkbox" role="switch" className={schalterClass} checked={!!f.allesDa} onChange={(e) => setF({ ...f, allesDa: e.target.checked || undefined })} />
           </label>
           <label className="flex min-h-12 items-center gap-3">
-            <span className="flex-1 text-sm font-medium">Sortieren</span>
-            <select className="min-h-11 rounded-md bg-grau-100 px-3 text-sm" value={f.sort ?? "neu"} onChange={(e) => setF({ ...f, sort: e.target.value === "name" ? "name" : undefined })}>
+            <span className="flex-1 text-sm font-semibold">Sortieren</span>
+            <select className="min-h-11 cursor-pointer rounded-full bg-transparent px-2 text-[13px] text-sand-800" value={f.sort ?? "neu"} onChange={(e) => setF({ ...f, sort: e.target.value === "name" ? "name" : undefined })}>
               <option value="neu">Zuletzt hinzugefügt</option>
               <option value="name">Name A–Z</option>
             </select>
@@ -114,8 +114,8 @@ export function NeuerOrdner() {
   const { laeuft, fehler, ausfuehren } = useAktion();
   return (
     <>
-      <button type="button" onClick={() => setOffen(true)} className="bg-white flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-sm">
-        <Icon name="plus" size={18} /> Neuer Ordner
+      <button type="button" onClick={() => setOffen(true)} className="flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-sand-600 text-sm font-semibold hover:bg-sand-100">
+        <Icon name="plus" size={20} /> Neuer Ordner
       </button>
       <Sheet offen={offen} onClose={() => setOffen(false)} titel="Neuer Ordner">
         <form
@@ -161,17 +161,17 @@ export function OrdnerWahl({ patternId, titel, ordner }: { patternId: string; ti
           </Button>
         }
       >
-        <p className="pb-2 text-sm font-medium">{titel}</p>
-        <ul>
+        <p className="pb-2 text-[13px] font-medium">{titel}</p>
+        <ul className="flex flex-col gap-2">
           {ordner.map((o) => (
             <li key={o.id}>
-              <label className="bg-white flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
-                <Icon name="ordner" size={18} />
+              <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-lg bg-creme-50 px-4 py-2">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blau-300" aria-hidden><Icon name="ordner" size={20} /></span>
                 <span className="flex-1">
-                  <span className="block text-sm">{o.name}</span>
-                  <span className="block text-xs text-text-hinweis">{o.patternIds.length} {o.patternIds.length === 1 ? "Pattern" : "Patterns"}</span>
+                  <span className="block text-sm font-semibold">{o.name}</span>
+                  <span className="block text-xs text-sand-800">{o.patternIds.length} {o.patternIds.length === 1 ? "Pattern" : "Patterns"}</span>
                 </span>
-                <input type="checkbox" className="size-5 accent-ink" checked={wahl.has(o.id)} onChange={(e) => { const n = new Set(wahl); if (e.target.checked) n.add(o.id); else n.delete(o.id); setWahl(n); }} />
+                <input type="checkbox" className="size-6 cursor-pointer accent-ink" checked={wahl.has(o.id)} onChange={(e) => { const n = new Set(wahl); if (e.target.checked) n.add(o.id); else n.delete(o.id); setWahl(n); }} />
               </label>
             </li>
           ))}
@@ -246,16 +246,16 @@ export function PatternsHinzufuegen({ ordnerId, drin, alle }: { ordnerId: string
         fuss={<Button className="w-full" laedt={laeuft} onClick={() => ausfuehren(() => patternsInOrdner(ordnerId, [...wahl]), () => { setOffen(false); router.refresh(); })}>Speichern</Button>}
       >
         {alle.length === 0 ? (
-          <p className="py-4 text-sm text-text-sekundaer">
+          <p className="py-4 text-sm text-sand-800">
             Noch keine eigenen oder gemerkten Patterns. <Link href="/patterns" className="underline">Patterns entdecken</Link>
           </p>
         ) : (
-          <ul>
+          <ul className="flex flex-col gap-2">
             {alle.map((p) => (
               <li key={p.id}>
-                <label className="bg-white flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
-                  <span className="flex-1 text-sm">{p.title}</span>
-                  <input type="checkbox" className="size-5 accent-ink" checked={wahl.has(p.id)} onChange={(e) => { const n = new Set(wahl); if (e.target.checked) n.add(p.id); else n.delete(p.id); setWahl(n); }} />
+                <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg bg-creme-50 px-4 py-2">
+                  <span className="flex-1 text-sm font-medium">{p.title}</span>
+                  <input type="checkbox" className="size-6 cursor-pointer accent-ink" checked={wahl.has(p.id)} onChange={(e) => { const n = new Set(wahl); if (e.target.checked) n.add(p.id); else n.delete(p.id); setWahl(n); }} />
                 </label>
               </li>
             ))}

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { Button, Icon, IconKnopf, Spinner, buttonClass } from "@/app/ui/bausteine";
+import { Button, Hinweis, Icon, IconKnopf, Spinner, Tag, buttonClass } from "@/app/ui/bausteine";
 import { FehlerText } from "@/app/material/teile";
 import { patternSpeichern } from "@/app/aktionen/patterns";
 import { hochladen, verkleinern } from "@/lib/hochladen";
@@ -76,12 +76,12 @@ export default function PatternErfassen() {
   }
 
   const pdfKnopf = (stil: "primaer" | "sekundaer" | "kachel") => (
-    <label className={stil === "kachel" ? "flex min-h-28 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-grau-400 p-3 text-center has-[:focus-visible]:outline-2" : buttonClass(stil, "w-full has-[:focus-visible]:outline-2")}>
+    <label className={stil === "kachel" ? "flex min-h-32 flex-1 cursor-pointer flex-col items-start justify-end gap-1 rounded-lg bg-white p-4 text-left hover:bg-sand-100 has-[:focus-visible]:outline-2" : buttonClass(stil, "w-full has-[:focus-visible]:outline-2")}>
       {stil === "kachel" ? (
         <>
-          <Icon name="upload" size={22} />
-          <span className="text-sm font-semibold">PDF hochladen</span>
-          <span className="text-xs text-text-hinweis">Datei vom Gerät</span>
+          <span className="mb-auto flex size-10 items-center justify-center rounded-full bg-pink-300" aria-hidden><Icon name="upload" size={20} /></span>
+          <span className="pt-3 text-sm font-semibold">PDF hochladen</span>
+          <span className="text-xs text-sand-800">Datei vom Gerät</span>
         </>
       ) : (
         "PDF hochladen"
@@ -118,35 +118,36 @@ export default function PatternErfassen() {
     case "start":
       return (
         <main className="flex min-h-dvh flex-col">
-          <div className="flex items-center gap-1 px-1 pt-1">
+          <div className="flex items-center gap-2 px-5 py-2">
             <IconKnopf icon="back" label="Zurück" onClick={() => router.back()} />
-            <h1 className="flex-1 pr-11 text-center text-base font-semibold">Pattern erfassen</h1>
+            <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Pattern erfassen</h1>
           </div>
-          <div className="flex flex-1 flex-col gap-3 px-4 pt-2">
-            <p className="text-sm text-text-sekundaer">YouTube, PDF oder Webseite</p>
+          <div className="flex flex-1 flex-col gap-3 px-5 pt-2">
+            <p className="text-[13px] font-medium">YouTube, PDF oder Webseite</p>
             <form
-              className="flex items-center gap-2 rounded-lg bg-grau-100 p-2"
+              className="flex items-center gap-2 rounded-lg bg-white py-1 pr-1 pl-4 focus-within:ring-2 focus-within:ring-ink"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!istLink(link)) return setFehler("Bitte füge einen vollständigen Link ein (mit https://).");
                 lesen({ link: link.trim() }, link.trim());
               }}
             >
-              <Icon name="link" size={18} className="ml-1 text-text-hinweis" />
+              <Icon name="link" size={20} />
               <label htmlFor="pattern-link" className="sr-only">Link einfügen</label>
-              <input id="pattern-link" type="url" inputMode="url" value={link} onChange={(e) => { setLink(e.target.value); setFehler(null); }} placeholder="Link einfügen" className="min-h-11 min-w-0 flex-1 bg-transparent text-base outline-none" />
-              <Button type="submit" stil="sekundaer" className="min-h-10 shrink-0 bg-white px-4">
+              <input id="pattern-link" type="url" inputMode="url" value={link} onChange={(e) => { setLink(e.target.value); setFehler(null); }} placeholder="Link einfügen" className="min-h-11 min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-sand-700" />
+              <Button type="submit" stil="text" className="min-h-11 shrink-0 px-4 text-sm font-medium">
                 Einfügen
               </Button>
             </form>
             {ablage ? (
-              <button type="button" onClick={() => lesen({ link: ablage }, ablage)} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-dashed border-grau-300 px-3 text-left">
-                <Icon name={/youtu/.test(ablage) ? "video" : "link"} size={18} />
+              <button type="button" onClick={() => lesen({ link: ablage }, ablage)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg bg-white px-4 py-3 text-left hover:bg-sand-100">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-pink-300" aria-hidden><Icon name={/youtu/.test(ablage) ? "video" : "link"} size={20} /></span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs text-text-hinweis">Aus Zwischenablage</span>
-                  <span className="block truncate text-sm">{ablage}</span>
+                  <span className="block truncate text-sm font-semibold">{ablage.replace(/^https?:\/\/(www\.)?/, "")}</span>
+                  <span className="block text-xs text-sand-800">Aus Zwischenablage</span>
                 </span>
-                <span className="rounded-sm border border-grau-300 px-2 py-0.5 text-xs">Pattern</span>
+                <Tag dunkel>Pattern</Tag>
+                <Icon name="weiter" size={20} />
               </button>
             ) : (
               <Button
@@ -161,23 +162,21 @@ export default function PatternErfassen() {
                 <Icon name="ablage" size={16} /> Link aus Zwischenablage
               </Button>
             )}
-            <div className="flex items-center gap-3 text-xs text-text-hinweis" aria-hidden>
-              <span className="h-px flex-1 bg-grau-200" /> oder <span className="h-px flex-1 bg-grau-200" />
+            <div className="flex items-center gap-3 py-1 text-xs text-sand-800" aria-hidden>
+              <span className="h-px flex-1 bg-sand-100" /> oder <span className="h-px flex-1 bg-sand-100" />
             </div>
             <div className="flex gap-3">
-              <label className="flex min-h-28 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-grau-400 p-3 text-center has-[:focus-visible]:outline-2">
-                <Icon name="kamera" size={22} />
-                <span className="text-sm font-semibold">Anleitung scannen</span>
-                <span className="text-xs text-text-hinweis">Seiten fotografieren</span>
+              <label className="flex min-h-32 flex-1 cursor-pointer flex-col items-start justify-end gap-1 rounded-lg bg-white p-4 text-left hover:bg-sand-100 has-[:focus-visible]:outline-2">
+                <span className="mb-auto flex size-10 items-center justify-center rounded-full bg-blau-300" aria-hidden><Icon name="kamera" size={20} /></span>
+                <span className="pt-3 text-sm font-semibold">Anleitung scannen</span>
+                <span className="text-xs text-sand-800">Seiten fotografieren</span>
                 {fotoInput}
               </label>
               {pdfKnopf("kachel")}
             </div>
             <FehlerText fehler={fehler} />
             <div className="mt-auto flex flex-col gap-2 pb-6">
-              <p className="flex items-start gap-2 rounded-lg bg-grau-100 px-3 py-2.5 text-sm text-text-sekundaer">
-                <Icon name="info" size={16} className="mt-0.5 shrink-0" /> Füge einen Link oder ein PDF ein, scanne die Anleitung – oder erfasse das Pattern manuell.
-              </p>
+              <Hinweis>Füge einen Link oder ein PDF ein, scanne die Anleitung oder erfasse das Pattern manuell.</Hinweis>
               <Button stil="text" className="w-full" onClick={() => zuEditor({})}>
                 Manuell erfassen
               </Button>
@@ -193,12 +192,12 @@ export default function PatternErfassen() {
             <button type="button" aria-label="Schliessen" onClick={() => { setFotos([]); setSchritt({ art: "start" }); }} className="flex size-11 cursor-pointer items-center justify-center">
               <Icon name="x" />
             </button>
-            <h1 className="flex-1 pr-11 text-center text-base font-semibold">Pattern scannen</h1>
+            <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Pattern scannen</h1>
           </div>
           <div className="flex flex-1 items-center justify-center px-8 text-center text-sm text-white/80">
             {fotos.length ? `${fotos.length} ${fotos.length === 1 ? "Seite" : "Seiten"} fotografiert. Füge weitere hinzu oder speichere sie als Original.` : "Seite flach hinlegen und fotografieren."}
           </div>
-          <div className="flex flex-col gap-3 rounded-t-2xl bg-white px-4 pt-4 pb-6">
+          <div className="flex flex-col gap-3 rounded-t-xl bg-white px-5 pt-4 pb-8">
             <ul className="ohne-scrollbalken flex gap-2 overflow-x-auto">
               {fotos.map((f, i) => (
                 <li key={f.url} className="relative shrink-0">
@@ -210,7 +209,7 @@ export default function PatternErfassen() {
                 </li>
               ))}
               <li>
-                <label className="flex h-16 w-12 cursor-pointer items-center justify-center rounded-sm border border-dashed border-grau-400 has-[:focus-visible]:outline-2" aria-label="Seite hinzufügen">
+                <label className="flex h-16 w-12 cursor-pointer items-center justify-center rounded-sm border border-dashed border-sand-600 has-[:focus-visible]:outline-2" aria-label="Seite hinzufügen">
                   <Icon name="plus" size={18} />
                   {fotoInput}
                 </label>
@@ -227,18 +226,18 @@ export default function PatternErfassen() {
     case "lesen":
       return (
         <main className="flex min-h-dvh flex-col" aria-live="polite">
-          <div className="flex items-center gap-1 px-1 pt-1">
+          <div className="flex items-center gap-2 px-5 py-2">
             <IconKnopf icon="x" label="Abbrechen" onClick={() => { lauf.current++; setSchritt({ art: "start" }); }} />
-            <h1 className="flex-1 pr-11 text-center text-base font-semibold">Pattern wird gelesen</h1>
+            <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Pattern wird gelesen</h1>
           </div>
           <div className="flex flex-col items-center gap-4 px-4 pt-8">
-            <div className="bg-white flex size-28 items-center justify-center rounded-full border-4 border-grau-200 border-t-ink motion-safe:animate-spin" aria-hidden />
-            <p className="max-w-full truncate rounded-sm bg-grau-100 px-2 py-0.5 text-xs">{schritt.quelle}</p>
+            <div className="flex size-28 items-center justify-center rounded-full border-8 border-sand-100 border-t-gelb-300 motion-safe:animate-spin" aria-hidden />
+            <p className="max-w-full truncate rounded-sm bg-white px-2 py-1 text-xs font-medium text-sand-800">{schritt.quelle}</p>
             <ul className="flex w-full flex-col gap-2">
-              <li className="flex items-center justify-between rounded-lg bg-grau-100 px-4 py-3 text-sm">Quelle laden <Spinner size={14} /></li>
-              <li className="bg-white flex items-center justify-between rounded-lg px-4 py-3 text-sm text-text-hinweis">Text übernehmen <span>…</span></li>
+              <li className="flex items-center justify-between rounded-lg bg-white px-4 py-3 text-sm font-semibold">Quelle laden <Spinner size={14} /></li>
+              <li className="flex items-center justify-between rounded-lg bg-white px-4 py-3 text-sm text-sand-800">Text übernehmen <span>…</span></li>
             </ul>
-            <p className="text-center text-xs text-text-hinweis">Dauert ein paar Sekunden.</p>
+            <p className="text-center text-xs text-sand-800">Dauert ein paar Sekunden.</p>
           </div>
           <div className="mt-auto flex justify-center pb-8">
             <Button stil="sekundaer" onClick={() => { lauf.current++; setSchritt({ art: "start" }); }}>Abbrechen</Button>
@@ -249,16 +248,16 @@ export default function PatternErfassen() {
     case "nicht-lesbar":
       return (
         <main className="flex min-h-dvh flex-col">
-          <div className="flex items-center gap-1 px-1 pt-1">
+          <div className="flex items-center gap-2 px-5 py-2">
             <IconKnopf icon="back" label="Zurück" onClick={() => setSchritt({ art: "start" })} />
-            <h1 className="flex-1 pr-11 text-center text-base font-semibold">Pattern erfassen</h1>
+            <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Pattern erfassen</h1>
           </div>
           <div className="flex flex-1 flex-col items-center justify-center gap-3 px-8 text-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-grau-100"><Icon name="datei" size={26} /></span>
-            <h2 className="text-lg font-semibold">Hier finden wir keine Anleitung</h2>
-            <p className="text-sm text-text-sekundaer">{schritt.text}</p>
+            <span className="flex size-[72px] items-center justify-center rounded-full bg-pink-300"><Icon name="datei" size={28} /></span>
+            <h2 className="font-display text-2xl leading-7 font-semibold">Hier finden wir keine Anleitung</h2>
+            <p className="text-sm text-sand-800">{schritt.text}</p>
           </div>
-          <div className="flex flex-col gap-2 px-4 pb-8">
+          <div className="flex flex-col gap-2 px-5 pb-8">
             {pdfKnopf("primaer")}
             <label className={buttonClass("sekundaer", "w-full has-[:focus-visible]:outline-2")}>
               Seiten fotografieren

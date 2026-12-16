@@ -14,7 +14,7 @@ export default async function ProjektBearbeitenSeite({ params }: PageProps<"/pro
   const links = await bildLinks(db, [p.imagePath]);
   return (
     <div className="flex flex-1 justify-center">
-      <div className="flex w-full max-w-[430px] flex-col bg-white">
+      <div className="flex w-full max-w-[430px] flex-col bg-creme-50">
         <ProjektBearbeiten projekt={p} bildUrl={p.imagePath ? (links[p.imagePath] ?? null) : null} />
       </div>
     </div>

@@ -219,7 +219,7 @@ export function ProjektAblauf({
       </section>
 
       {!fertig && aktuell && (
-        <div className="sticky bottom-[100px] z-10 mt-4 bg-creme-50 px-5 py-3">
+        <div className="sticky bottom-0 z-10 mt-4 -mb-[100px] bg-creme-50 px-5 pt-3 pb-[112px]">
           <Button
             className="w-full"
             onClick={() => aendern(aktuell.abschnitt, wdh(aktuell.abschnitt) > 1 ? wiederholungFertig(aktuell.abschnitt, stand[aktuell.abschnitt.id]) : abhaken(aktuell.abschnitt, stand[aktuell.abschnitt.id], true))}

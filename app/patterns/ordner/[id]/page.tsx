@@ -24,11 +24,11 @@ export default async function OrdnerSeite({ params }: PageProps<"/patterns/ordne
   return (
     <Seite>
       <Kopfzeile titel={o.name} zurueck="/patterns?tab=meine" rechts={<OrdnerMenue id={o.id} name={o.name} />} />
-      <div className="flex flex-col gap-4 px-4 pb-8">
+      <div className="flex flex-col gap-4 px-5 pb-8">
         {drin.length === 0 ? (
-          <Leer icon="ordner" titel="Noch leer" text="Füge eigene oder gemerkte Patterns hinzu – oder speichere ein Pattern über das Ordner-Icon im Detail." />
+          <Leer icon="ordner" titel="Noch leer" text="Füge eigene oder gemerkte Patterns hinzu oder speichere ein Pattern über das Ordner-Icon im Detail." />
         ) : (
-          <ul>
+          <ul className="flex flex-col gap-3">
             {drin.map((p) => (
               <PatternZeile key={p.id} p={p} bild={p.imagePath ? (bilder[p.imagePath] ?? null) : null} allesDa={verfuegbarkeit(p, garne, zubehoer).allesDa} />
             ))}
