@@ -30,7 +30,14 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
     Garndicke. ABKÜRZUNGEN, INFOS UND TIPPS, GRÖSSE, MASSE und «Design:» → «Abkürzungen und Hinweise»; INFORMATION ZUR
     ANLEITUNG → Kurzbeschreibung; Titel nach «HÄKELANLEITUNG»; Objekt aus Stichwörtern (z. B. Kuschelfreund → Amigurumi).
     Shop-Blöcke (Hashtags, Bestellen, Fragen) und Fusszeilen fallen weg. Ohne Überschriften bleibt der ganze Text ein
-    Abschnitt. Getestet mit einem Beispiel im Aufbau eines Shop-PDFs; alles prüft man im Schritt «Ergebnis».
+    Abschnitt.
+  - **Älterer Aufbau** (seit 16.12.2026, Test mit «Nynne – Stirnband», siehe test-befunde.md): Überschriften mit
+    Doppelpunkt, Garne als «Name Fb. 22», Nadel «Nr. 4,5» ohne «mm» (Stopfnadeln bleiben Material), VERBRAUCH
+    «Garn A/Garn B 25/12 (30/14) 35/16g» → Gramm der ersten Grösse (ganze Zeile in den Hinweisen), BREITE/LÄNGE in die
+    Hinweise, «insgesamt 16 Reihen» als Reihenzahl. «Beschreibung» mit Schritten wird ein Abschnitt ohne Runden statt
+    Kurzbeschreibung. Shop-Kennungen am Zeilenende (`hobbii-pattern-sku:…`) werden abgeschnitten, die Zeile bleibt.
+    Titel aus der ersten kurzen Zeile, wenn der Dateiname nichts sagt (`nichtssagend`).
+  - Ohne Garndicke im Pattern zeigt das Detail «Garndicke fehlt» statt «Fehlt» (`verfuegbarkeit`, Art `dicke-fehlt`). Getestet mit einem Beispiel im Aufbau eines Shop-PDFs; alles prüft man im Schritt «Ergebnis».
   - Lange Texte lassen sich mit «An Leerzeilen in Abschnitte teilen» zerlegen.
 - **Garnmenge mit Knäueln** (16.12.2026): Pro Garn «Name/Rolle», Anzahl Knäuel, g und m pro Knäuel sowie Gesamtmenge.
   Die App rechnet gegenseitig aus (`garnMengeRechnen` in `lib/garndicke.ts`): Knäuel × Knäuelgrösse = Gesamt; Gesamt und

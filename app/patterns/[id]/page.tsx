@@ -78,6 +78,8 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
           </div>
           {v.allesDa ? (
             <p className="flex items-center gap-2 text-xs text-sand-800"><Tag dunkel weiss>Alles da</Tag> Garn und Nadel aus deinem Material</p>
+          ) : v.fehlt?.art === "dicke-fehlt" ? (
+            <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>Garndicke fehlt</Tag> Ergänze sie, dann sucht die App passendes Garn</p>
           ) : v.fehlt?.art === "kein-garn" ? (
             <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>Fehlt</Tag> Du hast kein passendes Garn registriert</p>
           ) : v.fehlt?.gramm ? (

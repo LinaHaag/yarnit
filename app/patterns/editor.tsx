@@ -372,7 +372,7 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
             <Feld label="Wiederholungen">
               <input className={eingabeClass()} inputMode="numeric" value={a.repeats ?? ""} placeholder="1" onChange={(e) => setA(i, { repeats: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
             </Feld>
-            <Feld label="Runden je Wiederholung">
+            <Feld label="Runden/Reihen je Wiederholung">
               <input className={eingabeClass()} inputMode="numeric" value={a.rounds ?? ""} placeholder="–" onChange={(e) => setA(i, { rounds: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
             </Feld>
           </div>
