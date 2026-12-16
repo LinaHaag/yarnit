@@ -35,13 +35,14 @@ export default async function PatternsSeite({ searchParams }: PageProps<"/patter
   const liste = filtere(infos, filter);
   const bilder = await bildLinks(db, liste.map((p) => p.imagePath));
   const tab = meine ? "meine" : undefined;
-  const chip = filter.herkunft === "gemerkt" ? "gemerkt" : (filter.technik ?? "alle");
+  const nurGemerkt = filter.herkunft?.length === 1 && filter.herkunft[0] === "gemerkt";
+  const chip = nurGemerkt ? "gemerkt" : filter.technik?.length === 1 ? filter.technik[0] : "alle";
   const chipAdresse = (id: string) =>
     filterAdresse("/patterns", {
       ...filter,
       tab,
-      technik: id === "haekeln" || id === "stricken" ? id : undefined,
-      herkunft: id === "gemerkt" ? "gemerkt" : filter.herkunft === "gemerkt" ? undefined : filter.herkunft,
+      technik: id === "haekeln" || id === "stricken" ? [id] : undefined,
+      herkunft: id === "gemerkt" ? ["gemerkt"] : nurGemerkt ? undefined : filter.herkunft,
     });
 
   return (

@@ -55,7 +55,7 @@ Nicht zu zweit auf demselben Branch committen.
 - **Lo-Fi in Figma** (Seite «Lo-Fi - aktiv», [docs/design-lofi.md](docs/design-lofi.md)): am 12.12.2026 mit der App abgeglichen,
   mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
 
-- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026). Im Code in Etappen: Etappe 1 (Farben, Schriften, Bausteine, Tab-Bar, Login) auf `feature/hifi-1-grundlage`, Etappe 2 (Home, Material) auf `feature/hifi-2-home-material`, Etappe 3 (Patterns) auf `feature/hifi-3-patterns`, Etappe 4 (Projekte) auf `feature/hifi-4-projekte` (16.12.2026).
+- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026). Im Code in Etappen: Etappe 1 (Farben, Schriften, Bausteine, Tab-Bar, Login) auf `feature/hifi-1-grundlage`, Etappe 2 (Home, Material) auf `feature/hifi-2-home-material`, Etappe 3 (Patterns) auf `feature/hifi-3-patterns`, Etappe 4 (Projekte) auf `feature/hifi-4-projekte`, Etappe 5 (Profil, dazu Zubehör mehrfach erfassen, modulare Rundstricknadeln und Seile, Pattern-Filter mit Mehrfachauswahl) auf `feature/hifi-5-profil` (16.12.2026). Migration `0003_zubehoer_modular_seile.sql` muss in Supabase laufen.
 
 **Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).

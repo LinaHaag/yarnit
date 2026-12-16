@@ -9,7 +9,7 @@ export default function PasswortAendernSeite() {
   return (
     <AuthSeite titel="Passwort ändern" zurueck="/konto">
       <PasswortAendernFormular />
-      <Link href="/passwort-vergessen" className="py-3 text-center text-base font-semibold text-text-sekundaer">
+      <Link href="/passwort-vergessen" className="py-3 text-center text-sm font-medium underline underline-offset-4">
         Passwort vergessen?
       </Link>
     </AuthSeite>

@@ -13,7 +13,7 @@ export default async function KontoLoeschenSeite() {
   if (!person) redirect("/login");
   return (
     <AuthSeite titel="Konto löschen" zurueck="/konto">
-      <p className="flex items-center gap-2.5 rounded-sm bg-grau-100 px-3 py-3 text-sm font-semibold">
+      <p className="flex items-center gap-2.5 rounded-md bg-ziegel-100 px-4 py-3 text-sm font-semibold text-ziegel-700">
         <Icon name="warn" size={20} /> Das kann nicht rückgängig gemacht werden.
       </p>
       <div className="text-base text-text-primaer">

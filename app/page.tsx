@@ -31,7 +31,7 @@ export default async function Home() {
   const zuletzt = projekte.find((p) => p.status === "laufend");
   const knaeuel = garne.reduce((n, g) => n + g.skeins, 0);
   const nadeln = zubehoer
-    .filter((w) => w.category !== "sonstiges")
+    .filter((w) => w.category !== "sonstiges" && w.category !== "seil")
     .reduce((n, w) => n + w.count, 0);
   const name = vorname(person).split(/\s+/)[0];
   const heute = new Intl.DateTimeFormat("de-CH", {

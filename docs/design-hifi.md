@@ -49,4 +49,8 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
   - Arbeitsmodus: grosser Anleitungstext in weisser Karte, Wiederholungen als gelbe Balken, Runden- und Notizen-Karte.
   - Projekt eröffnen: «Von Null an» mit gelbem Kreis, Patterns als Karten, Schritte mit Display-Titel und weissen
     Material-Karten.
-- **Nächste Etappe:** Profil, Screen für Screen nach Figma.
+- **Etappe 5 – Profil** (Branch `feature/hifi-5-profil`, 16.12.2026): Profil-Karte mit Initialen, gelbe Kachel
+  «kg verarbeitet», vier Statistik-Kacheln mit farbigen Kreisen, Projekt-Balken Gelb/Salbei, «Am liebsten»,
+  Grössentabelle und «Konto & Einstellungen» als Karten mit Zeilen; «Konto löschen» in Ziegel. Die Gruppe «App»
+  (Mitteilungen, Datenschutz, Hilfe) aus Figma fehlt im Code, weil es die Funktionen noch nicht gibt.
+- Damit sind alle Bereiche im Hi-Fi. Offen: Scan-Flow (Section 03) im Detail, Logos für Apple/Google.

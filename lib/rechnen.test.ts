@@ -4,6 +4,7 @@ import {
   abzugVorschlag,
   aktuellerAbschnitt,
   eigeneNadelnImBereich,
+  eigeneNadelnText,
   fortschritt,
   gruppiereGarne,
   nadelGruppe,
@@ -19,8 +20,8 @@ const garn = (x: Partial<StashYarn>): StashYarn => ({
   weightClass: 3, grams: 50, meters: 100, fiber: [], needleMm: { min: 4, max: 4 }, skeins: 3,
   dyeLot: null, photoPath: null, favorite: false, createdAt: "", updatedAt: "", ...x,
 });
-const nadel = (category: Werkzeug["category"], sizeMm: number): Werkzeug => ({
-  id: String(sizeMm), category, name: null, sizeMm, cableCm: null, count: 1, variants: [], variantKind: null, photoPath: null,
+const nadel = (category: Werkzeug["category"], sizeMm: number, modular = false): Werkzeug => ({
+  id: String(sizeMm), category, name: null, sizeMm, cableCm: null, modular, count: 1, variants: [], variantKind: null, photoPath: null,
 });
 
 describe("nadelGruppe", () => {
@@ -69,6 +70,25 @@ describe("verfuegbarkeit", () => {
     const v = verfuegbarkeit(p, [garn({ skeins: 1 })], [nadel("haekelnadel", 4)]);
     expect(v.allesDa).toBe(false);
     expect(v.fehlt).toEqual({ label: "Garn A", gramm: 75 });
+  });
+});
+
+describe("Nadelspiel und modulare Rundstricknadel als Stricknadel", () => {
+  const strick = { type: "stricknadel" as const, min: 4, max: 4.5 };
+  it("zählt Nadelspiel und modulare Rundstricknadel", () => {
+    expect(eigeneNadelnImBereich(strick, "stricken", [nadel("nadelspiel", 4)])).toEqual([4]);
+    expect(eigeneNadelnImBereich(strick, "stricken", [nadel("rundstricknadel", 4.5, true)])).toEqual([4.5]);
+  });
+  it("zählt Rundstricknadel mit festem Seil nicht", () => {
+    expect(eigeneNadelnImBereich(strick, "stricken", [nadel("rundstricknadel", 4)])).toEqual([]);
+  });
+  it("sagt, als was die Nadel zählt", () => {
+    expect(eigeneNadelnText(strick, "stricken", [nadel("nadelspiel", 4), nadel("stricknadel", 4.5)])).toBe("4 mm als Nadelspiel und 4.5 mm");
+    expect(eigeneNadelnText(strick, "stricken", [nadel("stricknadel", 4), nadel("nadelspiel", 4)])).toBe("4 mm");
+    expect(eigeneNadelnText(strick, "stricken", [])).toBeNull();
+  });
+  it("Häkelnadel bleibt Häkelnadel", () => {
+    expect(eigeneNadelnImBereich({ type: "haekelnadel", min: 4, max: 4 }, "haekeln", [nadel("nadelspiel", 4)])).toEqual([]);
   });
 });
 

@@ -33,7 +33,7 @@ export type StashYarnEingabe = Omit<StashYarn, "id" | "photoPath" | "favorite" |
 
 export type Sammlung = { id: string; name: string; yarnIds: string[] };
 
-export const ZUBEHOER_KATEGORIEN = ["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel", "sonstiges"] as const;
+export const ZUBEHOER_KATEGORIEN = ["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel", "seil", "sonstiges"] as const;
 export type ZubehoerKategorie = (typeof ZUBEHOER_KATEGORIEN)[number];
 
 export const KATEGORIE_NAME: Record<ZubehoerKategorie, string> = {
@@ -41,6 +41,7 @@ export const KATEGORIE_NAME: Record<ZubehoerKategorie, string> = {
   stricknadel: "Stricknadeln",
   rundstricknadel: "Rundstricknadeln",
   nadelspiel: "Nadelspiele",
+  seil: "Seile",
   sonstiges: "Sonstiges",
 };
 /** Einzahl, z. B. für «Häkelnadel 4 mm». */
@@ -49,6 +50,7 @@ export const KATEGORIE_EINZAHL: Record<ZubehoerKategorie, string> = {
   stricknadel: "Stricknadel",
   rundstricknadel: "Rundstricknadel",
   nadelspiel: "Nadelspiel",
+  seil: "Seil",
   sonstiges: "Sonstiges",
 };
 
@@ -60,6 +62,8 @@ export type Werkzeug = {
   name: string | null;
   sizeMm: number | null;
   cableCm: number | null;
+  /** Rundstricknadel mit abnehmbarem Seil (nur Spitzen); zählt auch als normale Stricknadel. */
+  modular: boolean;
   count: number;
   variants: Variante[];
   /** Ob die Varianten Farben oder Grössen sind (nur «sonstiges»). */

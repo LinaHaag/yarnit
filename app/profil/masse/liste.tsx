@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button, Feld, IconKnopf, eingabeClass } from "@/app/ui/bausteine";
+import { Button, Feld, Icon, IconKnopf, eingabeClass } from "@/app/ui/bausteine";
 import { Sheet } from "@/app/ui/interaktiv";
 import { FehlerText, useAktion } from "@/app/material/teile";
 import { massLoeschen, massSpeichern } from "@/app/aktionen/profil";
@@ -28,20 +28,20 @@ export default function MasseListe({ zeilen, standard }: { zeilen: Zeile[]; stan
 
   return (
     <>
-      <ul className="bg-white rounded-lg ">
+      <ul className="rounded-lg bg-white py-1">
         {zeilen.map((z) => (
-          <li key={z.id ?? z.name} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last:border-b-0">
-            <label htmlFor={`mass-${z.name}`} className="flex-1 text-sm font-medium">{z.name}</label>
-            <span className="flex items-center gap-1 rounded-md bg-grau-100 px-2">
+          <li key={z.id ?? z.name} className="flex min-h-[52px] items-center gap-2 pr-1 pl-4">
+            <label htmlFor={`mass-${z.name}`} className="flex-1 text-[15px] font-semibold">{z.name}</label>
+            <span className="flex items-center gap-1 rounded-md bg-creme-50 px-3">
               <input
                 id={`mass-${z.name}`}
                 inputMode="decimal"
                 defaultValue={z.valueCm != null ? String(z.valueCm).replace(".", ",") : ""}
                 placeholder="–"
                 onBlur={(e) => speichern(z, e.target.value)}
-                className="min-h-10 w-14 bg-transparent text-right text-base font-semibold outline-none"
+                className="min-h-10 w-14 bg-transparent text-right text-[15px] font-medium outline-none"
               />
-              <span className="text-sm text-text-hinweis">cm</span>
+              <span className="text-[13px] text-sand-800">cm</span>
             </span>
             {!standard.includes(z.name) && z.id ? (
               <IconKnopf icon="loeschen" label={`${z.name} löschen`} onClick={() => ausfuehren(() => massLoeschen(z.id!), () => router.refresh())} />
@@ -52,7 +52,7 @@ export default function MasseListe({ zeilen, standard }: { zeilen: Zeile[]; stan
         ))}
       </ul>
       <FehlerText fehler={fehler} />
-      <Button stil="sekundaer" onClick={() => setNeu(true)}>Mass hinzufügen</Button>
+      <Button stil="sekundaer" onClick={() => setNeu(true)}><Icon name="plus" size={20} /> Mass hinzufügen</Button>
       <Sheet offen={neu} onClose={() => setNeu(false)} titel="Mass hinzufügen">
         <form
           className="flex flex-col gap-3 pt-2"
@@ -71,7 +71,7 @@ export default function MasseListe({ zeilen, standard }: { zeilen: Zeile[]; stan
             <input className={eingabeClass()} value={name} onChange={(e) => setName(e.target.value)} placeholder="z. B. Handgelenk" autoFocus />
           </Feld>
           <Feld label="Wert in cm (optional)">
-            <input className={eingabeClass()} inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value)} />
+            <input className={eingabeClass()} inputMode="decimal" value={wert} onChange={(e) => setWert(e.target.value)} placeholder="z. B. 16" />
           </Feld>
           <Button type="submit" laedt={laeuft}>Speichern</Button>
         </form>

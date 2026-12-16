@@ -331,13 +331,13 @@ export function Karte({ children, className = "", grau = false }: { children: Re
 export function Zeile({ label, wert, href, children, onClick }: { label: ReactNode; wert?: ReactNode; href?: string; children?: ReactNode; onClick?: () => void }) {
   const inhalt = (
     <>
-      <span className="min-w-0 flex-1 text-base">{label}</span>
-      {wert != null && <span className="truncate text-right text-sm font-medium text-ink">{wert}</span>}
+      <span className="min-w-0 flex-1 text-[15px] font-semibold">{label}</span>
+      {wert != null && <span className="truncate text-right text-[13px] text-sand-800">{wert}</span>}
       {children}
       {(href || onClick) && <Icon name="weiter" size={20} className="text-ink" />}
     </>
   );
-  const klasse = "flex min-h-12 w-full items-center gap-3 border-b border-sand-100 py-3 text-left last:border-b-0";
+  const klasse = "flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-left [a&]:hover:bg-sand-100";
   if (href)
     return (
       <Link href={href} className={klasse}>

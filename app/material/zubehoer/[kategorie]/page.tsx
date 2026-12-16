@@ -11,7 +11,7 @@ import { NadelListe } from "../teile";
 export const metadata: Metadata = { title: "Zubehör – Yarnit" };
 export const instant = false;
 
-const NADELN = ["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel"];
+const NADELN = ["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel", "seil"];
 
 /** Detail einer Nadel-Kategorie: jede Nadel mit Grösse, Seillänge und Anzahl; «Bearbeiten» schaltet den Modus um. */
 export default async function KategorieSeite({ params }: PageProps<"/material/zubehoer/[kategorie]">) {

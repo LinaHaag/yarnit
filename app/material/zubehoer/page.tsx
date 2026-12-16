@@ -20,7 +20,7 @@ const FILTER = [
 
 const ABSCHNITTE: { id: "haekeln" | "stricken"; titel: string; kategorien: ZubehoerKategorie[] }[] = [
   { id: "haekeln", titel: "Häkeln", kategorien: ["haekelnadel"] },
-  { id: "stricken", titel: "Stricken", kategorien: ["stricknadel", "rundstricknadel", "nadelspiel"] },
+  { id: "stricken", titel: "Stricken", kategorien: ["stricknadel", "rundstricknadel", "nadelspiel", "seil"] },
 ];
 
 /** 04 Material, Reiter «Zubehör»: Nadeln als Kategorien mit vorhandenen Grössen, Sonstiges einzeln. */
@@ -62,7 +62,7 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
           {ABSCHNITTE.filter((a) => filter === "alle" || filter === a.id).map((a) => (
             <section key={a.id} aria-labelledby={`z-${a.id}`} className="flex flex-col gap-2">
               <h2 id={`z-${a.id}`} className="font-display text-[19px] leading-6 font-semibold">{a.titel}</h2>
-              {a.kategorien.map((k) => (
+              {a.kategorien.filter((k) => k !== "seil" || alles.some((w) => w.category === "seil" || w.modular)).map((k) => (
                 <KategorieKarte key={k} kategorie={k} nadeln={alles.filter((w) => w.category === k)} />
               ))}
             </section>
@@ -107,7 +107,8 @@ function unterzeile(w: Werkzeug) {
 }
 
 function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; nadeln: Werkzeug[] }) {
-  const groessen = [...new Set(nadeln.filter((n) => n.count > 0).map((n) => n.sizeMm as number))].sort((a, b) => a - b);
+  const seil = kategorie === "seil";
+  const groessen = [...new Set(nadeln.filter((n) => n.count > 0).map((n) => (seil ? n.cableCm : n.sizeMm) as number))].sort((a, b) => a - b);
   return (
     <Link href={`/material/zubehoer/${kategorie}`} className="flex flex-col gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
       <span className="flex items-center gap-3 text-[15px] font-semibold">
@@ -119,7 +120,7 @@ function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; n
           {groessen.map((g) => (
             <span key={g} className="rounded-sm bg-creme-50 px-2 py-1 font-medium text-sand-800">{zahl(g)}</span>
           ))}
-          <span className="text-sand-800">mm</span>
+          <span className="text-sand-800">{seil ? "cm" : "mm"}</span>
         </span>
       ) : (
         <span className="text-xs text-sand-800">Noch keine erfasst</span>

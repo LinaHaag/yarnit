@@ -103,15 +103,41 @@ export function nadelKategorien(typ: PatternNadeln["type"] | null, technik: Tech
   return technik === "haekeln" ? ["haekelnadel"] : ["stricknadel", "rundstricknadel", "nadelspiel"];
 }
 
+/** Ersatz für Stricknadeln: Nadelspiel und modulare Rundstricknadel (Spitzen ohne Seil) gelten auch als Stricknadel. */
+function ersatzFuer(w: Werkzeug, kat: ZubehoerKategorie[]): "Nadelspiel" | "modulare Rundstricknadel" | null {
+  if (!kat.includes("stricknadel")) return null;
+  if (w.category === "nadelspiel") return "Nadelspiel";
+  if (w.category === "rundstricknadel" && w.modular) return "modulare Rundstricknadel";
+  return null;
+}
+
+/** Zählt eine eigene Nadel für die verlangten Kategorien (direkt oder als Ersatz)? */
+export function zaehltAls(w: Werkzeug, kat: ZubehoerKategorie[]): boolean {
+  return kat.includes(w.category) || ersatzFuer(w, kat) != null;
+}
+
 /** Eigene Nadelgrössen im Bereich des Patterns, aufsteigend. */
 export function eigeneNadelnImBereich(nadeln: PatternNadeln | null, technik: Technik | null, zubehoer: Werkzeug[]): number[] {
   if (!nadeln) return [];
   const kat = nadelKategorien(nadeln.type, technik);
   const groessen = zubehoer
-    .filter((w) => kat.includes(w.category) && w.sizeMm != null && w.count > 0)
+    .filter((w) => zaehltAls(w, kat) && w.sizeMm != null && w.count > 0)
     .map((w) => w.sizeMm as number)
     .filter((s) => s >= nadeln.min - 1e-9 && s <= nadeln.max + 1e-9);
   return [...new Set(groessen)].sort((a, b) => a - b);
+}
+
+/** «4 mm» oder «4 mm als Nadelspiel» für «Hast du: …»; null, wenn keine Nadel im Bereich. */
+export function eigeneNadelnText(nadeln: PatternNadeln | null, technik: Technik | null, zubehoer: Werkzeug[]): string | null {
+  if (!nadeln) return null;
+  const kat = nadelKategorien(nadeln.type, technik);
+  const teile = eigeneNadelnImBereich(nadeln, technik, zubehoer).map((mm) => {
+    const passend = zubehoer.filter((w) => w.sizeMm === mm && w.count > 0 && zaehltAls(w, kat));
+    if (passend.some((w) => kat.includes(w.category))) return `${zahl(mm)} mm`;
+    const ersatz = passend.map((w) => ersatzFuer(w, kat)).find(Boolean);
+    return `${zahl(mm)} mm als ${ersatz}`;
+  });
+  return teile.length ? teile.join(" und ") : null;
 }
 
 /** Eigene Nadeln einer Garnsorte («Du hast: 4 und 5 mm»), passend zur Nadelstärke der Banderole. */

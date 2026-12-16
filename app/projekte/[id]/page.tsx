@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Bestaetigung, Bild, Garnkreis, Icon, Kopfzeile, Tag } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einProjekt, meineGarne, meinZubehoer, notizenZu, sitzung } from "@/lib/daten";
-import { eigeneNadelnImBereich, gramm, zahl } from "@/lib/rechnen";
+import { eigeneNadelnText, gramm, zahl } from "@/lib/rechnen";
 import { TECHNIK_NAME } from "@/lib/typen";
 import { GarnTauschen, ProjektAblauf, ProjektMenue } from "../teile";
 
@@ -22,7 +22,7 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
   if (!p) notFound();
   const [garne, zubehoer, notizen] = await Promise.all([meineGarne(db), meinZubehoer(db), notizenZu(db, p.id)]);
   const links = await bildLinks(db, [p.imagePath, p.sourceFile, ...p.sourcePhotos, ...notizen.map((n) => n.photoPath), ...garne.map((g) => g.photoPath)]);
-  const hast = eigeneNadelnImBereich(p.needles, p.technique, zubehoer);
+  const hast = eigeneNadelnText(p.needles, p.technique, zubehoer);
   const minuten = p.sourceMeta.dauer ? `${Math.floor(p.sourceMeta.dauer / 60)}:${String(p.sourceMeta.dauer % 60).padStart(2, "0")}` : null;
 
   const mitte = (
@@ -78,7 +78,7 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
               ) : null}
             </span>
            </div>
-            {hast.length > 0 && <span><Tag dunkel>Hast du: {hast.map((h) => zahl(h)).join(" und ")} mm</Tag></span>}
+            {hast && <span><Tag dunkel>Hast du: {hast}</Tag></span>}
           </div>
         </section>
       )}
