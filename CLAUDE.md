@@ -55,6 +55,8 @@ Nicht zu zweit auf demselben Branch committen.
 - **Lo-Fi in Figma** (Seite «Lo-Fi - aktiv», [docs/design-lofi.md](docs/design-lofi.md)): am 12.12.2026 mit der App abgeglichen,
   mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
 
+- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026), noch nicht im Code.
+
 **Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. Redirect-URL des Test-Links in Supabase eintragen (braucht Owner-Rechte), alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
