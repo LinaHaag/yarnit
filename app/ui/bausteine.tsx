@@ -8,9 +8,43 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
   Camera, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CirclePlay, Clipboard, Ellipsis, ExternalLink,
   FileText, Flag, Folder, FolderPlus, Heart, House, Image as ImageIcon, Info, LayoutGrid, Link as LinkIcon, List, Minus,
-  NotebookText, Pencil, PenLine, Plus, Ruler, ScanLine, Scissors, Search, SlidersHorizontal, Sparkles, StickyNote,
-  Trash2, TriangleAlert, Undo2, Mail, Upload, User, Volleyball, X, Zap, BookOpen, Grid3x3, type LucideIcon,
+  NotebookText, Pencil, Plus, Ruler, ScanLine, Scissors, Search, SlidersHorizontal, Sparkles, StickyNote,
+  Trash2, TriangleAlert, Undo2, Mail, Upload, User, Volleyball, X, Zap, BookOpen, Grid3x3, createLucideIcon, type LucideIcon,
 } from "lucide-react";
+
+/** Häkelnadel (eigenes Icon im Lucide-Stil): schräger Schaft, Griffplatte, Haken oben rechts. */
+const Haekelnadel = createLucideIcon("haekelnadel", [
+  ["path", { d: "M4.5 19.5 18 6", key: "schaft" }],
+  ["path", { d: "M18 6a1.4 1.4 0 0 0-2-2l-.7.7 1.3 1.3", key: "haken" }],
+  ["path", { d: "M6 16l2 2 4-4-2-2z", key: "griff" }],
+]);
+/** Stricknadeln: zwei gekreuzte Nadeln mit Knopf oben. */
+const Stricknadel = createLucideIcon("stricknadel", [
+  ["circle", { cx: "5.5", cy: "5.5", r: "2", key: "knopf1" }],
+  ["path", { d: "M7 7l12 12", key: "nadel1" }],
+  ["circle", { cx: "18.5", cy: "5.5", r: "2", key: "knopf2" }],
+  ["path", { d: "M17 7 5 19", key: "nadel2" }],
+]);
+/** Rundstricknadel: zwei Spitzen, unten mit dem Seil verbunden. */
+const Rundstricknadel = createLucideIcon("rundstricknadel", [
+  ["path", { d: "M7 3v8", key: "spitze1" }],
+  ["path", { d: "M17 3v8", key: "spitze2" }],
+  ["path", { d: "M5.5 11h3", key: "stopp1" }],
+  ["path", { d: "M15.5 11h3", key: "stopp2" }],
+  ["path", { d: "M7 11v2a5 5 0 0 0 10 0v-2", key: "seil" }],
+]);
+/** Nadelspiel: drei Nadeln im Dreieck, wie beim Stricken in der Runde. */
+const Nadelspiel = createLucideIcon("nadelspiel", [
+  ["path", { d: "M2 17h20", key: "n1" }],
+  ["path", { d: "M5 21 13.5 3", key: "n2" }],
+  ["path", { d: "M19 21 10.5 3", key: "n3" }],
+]);
+/** Seil für Rundstricknadeln: aufgerollt. */
+const Seil = createLucideIcon("seil", [
+  ["circle", { cx: "12", cy: "12", r: "7", key: "aussen" }],
+  ["circle", { cx: "12", cy: "12", r: "3.5", key: "innen" }],
+  ["path", { d: "M19 12h3", key: "ende" }],
+]);
 
 const ICONS = {
   ai: Sparkles, back: ChevronLeft, edit: Pencil, flash: Zap, minus: Minus, more: Ellipsis, plus: Plus, scan: ScanLine,
@@ -18,11 +52,24 @@ const ICONS = {
   herz: Heart, ordner: Folder, "ordner-plus": FolderPlus, filter: SlidersHorizontal, kamera: Camera, upload: Upload,
   link: LinkIcon, check: Check, weiter: ChevronRight, auf: ChevronUp, ab: ChevronDown, loeschen: Trash2, notiz: StickyNote,
   person: User, schere: Scissors, mass: Ruler, video: CirclePlay, datei: FileText, extern: ExternalLink, liste: List,
-  kacheln: LayoutGrid, bild: ImageIcon, info: Info, ablage: Clipboard, zurueck: Undo2, flagge: Flag, nadel: PenLine,
+  kacheln: LayoutGrid, bild: ImageIcon, info: Info, ablage: Clipboard, zurueck: Undo2, flagge: Flag, haekelnadel: Haekelnadel, stricknadel: Stricknadel, rundstricknadel: Rundstricknadel, nadelspiel: Nadelspiel, seil: Seil,
   raster: Grid3x3, mail: Mail,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;
+
+/**
+ * Ein Icon pro Zubehör-Kategorie und Nadeltyp, überall gleich (Zubehör, Pattern, Projekt).
+ * Nie den Stift nehmen: der heisst «bearbeiten».
+ */
+export const ZUBEHOER_ICON = {
+  haekelnadel: "haekelnadel",
+  stricknadel: "stricknadel",
+  rundstricknadel: "rundstricknadel",
+  nadelspiel: "nadelspiel",
+  seil: "seil",
+  sonstiges: "schere",
+} as const satisfies Record<string, IconName>;
 
 /** Icon in der aktuellen Textfarbe. Rein dekorativ (Text steht daneben oder im aria-label des Knopfs). */
 export function Icon({ name, size = 24, className = "", gefuellt = false }: { name: IconName; size?: number; className?: string; gefuellt?: boolean }) {

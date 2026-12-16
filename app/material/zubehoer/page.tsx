@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon, IconKnopf, Leer, SeitenTitel } from "@/app/ui/bausteine";
+import { Icon, IconKnopf, Leer, SeitenTitel, ZUBEHOER_ICON } from "@/app/ui/bausteine";
 import { Umschalter } from "@/app/ui/interaktiv";
 import { Seite } from "@/app/ui/seite";
 import { meinZubehoer, sitzung } from "@/lib/daten";
@@ -54,7 +54,7 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
       </nav>
 
       {alles.length === 0 ? (
-        <Leer icon="nadel" titel="Noch kein Zubehör" text="Erfasse deine Häkel- und Stricknadeln. Dann siehst du bei Patterns und Garnen, ob du die passende Grösse hast.">
+        <Leer icon="haekelnadel" titel="Noch kein Zubehör" text="Erfasse deine Häkel- und Stricknadeln. Dann siehst du bei Patterns und Garnen, ob du die passende Grösse hast.">
           <ErfassenKnopf label="Zubehör erfassen" stil="breit" />
         </Leer>
       ) : (
@@ -112,7 +112,7 @@ function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; n
   return (
     <Link href={`/material/zubehoer/${kategorie}`} className="flex flex-col gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
       <span className="flex items-center gap-3 text-[15px] font-semibold">
-        <Icon name="nadel" size={20} /> {KATEGORIE_NAME[kategorie]}
+        <Icon name={ZUBEHOER_ICON[kategorie]} size={20} /> {KATEGORIE_NAME[kategorie]}
         <Icon name="weiter" size={20} className="ml-auto" />
       </span>
       {groessen.length ? (

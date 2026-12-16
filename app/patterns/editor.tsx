@@ -6,6 +6,7 @@ import { ChipWahl, Stepper } from "@/app/ui/interaktiv";
 import { FehlerText } from "@/app/material/teile";
 import { hochladen } from "@/lib/hochladen";
 import { DICKE_KURZ, zahl } from "@/lib/rechnen";
+import { DICKE_HILFE, GARNDICKE, garndickeAusLauflaenge, garnMengeRechnen, type GarnMenge } from "@/lib/garndicke";
 import { OBJEKTE, TECHNIK_NAME, type Abschnitt, type NadelTyp, type PatternEingabe, type PatternGarn } from "@/lib/typen";
 
 const NADEL_TYP: Record<NadelTyp, string> = { haekelnadel: "Häkelnadel", stricknadel: "Stricknadel", rundstricknadel: "Rundstricknadel", nadelspiel: "Nadelspiel" };
@@ -115,22 +116,19 @@ export function PatternEditor({
                   {...zeile(`garn-${g.id}`)}
                 >
                   <div className="flex flex-col gap-3">
-                    <Feld label="Rolle (optional)">
-                      <input className={eingabeClass(false, true)} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Hauptfarbe" />
+                    <Feld label="Name/Rolle (optional)">
+                      <input className={eingabeClass(false, true)} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Bouclé oder Hauptfarbe" />
                     </Feld>
+                    <GarnMengeFelder g={g} onChange={(teil) => setGarn(i, teil)} />
                     <div>
                       <p className="pb-2 text-xs text-sand-800">Garndicke</p>
-                      <ChipWahl label="Garndicke" leer optionen={DICKE_KURZ.map((d, w) => ({ wert: w, label: d }))} wert={g.weightClass} onChange={(w) => setGarn(i, { weightClass: w })} />
+                      <ChipWahl label="Garndicke" leer optionen={DICKE_KURZ.map((d, w) => ({ wert: w, label: d }))} wert={g.weightClass} onChange={(w) => setGarn(i, { weightClass: w, weightEstimated: false })} />
+                      <p className="pt-2 text-xs text-sand-800">
+                        {g.weightClass != null
+                          ? `${GARNDICKE[g.weightClass]}: ${DICKE_HILFE[g.weightClass]}.${g.weightEstimated ? " Geschätzt aus der Lauflänge, tippe eine andere Dicke an, wenn sie nicht stimmt." : ""}`
+                          : "Weisst du die Dicke nicht? Lass sie leer und gib Gramm und Meter pro Knäuel ein, dann schätzt die App sie."}
+                      </p>
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <Feld label="Menge (g)">
-                        <input className={eingabeClass(false, true)} inputMode="decimal" defaultValue={g.grams ?? ""} onChange={(e) => setGarn(i, { grams: zahlAus(e.target.value) })} />
-                      </Feld>
-                      <Feld label="Lauflänge (m)">
-                        <input className={eingabeClass(false, true)} inputMode="decimal" defaultValue={g.meters ?? ""} onChange={(e) => setGarn(i, { meters: zahlAus(e.target.value) })} />
-                      </Feld>
-                    </div>
-                    <p className="text-xs text-sand-800">Gesamtmenge fürs ganze Pattern. Ohne Lauflänge zeigt die App nicht an, ob dein Garn reicht.</p>
                     <Button stil="text" className="self-start px-0" onClick={() => set({ yarns: p.yarns.filter((_, j) => j !== i) })}>
                       <Icon name="loeschen" size={16} /> Garn entfernen
                     </Button>
@@ -141,7 +139,7 @@ export function PatternEditor({
                 type="button"
                 onClick={() => {
                   const id = neueId();
-                  set({ yarns: [...p.yarns, { id, label: `Garn ${BUCHSTABEN[p.yarns.length] ?? p.yarns.length + 1}`, role: null, weightClass: null, grams: null, meters: null }] });
+                  set({ yarns: [...p.yarns, { id, label: `Garn ${BUCHSTABEN[p.yarns.length] ?? p.yarns.length + 1}`, role: null, weightClass: null, grams: null, meters: null, skeins: null, skeinGrams: null, skeinMeters: null }] });
                   setOffen(new Set([...offen, `garn-${id}`]));
                 }}
                 className="flex min-h-12 w-full cursor-pointer items-center gap-2 text-sm"
@@ -168,8 +166,8 @@ export function PatternEditor({
                 </div>
               </EditZeile>
 
-              <EditZeile label="Gut zu wissen (Grösse, Abkürzungen …)" wert={p.info} {...zeile("info")}>
-                <textarea className={`${eingabeClass(false, true)} min-h-24 py-2`} value={p.info ?? ""} onChange={(e) => set({ info: e.target.value || null })} aria-label="Gut zu wissen" />
+              <EditZeile label="Abkürzungen und Hinweise" wert={p.info} {...zeile("info")}>
+                <textarea className={`${eingabeClass(false, true)} min-h-24 py-2`} value={p.info ?? ""} onChange={(e) => set({ info: e.target.value || null })} aria-label="Abkürzungen und Hinweise" placeholder="z. B. fM = feste Masche, Grösse, Maschenprobe" />
               </EditZeile>
             </>
           )}
@@ -207,8 +205,51 @@ export function PatternEditor({
 }
 
 function GarnTags({ g }: { g: PatternGarn }) {
-  const t = [g.weightClass != null ? DICKE_KURZ[g.weightClass] : null, g.grams ? `${zahl(g.grams)} g` : null, g.meters ? `${zahl(g.meters, 0)} m` : null].filter(Boolean);
+  const t = [g.weightClass != null ? DICKE_KURZ[g.weightClass] : null, g.skeins ? `${zahl(g.skeins)} Knäuel` : null, g.grams ? `${zahl(g.grams)} g` : null, g.meters ? `${zahl(g.meters, 0)} m` : null].filter(Boolean);
   return t.length ? <span className="flex flex-wrap gap-2">{t.map((x) => <Tag key={x}>{x}</Tag>)}</span> : null;
+}
+
+const MENGE_FELDER: { feld: keyof GarnMenge; label: string }[] = [
+  { feld: "skeins", label: "Knäuel" },
+  { feld: "skeinGrams", label: "g pro Knäuel" },
+  { feld: "skeinMeters", label: "m pro Knäuel" },
+  { feld: "grams", label: "Gesamt (g)" },
+  { feld: "meters", label: "Gesamt (m)" },
+];
+const alsText = (n: number | null | undefined) => (n ? String(n).replace(".", ",") : "");
+
+/**
+ * Menge eines Garns: Knäuel wie in der Anleitung («2 Knäuel, 50 g = 80 m») oder direkt die Gesamtmenge.
+ * Die App rechnet das jeweils andere aus und schätzt die Dicke aus der Lauflänge, solange man sie nicht selbst wählt.
+ */
+function GarnMengeFelder({ g, onChange }: { g: PatternGarn; onChange: (teil: Partial<PatternGarn>) => void }) {
+  const [texte, setTexte] = useState<Record<keyof GarnMenge, string>>(() => Object.fromEntries(MENGE_FELDER.map(({ feld }) => [feld, alsText(g[feld])])) as Record<keyof GarnMenge, string>);
+  const aendern = (feld: keyof GarnMenge, wert: string) => {
+    const neu = garnMengeRechnen({ ...g, [feld]: zahlAus(wert) }, feld);
+    const naechste = { ...texte, [feld]: wert };
+    for (const { feld: f } of MENGE_FELDER) if (f !== feld && neu[f] !== g[f]) naechste[f] = alsText(neu[f]);
+    setTexte(naechste);
+    const teil: Partial<PatternGarn> = { skeins: neu.skeins ?? null, skeinGrams: neu.skeinGrams ?? null, skeinMeters: neu.skeinMeters ?? null, grams: neu.grams, meters: neu.meters };
+    if (g.weightClass == null || g.weightEstimated) {
+      const dicke = garndickeAusLauflaenge(neu.skeinGrams, neu.skeinMeters) ?? garndickeAusLauflaenge(neu.grams, neu.meters);
+      if (dicke != null) Object.assign(teil, { weightClass: dicke, weightEstimated: true });
+    }
+    onChange(teil);
+  };
+  const feld = (f: keyof GarnMenge, label: string) => (
+    <Feld key={f} label={label}>
+      <input className={eingabeClass(false, true)} inputMode="decimal" value={texte[f]} onChange={(e) => aendern(f, e.target.value)} />
+    </Feld>
+  );
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="grid grid-cols-3 gap-2">{MENGE_FELDER.slice(0, 3).map(({ feld: f, label }) => feld(f, label))}</div>
+      <div className="grid grid-cols-2 gap-2">{MENGE_FELDER.slice(3).map(({ feld: f, label }) => feld(f, label))}</div>
+      <p className="text-xs text-sand-800">
+        Gib ein, was in der Anleitung steht (z. B. 2 Knäuel, 50 g = 80 m), den Rest rechnet die App aus. Ohne Meter zeigt die App nicht an, ob dein Garn reicht.
+      </p>
+    </div>
+  );
 }
 
 /** Zugeklappte Zeile mit Wert und Stift; offen mit «Fertig». */

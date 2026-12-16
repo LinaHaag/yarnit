@@ -54,3 +54,13 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
   Grössentabelle und «Konto & Einstellungen» als Karten mit Zeilen; «Konto löschen» in Ziegel. Die Gruppe «App»
   (Mitteilungen, Datenschutz, Hilfe) aus Figma fehlt im Code, weil es die Funktionen noch nicht gibt.
 - Damit sind alle Bereiche im Hi-Fi. Offen: Scan-Flow (Section 03) im Detail, Logos für Apple/Google.
+
+## Icons (16.12.2026)
+
+- Lucide, Strichstärke 1.75, alle Namen in `ICONS` in `app/ui/bausteine.tsx`. Der Stift (`edit`) heisst immer
+  «bearbeiten» und steht nie für etwas anderes.
+- **Zubehör und Nadeltypen** haben eigene, im Lucide-Stil gezeichnete Icons. Die Zuordnung steht nur an einer Stelle,
+  `ZUBEHOER_ICON`: Häkelnadel (Schaft mit Haken und Griffplatte), Stricknadeln (zwei gekreuzte Nadeln mit Knopf),
+  Rundstricknadel (zwei Spitzen mit Seil), Nadelspiel (drei Nadeln im Dreieck), Seil (aufgerollt), Sonstiges (Schere).
+  Gilt im Zubehör, bei den Nadeln im Pattern und im Projekt.
+- Platzhalter ohne Bild: Patterns zeigen `patterns` (Buch), Projekte `projekte` (Notizbuch).

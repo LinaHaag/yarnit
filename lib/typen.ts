@@ -84,8 +84,15 @@ export type PatternGarn = {
   label: string;
   role: string | null;
   weightClass: number | null;
+  /** Dicke wurde aus der Lauflänge geschätzt (nicht selbst gewählt). */
+  weightEstimated?: boolean;
+  /** Gesamtmenge fürs ganze Pattern. */
   grams: number | null;
   meters: number | null;
+  /** Anzahl Knäuel laut Pattern und was auf einem Knäuel ist (z. B. 2 × 50 g = 80 m). */
+  skeins?: number | null;
+  skeinGrams?: number | null;
+  skeinMeters?: number | null;
 };
 
 export type NadelTyp = "haekelnadel" | "stricknadel" | "rundstricknadel" | "nadelspiel";

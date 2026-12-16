@@ -47,7 +47,7 @@ export default function PatternErfassen() {
     }
     const e = data.entwurf as Entwurf;
     if (e.nichtLesbar) setSchritt({ art: "nicht-lesbar", text: e.nichtLesbar, entwurf: e });
-    else zuEditor(e, e.sourceKind === "video" ? "Die Video-Beschreibung ist jetzt die Anleitung. Teile sie in Abschnitte und ergänze Garn und Nadeln." : "Der Text ist jetzt die Anleitung. Prüfe ihn, teile ihn in Abschnitte und ergänze Garn und Nadeln.");
+    else zuEditor(e, hinweisZumEntwurf(e));
   }
 
   async function pdfGewaehlt(f: File) {
@@ -286,4 +286,19 @@ export default function PatternErfassen() {
         />
       );
   }
+}
+
+/** Sagt nach dem Auslesen, was erkannt wurde und was man noch prüfen sollte. */
+function hinweisZumEntwurf(e: Entwurf): string {
+  const quelle = e.sourceKind === "video" ? "der Video-Beschreibung" : "dem Text";
+  const erkannt = [
+    (e.sections?.length ?? 0) > 1 ? `${e.sections!.length} Abschnitte` : null,
+    e.yarns?.length ? `${e.yarns.length} ${e.yarns.length === 1 ? "Garn" : "Garne"}` : null,
+    e.needles ? "Nadel" : null,
+    e.materials?.length ? "weiteres Material" : null,
+    e.info ? "Abkürzungen und Hinweise" : null,
+  ].filter(Boolean);
+  if (erkannt.length === 0) return `Der Text ist jetzt die Anleitung. Prüfe ihn, teile ihn in Abschnitte und ergänze Garn und Nadeln.`;
+  const liste = erkannt.length > 1 ? `${erkannt.slice(0, -1).join(", ")} und ${erkannt[erkannt.length - 1]}` : erkannt[0];
+  return `Aus ${quelle} erkannt: ${liste}. Bitte prüfe alles${e.yarns?.some((g) => g.weightEstimated) ? ", die Garndicke ist geschätzt" : ""}.`;
 }

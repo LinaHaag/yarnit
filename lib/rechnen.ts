@@ -153,8 +153,8 @@ export function eigeneNadelnFuerGarn(nadel: NadelBereich | null, zubehoer: Werkz
 export type Verfuegbarkeit = {
   /** Für jedes Garn des Patterns ein passendes eigenes Garn, das reicht (oder Menge unbekannt), und eine Nadel. */
   allesDa: boolean;
-  /** Geschätzt fehlende Gramm für das erste Garn, das nicht reicht (für «300 g fehlen»). */
-  fehlt: { label: string; gramm: number | null } | null;
+  /** Das erste Garn, das fehlt: gar kein passendes Garn («Fehlt») oder zu wenig (geschätzt fehlende Gramm, «300 g fehlen»). */
+  fehlt: { label: string; gramm: number | null; art: "kein-garn" | "zu-wenig" } | null;
 };
 
 export function verfuegbarkeit(
@@ -170,7 +170,7 @@ export function verfuegbarkeit(
     garnOk = false;
     if (!fehlt) {
       const best = t[0];
-      fehlt = { label: g.label, gramm: best?.fehltGramm ?? (g.grams ?? null) };
+      fehlt = best ? { label: g.label, gramm: best.fehltGramm ?? (g.grams ?? null), art: "zu-wenig" } : { label: g.label, gramm: g.grams ?? null, art: "kein-garn" };
     }
   }
   const nadelOk = !p.needles || eigeneNadelnImBereich(p.needles, p.technique, zubehoer).length > 0;
