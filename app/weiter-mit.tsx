@@ -14,7 +14,7 @@ export default function WeiterMit({ projekt }: { projekt: Projekt }) {
   const w = a ? Math.max(1, a.repeats ?? 1) : 1;
   const anteil = fortschritt(projekt.sections, stand);
   return (
-    <section aria-labelledby="weiter-mit" className="flex flex-col gap-3 rounded-l bg-grau-100 p-4">
+    <section aria-labelledby="weiter-mit" className="flex flex-col gap-3 rounded-lg bg-grau-100 p-4">
       <div>
         <p className="text-xs font-semibold tracking-wide text-text-hinweis">WEITER MIT</p>
         <h2 id="weiter-mit" className="text-lg font-semibold">

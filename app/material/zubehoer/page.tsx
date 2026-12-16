@@ -46,7 +46,7 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
             key={x.id}
             href={x.id === "alle" ? "/material/zubehoer" : `/material/zubehoer?f=${x.id}`}
             aria-current={filter === x.id ? "page" : undefined}
-            className={`flex min-h-9 shrink-0 items-center rounded-full px-3.5 text-sm ${filter === x.id ? "bg-ink font-medium text-white" : "border border-grau-300"}`}
+            className={`flex min-h-9 shrink-0 items-center rounded-full px-3.5 text-sm ${filter === x.id ? "bg-gelb-300 font-semibold text-ink" : "bg-white ring-1 ring-sand-100 ring-inset"}`}
           >
             {x.label}
           </Link>
@@ -71,11 +71,11 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
             <section aria-labelledby="z-sonstiges" className="flex flex-col gap-2">
               <h2 id="z-sonstiges" className="font-semibold">Sonstiges</h2>
               {sonstiges.length > 0 && (
-                <ul className="rounded-l border border-grau-200">
+                <ul className="bg-white rounded-lg ">
                   {sonstiges.map((w) => (
                     <li key={w.id}>
-                      <Link href={`/material/zubehoer/sonstiges/${w.id}`} className="flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last-of-type:border-b-0">
-                        <span className="flex size-8 items-center justify-center rounded-s bg-grau-100"><Icon name="datei" size={16} /></span>
+                      <Link href={`/material/zubehoer/sonstiges/${w.id}`} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last-of-type:border-b-0">
+                        <span className="flex size-8 items-center justify-center rounded-sm bg-grau-100"><Icon name="datei" size={16} /></span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium">{w.name}</span>
                           <span className="block text-xs text-text-hinweis">{unterzeile(w)}</span>
@@ -93,7 +93,7 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
       )}
 
       {alles.length > 0 && (
-        <div className="pointer-events-none sticky bottom-24 z-10 -mt-16 flex justify-end px-4 [&>*]:pointer-events-auto">
+        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-4 [&>*]:pointer-events-auto">
           <ErfassenKnopf />
         </div>
       )}
@@ -109,7 +109,7 @@ function unterzeile(w: Werkzeug) {
 function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; nadeln: Werkzeug[] }) {
   const groessen = [...new Set(nadeln.filter((n) => n.count > 0).map((n) => n.sizeMm as number))].sort((a, b) => a - b);
   return (
-    <Link href={`/material/zubehoer/${kategorie}`} className="flex flex-col gap-2 rounded-l border border-grau-200 p-3">
+    <Link href={`/material/zubehoer/${kategorie}`} className="bg-white flex flex-col gap-2 rounded-lg p-3">
       <span className="flex items-center gap-2 text-sm font-semibold">
         <Icon name="nadel" size={16} /> {KATEGORIE_NAME[kategorie]}
         <Icon name="weiter" size={18} className="ml-auto" />
@@ -117,7 +117,7 @@ function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; n
       {groessen.length ? (
         <span className="flex flex-wrap items-center gap-1.5 text-xs">
           {groessen.map((g) => (
-            <span key={g} className="rounded-s bg-grau-100 px-2 py-1 font-medium">{zahl(g)}</span>
+            <span key={g} className="rounded-sm bg-grau-100 px-2 py-1 font-medium">{zahl(g)}</span>
           ))}
           <span className="text-text-hinweis">mm</span>
         </span>

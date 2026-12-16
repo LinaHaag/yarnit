@@ -1,90 +1,128 @@
 @import "tailwindcss";
 
 /*
- * Lo-Fi-Look (Figma «Yarn it!», Seite «Lo-Fi»): bewusst nur Graustufen, Schrift Inter.
- * Schwarz = Hauptaktion und aktiver Zustand, helles Grau = Flächen und Felder, Linien in Hellgrau.
- * Das finale Visual Design kommt später; darum bleiben die semantischen Namen (marke-primaer, text-hinweis …)
- * gleich, nur die Werte ändern sich.
+ * Hi-Fi-Look (Figma «Yarn it!», Seite «Hi-Fi», Library «Yarnit · Farbe»): warmes Creme, Tinte, Pastell-Akzente.
+ * Schriften: Bricolage Grotesque (grosse Titel), DM Sans (Text). Docs: docs/design-hifi.md.
+ * Die Namen aus dem Lo-Fi (grau-*, ink, text-hinweis …) bleiben, damit alle Seiten weiter funktionieren;
+ * sie zeigen jetzt auf die Werte der Library. «grau-*» heisst also nur noch so, ist aber Sand.
  */
 @theme {
-  /* Graustufen */
-  --color-ink: #1e1e1e;
-  --color-ink-muted: #9e9e9e;
-  --color-line: #e3e3e3;
-  --color-surface-alt: #f2f2f2;
-  --color-grau-50: #f7f7f7;
-  --color-grau-100: #f0f0f0;
-  --color-grau-200: #e3e3e3;
-  --color-grau-300: #cccccc;
-  --color-grau-400: #b3b3b3;
-  --color-grau-500: #8c8c8c;
-  --color-grau-700: #4d4d4d;
+  /* Primitives aus Figma */
+  --color-creme-50: #faf6ee;
+  --color-sand-100: #efe8db;
+  --color-sand-300: #d6c6a8;
+  --color-sand-600: #857960;
+  --color-sand-700: #6e6450;
+  --color-sand-800: #574f41;
+  --color-ink-700: #3a372f;
+  --color-ink-800: #2a2823;
+  --color-ink-900: #1b1a17;
+  --color-gelb-100: #fdf5d6;
+  --color-gelb-300: #f4d66b;
+  --color-pink-100: #fbe8f2;
+  --color-pink-300: #f0b3d6;
+  --color-salbei-100: #f1f3e2;
+  --color-salbei-300: #b9c47d;
+  --color-blau-100: #ebf0fc;
+  --color-blau-300: #bccaf2;
+  --color-ziegel-100: #fbece8;
+  --color-ziegel-600: #a8402f;
+  --color-ziegel-700: #8e3426;
 
-  /* Alte Farbnamen aus «Hell & Klar», im Lo-Fi alle grau */
-  --color-tuerkis: #8c8c8c;
-  --color-tuerkis-weich: #f0f0f0;
-  --color-pink: #8c8c8c;
-  --color-pink-weich: #f0f0f0;
-  --color-gelb: #b3b3b3;
-  --color-gelb-weich: #f0f0f0;
-  --color-lila: #b3b3b3;
-  --color-lila-weich: #f0f0f0;
+  /* Lo-Fi-Namen, jetzt mit Hi-Fi-Werten */
+  --color-ink: #1b1a17;
+  --color-ink-muted: #857960;
+  --color-line: #efe8db;
+  --color-surface-alt: #efe8db;
+  --color-grau-50: #faf6ee;
+  --color-grau-100: #efe8db;
+  --color-grau-200: #efe8db;
+  --color-grau-300: #d6c6a8;
+  --color-grau-400: #b3a483;
+  --color-grau-500: #857960;
+  --color-grau-700: #574f41;
+
+  /* Akzente (alte Namen aus «Hell & Klar» zeigen auf die Pastelle der Library) */
+  --color-tuerkis: #bccaf2;
+  --color-tuerkis-weich: #ebf0fc;
+  --color-pink: #f0b3d6;
+  --color-pink-weich: #fbe8f2;
+  --color-gelb: #f4d66b;
+  --color-gelb-weich: #fdf5d6;
+  --color-lila: #bccaf2;
+  --color-lila-weich: #ebf0fc;
+  --color-salbei: #b9c47d;
+  --color-salbei-weich: #f1f3e2;
 
   /* Semantik */
-  --color-marke-primaer: #1e1e1e;
-  --color-marke-primaer-hover: #3d3d3d;
-  --color-marke-weich: #f0f0f0;
-  --color-marke-akzent: #1e1e1e;
+  --color-marke-primaer: #1b1a17;
+  --color-marke-primaer-hover: #3a372f;
+  --color-marke-weich: #efe8db;
+  --color-marke-akzent: #f4d66b;
 
-  --color-hintergrund-seite: #ffffff;
+  --color-hintergrund-seite: #faf6ee;
   --color-hintergrund-flaeche: #ffffff;
-  --color-hintergrund-zart: #f2f2f2;
-  --color-hintergrund-gedaempft: #f5f5f5;
-  --color-hintergrund-kamera: #2b2b2b;
+  --color-hintergrund-zart: #faf6ee;
+  --color-hintergrund-gedaempft: #efe8db;
+  --color-hintergrund-kamera: #1b1a17;
 
-  --color-text-primaer: #1e1e1e;
-  --color-text-sekundaer: #5c5c5c;
-  /* Dunkel genug für 4.5:1 auf Weiss und auf #f2f2f2 */
-  --color-text-hinweis: #6b6b6b;
-  --color-text-marke: #1e1e1e;
+  --color-text-primaer: #1b1a17;
+  --color-text-sekundaer: #574f41;
+  /* sand/700: 5,6:1 auf Creme, 6:1 auf Weiss */
+  --color-text-hinweis: #6e6450;
+  --color-text-marke: #1b1a17;
   --color-text-auf-primaer: #ffffff;
   --color-text-auf-dunkel: #ffffff;
 
-  --color-rahmen-standard: #e3e3e3;
-  --color-rahmen-feld: #cccccc;
-  --color-rahmen-fokus: #1e1e1e;
+  --color-rahmen-standard: #efe8db;
+  --color-rahmen-feld: #857960;
+  --color-rahmen-fokus: #1b1a17;
 
-  --color-deaktiviert-flaeche: #cccccc;
-  --color-deaktiviert-text: #ffffff;
+  --color-deaktiviert-flaeche: #efe8db;
+  --color-deaktiviert-text: #857960;
 
-  --color-status-erfolg: #1e1e1e;
-  --color-status-fehler: #1e1e1e;
-  --color-status-warnung: #1e1e1e;
-  --color-status-erfolg-weich: #f0f0f0;
-  --color-status-fehler-weich: #f0f0f0;
-  --color-status-warnung-weich: #f0f0f0;
+  --color-status-erfolg: #1b1a17;
+  --color-status-fehler: #a8402f;
+  --color-status-warnung: #1b1a17;
+  --color-status-erfolg-weich: #f1f3e2;
+  --color-status-fehler-weich: #fbece8;
+  --color-status-warnung-weich: #fdf5d6;
 
-  --radius-s: 8px;
-  --radius-m: 10px;
-  --radius-l: 12px;
-  --radius-xl: 24px;
+  /* Radien der Library: sm 8, md 14, lg 20, xl 30. Nicht «rounded-s/-l» nennen: das sind in Tailwind Seiten-Klassen
+     (nur Anfang bzw. nur links), dann wären die linken Ecken kleiner. */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+
+  --shadow-tabbar: 0 4px 16px rgb(27 26 23 / 0.1);
+  --shadow-umschalter: 0 1px 4px rgb(27 26 23 / 0.1);
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-bricolage);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: #f5f5f5;
+  background: var(--color-sand-100);
   color: var(--color-text-primaer);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Sichtbarer Fokus für Tastatur (A11Y-02). */
+/* Grosse Titel in Bricolage Grotesque (H1–H3 der Library); kleine Überschriften bleiben DM Sans. */
+:is(h1, h2, h3):is(.text-lg, .text-xl, .text-2xl, .text-3xl, .text-\[28px\]),
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* Sichtbarer Fokus für Tastatur (A11Y-02), wie «Yarnit/Focus-Ring»: weisser Rand, darum Tinte. */
 :focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
 }
 
 /* Horizontale Listen (Karussell, Farbwahl) ohne Scrollbalken. */
@@ -95,12 +133,9 @@ body {
   display: none;
 }
 
-/* Bild-Platzhalter im Lo-Fi: graue Fläche mit Kreuz. */
+/* Bild-Platzhalter: ruhige Sandfläche (Hi-Fi zeigt sonst ein Icon). */
 .platzhalter-kreuz {
-  background:
-    linear-gradient(to top right, transparent calc(50% - 0.5px), #b3b3b3 50%, transparent calc(50% + 0.5px)),
-    linear-gradient(to top left, transparent calc(50% - 0.5px), #b3b3b3 50%, transparent calc(50% + 0.5px)),
-    #f0f0f0;
+  background: var(--color-sand-100);
 }
 
 @media (prefers-reduced-motion: reduce) {

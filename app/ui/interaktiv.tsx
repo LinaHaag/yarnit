@@ -37,30 +37,31 @@ export function TabBar() {
         key={t.tab}
         href={t.href}
         aria-current={an ? "page" : undefined}
-        className={`relative flex min-h-14 flex-1 flex-col items-center justify-end gap-1 pb-1 text-xs ${an ? "font-semibold text-ink" : "text-text-hinweis"}`}
+        className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] leading-[14px] ${an ? "font-semibold text-ink" : "font-medium text-sand-800"}`}
       >
-        {an && <span className="absolute top-0 h-0.5 w-6 rounded-full bg-ink" aria-hidden />}
-        <Icon name={t.icon} size={22} />
+        <Icon name={t.icon} size={24} />
         {t.label}
       </Link>
     );
   };
   return (
     <>
-      <nav aria-label="Hauptnavigation" className="sticky bottom-0 z-20 mt-auto flex items-end border-t border-grau-200 bg-white px-2 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        {TABS.slice(0, 2).map(eintrag)}
-        <button
-          type="button"
-          onClick={() => setPlus(true)}
-          aria-haspopup="dialog"
-          className="flex flex-1 cursor-pointer flex-col items-center gap-1 pb-1 text-xs text-text-hinweis"
-        >
-          <span className="-mt-7 flex size-14 items-center justify-center rounded-full bg-ink text-white shadow-md">
-            <Icon name="plus" size={28} />
+      <nav aria-label="Hauptnavigation" className="sticky bottom-0 z-20 mt-auto px-3 pt-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center rounded-full bg-white px-3 py-2 shadow-tabbar">
+          {TABS.slice(0, 2).map(eintrag)}
+          <span className="flex flex-1 justify-center">
+            <button
+              type="button"
+              onClick={() => setPlus(true)}
+              aria-haspopup="dialog"
+              aria-label="Hinzufügen"
+              className="flex size-[52px] cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700"
+            >
+              <Icon name="plus" size={26} />
+            </button>
           </span>
-          Hinzufügen
-        </button>
-        {TABS.slice(2).map(eintrag)}
+          {TABS.slice(2).map(eintrag)}
+        </div>
       </nav>
       <Sheet offen={plus} onClose={() => setPlus(false)} titel="Hinzufügen">
         <HinzufuegenListe onWahl={() => setPlus(false)} />
@@ -71,25 +72,25 @@ export function TabBar() {
 
 /** Inhalt des «+»-Sheets: Garn scannen, Pattern erfassen, Neues Projekt starten. */
 function HinzufuegenListe({ onWahl }: { onWahl: () => void }) {
-  const eintraege: { gruppe: string; href: string; icon: IconName; titel: string; text: string }[] = [
-    { gruppe: "Garn", href: "/scan", icon: "garn", titel: "Garn scannen", text: "Strichcode scannen oder Banderole fotografieren" },
-    { gruppe: "Pattern", href: "/patterns/neu", icon: "datei", titel: "Pattern erfassen", text: "Foto aufnehmen, Datei oder Link einfügen" },
-    { gruppe: "Projekt", href: "/projekte/neu", icon: "nadel", titel: "Neues Projekt starten", text: "Aus deiner Pattern-Bibliothek oder von Null an" },
+  const eintraege: { gruppe: string; href: string; icon: IconName; farbe: string; titel: string; text: string }[] = [
+    { gruppe: "Garn", href: "/scan", icon: "scan", farbe: "bg-blau-300", titel: "Garn scannen", text: "Strichcode scannen oder Banderole fotografieren" },
+    { gruppe: "Pattern", href: "/patterns/neu", icon: "plus", farbe: "bg-salbei-300", titel: "Pattern erfassen", text: "Foto aufnehmen, Datei oder Link einfügen" },
+    { gruppe: "Projekt", href: "/projekte/neu", icon: "projekte", farbe: "bg-gelb-300", titel: "Neues Projekt starten", text: "Aus deiner Pattern-Bibliothek oder von Null an" },
   ];
   return (
-    <ul className="flex flex-col gap-1">
+    <ul className="flex flex-col gap-4">
       {eintraege.map((e) => (
-        <li key={e.href}>
-          <p className="pt-2 text-xs text-text-hinweis">{e.gruppe}</p>
-          <Link href={e.href} onClick={onWahl} className="flex items-center gap-3 py-2.5">
-            <span className="flex size-11 items-center justify-center rounded-full bg-grau-100">
+        <li key={e.href} className="flex flex-col gap-2">
+          <p className="text-[11px] leading-[14px] font-semibold tracking-[0.07em] text-sand-800 uppercase">{e.gruppe}</p>
+          <Link href={e.href} onClick={onWahl} className="flex items-center gap-3 rounded-lg bg-creme-50 px-4 py-3 hover:bg-sand-100">
+            <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-ink ${e.farbe}`}>
               <Icon name={e.icon} size={20} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-medium">{e.titel}</span>
-              <span className="block text-sm text-text-hinweis">{e.text}</span>
+              <span className="block text-sm font-semibold">{e.titel}</span>
+              <span className="block text-xs text-sand-800">{e.text}</span>
             </span>
-            <Icon name="weiter" size={18} className="text-grau-500" />
+            <Icon name="weiter" size={20} />
           </Link>
         </li>
       ))}
@@ -128,19 +129,19 @@ export function Sheet({
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={titel}
-      className="m-0 mx-auto mt-auto max-h-[90dvh] w-full max-w-[430px] overflow-hidden rounded-t-2xl bg-white p-0 text-ink backdrop:bg-black/40 open:flex open:flex-col"
+      className="m-0 mx-auto mt-auto max-h-[90dvh] w-full max-w-[430px] overflow-hidden rounded-t-xl bg-white p-0 text-ink backdrop:bg-ink-900/50 open:flex open:flex-col"
     >
-      <div className="flex justify-center pt-2.5" aria-hidden>
-        <span className="h-1 w-10 rounded-full bg-grau-300" />
+      <div className="flex justify-center pt-3" aria-hidden>
+        <span className="h-1 w-10 rounded-full bg-sand-600" />
       </div>
-      <div className="flex items-center justify-between gap-2 px-4 pt-2">
-        <h2 className="text-lg font-semibold">{titel}</h2>
-        <button type="button" onClick={onClose} aria-label="Schliessen" className="flex size-11 cursor-pointer items-center justify-center rounded-full hover:bg-grau-100">
+      <div className="flex items-center justify-between gap-2 px-5 pt-3 pb-2">
+        <h2 className="font-display text-2xl leading-7 font-semibold">{titel}</h2>
+        <button type="button" onClick={onClose} aria-label="Schliessen" className="flex size-11 cursor-pointer items-center justify-center rounded-full bg-creme-50 hover:bg-sand-100">
           <Icon name="x" size={20} />
         </button>
       </div>
-      <div className="flex-1 overflow-y-auto px-4 pb-4">{offen && children}</div>
-      {fuss && <div className="border-t border-grau-200 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{fuss}</div>}
+      <div className="flex-1 overflow-y-auto px-5 pb-6">{offen && children}</div>
+      {fuss && <div className="border-t border-sand-100 px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]">{fuss}</div>}
     </dialog>
   );
 }
@@ -166,19 +167,19 @@ export function Stepper({
   einheit?: string;
   gross?: boolean;
 }) {
-  const knopf = gross ? "size-12" : "size-9";
+  const knopf = gross ? "size-16" : "size-11";
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-grau-300 p-0.5" role="group" aria-label={label}>
+    <span className="inline-flex items-center gap-3" role="group" aria-label={label}>
       <button
         type="button"
         aria-label={`${label} weniger`}
         disabled={wert <= min}
         onClick={() => onChange(Math.max(min, +(wert - schritt).toFixed(2)))}
-        className={`${knopf} flex cursor-pointer items-center justify-center rounded-full hover:bg-grau-100 disabled:opacity-40`}
+        className={`${knopf} flex cursor-pointer items-center justify-center rounded-full bg-creme-50 ring-1 ring-sand-100 ring-inset hover:bg-sand-100 disabled:opacity-40`}
       >
-        <Icon name="minus" size={16} />
+        <Icon name="minus" size={20} />
       </button>
-      <output aria-live="polite" className="min-w-8 text-center text-sm font-semibold tabular-nums">
+      <output aria-live="polite" className="min-w-6 text-center text-[15px] font-semibold tabular-nums">
         {String(wert).replace(".", ",")}
         {einheit && <span className="sr-only"> {einheit}</span>}
       </output>
@@ -187,9 +188,9 @@ export function Stepper({
         aria-label={`${label} mehr`}
         disabled={wert >= max}
         onClick={() => onChange(Math.min(max, +(wert + schritt).toFixed(2)))}
-        className={`${knopf} flex cursor-pointer items-center justify-center rounded-full bg-ink text-white disabled:opacity-40`}
+        className={`${knopf} flex cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700 disabled:opacity-40`}
       >
-        <Icon name="plus" size={16} />
+        <Icon name="plus" size={gross ? 24 : 20} />
       </button>
     </span>
   );
@@ -197,7 +198,7 @@ export function Stepper({
 
 // ── Auswahl-Chips ───────────────────────────────────────────────────────────────────────────────────
 
-/** Chips, von denen einer gewählt ist (schwarz). `leer`: nochmals antippen hebt die Wahl auf. */
+/** Chips, von denen einer gewählt ist (gelb). `leer`: nochmals antippen hebt die Wahl auf. */
 export function ChipWahl<T extends string | number>({
   optionen,
   wert,
@@ -222,7 +223,7 @@ export function ChipWahl<T extends string | number>({
             role="radio"
             aria-checked={an}
             onClick={() => onChange(an && leer ? null : o.wert)}
-            className={`min-h-9 cursor-pointer rounded-full px-3.5 text-sm ${an ? "bg-ink font-medium text-white" : "border border-grau-300 bg-white text-ink"}`}
+            className={`min-h-11 cursor-pointer rounded-full px-4 text-[13px] text-ink ${an ? "bg-gelb-300 font-semibold" : "bg-white font-medium ring-1 ring-sand-100 ring-inset hover:bg-sand-100"}`}
           >
             {o.label}
           </button>
@@ -235,13 +236,13 @@ export function ChipWahl<T extends string | number>({
 /** Umschalter mit zwei Teilen (Garn | Zubehör, Entdecken | Meine Patterns) als Links. */
 export function Umschalter({ teile }: { teile: { label: string; href: string; aktiv: boolean }[] }) {
   return (
-    <div className="mx-4 flex rounded-m bg-grau-100 p-1">
+    <div className="mx-4 flex rounded-full bg-sand-100 p-1">
       {teile.map((t) => (
         <Link
           key={t.href}
           href={t.href}
           aria-current={t.aktiv ? "page" : undefined}
-          className={`flex min-h-10 flex-1 items-center justify-center rounded-s text-sm ${t.aktiv ? "bg-white font-semibold text-ink shadow-sm" : "text-text-hinweis"}`}
+          className={`flex min-h-10 flex-1 items-center justify-center rounded-full text-sm ${t.aktiv ? "bg-white font-semibold text-ink shadow-umschalter" : "font-medium text-sand-800"}`}
         >
           {t.label}
         </Link>

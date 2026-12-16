@@ -28,11 +28,11 @@ export default function MasseListe({ zeilen, standard }: { zeilen: Zeile[]; stan
 
   return (
     <>
-      <ul className="rounded-l border border-grau-200">
+      <ul className="bg-white rounded-lg ">
         {zeilen.map((z) => (
-          <li key={z.id ?? z.name} className="flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last:border-b-0">
+          <li key={z.id ?? z.name} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last:border-b-0">
             <label htmlFor={`mass-${z.name}`} className="flex-1 text-sm font-medium">{z.name}</label>
-            <span className="flex items-center gap-1 rounded-m bg-grau-100 px-2">
+            <span className="flex items-center gap-1 rounded-md bg-grau-100 px-2">
               <input
                 id={`mass-${z.name}`}
                 inputMode="decimal"

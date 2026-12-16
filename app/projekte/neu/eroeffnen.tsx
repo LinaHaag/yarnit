@@ -90,7 +90,7 @@ export default function ProjektEroeffnen({
   );
 
   const fuss = (
-    <div className="sticky bottom-0 mt-auto flex flex-col gap-1 border-t border-grau-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className="sticky bottom-0 mt-auto flex flex-col gap-1 border-t border-sand-100 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <FehlerText fehler={fehler} />
       {schritt < 3 ? (
         <>
@@ -106,8 +106,8 @@ export default function ProjektEroeffnen({
   );
 
   const patternKarte = pattern && (
-    <div className="flex items-center gap-3 rounded-l bg-grau-100 p-2.5">
-      <Bild src={pattern.imagePath ? bilder[pattern.imagePath] : null} alt="" className="size-12 shrink-0 rounded-s" />
+    <div className="flex items-center gap-3 rounded-lg bg-grau-100 p-2.5">
+      <Bild src={pattern.imagePath ? bilder[pattern.imagePath] : null} alt="" className="size-12 shrink-0 rounded-sm" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold">{pattern.title}</span>
         <span className="flex flex-wrap gap-1 pt-0.5">
@@ -127,7 +127,7 @@ export default function ProjektEroeffnen({
           <h1 className="flex-1 pr-11 text-center text-base font-semibold">Neues Projekt</h1>
         </div>
         <div className="flex flex-col gap-3 px-4 pt-3 pb-8">
-          <button type="button" onClick={() => waehlePattern(null)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-l border border-grau-300 p-3 text-left">
+          <button type="button" onClick={() => waehlePattern(null)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg border border-grau-300 p-3 text-left">
             <span className="flex size-10 items-center justify-center rounded-full bg-grau-100"><Icon name="plus" size={18} /></span>
             <span className="flex-1">
               <span className="block font-semibold">Von Null an</span>
@@ -144,8 +144,8 @@ export default function ProjektEroeffnen({
             <ul>
               {patterns.map((p) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => waehlePattern(p)} className="flex min-h-16 w-full cursor-pointer items-center gap-3 border-b border-grau-200 py-2 text-left">
-                    <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="size-12 shrink-0 rounded-s" />
+                  <button type="button" onClick={() => waehlePattern(p)} className="bg-white flex min-h-16 w-full cursor-pointer items-center gap-3 border-b border-grau-200 py-2 text-left">
+                    <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="size-12 shrink-0 rounded-sm" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{p.title}</span>
                       <span className="flex gap-1 pt-0.5">{p.technique && <Tag>{TECHNIK_NAME[p.technique]}</Tag>}{p.katalog && <Tag umrandet>Gemerkt</Tag>}</span>
@@ -207,7 +207,7 @@ export default function ProjektEroeffnen({
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {(gewaehlt && !top.some((t) => t.yarn.id === gewaehlt.id) ? [gewaehlt, ...top.map((t) => t.yarn)] : top.map((t) => t.yarn)).map((y) => (
-                    <button key={y.id} type="button" aria-pressed={g.stashYarnId === y.id} onClick={() => setWahl(wahl.map((x, j) => (j === i ? { ...x, stashYarnId: x.stashYarnId === y.id ? null : y.id } : x)))} className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-3 text-sm ${g.stashYarnId === y.id ? "bg-ink text-white" : "border border-grau-300"}`}>
+                    <button key={y.id} type="button" aria-pressed={g.stashYarnId === y.id} onClick={() => setWahl(wahl.map((x, j) => (j === i ? { ...x, stashYarnId: x.stashYarnId === y.id ? null : y.id } : x)))} className={`flex min-h-10 cursor-pointer items-center gap-2 rounded-full px-3 text-sm ${g.stashYarnId === y.id ? "bg-gelb-300 font-semibold text-ink" : "bg-white ring-1 ring-sand-100 ring-inset"}`}>
                       <Farbpunkt farbe={y.colorHex} size={14} /> {y.colorName || y.name}
                     </button>
                   ))}
@@ -229,7 +229,7 @@ export default function ProjektEroeffnen({
             </p>
             <div className="flex flex-wrap items-center gap-2">
               {eigene.map((mm) => (
-                <button key={mm} type="button" aria-pressed={nadel === mm && !eigeneNadel} onClick={() => { setNadel(nadel === mm ? null : mm); setEigeneNadel(""); }} className={`min-h-10 cursor-pointer rounded-full px-3.5 text-sm ${nadel === mm && !eigeneNadel ? "bg-ink text-white" : "border border-grau-300"}`}>
+                <button key={mm} type="button" aria-pressed={nadel === mm && !eigeneNadel} onClick={() => { setNadel(nadel === mm ? null : mm); setEigeneNadel(""); }} className={`min-h-10 cursor-pointer rounded-full px-3.5 text-sm ${nadel === mm && !eigeneNadel ? "bg-gelb-300 font-semibold text-ink" : "bg-white ring-1 ring-sand-100 ring-inset"}`}>
                   {zahl(mm)} mm
                 </button>
               ))}

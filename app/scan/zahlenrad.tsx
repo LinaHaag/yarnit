@@ -82,7 +82,7 @@ export function Zahlenrad<T>({
       {zeilen === 5 && <span className="text-xs leading-4 font-medium text-text-hinweis">{label}</span>}
       <div className="relative w-full" style={{ height: ZEILE * zeilen }}>
         {/* Auswahl-Band in der Mitte */}
-        <div className="pointer-events-none absolute inset-x-0 rounded-m bg-tuerkis-weich" style={{ top: rand, height: ZEILE }} />
+        <div className="pointer-events-none absolute inset-x-0 rounded-md bg-tuerkis-weich" style={{ top: rand, height: ZEILE }} />
         <div
           ref={ref}
           role="spinbutton"
@@ -98,7 +98,7 @@ export function Zahlenrad<T>({
             waehle(index + (e.key === "ArrowUp" ? -1 : 1));
           }}
           onScroll={(e) => beimScrollen(e.currentTarget)}
-          className="relative h-full snap-y snap-mandatory overflow-y-scroll rounded-m outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-rahmen-fokus [&::-webkit-scrollbar]:hidden"
+          className="relative h-full snap-y snap-mandatory overflow-y-scroll rounded-md outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-rahmen-fokus [&::-webkit-scrollbar]:hidden"
           style={{
             paddingBlock: rand,
             maskImage: "linear-gradient(transparent, #000 30%, #000 70%, transparent)",

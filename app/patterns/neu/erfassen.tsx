@@ -76,7 +76,7 @@ export default function PatternErfassen() {
   }
 
   const pdfKnopf = (stil: "primaer" | "sekundaer" | "kachel") => (
-    <label className={stil === "kachel" ? "flex min-h-28 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-l border border-dashed border-grau-400 p-3 text-center has-[:focus-visible]:outline-2" : buttonClass(stil, "w-full has-[:focus-visible]:outline-2")}>
+    <label className={stil === "kachel" ? "flex min-h-28 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-grau-400 p-3 text-center has-[:focus-visible]:outline-2" : buttonClass(stil, "w-full has-[:focus-visible]:outline-2")}>
       {stil === "kachel" ? (
         <>
           <Icon name="upload" size={22} />
@@ -125,7 +125,7 @@ export default function PatternErfassen() {
           <div className="flex flex-1 flex-col gap-3 px-4 pt-2">
             <p className="text-sm text-text-sekundaer">YouTube, PDF oder Webseite</p>
             <form
-              className="flex items-center gap-2 rounded-l bg-grau-100 p-2"
+              className="flex items-center gap-2 rounded-lg bg-grau-100 p-2"
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!istLink(link)) return setFehler("Bitte füge einen vollständigen Link ein (mit https://).");
@@ -140,13 +140,13 @@ export default function PatternErfassen() {
               </Button>
             </form>
             {ablage ? (
-              <button type="button" onClick={() => lesen({ link: ablage }, ablage)} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-l border border-dashed border-grau-300 px-3 text-left">
+              <button type="button" onClick={() => lesen({ link: ablage }, ablage)} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-dashed border-grau-300 px-3 text-left">
                 <Icon name={/youtu/.test(ablage) ? "video" : "link"} size={18} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs text-text-hinweis">Aus Zwischenablage</span>
                   <span className="block truncate text-sm">{ablage}</span>
                 </span>
-                <span className="rounded-s border border-grau-300 px-2 py-0.5 text-xs">Pattern</span>
+                <span className="rounded-sm border border-grau-300 px-2 py-0.5 text-xs">Pattern</span>
               </button>
             ) : (
               <Button
@@ -165,7 +165,7 @@ export default function PatternErfassen() {
               <span className="h-px flex-1 bg-grau-200" /> oder <span className="h-px flex-1 bg-grau-200" />
             </div>
             <div className="flex gap-3">
-              <label className="flex min-h-28 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-l border border-dashed border-grau-400 p-3 text-center has-[:focus-visible]:outline-2">
+              <label className="flex min-h-28 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-grau-400 p-3 text-center has-[:focus-visible]:outline-2">
                 <Icon name="kamera" size={22} />
                 <span className="text-sm font-semibold">Anleitung scannen</span>
                 <span className="text-xs text-text-hinweis">Seiten fotografieren</span>
@@ -175,7 +175,7 @@ export default function PatternErfassen() {
             </div>
             <FehlerText fehler={fehler} />
             <div className="mt-auto flex flex-col gap-2 pb-6">
-              <p className="flex items-start gap-2 rounded-l bg-grau-100 px-3 py-2.5 text-sm text-text-sekundaer">
+              <p className="flex items-start gap-2 rounded-lg bg-grau-100 px-3 py-2.5 text-sm text-text-sekundaer">
                 <Icon name="info" size={16} className="mt-0.5 shrink-0" /> Füge einen Link oder ein PDF ein, scanne die Anleitung – oder erfasse das Pattern manuell.
               </p>
               <Button stil="text" className="w-full" onClick={() => zuEditor({})}>
@@ -203,14 +203,14 @@ export default function PatternErfassen() {
               {fotos.map((f, i) => (
                 <li key={f.url} className="relative shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element -- lokales Foto */}
-                  <img src={f.url} alt={`Seite ${i + 1}`} className="h-16 w-12 rounded-s object-cover" />
+                  <img src={f.url} alt={`Seite ${i + 1}`} className="h-16 w-12 rounded-sm object-cover" />
                   <button type="button" aria-label={`Seite ${i + 1} entfernen`} onClick={() => setFotos(fotos.filter((_, j) => j !== i))} className="absolute -top-2 -right-2 flex size-6 cursor-pointer items-center justify-center rounded-full bg-ink text-white">
                     <Icon name="x" size={12} />
                   </button>
                 </li>
               ))}
               <li>
-                <label className="flex h-16 w-12 cursor-pointer items-center justify-center rounded-s border border-dashed border-grau-400 has-[:focus-visible]:outline-2" aria-label="Seite hinzufügen">
+                <label className="flex h-16 w-12 cursor-pointer items-center justify-center rounded-sm border border-dashed border-grau-400 has-[:focus-visible]:outline-2" aria-label="Seite hinzufügen">
                   <Icon name="plus" size={18} />
                   {fotoInput}
                 </label>
@@ -232,11 +232,11 @@ export default function PatternErfassen() {
             <h1 className="flex-1 pr-11 text-center text-base font-semibold">Pattern wird gelesen</h1>
           </div>
           <div className="flex flex-col items-center gap-4 px-4 pt-8">
-            <div className="flex size-28 items-center justify-center rounded-full border-4 border-grau-200 border-t-ink motion-safe:animate-spin" aria-hidden />
-            <p className="max-w-full truncate rounded-s bg-grau-100 px-2 py-0.5 text-xs">{schritt.quelle}</p>
+            <div className="bg-white flex size-28 items-center justify-center rounded-full border-4 border-grau-200 border-t-ink motion-safe:animate-spin" aria-hidden />
+            <p className="max-w-full truncate rounded-sm bg-grau-100 px-2 py-0.5 text-xs">{schritt.quelle}</p>
             <ul className="flex w-full flex-col gap-2">
-              <li className="flex items-center justify-between rounded-l bg-grau-100 px-4 py-3 text-sm">Quelle laden <Spinner size={14} /></li>
-              <li className="flex items-center justify-between rounded-l border border-grau-200 px-4 py-3 text-sm text-text-hinweis">Text übernehmen <span>…</span></li>
+              <li className="flex items-center justify-between rounded-lg bg-grau-100 px-4 py-3 text-sm">Quelle laden <Spinner size={14} /></li>
+              <li className="bg-white flex items-center justify-between rounded-lg px-4 py-3 text-sm text-text-hinweis">Text übernehmen <span>…</span></li>
             </ul>
             <p className="text-center text-xs text-text-hinweis">Dauert ein paar Sekunden.</p>
           </div>

@@ -75,7 +75,7 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
         </span>
       </div>
 
-      <section aria-live="polite" className="mt-3 flex flex-1 flex-col gap-3 rounded-l bg-grau-100 p-4">
+      <section aria-live="polite" className="mt-3 flex flex-1 flex-col gap-3 rounded-lg bg-grau-100 p-4">
         <p className="text-sm text-text-sekundaer">{a.title}{s?.done ? " – erledigt ✓" : ""}</p>
         <p className="text-2xl leading-8 font-semibold whitespace-pre-line">{a.text || a.title}</p>
         {garnHinweis.map(({ g, y }) => (

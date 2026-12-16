@@ -11,7 +11,7 @@ Den Kurzüberblick (was schon gebaut ist, was offen ist, Einrichten) gibt es in 
 | [funktionen-machbarkeit.md](funktionen-machbarkeit.md) | Funktionen aus dem Lo-Fi: Machbarkeit, Umsetzung, Workarounds (Fokus KI), offene Entscheidungen |
 | [login.md](login.md) | Login: Umsetzung im Code (Supabase Auth, Seiten, Einrichten), Entscheidung E-Mail & Passwort (Variante A), Lo-Fi in Figma (Abschnitt «10 · Login»: Anmelden, Fehler, Registrieren, Passwort zurücksetzen), offene Punkte |
 | [design-lofi.md](design-lofi.md) | Look im Moment: Lo-Fi im Code (grau, Inter, nur Handy), Bausteine in `app/ui/`, Tab-Bar |
-| [design-hifi.md](design-hifi.md) | Finales Design in Figma: Design Library und 79 Hi-Fi-Screens, noch nicht im Code |
+| [design-hifi.md](design-hifi.md) | Finales Design in Figma: Design Library und 79 Hi-Fi-Screens, im Code in Etappen |
 | [material.md](material.md) | Eigenes Material: Garn nach Nadelstärke, Garnprofil, Sammlungen, Zubehör, Entscheide, Daten |
 | [patterns.md](patterns.md) | Patterns: Entdecken / Meine Patterns, Herz, Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-Beschreibung, Fotos, manuell) |
 | [profil.md](profil.md) | Profil: Statistik aus echten Daten, Grössentabelle mit eigenen Massen, Weg zum Konto |

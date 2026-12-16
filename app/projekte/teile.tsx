@@ -103,7 +103,7 @@ export function ProjektAblauf({
   return (
     <>
       {toast && (
-        <div role="status" className="sticky top-2 z-30 mx-4 flex items-center gap-3 rounded-m bg-ink px-3 py-2.5 text-sm text-white shadow-lg">
+        <div role="status" className="sticky top-2 z-30 mx-4 flex items-center gap-3 rounded-md bg-ink px-3 py-2.5 text-sm text-white shadow-lg">
           <span className="flex-1">{toast.text}</span>
           <button type="button" className="min-h-9 cursor-pointer font-semibold underline" onClick={() => { setze(toast.a, toast.alt ?? {}); setToast(null); }}>
             Rückgängig
@@ -112,7 +112,7 @@ export function ProjektAblauf({
       )}
 
       {abschnitte.length > 0 && (
-        <section aria-label="Fortschritt" className="mx-4 rounded-l bg-grau-100 p-3">
+        <section aria-label="Fortschritt" className="mx-4 rounded-lg bg-grau-100 p-3">
           <div className="flex items-baseline justify-between pb-2">
             <span className="text-sm font-medium">Fortschritt</span>
             <span className="text-2xl font-bold">{Math.round(anteil * 100)} %</span>
@@ -125,7 +125,7 @@ export function ProjektAblauf({
       )}
 
       {!fertig && aktuell && (
-        <section aria-labelledby="hier" className="mx-4 mt-3 rounded-l border-2 border-ink p-3">
+        <section aria-labelledby="hier" className="mx-4 mt-3 rounded-lg border-2 border-ink p-3">
           <p className="text-xs font-semibold tracking-wide text-text-hinweis">DU BIST HIER</p>
           <h2 id="hier" className="text-base font-semibold">{aktuell.abschnitt.title}</h2>
           {wdh(aktuell.abschnitt) > 1 && (
@@ -134,7 +134,7 @@ export function ProjektAblauf({
             </p>
           )}
           {aktuell.naechster && (
-            <div className="mt-2 border-t border-grau-200 pt-2">
+            <div className="bg-white mt-2 border-t border-grau-200 pt-2">
               <p className="text-xs text-text-hinweis">Als Nächstes</p>
               <p className="line-clamp-2 text-sm">{aktuell.naechster.title}{aktuell.naechster.text ? ` – ${aktuell.naechster.text}` : ""}</p>
             </div>
@@ -151,7 +151,7 @@ export function ProjektAblauf({
       <section aria-labelledby="anleitung" className="flex flex-col gap-2 px-4 pt-4">
         <h2 id="anleitung" className="text-lg font-semibold">{abschnitte.length ? "Anleitung zum Abhaken" : "Anleitung"}</h2>
         {info && (
-          <div className="rounded-l bg-grau-100 p-3">
+          <div className="rounded-lg bg-grau-100 p-3">
             <p className="text-xs font-semibold">Gut zu wissen</p>
             <p className="text-sm whitespace-pre-line">{info}</p>
           </div>
@@ -169,7 +169,7 @@ export function ProjektAblauf({
             const hier = aktuell?.abschnitt.id === a.id && !fertig;
             const eigene = notizen.filter((n) => n.sectionId === a.id);
             return (
-              <li key={a.id} id={`abschnitt-${a.id}`} className={`scroll-mt-20 rounded-l p-3 ${hier ? "border-2 border-ink" : "border border-grau-200"}`}>
+              <li key={a.id} id={`abschnitt-${a.id}`} className={`bg-white scroll-mt-20 rounded-lg p-3 ${hier ? "border-2 border-ink" : ""}`}>
                 <div className="flex items-start gap-3">
                   <button
                     type="button"
@@ -191,7 +191,7 @@ export function ProjektAblauf({
                     </div>
                     {a.text && <p className={`pt-1 text-sm leading-6 whitespace-pre-line ${s?.done ? "text-text-hinweis" : ""}`}>{a.text}</p>}
                     {hier && wdh(a) > 1 && (
-                      <div className="mt-2 flex items-center justify-between rounded-m bg-grau-100 px-3 py-1.5">
+                      <div className="mt-2 flex items-center justify-between rounded-md bg-grau-100 px-3 py-1.5">
                         <span className="text-sm">{wdhName(a)} fertig</span>
                         <Stepper label={`${wdhName(a)} fertig`} wert={s?.repeatsDone ?? 0} min={0} max={wdh(a)} onChange={(n) => aendern(a, wiederholungenSetzen(a, s, n))} einheit={`von ${wdh(a)}`} />
                       </div>
@@ -219,7 +219,7 @@ export function ProjektAblauf({
       </section>
 
       {!fertig && aktuell && (
-        <div className="sticky bottom-[76px] z-10 mt-4 border-t border-grau-200 bg-white px-4 py-3">
+        <div className="sticky bottom-[100px] z-10 mt-4 bg-creme-50 px-5 py-3">
           <Button
             className="w-full"
             onClick={() => aendern(aktuell.abschnitt, wdh(aktuell.abschnitt) > 1 ? wiederholungFertig(aktuell.abschnitt, stand[aktuell.abschnitt.id]) : abhaken(aktuell.abschnitt, stand[aktuell.abschnitt.id], true))}
@@ -264,13 +264,13 @@ export function NotizKarte({ n, foto }: { n: Notiz; foto?: string }) {
   const router = useRouter();
   const { ausfuehren } = useAktion();
   return (
-    <div className="mt-2 flex items-start gap-2 rounded-m bg-grau-100 px-3 py-2">
+    <div className="mt-2 flex items-start gap-2 rounded-md bg-grau-100 px-3 py-2">
       <Icon name="notiz" size={14} className="mt-1 shrink-0" />
       <div className="min-w-0 flex-1">
         {foto && (
           <a href={foto} target="_blank" rel="noopener noreferrer">
             {/* eslint-disable-next-line @next/next/no-img-element -- signierter Link */}
-            <img src={foto} alt="Foto zur Notiz" className="mb-1 max-h-40 rounded-s object-cover" />
+            <img src={foto} alt="Foto zur Notiz" className="mb-1 max-h-40 rounded-sm object-cover" />
           </a>
         )}
         {n.text && <p className="text-sm whitespace-pre-line">{n.text}</p>}
@@ -325,7 +325,7 @@ export function NotizSheet({ projektId, abschnitt, unter, onClose, children }: {
         </label>
         {foto?.url && (
           // eslint-disable-next-line @next/next/no-img-element -- signierter Link
-          <img src={foto.url} alt="Angehängtes Foto" className="size-12 rounded-s object-cover" />
+          <img src={foto.url} alt="Angehängtes Foto" className="size-12 rounded-sm object-cover" />
         )}
       </div>
       <p className="pt-3 text-xs text-text-hinweis">Die Notiz steht direkt unter dem Abschnitt in der Anleitung – so siehst du sie beim nächsten Mal.</p>
@@ -347,7 +347,7 @@ export function GarnWahlListe({ bedarf, garne, gewaehlt, onWahl }: { bedarf: Pic
   const weitere = garne.filter((y) => !ids.has(y.id) && such(y));
   const zeile = (y: StashYarn, rechts: ReactNode) => (
     <li key={y.id}>
-      <button type="button" aria-pressed={gewaehlt === y.id} onClick={() => onWahl(gewaehlt === y.id ? null : y.id)} className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-l px-3 text-left ${gewaehlt === y.id ? "border-2 border-ink" : "border border-grau-200"}`}>
+      <button type="button" aria-pressed={gewaehlt === y.id} onClick={() => onWahl(gewaehlt === y.id ? null : y.id)} className={`bg-white flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left ${gewaehlt === y.id ? "border-2 border-ink" : ""}`}>
         <Farbpunkt farbe={y.colorHex} size={20} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">{y.name}{y.colorName ? ` – ${y.colorName}` : ""}</span>
@@ -427,7 +427,7 @@ export function Abschliessen({ projekt, garne, offen, onClose }: { projekt: Proj
           <p className="pb-3 text-sm text-text-sekundaer">Sollen wir das verbrauchte Garn von deinem Material abziehen? Der Vorschlag kommt aus dem Pattern – passe ihn an, wenn du mehr oder weniger gebraucht hast.</p>
           <ul>
             {zugewiesen.map(({ g, y }) => (
-              <li key={y.id} className="flex min-h-14 items-center gap-3 border-b border-grau-200">
+              <li key={y.id} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200">
                 <Farbpunkt farbe={y.colorHex} size={20} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{y.name}{y.colorName ? ` – ${y.colorName}` : ""}</span>

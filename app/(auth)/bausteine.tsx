@@ -24,7 +24,7 @@ export function AuthSeite({
   return (
     <Seite tabBar={tabBar}>
       {titel && <Kopfzeile titel={titel} zurueck={zurueck} />}
-      <div className="flex flex-1 flex-col gap-4 px-4 pt-2 pb-6">{children}</div>
+      <div className="flex flex-1 flex-col gap-4 px-5 pt-2 pb-8">{children}</div>
     </Seite>
   );
 }
@@ -66,7 +66,7 @@ export function PasswortEingabe({
       <button
         type="button"
         onClick={() => setSichtbar((s) => !s)}
-        className="absolute inset-y-0 right-1 cursor-pointer px-3 text-sm font-semibold text-ink"
+        className="absolute inset-y-0 right-1 cursor-pointer px-3 text-sm font-medium text-sand-800 hover:text-ink"
       >
         {sichtbar ? "Verbergen" : "Zeigen"}
       </button>
@@ -76,10 +76,10 @@ export function PasswortEingabe({
 
 /** Meldung über dem Hauptknopf (Fehler oder Bestätigung). */
 export function Meldung({ typ = "fehler", children }: { typ?: "fehler" | "erfolg"; children: ReactNode }) {
-  const farbe = typ === "fehler" ? "bg-status-fehler-weich text-status-fehler" : "bg-status-erfolg-weich text-status-erfolg";
+  const farbe = typ === "fehler" ? "bg-ziegel-100 text-ziegel-600" : "bg-salbei-100 text-ink";
   return (
-    <p role={typ === "fehler" ? "alert" : "status"} className={`flex items-start gap-2 rounded-s px-3 py-2.5 text-sm leading-5 ${farbe}`}>
-      {typ === "fehler" ? <Icon name="warn" size={18} /> : <span aria-hidden>✓</span>}
+    <p role={typ === "fehler" ? "alert" : "status"} className={`flex items-start gap-3 rounded-lg px-4 py-3 text-[13px] leading-[18px] font-medium ${farbe}`}>
+      <Icon name={typ === "fehler" ? "warn" : "check"} size={20} />
       <span>{children}</span>
     </p>
   );
@@ -87,10 +87,10 @@ export function Meldung({ typ = "fehler", children }: { typ?: "fehler" | "erfolg
 
 export function Trenner() {
   return (
-    <div className="flex items-center gap-3 text-sm text-text-hinweis" aria-hidden>
-      <span className="h-px flex-1 bg-grau-200" />
+    <div className="flex items-center gap-3 text-xs text-sand-800" aria-hidden>
+      <span className="h-px flex-1 bg-sand-100" />
       oder
-      <span className="h-px flex-1 bg-grau-200" />
+      <span className="h-px flex-1 bg-sand-100" />
     </div>
   );
 }
@@ -118,15 +118,17 @@ function AnbieterKnopf({ wert, children }: { wert: string; children: ReactNode }
 export function Postfach({ text, children }: { text: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-        <span className="flex size-16 items-center justify-center rounded-full bg-grau-100" aria-hidden>
-          <Icon name="check" />
+      <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
+        <span className="flex size-[72px] items-center justify-center rounded-full bg-blau-300 text-ink" aria-hidden>
+          <Icon name="mail" />
         </span>
-        <h2 className="text-2xl leading-8 font-semibold text-text-primaer">Schau in dein Postfach</h2>
-        <p className="text-base leading-6 text-text-sekundaer">{text}</p>
+        <div className="flex flex-col gap-2">
+          <h2 className="font-display text-2xl leading-7 font-semibold text-text-primaer">Schau in dein Postfach</h2>
+          <p className="text-sm leading-5 text-sand-800">{text}</p>
+        </div>
       </div>
       {children}
-      <p className="flex items-center gap-2 rounded-s bg-grau-100 px-3 py-2.5 text-sm text-text-hinweis"><Icon name="info" size={16} /> Keine Mail? Schau im Spam-Ordner nach.</p>
+      <p className="text-center text-xs text-sand-800">Keine Mail? Schau im Spam-Ordner nach.</p>
     </div>
   );
 }

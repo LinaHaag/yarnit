@@ -1,5 +1,6 @@
 /**
- * Bausteine im Lo-Fi-Stil (Figma «Yarn it!», Seite «Lo-Fi»): Graustufen, schwarze Hauptaktion, graue Felder.
+ * Bausteine im Hi-Fi-Stil (Figma «Yarn it!», Library-Seite): Creme-Flächen, weisse Karten, Tinte als Hauptaktion,
+ * Gelb für Auswahl und Fortschritt. Namen und Props wie im Lo-Fi, damit die Seiten unverändert bleiben.
  * Server-tauglich (keine Hooks). Interaktive Teile (Tab-Bar, Sheet, Zähler) liegen in ./interaktiv.tsx.
  */
 import Link from "next/link";
@@ -8,7 +9,7 @@ import {
   Camera, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CirclePlay, Clipboard, Ellipsis, ExternalLink,
   FileText, Flag, Folder, FolderPlus, Heart, House, Image as ImageIcon, Info, LayoutGrid, Link as LinkIcon, List, Minus,
   NotebookText, Pencil, PenLine, Plus, Ruler, ScanLine, Scissors, Search, SlidersHorizontal, Sparkles, StickyNote,
-  Trash2, TriangleAlert, Undo2, Upload, User, Volleyball, X, Zap, BookOpen, Grid3x3, type LucideIcon,
+  Trash2, TriangleAlert, Undo2, Mail, Upload, User, Volleyball, X, Zap, BookOpen, Grid3x3, type LucideIcon,
 } from "lucide-react";
 
 const ICONS = {
@@ -18,7 +19,7 @@ const ICONS = {
   link: LinkIcon, check: Check, weiter: ChevronRight, auf: ChevronUp, ab: ChevronDown, loeschen: Trash2, notiz: StickyNote,
   person: User, schere: Scissors, mass: Ruler, video: CirclePlay, datei: FileText, extern: ExternalLink, liste: List,
   kacheln: LayoutGrid, bild: ImageIcon, info: Info, ablage: Clipboard, zurueck: Undo2, flagge: Flag, nadel: PenLine,
-  raster: Grid3x3,
+  raster: Grid3x3, mail: Mail,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;
@@ -34,23 +35,36 @@ export function Icon({ name, size = 24, className = "", gefuellt = false }: { na
 type ButtonStil = "primaer" | "sekundaer" | "text";
 
 const BUTTON_STIL: Record<ButtonStil, string> = {
-  primaer: "bg-ink text-white hover:bg-marke-primaer-hover disabled:bg-grau-300 disabled:text-white",
-  sekundaer: "border border-ink bg-white text-ink hover:bg-grau-50 disabled:border-grau-300 disabled:text-grau-500",
-  text: "text-ink hover:bg-grau-100 disabled:text-grau-500",
+  primaer: "bg-ink text-white hover:bg-ink-700 active:bg-ink-800 disabled:bg-sand-100 disabled:text-sand-600",
+  sekundaer: "bg-white text-ink ring-1 ring-sand-100 ring-inset hover:bg-sand-100 active:bg-sand-300 disabled:text-sand-600",
+  text: "text-ink hover:bg-sand-100 active:bg-sand-300 disabled:text-sand-600",
 };
 
 export const buttonClass = (stil: ButtonStil = "primaer", extra = "") =>
-  `inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-m px-5 py-3 text-base leading-5 font-semibold transition-colors disabled:cursor-not-allowed ${BUTTON_STIL[stil]} ${extra}`;
+  `inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] leading-5 font-semibold transition-colors disabled:cursor-not-allowed ${BUTTON_STIL[stil]} ${extra}`;
 
-/** Knopf: Primär (eine Hauptaktion pro Screen), Sekundär (umrandet), Text. «Lädt» zeigt Spinner und sperrt doppeltes Tippen. */
+/** Gelber Kreis mit Pfeil rechts im Primär-Knopf (Library «Button/Primary», Symbol=Rechts). */
+export function KnopfPfeil() {
+  return (
+    <span aria-hidden className="-mr-4 flex size-8 items-center justify-center rounded-full bg-gelb-300 text-ink">
+      <Icon name="weiter" size={18} />
+    </span>
+  );
+}
+
+/**
+ * Knopf: Primär (eine Hauptaktion pro Screen), Sekundär (weiss), Text. «Lädt» zeigt Spinner und sperrt doppeltes Tippen.
+ * `pfeil`: gelber Kreis mit Pfeil rechts, für «Weiter»-Aktionen.
+ */
 export function Button({
   stil = "primaer",
   laedt = false,
+  pfeil = false,
   className = "",
   children,
   disabled,
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { stil?: ButtonStil; laedt?: boolean }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & { stil?: ButtonStil; laedt?: boolean; pfeil?: boolean }) {
   return (
     <button {...rest} disabled={disabled || laedt} aria-busy={laedt || undefined} className={buttonClass(stil, className)}>
       {laedt ? (
@@ -59,7 +73,10 @@ export function Button({
           Lädt …
         </>
       ) : (
-        children
+        <>
+          {children}
+          {pfeil && <KnopfPfeil />}
+        </>
       )}
     </button>
   );
@@ -85,7 +102,7 @@ export function IconKnopf({
   className?: string;
   type?: "button" | "submit";
 }) {
-  const klasse = `flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-grau-100 ${umrandet ? "border border-grau-300" : ""} ${className}`;
+  const klasse = `flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-ink hover:bg-sand-100 active:bg-sand-300 ${umrandet ? "ring-1 ring-sand-100 ring-inset" : ""} ${aktiv && icon === "herz" ? "bg-pink-300 hover:bg-pink-300" : ""} ${className}`;
   const inhalt = <Icon name={icon} size={20} gefuellt={aktiv && icon === "herz"} />;
   return href ? (
     <Link href={href} aria-label={label} className={klasse}>
@@ -106,38 +123,43 @@ export function Spinner({ size = 18 }: { size?: number }) {
 
 // ── Felder ──────────────────────────────────────────────────────────────────────────────────────────
 
-/** Eingabefeld mit sichtbarem Label und Hinweis. Fehler: dunkler Rahmen plus Text mit ⚠. */
+/** Eingabefeld mit sichtbarem Label und Hinweis. Fehler: roter Rahmen plus Text mit ⚠ (nie nur Farbe). */
 export function Feld({ label, hinweis, fehler, children }: { label: string; hinweis?: ReactNode; fehler?: string | null; children: ReactNode }) {
   return (
-    <label className="flex w-full flex-col gap-1.5">
-      <span className="text-sm leading-5 text-text-sekundaer">{label}</span>
+    <label className="flex w-full flex-col gap-2">
+      <span className="text-[13px] leading-[17px] font-medium text-ink">{label}</span>
       {children}
       {fehler ? (
-        <span className="flex items-start gap-1.5 text-sm leading-5 text-ink">
-          <Icon name="warn" size={16} className="mt-0.5" /> {fehler}
+        <span className="flex items-start gap-1 text-xs leading-4 text-ziegel-600">
+          <Icon name="warn" size={16} /> {fehler}
         </span>
       ) : (
-        hinweis && <span className="text-sm leading-5 text-text-hinweis">{hinweis}</span>
+        hinweis && <span className="text-xs leading-4 text-sand-800">{hinweis}</span>
       )}
     </label>
   );
 }
 
 export const eingabeClass = (fehler?: boolean) =>
-  `min-h-12 w-full rounded-m bg-grau-100 px-4 py-3 text-base leading-6 text-ink outline-none placeholder:text-text-hinweis focus:bg-white focus:ring-2 focus:ring-ink ${
-    fehler ? "ring-2 ring-ink" : ""
+  `min-h-12 w-full rounded-md bg-white px-4 py-3 text-[15px] leading-5 text-ink outline-none placeholder:text-sand-700 focus:ring-2 focus:ring-ink ${
+    fehler ? "ring-2 ring-ziegel-600" : "ring-1 ring-sand-100 ring-inset"
   }`;
 
 // ── Kleine Anzeigen ─────────────────────────────────────────────────────────────────────────────────
 
-/** Grauer Tag, z. B. «Häkeln», «12 Knäuel». `dunkel`: schwarz (z. B. «Alles da», «Reicht»). */
+/** Tag, z. B. «Häkeln», «12 Knäuel». `dunkel`: Status mit Salbei-Punkt (z. B. «Alles da», «Reicht»). */
 export function Tag({ children, dunkel = false, icon, umrandet = false }: { children: ReactNode; dunkel?: boolean; icon?: IconName; umrandet?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-s px-2 py-0.5 text-xs leading-5 font-medium whitespace-nowrap ${
-        dunkel ? "bg-ink text-white" : umrandet ? "border border-grau-300 text-text-sekundaer" : "bg-grau-100 text-text-sekundaer"
+      className={`inline-flex items-center gap-1 px-2 py-1 text-xs leading-4 whitespace-nowrap ${
+        dunkel
+          ? "gap-2 rounded-full bg-salbei-100 px-3 font-semibold text-ink"
+          : umrandet
+            ? "gap-2 rounded-full bg-sand-100 px-3 font-semibold text-ink"
+            : "rounded-sm bg-sand-100 font-medium text-sand-800"
       }`}
     >
+      {dunkel && <span aria-hidden className="size-2 rounded-full bg-salbei-300" />}
       {icon && <Icon name={icon} size={12} />}
       {children}
     </span>
@@ -149,11 +171,11 @@ export function Badge({ icon, children }: { typ?: string; icon?: IconName; child
   return <Tag icon={icon} umrandet>{children}</Tag>;
 }
 
-/** Dunkler Chip, z. B. für die gewählte Farbe eines Garns. */
+/** Gelber Chip, z. B. für die gewählte Farbe eines Garns. */
 export function Chip({ children, punkt }: { children: ReactNode; punkt?: string }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-sm leading-5 font-medium text-white">
-      {punkt && <span className="size-3 rounded-full border border-white/50" style={{ background: punkt }} />}
+    <span className="inline-flex min-h-9 items-center gap-2 rounded-full bg-gelb-300 px-4 py-1.5 text-[13px] leading-5 font-semibold text-ink">
+      {punkt && <span className="size-5 rounded-full border border-black/10" style={{ background: punkt }} />}
       {children}
     </span>
   );
@@ -164,7 +186,7 @@ export function Farbpunkt({ farbe, size = 20 }: { farbe?: string | null; size?: 
   return farbe ? (
     <span aria-hidden className="shrink-0 rounded-full border border-black/10" style={{ width: size, height: size, background: farbe }} />
   ) : (
-    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-full bg-grau-200 text-grau-500" style={{ width: size, height: size }}>
+    <span aria-hidden className="flex shrink-0 items-center justify-center rounded-full bg-sand-100 text-sand-700" style={{ width: size, height: size }}>
       <Icon name="bild" size={Math.round(size * 0.6)} />
     </span>
   );
@@ -185,14 +207,14 @@ export function Farbpunkte({ farben, size = 22 }: { farben: (string | null)[]; s
   );
 }
 
-/** Bild oder Platzhalter (graue Fläche mit Kreuz wie im Lo-Fi). */
+/** Bild oder Platzhalter (ruhige Sandfläche, optional mit Icon). */
 export function Bild({ src, alt, className = "", icon }: { src?: string | null; alt: string; className?: string; icon?: IconName }) {
   if (src)
     // eslint-disable-next-line @next/next/no-img-element -- signierte Supabase-Links, kein Next-Image nötig
     return <img src={src} alt={alt} className={`object-cover ${className}`} />;
   if (icon)
     return (
-      <span className={`flex items-center justify-center bg-grau-100 text-grau-500 ${className}`} aria-hidden>
+      <span className={`flex items-center justify-center bg-sand-100 text-sand-700 ${className}`} aria-hidden>
         <Icon name={icon} size={28} />
       </span>
     );
@@ -203,8 +225,8 @@ export function Bild({ src, alt, className = "", icon }: { src?: string | null; 
 export function Balken({ anteil, label }: { anteil: number; label: string }) {
   const p = Math.round(Math.max(0, Math.min(1, anteil)) * 100);
   return (
-    <span role="progressbar" aria-label={label} aria-valuenow={p} aria-valuemin={0} aria-valuemax={100} className="block h-1.5 w-full overflow-hidden rounded-full bg-grau-200">
-      <span className="block h-full rounded-full bg-ink transition-[width]" style={{ width: `${p}%` }} />
+    <span role="progressbar" aria-label={label} aria-valuenow={p} aria-valuemin={0} aria-valuemax={100} className="block h-2 w-full overflow-hidden rounded-full bg-sand-100">
+      <span className="block h-full rounded-full bg-gelb-300 transition-[width]" style={{ width: `${p}%` }} />
     </span>
   );
 }
@@ -216,7 +238,7 @@ export const prozent = (anteil: number) => `${Math.round(anteil * 100)} %`;
 /** Kopfzeile einer Unterseite: Zurück links, Titel in der Mitte, rechts Aktionen. */
 export function Kopfzeile({ titel, zurueck, rechts, onZurueck }: { titel?: string; zurueck?: string; rechts?: ReactNode; onZurueck?: () => void }) {
   return (
-    <header className="flex min-h-14 items-center gap-1 px-2 py-1.5">
+    <header className="flex min-h-[60px] items-center gap-2 px-5 py-2">
       {zurueck ? (
         <IconKnopf icon="back" label="Zurück" href={zurueck} />
       ) : onZurueck ? (
@@ -224,8 +246,8 @@ export function Kopfzeile({ titel, zurueck, rechts, onZurueck }: { titel?: strin
       ) : (
         <span className="size-11" />
       )}
-      <h1 className="min-w-0 flex-1 truncate text-center text-base leading-6 font-semibold">{titel}</h1>
-      <div className="flex min-w-11 items-center justify-end">{rechts}</div>
+      <h1 className="min-w-0 flex-1 truncate text-center text-[17px] leading-[22px] font-semibold">{titel}</h1>
+      <div className="flex min-w-11 items-center justify-end gap-2">{rechts}</div>
     </header>
   );
 }
@@ -238,12 +260,12 @@ export function Kopf({ titel, onZurueck }: { titel: string; onZurueck: () => voi
 /** Grosser Seitentitel auf Tab-Seiten («Material», «Patterns»), rechts z. B. Suche oder Profil. */
 export function SeitenTitel({ titel, rechts, unter }: { titel: ReactNode; rechts?: ReactNode; unter?: ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-2">
+    <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
       <div className="min-w-0">
-        <h1 className="text-[28px] leading-9 font-bold tracking-tight">{titel}</h1>
-        {unter && <p className="text-sm text-text-sekundaer">{unter}</p>}
+        <h1 className="font-display text-[30px] leading-9 font-bold tracking-tight">{titel}</h1>
+        {unter && <p className="pt-1 text-[13px] text-sand-800">{unter}</p>}
       </div>
-      {rechts && <div className="flex shrink-0 items-center gap-1">{rechts}</div>}
+      {rechts && <div className="flex shrink-0 items-center gap-2">{rechts}</div>}
     </div>
   );
 }
@@ -251,7 +273,7 @@ export function SeitenTitel({ titel, rechts, unter }: { titel: ReactNode; rechts
 /** Profil-Knopf oben rechts (Home, Projekte, Patterns). */
 export function ProfilKnopf() {
   return (
-    <Link href="/profil" aria-label="Profil" className="flex size-11 items-center justify-center rounded-full bg-grau-100 text-ink">
+    <Link href="/profil" aria-label="Profil" className="flex size-11 items-center justify-center rounded-full bg-sand-100 text-ink">
       <Icon name="person" size={20} />
     </Link>
   );
@@ -260,7 +282,7 @@ export function ProfilKnopf() {
 export function Abschnittstitel({ children, rechts, id }: { children: ReactNode; rechts?: ReactNode; id?: string }) {
   return (
     <div className="flex items-end justify-between gap-2 pt-2">
-      <h2 id={id} className="text-lg leading-7 font-semibold">
+      <h2 id={id} className="font-display text-[19px] leading-6 font-semibold">
         {children}
       </h2>
       {rechts}
@@ -268,9 +290,9 @@ export function Abschnittstitel({ children, rechts, id }: { children: ReactNode;
   );
 }
 
-/** Weisse Karte mit grauem Rand. */
+/** Weisse Karte auf Creme (Radius 20, ohne Rand). `grau`: Sandfläche, z. B. für Hinweise. */
 export function Karte({ children, className = "", grau = false }: { children: ReactNode; className?: string; grau?: boolean }) {
-  return <div className={`rounded-l ${grau ? "bg-grau-100" : "border border-grau-200 bg-white"} ${className}`}>{children}</div>;
+  return <div className={`rounded-lg ${grau ? "bg-sand-100" : "bg-white"} ${className}`}>{children}</div>;
 }
 
 /** Zeile in einer Liste: Label links, Wert rechts, optional Link mit Pfeil. */
@@ -280,10 +302,10 @@ export function Zeile({ label, wert, href, children, onClick }: { label: ReactNo
       <span className="min-w-0 flex-1 text-base">{label}</span>
       {wert != null && <span className="truncate text-right text-sm font-medium text-ink">{wert}</span>}
       {children}
-      {(href || onClick) && <Icon name="weiter" size={18} className="text-grau-500" />}
+      {(href || onClick) && <Icon name="weiter" size={20} className="text-ink" />}
     </>
   );
-  const klasse = "flex min-h-12 w-full items-center gap-2 border-b border-grau-200 py-3 text-left last:border-b-0";
+  const klasse = "flex min-h-12 w-full items-center gap-3 border-b border-sand-100 py-3 text-left last:border-b-0";
   if (href)
     return (
       <Link href={href} className={klasse}>
@@ -302,13 +324,15 @@ export function Zeile({ label, wert, href, children, onClick }: { label: ReactNo
 /** Leerer Zustand: Kreis-Icon, Titel, Text, Knöpfe. */
 export function Leer({ icon = "more", titel, text, children }: { icon?: IconName; titel: string; text?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
-      <span className="flex size-14 items-center justify-center rounded-full bg-grau-100 text-grau-500">
+    <div className="flex flex-col items-center gap-5 px-6 py-10 text-center">
+      <span className="flex size-[72px] items-center justify-center rounded-full bg-pink-300 text-ink">
         <Icon name={icon} />
       </span>
-      <p className="text-base font-semibold">{titel}</p>
-      {text && <p className="text-sm text-text-sekundaer">{text}</p>}
-      {children && <div className="flex w-full max-w-64 flex-col gap-2 pt-2">{children}</div>}
+      <div className="flex flex-col gap-2">
+        <p className="font-display text-2xl leading-7 font-semibold">{titel}</p>
+        {text && <p className="text-sm leading-5 text-sand-800">{text}</p>}
+      </div>
+      {children && <div className="flex w-full max-w-64 flex-col gap-2">{children}</div>}
     </div>
   );
 }
@@ -316,8 +340,8 @@ export function Leer({ icon = "more", titel, text, children }: { icon?: IconName
 /** Hinweis in grauer Box mit Info-Icon. */
 export function Hinweis({ children, icon = "info" }: { children: ReactNode; icon?: IconName }) {
   return (
-    <p className="flex items-start gap-2 rounded-m bg-grau-100 px-3 py-2.5 text-sm leading-5 text-text-sekundaer">
-      <Icon name={icon} size={16} className="mt-0.5" />
+    <p className={`flex items-start gap-3 rounded-lg p-4 text-[13px] leading-[18px] text-sand-800 ${icon === "ai" ? "bg-blau-100" : "bg-sand-100"}`}>
+      <Icon name={icon} size={20} className="text-ink" />
       <span>{children}</span>
     </p>
   );
@@ -326,8 +350,8 @@ export function Hinweis({ children, icon = "info" }: { children: ReactNode; icon
 /** Statuszeile oben (z. B. «Pattern gespeichert»). */
 export function Bestaetigung({ children }: { children: ReactNode }) {
   return (
-    <p role="status" className="mx-4 flex items-center gap-2 rounded-m bg-ink px-3 py-2.5 text-sm font-medium text-white">
-      <Icon name="check" size={16} />
+    <p role="status" className="mx-4 flex items-center gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] leading-[18px] font-medium text-white">
+      <Icon name="check" size={20} />
       {children}
     </p>
   );
@@ -340,7 +364,7 @@ export function Schritte({ aktiv, namen = SCHRITTE }: { aktiv: number; namen?: r
     <ol className="flex gap-1.5" aria-label="Fortschritt">
       {namen.map((s, i) => (
         <li key={s} className="flex flex-1 flex-col gap-1" aria-current={i === aktiv ? "step" : undefined}>
-          <span className={`h-1 rounded-full ${i <= aktiv ? "bg-ink" : "bg-grau-200"}`} />
+          <span className={`h-1 rounded-full ${i <= aktiv ? "bg-ink" : "bg-sand-100"}`} />
           <span className={`text-xs leading-4 ${i === aktiv ? "font-semibold text-ink" : "text-text-hinweis"}`}>{s}</span>
         </li>
       ))}
@@ -351,8 +375,8 @@ export function Schritte({ aktiv, namen = SCHRITTE }: { aktiv: number; namen?: r
 /** Weisser Bereich mit Griff unten (Kamera-Screens und Sheets). */
 export function BottomSheet({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-t-xl bg-white px-4 pt-2.5 pb-7">
-      <span className="h-1 w-10 rounded-full bg-grau-300" aria-hidden />
+    <div className="flex flex-col items-center gap-4 rounded-t-xl bg-white px-5 pt-3 pb-8">
+      <span className="h-1 w-10 rounded-full bg-sand-600" aria-hidden />
       {children}
     </div>
   );

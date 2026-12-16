@@ -8,7 +8,7 @@ import { Absenden, Anbieter, Meldung, PasswortEingabe, Postfach, Trenner } from 
 import { LoginKopf } from "./login-kopf";
 
 const START: FormStatus = {};
-const linkClass = "font-semibold text-ink";
+const linkClass = "font-medium text-ink underline underline-offset-4";
 
 export function LoginFormular({ hinweis }: { hinweis?: { typ: "fehler" | "erfolg"; text: string } }) {
   const [status, aktion] = useActionState(anmelden, START);
@@ -24,14 +24,14 @@ export function LoginFormular({ hinweis }: { hinweis?: { typ: "fehler" | "erfolg
           <PasswortEingabe key={status.fehler} name="passwort" autoComplete="current-password" fehler={Boolean(status.fehler)} />
         </Feld>
         {status.fehler && <Meldung>{status.fehler}</Meldung>}
-        <Link href="/passwort-vergessen" className={`self-end text-sm ${linkClass}`}>
+        <Link href="/passwort-vergessen" className={`self-start py-1 text-sm ${linkClass}`}>
           Passwort vergessen?
         </Link>
         <Absenden>Anmelden</Absenden>
       </form>
       <Trenner />
       <Anbieter verb="anmelden" />
-      <p className="mt-auto pt-6 text-center text-sm text-text-sekundaer">
+      <p className="mt-auto pt-6 text-center text-sm text-sand-800">
         Noch kein Konto?{" "}
         <Link href="/registrieren" className={linkClass}>
           Registrieren
@@ -46,7 +46,7 @@ export function RegistrierenFormular() {
   if (status.gesendet)
     return (
       <Postfach text={<>Wenn <strong>{status.email}</strong> neu bei Yarnit ist, haben wir dir einen Link geschickt. Bestätige damit deine E-Mail, dann geht es los.</>}>
-        <p className="text-center text-sm text-text-sekundaer">
+        <p className="text-center text-sm text-sand-800">
           Schon ein Konto?{" "}
           <Link href="/login" className={linkClass}>
             Anmelden
@@ -57,8 +57,8 @@ export function RegistrierenFormular() {
   return (
     <>
       <div className="flex flex-col gap-2 pt-2">
-        <h2 className="text-2xl leading-8 font-semibold text-text-primaer">Willkommen bei Yarnit</h2>
-        <p className="text-base leading-6 text-text-sekundaer">Leg ein Konto an, damit dein Garn und deine Projekte auf allen Geräten da sind.</p>
+        <h2 className="font-display text-[30px] leading-9 font-bold text-text-primaer">Willkommen bei Yarnit</h2>
+        <p className="text-sm leading-5 text-sand-800">Leg ein Konto an, damit dein Garn und deine Projekte auf allen Geräten da sind.</p>
       </div>
       <form action={aktion} className="flex flex-col gap-4" noValidate>
         <Feld label="Name">
@@ -75,10 +75,10 @@ export function RegistrierenFormular() {
       </form>
       <Trenner />
       <Anbieter verb="registrieren" />
-      <p className="mt-auto pt-6 text-center text-xs text-text-hinweis">
+      <p className="mt-auto pt-6 text-center text-xs text-sand-800">
         Mit dem Registrieren akzeptierst du die Nutzungsbedingungen und die Datenschutzerklärung.
       </p>
-      <p className="text-center text-sm text-text-sekundaer">
+      <p className="text-center text-sm text-sand-800">
         Schon ein Konto?{" "}
         <Link href="/login" className={linkClass}>
           Anmelden
@@ -95,7 +95,7 @@ export function PasswortVergessenFormular() {
       <Postfach text={<>Falls es ein Konto mit <strong>{status.email}</strong> gibt, haben wir dir einen Link zum Zurücksetzen geschickt.</>}>
         <form action={aktion}>
           <input type="hidden" name="email" value={status.email} />
-          <button type="submit" disabled={laeuft} className="w-full cursor-pointer py-3 text-base font-semibold text-text-sekundaer">
+          <button type="submit" disabled={laeuft} className="min-h-12 w-full cursor-pointer rounded-full py-3 text-[15px] font-semibold text-ink hover:bg-sand-100">
             {laeuft ? "Wird gesendet …" : "Erneut senden"}
           </button>
         </form>
@@ -104,8 +104,8 @@ export function PasswortVergessenFormular() {
   return (
     <>
       <div className="flex flex-col gap-2 pt-2">
-        <h2 className="text-2xl leading-8 font-semibold text-text-primaer">Passwort zurücksetzen</h2>
-        <p className="text-base leading-6 text-text-sekundaer">Gib deine E-Mail ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</p>
+        <h2 className="font-display text-[30px] leading-9 font-bold text-text-primaer">Passwort zurücksetzen</h2>
+        <p className="text-sm leading-5 text-sand-800">Gib deine E-Mail ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.</p>
       </div>
       <form action={aktion} className="flex flex-col gap-4" noValidate>
         <Feld label="E-Mail">
@@ -114,7 +114,7 @@ export function PasswortVergessenFormular() {
         {status.fehler && <Meldung>{status.fehler}</Meldung>}
         <Absenden>Link senden</Absenden>
       </form>
-      <Link href="/login" className="py-3 text-center text-base font-semibold text-text-sekundaer">
+      <Link href="/login" className="min-h-12 rounded-full py-3 text-center text-[15px] font-semibold text-ink hover:bg-sand-100">
         Zurück zur Anmeldung
       </Link>
     </>
@@ -126,8 +126,8 @@ export function NeuesPasswortFormular({ email }: { email: string }) {
   return (
     <>
       <div className="flex flex-col gap-2 pt-2">
-        <h2 className="text-2xl leading-8 font-semibold text-text-primaer">Neues Passwort</h2>
-        <p className="text-base leading-6 text-text-sekundaer">Wähle ein neues Passwort für {email}.</p>
+        <h2 className="font-display text-[30px] leading-9 font-bold text-text-primaer">Neues Passwort</h2>
+        <p className="text-sm leading-5 text-sand-800">Wähle ein neues Passwort für {email}.</p>
       </div>
       <form action={aktion} className="flex flex-col gap-4" noValidate>
         <Feld label="Neues Passwort" hinweis="Mindestens 8 Zeichen">

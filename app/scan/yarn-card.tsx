@@ -55,7 +55,7 @@ export function KartenZeile({
 
 export function Karte({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col divide-y divide-grau-200 rounded-l border border-grau-200 bg-white px-3 py-1">
+    <div className="flex flex-col divide-y divide-grau-200 rounded-lg bg-white px-3 py-1">
       {children}
     </div>
   );
