@@ -1,0 +1,97 @@
+{
+  "hinweis": "Steckbriefe für «Entdecken». Nur Fakten (Garne, Nadel, Material, Grösse) und ein Link zur Originalseite. Keine Anleitung, kein PDF, kein Foto: Die Anleitungen sind gratis, aber urheberrechtlich geschützt (© Hobbii, «Alle Rechte vorbehalten»). Entscheid Lina 16.12.2026. Kurzbeschreibungen selbst geschrieben.",
+  "abgerufen": "2026-12-16",
+  "patterns": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "title": "Bubba der Frosch",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Kuscheliger Frosch aus Bouclé, mit einem Baumwollfaden zusammen gehäkelt. Kopf, Körper, Beine, Füsse und Arme einzeln gehäkelt und zusammengenäht.",
+      "sourceUrl": "https://hobbii.ch/products/hp-e4pv56-bubba-the-frog",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "info": "Design: Katja Leander Hansen · Hobbii Design\nZwei Garne zusammen gehäkelt.",
+      "yarns": [
+        { "id": "g1", "label": "Garn A", "role": "Bouclé", "color": "Forest Green (19)", "weightClass": 4, "weightEstimated": true, "grams": 100, "meters": 160, "skeins": 2, "skeinGrams": 50, "skeinMeters": 80 },
+        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/4", "color": "Jungle Green (111)", "weightClass": 1, "weightEstimated": true, "grams": 50, "meters": 160, "skeins": 1, "skeinGrams": 50, "skeinMeters": 160 }
+      ],
+      "needles": { "type": "haekelnadel", "min": 5, "max": 5 },
+      "materials": [{ "name": "Füllwatte", "count": null }, { "name": "Sicherheitsaugen 9 mm", "count": 2 }]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "title": "Nynne – Stirnband",
+      "technique": "haekeln",
+      "object": "Accessoire",
+      "description": "Stirnband aus zwei feinen Garnen, in Reihen mit halben Stäbchen gehäkelt. In drei Grössen.",
+      "sourceUrl": "https://hobbii.ch/products/hp-1003318-nynne-headband",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "info": "Design: Hobbii Design\nGrösse: 50 (54) 58 cm Kopfumfang, Breite ca. 11.5 cm. Garnmenge für die kleinste Grösse.",
+      "yarns": [
+        { "id": "g1", "label": "Garn A", "role": "Alpaca Silk", "color": "Fb. 22", "weightClass": null, "grams": 25, "meters": null },
+        { "id": "g2", "label": "Garn B", "role": "Kid Silk", "color": "Fb. 13", "weightClass": null, "grams": 12, "meters": null }
+      ],
+      "needles": { "type": "haekelnadel", "min": 4.5, "max": 4.5 },
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000103",
+      "title": "Mini Lamb",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Kleines Lamm mit Bouclé-Hut und Tulpe, etwa 10 cm hoch. Kopf und Körper in einem Stück, darum wenig zu nähen. In rund zwei Stunden gehäkelt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-2147483647-mini-lamb-mini-easter-friends",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "info": "Design: Khuc Cay · Hobbii Design\nHöhe ca. 10 cm.",
+      "yarns": [
+        { "id": "g1", "label": "Garn A", "role": "Friends Cotton 8/8", "color": "Oatmilk 03", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 },
+        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/8", "color": "Chocolate 12", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 },
+        { "id": "g3", "label": "Garn C", "role": "Friends Cotton 8/6", "color": "Candyfloss 45", "weightClass": 3, "weightEstimated": true, "grams": 50, "meters": 105, "skeins": 1, "skeinGrams": 50, "skeinMeters": 105 },
+        { "id": "g4", "label": "Garn D", "role": "Friends Cotton 8/6", "color": "Shamrock 104", "weightClass": 3, "weightEstimated": true, "grams": 50, "meters": 105, "skeins": 1, "skeinGrams": 50, "skeinMeters": 105 },
+        { "id": "g5", "label": "Garn E", "role": "Bouclé", "color": "Rose 09", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 80, "skeins": 1, "skeinGrams": 50, "skeinMeters": 80 }
+      ],
+      "needles": { "type": "haekelnadel", "min": 3, "max": 3 },
+      "materials": [
+        { "name": "Häkelnadel 2.5 mm (nur für die Tulpe)", "count": null },
+        { "name": "Sicherheitsaugen 6 mm", "count": 2 },
+        { "name": "Füllmaterial", "count": null },
+        { "name": "Maschenmarkierer", "count": null },
+        { "name": "Schere", "count": null },
+        { "name": "Wollnadel", "count": null },
+        { "name": "Rouge und Pinsel (für die Wangen)", "count": null }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000104",
+      "title": "Scallops – Rundes Tischset",
+      "technique": "haekeln",
+      "object": "Anderes",
+      "description": "Rundes Tischset mit Wellenrand, 35 cm Durchmesser. Mit doppeltem Faden in Spiralen gehäkelt, der Rand in einer zweiten Farbe.",
+      "sourceUrl": "https://hobbii.ch/products/hp-1009738-scallops-round-placemat",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "info": "Design: Stuck on You Crochet · Hobbii Design\nDurchmesser 35 cm. Mit doppeltem Faden gehäkelt.",
+      "yarns": [
+        { "id": "g1", "label": "Garn A", "role": "Friends Cotton 8/8", "color": "Oatmilk (03)", "weightClass": 4, "weightEstimated": true, "grams": 150, "meters": 225, "skeins": 3, "skeinGrams": 50, "skeinMeters": 75 },
+        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/8", "color": "Cognac (17)", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 }
+      ],
+      "needles": { "type": "haekelnadel", "min": 6, "max": 6 },
+      "materials": [{ "name": "Stopfnadel", "count": null }, { "name": "Maschenmarkierer (optional)", "count": null }]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000105",
+      "title": "Scallops – Rechteckiges Tischset",
+      "technique": "haekeln",
+      "object": "Anderes",
+      "description": "Rechteckiges Tischset mit Wellenrand, 45 × 35 cm. Die Fläche in Reihen, die Umrandung in Runden gehäkelt, die letzte Runde in einer zweiten Farbe.",
+      "sourceUrl": "https://hobbii.ch/products/hp-1009737-scallops-rectangular-placemat",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "info": "Design: Stuck on You Crochet · Hobbii Design\nGrösse 45 × 35 cm. Mit doppeltem Faden gehäkelt.",
+      "yarns": [
+        { "id": "g1", "label": "Garn A", "role": "Friends Cotton 8/8", "color": "Oatmilk (03)", "weightClass": 4, "weightEstimated": true, "grams": 250, "meters": 375, "skeins": 5, "skeinGrams": 50, "skeinMeters": 75 },
+        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/8", "color": "Hunter Green (116)", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 }
+      ],
+      "needles": { "type": "haekelnadel", "min": 6, "max": 6 },
+      "materials": [{ "name": "Stopfnadel", "count": null }, { "name": "Maschenmarkierer (optional)", "count": null }]
+    }
+  ]
+}

@@ -12,7 +12,8 @@
     "lint": "eslint",
     "export-yarns": "node scripts/export-yarns.mjs",
     "test": "vitest run",
-    "import-startbestand": "node --env-file-if-exists=.env.local scripts/import-startbestand.mjs"
+    "import-startbestand": "node --env-file-if-exists=.env.local scripts/import-startbestand.mjs",
+    "import-katalog": "node --env-file-if-exists=.env.local scripts/import-katalog.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
