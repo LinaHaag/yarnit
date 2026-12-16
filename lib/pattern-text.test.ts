@@ -95,8 +95,10 @@ describe("entwurfAusText mit Überschriften", () => {
   });
   it("liest Garne mit Knäueln, Lauflänge und geschätzter Dicke", () => {
     expect(e.yarns).toEqual([
-      { id: "g1", label: "Garn A", role: "Wollgarn Weich, Moosgrün (12)", weightClass: 3, weightEstimated: true, grams: 150, meters: 300, skeins: 3, skeinGrams: 50, skeinMeters: 100 },
-      { id: "g2", label: "Garn B", role: "Baumwolle Fein, Weiss (01)", weightClass: 1, weightEstimated: true, grams: 50, meters: 170, skeins: 1, skeinGrams: 50, skeinMeters: 170 },
+      { id: "g1", label: "Garn A", role: "Wollgarn Weich",
+        color: "Moosgrün (12)", weightClass: 3, weightEstimated: true, grams: 150, meters: 300, skeins: 3, skeinGrams: 50, skeinMeters: 100 },
+      { id: "g2", label: "Garn B", role: "Baumwolle Fein",
+        color: "Weiss (01)", weightClass: 1, weightEstimated: true, grams: 50, meters: 170, skeins: 1, skeinGrams: 50, skeinMeters: 170 },
     ]);
   });
   it("liest Nadel und weiteres Material", () => {
@@ -150,7 +152,7 @@ describe("entwurfAusText mit älterem Aufbau", () => {
     expect(e.needles).toEqual({ type: "haekelnadel", min: 5, max: 5 });
   });
   it("macht Garne mit Farbe und Verbrauch der ersten Grösse; Stopfnadel bleibt Material", () => {
-    expect(e.yarns!.map((g) => [g.role, g.grams])).toEqual([["Wolle Weich, Fb. 7", 40], ["Mohair Hauch, Fb. 2", 20]]);
+    expect(e.yarns!.map((g) => [g.role, g.color, g.grams])).toEqual([["Wolle Weich", "Fb. 7", 40], ["Mohair Hauch", "Fb. 2", 20]]);
     expect(e.materials).toEqual([{ name: "Stopfnadel", count: null }]);
     expect(e.info).toContain("Verbrauch: Ca. Wolle Weich/Mohair Hauch 40/20 (50/25) 60/30g (übernommen: erste Grösse)");
   });
@@ -202,5 +204,127 @@ describe("Webseiten und YouTube", () => {
   it("liest die Video-Beschreibung", () => {
     const html = '<meta property="og:title" content="Loop stricken"><script>{"shortDescription":"Material:\\nWolle 100 g","lengthSeconds":"1122"}</script>';
     expect(youtubeAus(html)).toMatchObject({ titel: "Loop stricken", beschreibung: "Material:\nWolle 100 g", dauer: 1122 });
+  });
+});
+
+// Aufbau wie bei neueren Shop-PDFs (eigene Beispieltexte): gleiches Garn in mehreren Farben, «GARNQUALITÄT»,
+// Tipps vor der Anleitung, zweite Nadel, Hinweis im Material.
+const FARBEN = `HÄKELANLEITUNG
+Wellen
+Rundes Untersetzer-Set
+MATERIAL
+Baumwolle Dick 8/8
+3 Knäuel Hafer (03)
+1 Knäuel Zimt (17)
+Das Garn wird mit doppeltem Faden
+verarbeitet
+Häkelnadel 6,00 mm
+Stopfnadel
+GARN
+Baumwolle Dick 8/8, Shop
+100% Baumwolle
+50 g = 75 m
+MAßE
+Durchmesser: 20 cm
+INFO UND TIPPS
+Kurz erklärt.
+MAGISCHER RING (MR)
+Lege eine Schlaufe und häkle die Maschen hinein. Dann ziehst du den Faden fest zusammen und häkelst weiter.
+RAND
+Der Rand wird ganz am Schluss gehäkelt, nachdem die Fläche fertig ist. Dafür arbeitest du mehrere Maschen in dieselbe
+Lücke, damit sich die Wellen bilden. Achte darauf, dass du die Lücken gleichmässig verteilst, sonst wird der Rand schief.
+Los geht's! Arbeite in Spiralen.
+Runde 1: 8 hStb in den MR [8]
+Runde 2: 8 Zun [16]
+Runde 3: [Km, 3 Stb] x 4 [16]`;
+
+const SAMMEL = `HÄKELANLEITUNG
+Mini Schaf
+MATERIAL
+1 Knäuel Baumwolle Dick 8/8 in den Farben
+Hafer 03
+Schoko 12
+1 Knäuel Flausch in der Farbe Rosa 09
+Häkelnadel 3 mm
+Häkelnadel 2,5 mm (nur für die Blume)
+Maschenmarkierer
+GARNQUALITÄT
+Baumwolle Dick 8/8, Shop
+50 g = 75 m
+Flausch, Shop
+50 g = 80 m
+OHREN (2 STÜCK)
+Runde 1: 6 fM in einen Fadenring [6]
+Runde 2: 6 Zun [12]`;
+
+describe("entwurfAusText mit Farben", () => {
+  it("gleiches Garn in zwei Farben: zwei Einträge mit Farbe, Lauflänge für beide", () => {
+    const e = entwurfAusText(FARBEN, { title: "x" });
+    expect(e.yarns!.map((g) => [g.role, g.color, g.skeins, g.meters, g.weightClass])).toEqual([
+      ["Baumwolle Dick 8/8", "Hafer (03)", 3, 225, 4],
+      ["Baumwolle Dick 8/8", "Zimt (17)", 1, 75, 4],
+    ]);
+    expect(e.materials).toEqual([{ name: "Stopfnadel", count: null }]);
+    expect(e.info).toContain("Hinweis: Das Garn wird mit doppeltem Faden verarbeitet");
+    expect(e.info).toContain("Maße: Durchmesser: 20 cm");
+  });
+  it("Tipps nach «INFO UND TIPPS» kommen in die Hinweise, die Anleitung beginnt bei «Los geht's»", () => {
+    const e = entwurfAusText(FARBEN, { title: "x" });
+    expect(e.info).toContain("Magischer ring (mr)");
+    expect(e.info).toContain("Rand\nDer Rand wird");
+    expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([["Anleitung", 3]]);
+    expect(e.object).toBe("Anderes");
+  });
+  it("«in den Farben» mit Farben darunter, «in der Farbe», GARNQUALITÄT, zweite Nadel, (2 STÜCK)", () => {
+    const e = entwurfAusText(SAMMEL, { title: "x" });
+    expect(e.yarns!.map((g) => [g.role, g.color, g.skeinMeters])).toEqual([
+      ["Baumwolle Dick 8/8", "Hafer 03", 75],
+      ["Baumwolle Dick 8/8", "Schoko 12", 75],
+      ["Flausch", "Rosa 09", 80],
+    ]);
+    expect(e.needles).toMatchObject({ min: 3, max: 3 });
+    expect(e.materials![0]).toEqual({ name: "Häkelnadel 2.5 mm (nur für die Blume)", count: null });
+    expect(e.materials!.map((m) => m.name)).not.toContain("Hafer 03");
+    expect(e.sections![0]).toMatchObject({ title: "Ohren", repeats: 2, rounds: 2 });
+    expect(e.object).toBe("Amigurumi");
+  });
+});
+
+// Anleitung ohne Überschriften, Teile nur an der Zeile erkennbar («Reihe …», dann «Umrandung Runde …»).
+const TEILE = `HÄKELANLEITUNG
+Wellen eckig
+PATTERN INFORMATION
+Ein eckiges Set mit Wellenrand. Schnell gehäkelt und pflegeleicht.
+INFO UND TIPPS
+Kurz erklärt.
+RAND
+Der Rand wird ganz am Schluss gehäkelt, nachdem die Fläche fertig ist. Dafür arbeitest du mehrere Maschen in dieselbe
+Lücke, damit sich die Wellen bilden. Achte darauf, dass du die Lücken gleichmässig verteilst, sonst wird der Rand schief.
+Los geht's! Diese Anleitung wird in Reihen gearbeitet.
+Reihe 1: 21 Lm, hStb x 20. 1 Lm und wenden.
+[20]
+Reihen 2-12: hStb x 20. 1 Lm und wenden. [20]
+Jetzt wird die Umrandung rund um das ganze Set gehäkelt.
+Umrandung Runde 1: 1 Lm. Häkle 2 fM in die Ecke.
+fM x 18 am oberen Rand. Km in die erste M.
+Umrandung Runde 2: 3 Lm, [Km, üb 1 M, 5 Stb] x 8.
+Ta-da! Das war's.
+Eine Designerin`;
+
+describe("entwurfAusText: Teile ohne Überschrift", () => {
+  it("trennt Fläche und Umrandung, Übergangssatz zur Umrandung, ohne Gruss am Schluss", () => {
+    const e = entwurfAusText(TEILE, { title: "x" });
+    expect(e.description).toBe("Ein eckiges Set mit Wellenrand. Schnell gehäkelt und pflegeleicht.");
+    expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([
+      ["Anleitung", 12],
+      ["Umrandung", 2],
+    ]);
+    expect(e.sections![0].text).toContain("[20]");
+    expect(e.sections![1].text.startsWith("Jetzt wird die Umrandung")).toBe(true);
+    expect(e.sections![1].text).not.toContain("Ta-da");
+  });
+  it("einheitliche Runden bleiben ein Abschnitt", () => {
+    const e = entwurfAusText("HÄKELANLEITUNG\nKreis\nANLEITUNG\nRunde 1: 6 fM\nRunde 2: 12 fM\nRunde 3: 18 fM", { title: "x" });
+    expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([["Anleitung", 3]]);
   });
 });

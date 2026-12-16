@@ -32,10 +32,12 @@ const klein = (t: string) => t.toLowerCase().replace(/ß/g, "ss");
 export function istUeberschrift(zeile: string): boolean {
   const t = zeile.trim();
   if (t.length < 3 || t.length > 50 || /^\d/.test(t) || RUNDE.test(t) || /[=#@]|https?:/.test(t)) return false;
-  const ohneMal = t.replace(/\s*[x×]\s*\d+\s*$/i, "");
+  const ohneMal = t.replace(/\s*[x×]\s*\d+\s*$/i, "").replace(/\s*\(\s*\d+\s*(?:x|×)\s*\)\s*$/i, "");
   const buchstaben = ohneMal.replace(/[^\p{L}]/gu, "");
   if (buchstaben.length < 3) return false;
-  if (buchstaben === buchstaben.toUpperCase()) return true;
+  // «MAßE»: ß hat keinen Grossbuchstaben, darum vor dem Vergleich ersetzen.
+  const ohneSz = buchstaben.replace(/ß/g, "SS");
+  if (ohneSz === ohneSz.toUpperCase()) return true;
   return /^\p{Lu}[\p{L} \-/&]{1,38}:$/u.test(t);
 }
 
@@ -43,20 +45,21 @@ function blockArt(titel: string): BlockArt {
   const t = klein(titel);
   if (/^(?:häkel|strick)anleitung$|^(?:crochet|knitting) pattern$/.test(t)) return "titel";
   if (/^(?:material(?:ien)?|benötigtes material|du brauchst|was du brauchst|materials?|you will need|supplies)$/.test(t)) return "material";
-  if (/^(?:garne?|wolle|yarns?|garnangaben)$/.test(t)) return "garn";
+  if (/^(?:garne?|wolle|yarns?|garnangaben|garnqualität(?:en)?|garnqualitaet|garninformationen?|yarn info(?:rmation)?)$/.test(t)) return "garn";
   if (/^(?:verbrauch|garnverbrauch|benötigte menge|garnmenge|yarn requirements?|yardage)$/.test(t)) return "verbrauch";
-  if (/^(?:grössen?|grosse|groesse|masse|fertige masse|breite|länge|laenge|höhe|umfang|kopfumfang|sizes?|measurements|finished size|width|length)$/.test(t)) return "groesse";
-  if (/information zur anleitung|^beschreibung$|^über (?:die|das|diese) |^about/.test(t)) return "beschreibung";
-  if (/abkürzung|abkuerzung|abbreviation|infos? und tipps|^hinweise?$|^tipps?$|^tips$|^notes?$|maschenprobe|^gauge$|^stiche$|^stitches$|^wichtig/.test(t)) return "hinweise";
+  if (/^(?:grössen?|grosse|groesse|masse|fertige masse|abmessungen|breite|länge|laenge|höhe|umfang|kopfumfang|durchmesser|sizes?|measurements|finished size|width|length)$/.test(t)) return "groesse";
+  if (/information(?:en)? zur anleitung|^pattern ?information|^anleitungsinformation|^beschreibung$|^über (?:die|das|diese) |^about/.test(t)) return "beschreibung";
+  if (/abkürzung|abkuerzung|abbreviation|infos? und tipps|^hinweise?$|^tipps?$|^tips$|^notes?$|maschenprobe|^gauge$|^stiche$|^stitches$|^wichtig|fotoanleitung|^so geht/.test(t)) return "hinweise";
   if (/hashtag|bestelle|^fragen$|kontakt|copyright|social|questions|^shop|viel (?:spass|vergnügen)/.test(t)) return "weg";
   return "anleitung";
 }
 
 /** «AUGEN x 2» → «Augen», 2 Mal. */
 function titelUndMal(zeile: string): { titel: string; mal: number | null } {
-  const m = zeile.trim().match(/^(.*?)\s*[x×]\s*(\d+)\s*$/i);
+  // «AUGEN x 2», «LAMMOHREN (2 STÜCK)», «ARME (2x)».
+  const m = zeile.trim().match(/^(.*?)\s*[x×]\s*(\d+)\s*$/i) ?? zeile.trim().match(/^(.*?)\s*\(\s*(\d+)\s*(?:stück|stk\.?|teile|x|×|pieces?|pcs)\s*\)\s*$/i);
   const roh = (m ? m[1] : zeile.trim()).replace(/:$/, "").trim();
-  const istGross = roh === roh.toUpperCase();
+  const istGross = roh.replace(/ß/g, "SS") === roh.replace(/ß/g, "SS").toUpperCase();
   const titel = istGross ? roh.charAt(0) + roh.slice(1).toLowerCase() : roh;
   const mal = m ? Number(m[2]) : null;
   return { titel, mal: mal && mal > 1 && mal < 1000 ? mal : null };
@@ -106,23 +109,75 @@ const kurz = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1
 
 type GarnRoh = { name: string; farbe: string | null; skeins: number | null; grams: number | null; g: number | null; m: number | null };
 
-/** MATERIAL-Block: Garne (Name, darunter «2 Knäuel Farbe …»), Nadeln (übersprungen), weiteres Material. */
-function materialAus(zeilen: string[]): { garne: GarnRoh[]; material: WeiteresMaterial[] } {
+/** Eine Farbzeile unter einem Garn: «Oatmilk 03», «Rose (09)», «Candyfloss 45». */
+const FARBZEILE = /^\p{L}[\p{L}'’ -]{1,28}?\s*\(?\d{1,4}\)?$/u;
+/** «… in den Farben», «… in der Farbe Rose 09», «…, Farbe: Rot». */
+const IN_FARBE = /\s*,?\s*(?:in\s+(?:den|der)\s+)?(?:farben?|colou?rs?)\b\s*:?\s*(.*)$/i;
+/** Sätze im Material sind Hinweise («Das Garn wird mit doppeltem Faden verarbeitet»). */
+const HINWEIS_IM_MATERIAL = /doppelt\w*\s+faden|doppelfädig|zweifädig|mit\s+(?:je\s+)?(?:zwei|2|drei|3)\s+fäden|zusammen\s+(?:gehäkelt|gestrickt|verarbeitet)|held double|wird\s+mit\b/i;
+
+/** Umbrochene Zeilen im Material zusammenfügen («Das Garn wird mit doppeltem Faden» + «verarbeitet»). */
+function materialZeilen(zeilen: string[]): string[] {
+  const aus: string[] = [];
+  for (const z of zeilen) {
+    const vorher = aus[aus.length - 1];
+    // Nur wenn die Zeile davor ein angefangener Satz ist (mehrere Wörter), nicht nach «Maschenmarkierer».
+    if (vorher !== undefined && /^\p{Ll}{3}/u.test(z) && vorher.split(/\s+/).length >= 4 && !/[.!?:)]$/.test(vorher) && !KNAEUEL.test(vorher)) aus[aus.length - 1] = `${vorher} ${z}`;
+    else aus.push(z);
+  }
+  return aus;
+}
+
+/**
+ * MATERIAL-Block: Garne mit Farbe und Knäueln, Nadeln (übersprungen, ausser weitere Nadeln mit eigener Grösse),
+ * Hinweise und weiteres Material. Gleiches Garn in mehreren Farben gibt einen Eintrag pro Farbe:
+ * «Friends Cotton 8/8» + «3 Knäuel Oatmilk (03)» + «1 Knäuel Cognac (17)», oder
+ * «1 Knäuel Friends Cotton 8/8 in den Farben» + «Oatmilk 03» + «Chocolate 12».
+ */
+function materialAus(roh: string[]): { garne: GarnRoh[]; material: WeiteresMaterial[]; hinweise: string[]; nadeln: string[] } {
+  const zeilen = materialZeilen(roh);
   const garne: GarnRoh[] = [];
   const material: WeiteresMaterial[] = [];
+  const hinweise: string[] = [];
+  const nadeln: string[] = [];
+  // Garn, zu dem die folgenden Zeilen Farben sind (nach «Name» + Knäuel-Zeile oder «… in den Farben»).
+  let basis: { name: string; skeins: number | null; offen: boolean } | null = null;
+  const farbeDazu = (farbe: string) => garne.push({ name: basis!.name, farbe, skeins: basis!.skeins, grams: null, g: null, m: null });
+  const basisAbschliessen = () => {
+    if (basis?.offen) garne.push({ name: basis.name, farbe: null, skeins: basis.skeins, grams: null, g: null, m: null });
+    basis = null;
+  };
   for (let i = 0; i < zeilen.length; i++) {
     const z = zeilen[i];
     const naechste = zeilen[i + 1];
-    if (naechste && KNAEUEL.test(naechste) && !KNAEUEL.test(z) && !nadelnAus(z, null)) {
-      const k = naechste.match(KNAEUEL)!;
-      garne.push({ name: z.replace(/[,:]$/, ""), farbe: farbeAus(k[2]), skeins: zahl(k[1]), grams: null, ...(lauflaengeAus(naechste) ? { g: lauflaengeAus(naechste)!.g, m: lauflaengeAus(naechste)!.m } : { g: null, m: null }) });
+    const k = z.match(KNAEUEL);
+    // Farbe zum vorherigen Garn: «Oatmilk 03» unter «… in den Farben», «1 Knäuel Cognac (17)» unter «Friends Cotton».
+    if (basis && !k && FARBZEILE.test(z) && !nadelnAus(z, null)) {
+      farbeDazu(z);
+      basis.offen = false;
+      continue;
+    }
+    if (basis && k && !IN_FARBE.test(k[2]) && FARBZEILE.test(k[2].trim())) {
+      garne.push({ name: basis.name, farbe: k[2].trim(), skeins: zahl(k[1]), grams: null, g: null, m: null });
+      continue;
+    }
+    basisAbschliessen();
+    if (naechste && KNAEUEL.test(naechste) && !k && !nadelnAus(z, null) && !HINWEIS_IM_MATERIAL.test(z)) {
+      // «Bouclé» + «2 Knäuel Farbe …»: der Name steht eine Zeile darüber.
+      const nk = naechste.match(KNAEUEL)!;
+      const l = lauflaengeAus(naechste);
+      garne.push({ name: z.replace(/[,:]$/, ""), farbe: farbeAus(nk[2]), skeins: zahl(nk[1]), grams: null, g: l?.g ?? null, m: l?.m ?? null });
+      basis = { name: z.replace(/[,:]$/, ""), skeins: null, offen: false };
       i++;
       continue;
     }
-    const k = z.match(KNAEUEL);
     if (k) {
       const rest = k[2].replace(/^(?:von|of|à|a)\s+/i, "");
-      garne.push({ name: rest.replace(/\s*\(.*$/, "") || `Garn ${garne.length + 1}`, farbe: null, skeins: zahl(k[1]), grams: null, g: null, m: null });
+      const f = rest.match(IN_FARBE);
+      const name = (f ? rest.slice(0, f.index) : rest).replace(/\s*\(.*$/, "").trim() || `Garn ${garne.length + 1}`;
+      const farbe = f?.[1]?.trim() || null;
+      if (f && !farbe) basis = { name, skeins: zahl(k[1]), offen: true }; // Farben folgen auf den nächsten Zeilen.
+      else garne.push({ name, farbe, skeins: zahl(k[1]), grams: null, g: null, m: null });
       continue;
     }
     const gramm = z.match(/^(\d+(?:[.,]\d+)?)\s*g(?:r|ramm)?\b\s+(?:von\s+|of\s+)?(.{3,})$/i);
@@ -132,18 +187,28 @@ function materialAus(zeilen: string[]): { garne: GarnRoh[]; material: WeiteresMa
       continue;
     }
     // Nadeln stehen bei den Nadeln, nie im weiteren Material (auch «Häkelnadel Nr. 4,5» ohne «mm»).
-    if (nadelnAus(z, null) || (/nadel|hook|needle/i.test(z) && /\d/.test(z) && !/stopf|stick|näh|sewing|tapestry|marker/i.test(z))) continue;
+    if (nadelnAus(z, null) || (/nadel|hook|needle/i.test(z) && /\d/.test(z) && !/stopf|stick|näh|sewing|tapestry|marker/i.test(z))) {
+      nadeln.push(z);
+      continue;
+    }
+    if (HINWEIS_IM_MATERIAL.test(z) || (z.split(/\s+/).length >= 6 && /\b(?:wird|werden|ist|sind|is|are)\b/i.test(z))) {
+      hinweise.push(z);
+      continue;
+    }
     // «Alpaca Silk Fb. 22», «Merino, Farbe Rot»: ein Garn mit Farbe.
     const mitFarbe = z.match(/^(.{2,}?)[\s,]+((?:fb\.?|farbe|col(?:ou)?r)\s*:?\s*\S.*)$/i);
     if (mitFarbe) {
-      garne.push({ name: mitFarbe[1].trim(), farbe: mitFarbe[2].trim(), skeins: null, grams: null, g: null, m: null });
+      // «Fb. 22» bleibt so (sonst nur eine Zahl), «Farbe: Rot» → «Rot».
+      const farbe = /^fb/i.test(mitFarbe[2]) ? mitFarbe[2].trim() : farbeAus(mitFarbe[2]);
+      garne.push({ name: mitFarbe[1].trim(), farbe, skeins: null, grams: null, g: null, m: null });
       continue;
     }
     const anzahl = z.match(/^(\d+)\s*(?:x|×|stk\.?|stück)?\s+(?!(?:g|gr|m|cm|mm|ml)\b)(.+)$/i);
     const name = kurz((anzahl ? anzahl[2] : z).replace(/^[-•*–]\s*/, ""), 60);
     if (name.length >= 2) material.push({ name, count: anzahl ? Number(anzahl[1]) : null });
   }
-  return { garne, material };
+  basisAbschliessen();
+  return { garne, material, hinweise, nadeln };
 }
 
 function farbeAus(rest: string): string | null {
@@ -181,9 +246,58 @@ export function verbrauchAus(zeilen: string[]): { namen: string[]; gramm: number
   return gramm.length ? { namen, gramm } : null;
 }
 
+/** Teil vor der Rundenangabe: «Umrandung Runde 1:», «Ärmel Reihe 3-5:». Höchstens drei Wörter, Doppelpunkt nach der Zahl. */
+const TEIL_RUNDE = /^(\p{Lu}[\p{L}-]*(?:\s+[\p{L}-]+){0,2}?)\s+(?=(?:rd|rde|rnd|runden?|reihen?|rows?|rounds?)\.?\s*\d+(?:\s*(?:-|–|bis)\s*\d+)?(?:\s*\([^)]*\))?\s*:)/iu;
+
+/** Rundenzeile mit Teil davor? Gibt den Teil («Umrandung») und die Zeile ohne Teil zurück. */
+function teilUndRunde(z: string): { teil: string; rest: string } | null {
+  if (RUNDE.test(z)) return { teil: "", rest: z };
+  const m = z.match(TEIL_RUNDE);
+  return m ? { teil: m[1], rest: z.slice(m[0].length) } : null;
+}
+
+/**
+ * Teilt einen Block an Wechseln wie «Reihe 1 … Reihen 2-24» → «Umrandung Runde 1 …» in eigene Abschnitte (viele
+ * Shop-Anleitungen haben dort keine Überschrift). Text zwischen zwei Teilen («Jetzt wird die Umrandung gehäkelt»)
+ * gehört zum nächsten Teil; Fortsetzungszeilen einer Runde (klein geschrieben oder «[40]») bleiben beim vorherigen.
+ */
+function nachTeilen(titel: string, zeilen: string[]): { titel: string; zeilen: string[] }[] {
+  const teile = zeilen.map((z) => teilUndRunde(z)?.teil ?? null);
+  if (new Set(teile.filter((t) => t !== null).map((t) => t.toLowerCase())).size < 2) return [{ titel, zeilen }];
+  type Teil = { titel: string; zeilen: string[]; teil: string };
+  const name = (teil: string) => (teil ? teil.charAt(0).toUpperCase() + teil.slice(1) : titel);
+  const aus: Teil[] = [];
+  let aktuell: Teil | null = null;
+  let letzteRunde = -1;
+  for (let i = 0; i < zeilen.length; i++) {
+    const teil = teile[i];
+    if (teil !== null && aktuell && teil.toLowerCase() !== aktuell.teil.toLowerCase()) {
+      // Grenze: erste Zeile nach der letzten Runde des alten Teils, die ein neuer Satz ist.
+      let grenze = letzteRunde + 1;
+      while (grenze < i && (/^\p{Ll}|^[[(]/u.test(zeilen[grenze]) || !/[.!?:)\]]$/.test(zeilen[grenze - 1] ?? "."))) grenze++;
+      const start = i - aktuell.zeilen.length; // aktuell.zeilen sind zeilen[start … i-1]
+      const neu: Teil = { titel: name(teil), zeilen: aktuell.zeilen.splice(grenze - start), teil };
+      aus.push(aktuell);
+      aktuell = neu;
+    }
+    if (!aktuell) aktuell = { titel: name(teil ?? ""), zeilen: [], teil: teil ?? "" };
+    aktuell.zeilen.push(zeilen[i]);
+    if (teil !== null) letzteRunde = i;
+  }
+  if (aktuell) aus.push(aktuell);
+  return aus.filter((a) => a.zeilen.length).map(({ titel, zeilen }) => ({ titel, zeilen }));
+}
+
+/** Gruss am Schluss («Ta-da! Das war’s.», «Viel Spass!» und der Name darunter) gehört nicht zur Anleitung. */
+function ohneSchluss(zeilen: string[]): string[] {
+  const i = zeilen.findIndex((z, j) => j >= zeilen.length - 3 && /^(?:ta-?da|viel spa(?:ss|ß)|viel vergnügen|have fun|happy (?:crocheting|knitting)|enjoy)(?!\p{L})/iu.test(z));
+  return i > 0 ? zeilen.slice(0, i) : zeilen;
+}
+
 function rundenAus(zeilen: string[]): number | null {
   let max = 0;
-  for (const z of zeilen) {
+  for (const roh of zeilen) {
+    const z = teilUndRunde(roh)?.rest ?? roh;
     const m = z.match(RUNDE);
     if (m) max = Math.max(max, Number(m[2] ?? m[1]));
   }
@@ -194,13 +308,14 @@ function rundenAus(zeilen: string[]): number | null {
 }
 
 const OBJEKT_WOERTER: [string, RegExp][] = [
-  ["Amigurumi", /amigurumi|kuschel(?:tier|freund)|stofftier|plüschtier|figur\b/i],
+  ["Amigurumi", /amigurumi|kuschel(?:tier|freund)|stofftier|plüschtier|figur\b|\blamm\b|\blamb\b|\bschaf\b|sheep|osterhase|hase\b|bunny|teddy|frosch|osterfreund|mini-?freund/i],
   ["Mütze", /mütze|beanie|\bhat\b/i],
   ["Socken", /socke/i],
   ["Schal", /schal\b|\bloop\b|scarf/i],
   ["Pulli", /pulli|pullover|sweater|jumper|cardigan|strickjacke/i],
   ["Decke", /decke\b|blanket/i],
   ["Tasche", /tasche|\bbag\b|beutel/i],
+  ["Anderes", /tischset|platzset|untersetzer|tischläufer|topflappen|placemat|coaster/i],
   ["Accessoire", /stirnband|haarband|ohrenwärmer|stulpe|handschuh|fäustling|headband|ear ?warmer|mittens?|gloves?|scrunchie|haargummi/i],
 ];
 
@@ -227,6 +342,9 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
   const angaben: { name: string; g: number; m: number }[] = [];
   let materialText = "";
   const verbrauch: { namen: string[]; gramm: number[] }[] = [];
+  const nadelZeilen: string[] = [];
+  // Nach «INFO UND TIPPS»: folgende Blöcke ohne Runden sind Technik-Tipps (Hinweise), bis die Anleitung beginnt.
+  let tipps = false;
 
   for (const b of bloecke) {
     if (b.titel === null) {
@@ -254,6 +372,8 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
         const m = materialAus(b.zeilen);
         garne = garne.concat(m.garne);
         materials.push(...m.material);
+        nadelZeilen.push(...m.nadeln);
+        if (m.hinweise.length) info.push(`Hinweis: ${m.hinweise.join(" ")}`);
         materialText += `${b.zeilen.join("\n")}\n`;
         break;
       }
@@ -266,7 +386,13 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
       case "beschreibung": {
         // Nur eine kurze Beschreibung ohne Anleitungsschritte ist die Kurzbeschreibung; sonst ist es ein Teil der Anleitung.
         const istSchritte = b.zeilen.some((z) => RUNDE.test(z) || /^\d+\.\s/.test(z));
-        if (!description && b.zeilen.length && !istSchritte && inhalt.length <= 600) description = b.zeilen.join(" ").replace(/\s+/g, " ");
+        const fliesstext = b.zeilen.join(" ").replace(/\s+/g, " ");
+        if (!description && b.zeilen.length && !istSchritte && inhalt.length <= 600) description = fliesstext;
+        // Lange Beschreibung: die ersten Sätze als Kurzbeschreibung, der ganze Text in die Hinweise.
+        else if (!description && !istSchritte && fliesstext.length > 600) {
+          description = ersteSaetze(fliesstext, 350);
+          info.push(`${b.titel}\n${inhalt}`);
+        }
         // Schritt-für-Schritt-Erklärung: eigener Abschnitt, aber ohne Runden (sonst zählt der Rundenzähler doppelt).
         else if (istSchritte) sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: null, rounds: null });
         else if (inhalt) info.push(`${b.titel}\n${inhalt}`);
@@ -280,21 +406,44 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
       }
       case "hinweise":
         if (inhalt) info.push(`${b.titel}\n${inhalt}`);
+        if (/infos? und tipps|^tipps?$|^tips$/i.test(b.titel)) tipps = true;
         break;
       case "weg":
         break;
-      default:
+      default: {
+        b.zeilen = ohneSchluss(b.zeilen);
+        const inhalt = zeilenVerbinden(b.zeilen);
         if (!inhalt) break;
-        sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: b.mal, rounds: rundenAus(b.zeilen) });
+        if (tipps) {
+          // Anleitungsbeginn im Block («Los geht’s!» oder «Runde 1») nach längerem Erklärtext: davor Tipp, danach Anleitung.
+          const start = b.zeilen.findIndex((z) => /^los geht|^let'?s (?:begin|start)/i.test(z) || /^(?:rd|rde|rnd|runden?|r|reihen?|rows?|rounds?)\.?\s*1(?!\d)/i.test(z));
+          const davor = start > 0 ? b.zeilen.slice(0, start).join(" ") : "";
+          if (start === -1 && !rundenAus(b.zeilen)) {
+            info.push(`${b.titel}\n${inhalt}`);
+            break;
+          }
+          tipps = false;
+          if (start > 0 && davor.length >= 200) {
+            info.push(`${b.titel}\n${zeilenVerbinden(b.zeilen.slice(0, start))}`);
+            const rest = b.zeilen.slice(start);
+            for (const t of nachTeilen("Anleitung", rest)) sections.push({ id: `a${sections.length + 1}`, title: kurz(t.titel, 120), text: zeilenVerbinden(t.zeilen), repeats: null, rounds: rundenAus(t.zeilen) });
+            break;
+          }
+        }
+        const teile = nachTeilen(b.titel, b.zeilen);
+        if (teile.length === 1) sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: b.mal, rounds: rundenAus(b.zeilen) });
+        else for (const t of teile) sections.push({ id: `a${sections.length + 1}`, title: kurz(t.titel, 120), text: zeilenVerbinden(t.zeilen), repeats: null, rounds: rundenAus(t.zeilen) });
+      }
     }
   }
 
   // Garnangaben (Lauflänge) zu den Garnen aus dem Material legen; Garne nur im GARN-Block kommen dazu.
   for (const a of angaben) {
     const v = vergleich(a.name);
-    const treffer = garne.find((g) => g.g == null && (v.startsWith(vergleich(g.name)) || vergleich(g.name).startsWith(v.split(/hobbii|drops|lana|schachenmayr/)[0] || v)));
-    if (treffer) Object.assign(treffer, { g: a.g, m: a.m });
-    else garne.push({ name: a.name.replace(/,.*$/, ""), farbe: null, skeins: null, grams: null, g: a.g, m: a.m });
+    // Gleiches Garn in mehreren Farben: die Angaben gelten für jede Farbe.
+    const treffer = garne.filter((g) => g.g == null && (v.startsWith(vergleich(g.name)) || vergleich(g.name).startsWith(v.split(/hobbii|drops|lana|schachenmayr/)[0] || v)));
+    for (const t of treffer) Object.assign(t, { g: a.g, m: a.m });
+    if (!treffer.length) garne.push({ name: a.name.replace(/,.*$/, ""), farbe: null, skeins: null, grams: null, g: a.g, m: a.m });
   }
 
   // Verbrauch in Gramm zu den Garnen legen (nach Namen, sonst der Reihe nach).
@@ -310,6 +459,11 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
   }
 
   const needles = nadelnAus(materialText, technique) ?? nadelnAus(text, technique);
+  // Weitere Nadeln mit anderer Grösse («Häkelnadel 2,5 mm (nur für die Tulpe)»): ins weitere Material, nichts geht verloren.
+  for (const z of nadelZeilen) {
+    const n = nadelnAus(z, technique);
+    if (n && needles && (n.min < needles.min || n.max > needles.max)) materials.unshift({ name: kurz(z.replace(/(\d),(\d)/g, "$1.$2"), 60), count: null });
+  }
   const yarns: PatternGarn[] = garne.slice(0, 12).map((g, i) => {
     const grams = g.grams ?? (g.skeins && g.g ? g.skeins * g.g : null);
     const meters = g.skeins && g.m ? g.skeins * g.m : grams && g.g && g.m ? Math.round((grams / g.g) * g.m) : null;
@@ -318,7 +472,8 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
     return {
       id: `g${i + 1}`,
       label: `Garn ${"ABCDEFGHIJKL"[i]}`,
-      role: kurz([g.name, g.farbe].filter(Boolean).join(", "), 60) || null,
+      role: kurz(g.name, 60) || null,
+      ...(g.farbe ? { color: kurz(g.farbe, 60) } : {}),
       weightClass,
       weightEstimated: weightClass != null,
       grams,
@@ -329,7 +484,8 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
     };
   });
 
-  const object = objektAus([title, description, info.join(" ")].filter(Boolean).join(" ")) ?? objektAus(text.slice(0, 1500));
+  // Zuerst Titel und Beschreibung, erst dann Hinweise und Text (dort stehen oft Technik-Tipps wie «für Amigurumi»).
+  const object = objektAus([grund.title, title, description].filter(Boolean).join(" ")) ?? objektAus(info.join(" ")) ?? objektAus(text.slice(0, 1500));
   const ergebnis: Entwurf = {
     ...grund,
     title,
@@ -344,6 +500,17 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
   if (yarns.length) ergebnis.yarns = yarns;
   if (materials.length) ergebnis.materials = materials.slice(0, 30);
   return ergebnis;
+}
+
+/** Die ersten ganzen Sätze bis etwa `max` Zeichen. */
+function ersteSaetze(t: string, max: number): string {
+  const saetze = t.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [t];
+  let aus = "";
+  for (const satz of saetze) {
+    if (aus && aus.length + satz.length > max) break;
+    aus += satz;
+  }
+  return kurz(aus.trim() || t, max + 100);
 }
 
 export function aufraeumen(t: string) {

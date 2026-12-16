@@ -70,6 +70,8 @@ export function gruppiereGarne(garne: StashYarn[]) {
 
 export type Treffer = {
   yarn: StashYarn;
+  /** Gleiches Garn wie im Pattern (Name), «farbe»: auch gleiche Farbe. Wird zuerst gezeigt. */
+  gleich?: "garn" | "farbe" | null;
   /** «reicht»: Meter bekannt und genug. «zu-wenig»: Meter bekannt, zu wenig. «unbekannt»: Pattern nennt keine Meter. */
   menge: "reicht" | "zu-wenig" | "unbekannt";
   /** Fehlende Meter (nur bei «zu-wenig»), geschätzt. */
@@ -82,18 +84,44 @@ export type Treffer = {
  * Eigene Garne, die zu einem Garn aus dem Pattern passen: gleiche Garndicke (Stärkeklasse).
  * Menge nur, wenn das Pattern Meter nennt (Schätzung: Lauflänge × Knäuel).
  */
-export function passendeGarne(bedarf: Pick<PatternGarn, "weightClass" | "meters">, garne: StashYarn[]): Treffer[] {
+export function passendeGarne(bedarf: Pick<PatternGarn, "weightClass" | "meters"> & Partial<Pick<PatternGarn, "role" | "color">>, garne: StashYarn[]): Treffer[] {
   if (bedarf.weightClass == null) return [];
   const passend = garne.filter((y) => y.weightClass === bedarf.weightClass && y.skeins > 0);
   return passend
     .map((yarn): Treffer => {
-      if (!bedarf.meters || !yarn.meters) return { yarn, menge: "unbekannt", fehltMeter: 0, fehltGramm: null };
+      const gleich = gleichesGarn(bedarf, yarn);
+      if (!bedarf.meters || !yarn.meters) return { yarn, gleich, menge: "unbekannt", fehltMeter: 0, fehltGramm: null };
       const hat = metersTotal(yarn);
       const fehlt = Math.max(0, bedarf.meters - hat);
       const fehltGramm = fehlt > 0 && yarn.grams ? Math.ceil(((fehlt / yarn.meters) * yarn.grams) / 5) * 5 : null;
-      return { yarn, menge: fehlt > 0 ? "zu-wenig" : "reicht", fehltMeter: Math.ceil(fehlt), fehltGramm };
+      return { yarn, gleich, menge: fehlt > 0 ? "zu-wenig" : "reicht", fehltMeter: Math.ceil(fehlt), fehltGramm };
     })
-    .sort((a, b) => rang(a) - rang(b) || metersTotal(b.yarn) - metersTotal(a.yarn));
+    .sort((a, b) => rang(a) - rang(b) || gleichRang(a) - gleichRang(b) || metersTotal(b.yarn) - metersTotal(a.yarn));
+}
+const gleichRang = (t: Treffer) => (t.gleich === "farbe" ? 0 : t.gleich === "garn" ? 1 : 2);
+
+const wort = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+/**
+ * Ist das eigene Garn dasselbe wie im Pattern? Name: der Garnname des eigenen Garns (ohne Marke) steht im Namen im
+ * Pattern. Farbe (nur wenn das Pattern eine nennt): Farbnummer oder Farbname des eigenen Garns kommt in der Farbe vor.
+ */
+export function gleichesGarn(bedarf: Partial<Pick<PatternGarn, "role" | "color">>, yarn: Pick<StashYarn, "name" | "colorName" | "colorCode">): "garn" | "farbe" | null {
+  const muster = ` ${wort(bedarf.role ?? "")} `;
+  const name = wort(yarn.name);
+  if (name.length < 3 || !muster.includes(` ${name} `)) return null;
+  const farbe = bedarf.color ? ` ${wort(bedarf.color)} ` : "";
+  if (!farbe.trim()) return "garn";
+  const nummer = yarn.colorCode ? wort(yarn.colorCode).replace(/^0+(?=\d)/, "") : "";
+  const nummern = farbe.split(" ").filter(Boolean).map((t) => t.replace(/^0+(?=\d)/, ""));
+  if (nummer && nummern.includes(nummer)) return "farbe";
+  if (yarn.colorName && wort(yarn.colorName).length >= 3 && farbe.includes(` ${wort(yarn.colorName)} `)) return "farbe";
+  return "garn";
+}
+
+/** «Friends Cotton 8/8, Oatmilk 03»: Name und (falls vorhanden) Farbe eines Pattern-Garns, für kurze Anzeigen. */
+export function garnBezeichnung(g: Pick<PatternGarn, "role" | "color">): string | null {
+  return [g.role, g.color].filter(Boolean).join(", ") || null;
 }
 const rang = (t: Treffer) => (t.menge === "reicht" ? 0 : t.menge === "unbekannt" ? 1 : 2);
 

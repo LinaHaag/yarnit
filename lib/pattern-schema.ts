@@ -9,6 +9,7 @@ export const garnSchema = z.object({
   id: text(40).min(1),
   label: text(40).min(1),
   role: optText(60),
+  color: optText(60).optional(),
   weightClass: z.number().int().min(0).max(7).nullable(),
   weightEstimated: z.boolean().optional(),
   grams: zahlOderNull(20000),

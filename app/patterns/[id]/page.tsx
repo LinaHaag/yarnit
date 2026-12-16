@@ -182,6 +182,7 @@ function GarnKarte({ g, garne, fotos }: { g: PatternGarn; garne: StashYarn[]; fo
             {[t.yarn.colorName, t.yarn.grams != null ? gramm(t.yarn.grams * t.yarn.skeins) : null].filter(Boolean).join(", ")}
           </span>
         </span>
+        {t.gleich && <Tag>{t.gleich === "farbe" ? "Gleiche Farbe" : "Gleiches Garn"}</Tag>}
         {t.menge === "reicht" && <Tag dunkel weiss>Reicht</Tag>}
         {t.menge === "zu-wenig" && (
           <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold">
@@ -199,6 +200,8 @@ function GarnKarte({ g, garne, fotos }: { g: PatternGarn; garne: StashYarn[]; fo
       <p className="flex items-center gap-3 text-[15px] font-semibold">
         <Icon name="garn" size={20} /> {g.label}{g.role ? ` – ${g.role}` : ""}
       </p>
+      {/* Farbe nur zeigen, wenn das Pattern eine nennt (sonst ist sie Geschmackssache). */}
+      {g.color && <p className="-mt-1 text-[13px] text-sand-800">Farbe: <span className="font-semibold text-ink">{g.color}</span></p>}
       <dl className="grid grid-cols-3 gap-3 text-xs text-sand-800">
         <div><dt>Dicke{g.weightEstimated ? " (geschätzt)" : ""}</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.weightClass != null ? DICKE_KURZ[g.weightClass] : "–"}</dd></div>
         <div><dt>Menge</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.grams ? `${zahl(g.grams)} g` : "–"}</dd></div>

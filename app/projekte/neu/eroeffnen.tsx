@@ -202,6 +202,7 @@ export default function ProjektEroeffnen({
                 <p className="flex flex-wrap items-center gap-1.5 text-sm">
                   <Tag dunkel>{g.label}</Tag>
                   {g.role && <Tag>{g.role}</Tag>}
+                  {g.color && <Tag>{g.color}</Tag>}
                   {g.weightClass != null && <span className="text-xs text-sand-800">{DICKE_KURZ[g.weightClass]}{g.grams ? `, ${zahl(g.grams)} g` : ""}</span>}
                   {!pattern && <button type="button" aria-label={`${g.label} entfernen`} onClick={() => setWahl(wahl.filter((_, j) => j !== i))} className="ml-auto flex size-9 cursor-pointer items-center justify-center"><Icon name="x" size={14} /></button>}
                 </p>

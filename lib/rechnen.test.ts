@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  gleichesGarn,
   abhaken,
   abzugVorschlag,
   aktuellerAbschnitt,
@@ -131,5 +132,21 @@ describe("abzugVorschlag", () => {
     expect(abzugVorschlag(120, null, { grams: 50, meters: 100, skeins: 4 })).toBe(2.5);
     expect(abzugVorschlag(null, 250, { grams: 50, meters: 100, skeins: 4 })).toBe(2.5);
     expect(abzugVorschlag(500, null, { grams: 50, meters: 100, skeins: 4 })).toBe(4);
+  });
+});
+
+describe("gleichesGarn", () => {
+  const y = { name: "Friends Cotton 8/8", colorName: "Oatmilk", colorCode: "03" };
+  it("gleiche Farbe über Nummer oder Name", () => {
+    expect(gleichesGarn({ role: "Friends Cotton 8/8", color: "Oatmilk (03)" }, y)).toBe("farbe");
+    expect(gleichesGarn({ role: "Friends Cotton 8/8", color: "Oatmilk" }, { ...y, colorCode: null })).toBe("farbe");
+  });
+  it("gleiches Garn, andere oder keine Farbe", () => {
+    expect(gleichesGarn({ role: "Friends Cotton 8/8", color: "Cognac (17)" }, y)).toBe("garn");
+    expect(gleichesGarn({ role: "Friends Cotton 8/8", color: null }, y)).toBe("garn");
+  });
+  it("anderes Garn", () => {
+    expect(gleichesGarn({ role: "Bouclé", color: "Rose 09" }, y)).toBeNull();
+    expect(gleichesGarn({ role: "Friends Cotton 8/6" }, y)).toBeNull();
   });
 });
