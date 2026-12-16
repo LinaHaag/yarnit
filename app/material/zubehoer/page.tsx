@@ -40,13 +40,13 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
           { label: "Zubehör", href: "/material/zubehoer", aktiv: true },
         ]}
       />
-      <nav aria-label="Filter" className="ohne-scrollbalken flex gap-2 overflow-x-auto px-4 pt-3">
+      <nav aria-label="Filter" className="ohne-scrollbalken flex gap-2 overflow-x-auto px-5 pt-3">
         {FILTER.map((x) => (
           <Link
             key={x.id}
             href={x.id === "alle" ? "/material/zubehoer" : `/material/zubehoer?f=${x.id}`}
             aria-current={filter === x.id ? "page" : undefined}
-            className={`flex min-h-9 shrink-0 items-center rounded-full px-3.5 text-sm ${filter === x.id ? "bg-gelb-300 font-semibold text-ink" : "bg-white ring-1 ring-sand-100 ring-inset"}`}
+            className={`flex min-h-11 shrink-0 items-center rounded-full px-4 text-[13px] ${filter === x.id ? "bg-gelb-300 font-semibold text-ink" : "bg-white font-medium hover:bg-sand-100"}`}
           >
             {x.label}
           </Link>
@@ -58,10 +58,10 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
           <ErfassenKnopf label="Zubehör erfassen" stil="breit" />
         </Leer>
       ) : (
-        <div className="flex flex-col gap-5 px-4 pt-4 pb-24">
+        <div className="flex flex-col gap-6 px-5 pt-4 pb-24">
           {ABSCHNITTE.filter((a) => filter === "alle" || filter === a.id).map((a) => (
             <section key={a.id} aria-labelledby={`z-${a.id}`} className="flex flex-col gap-2">
-              <h2 id={`z-${a.id}`} className="font-semibold">{a.titel}</h2>
+              <h2 id={`z-${a.id}`} className="font-display text-[19px] leading-6 font-semibold">{a.titel}</h2>
               {a.kategorien.map((k) => (
                 <KategorieKarte key={k} kategorie={k} nadeln={alles.filter((w) => w.category === k)} />
               ))}
@@ -69,18 +69,18 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
           ))}
           {(filter === "alle" || filter === "sonstiges") && (
             <section aria-labelledby="z-sonstiges" className="flex flex-col gap-2">
-              <h2 id="z-sonstiges" className="font-semibold">Sonstiges</h2>
+              <h2 id="z-sonstiges" className="font-display text-[19px] leading-6 font-semibold">Sonstiges</h2>
               {sonstiges.length > 0 && (
-                <ul className="bg-white rounded-lg ">
+                <ul className="rounded-lg bg-white py-2">
                   {sonstiges.map((w) => (
                     <li key={w.id}>
-                      <Link href={`/material/zubehoer/sonstiges/${w.id}`} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last-of-type:border-b-0">
-                        <span className="flex size-8 items-center justify-center rounded-sm bg-grau-100"><Icon name="datei" size={16} /></span>
+                      <Link href={`/material/zubehoer/sonstiges/${w.id}`} className="flex min-h-16 items-center gap-3 px-4 py-2 hover:bg-sand-100">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-creme-50" aria-hidden><Icon name="datei" size={20} /></span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-medium">{w.name}</span>
-                          <span className="block text-xs text-text-hinweis">{unterzeile(w)}</span>
+                          <span className="block truncate text-sm font-semibold">{w.name}</span>
+                          <span className="block text-xs text-sand-800">{unterzeile(w)}</span>
                         </span>
-                        <Icon name="weiter" size={18} />
+                        <Icon name="weiter" size={20} />
                       </Link>
                     </li>
                   ))}
@@ -93,7 +93,7 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
       )}
 
       {alles.length > 0 && (
-        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-4 [&>*]:pointer-events-auto">
+        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-5 [&>*]:pointer-events-auto">
           <ErfassenKnopf />
         </div>
       )}
@@ -109,20 +109,20 @@ function unterzeile(w: Werkzeug) {
 function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; nadeln: Werkzeug[] }) {
   const groessen = [...new Set(nadeln.filter((n) => n.count > 0).map((n) => n.sizeMm as number))].sort((a, b) => a - b);
   return (
-    <Link href={`/material/zubehoer/${kategorie}`} className="bg-white flex flex-col gap-2 rounded-lg p-3">
-      <span className="flex items-center gap-2 text-sm font-semibold">
-        <Icon name="nadel" size={16} /> {KATEGORIE_NAME[kategorie]}
-        <Icon name="weiter" size={18} className="ml-auto" />
+    <Link href={`/material/zubehoer/${kategorie}`} className="flex flex-col gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
+      <span className="flex items-center gap-3 text-[15px] font-semibold">
+        <Icon name="nadel" size={20} /> {KATEGORIE_NAME[kategorie]}
+        <Icon name="weiter" size={20} className="ml-auto" />
       </span>
       {groessen.length ? (
-        <span className="flex flex-wrap items-center gap-1.5 text-xs">
+        <span className="flex flex-wrap items-center gap-2 text-xs">
           {groessen.map((g) => (
-            <span key={g} className="rounded-sm bg-grau-100 px-2 py-1 font-medium">{zahl(g)}</span>
+            <span key={g} className="rounded-sm bg-creme-50 px-2 py-1 font-medium text-sand-800">{zahl(g)}</span>
           ))}
-          <span className="text-text-hinweis">mm</span>
+          <span className="text-sand-800">mm</span>
         </span>
       ) : (
-        <span className="text-xs text-text-hinweis">Noch keine erfasst</span>
+        <span className="text-xs text-sand-800">Noch keine erfasst</span>
       )}
     </Link>
   );

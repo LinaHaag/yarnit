@@ -23,4 +23,13 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
   - Bausteine in `app/ui/`: runde Knöpfe (optional mit gelbem Pfeilkreis, `pfeil`), weisse Felder, weisse Karten ohne Rand,
     gelbe Auswahl-Chips und Fortschrittsbalken, schwebende Tab-Bar, Sheets mit Radius 30, Leerzustand mit pinkem Kreis.
   - Login, Registrieren, Passwort vergessen/neu im neuen Look.
-- **Nächste Etappen:** Home und Material, Patterns, Projekte, Profil, jeweils Screen für Screen nach Figma.
+  - Radien heissen `rounded-sm/md/lg/xl` (8/14/20/30). Nicht `rounded-s` oder `rounded-l` verwenden: das sind in Tailwind
+    Seiten-Klassen (nur Anfang bzw. nur links), dann sind die linken Ecken kleiner.
+- **Etappe 2 – Home und Material** (Branch `feature/hifi-2-home-material`, 16.12.2026):
+  - Home: «Weiter mit» als weisse Karte mit Bild und Pfeil-Knopf, Kacheln mit farbigen Kreisen, Rundenzähler mit grosser
+    Zahl, Initialen oben rechts (`ProfilKnopf name=…`).
+  - Material: Kennzahlen, Sammlungen mit Symbol (Favoriten pink, In Projekt blau, eigene gelb), Gruppentitel mit Strich je
+    Garndicke, Sorten mit Farbzeilen, Scannen-Knopf mit gelbem Kreis. Garnprofil, Zubehör und Nadel-Kategorie im neuen Look.
+  - `Garnkreis` in `app/ui/bausteine.tsx`: Foto des Garns, sonst die gewählte Farbe.
+  - Mit echten Garnen noch nicht im Browser angeschaut (Testkonto war leer).
+- **Nächste Etappen:** Patterns, Projekte, Profil, jeweils Screen für Screen nach Figma.

@@ -3,10 +3,10 @@ import Link from "next/link";
 import { Farbpunkte, Icon, IconKnopf, Leer, SeitenTitel, buttonClass, eingabeClass } from "@/app/ui/bausteine";
 import { Umschalter } from "@/app/ui/interaktiv";
 import { Seite } from "@/app/ui/seite";
-import { meineGarne, meineProjekte, meineSammlungen, meinZubehoer, sitzung } from "@/lib/daten";
+import { bildLinks, meineGarne, meineProjekte, meineSammlungen, meinZubehoer, sitzung } from "@/lib/daten";
 import { gramm, gramsTotal, gruppiereGarne, zahl } from "@/lib/rechnen";
 import { NeueSammlung } from "./teile";
-import { SorteKarte } from "./karten";
+import { Gruppentitel, SorteKarte } from "./karten";
 
 export const metadata: Metadata = { title: "Material – Yarnit" };
 export const instant = false;
@@ -28,6 +28,7 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
   const verwendet = new Set(projekte.filter((p) => p.status === "laufend").flatMap((p) => p.yarns.map((y) => y.stashYarnId).filter(Boolean)));
   const farbenVon = (ids: (string | null)[]) => alle.filter((g) => ids.includes(g.id)).map((g) => g.colorHex);
   const sucheOffen = suche === "1" || Boolean(suchtext);
+  const fotos = await bildLinks(db, garne.map((g) => g.photoPath));
 
   return (
     <Seite>
@@ -40,7 +41,7 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
       />
 
       {sucheOffen && (
-        <form action="/material" className="px-4 pt-3" role="search">
+        <form action="/material" className="px-5 pt-3" role="search">
           <label className="sr-only" htmlFor="garn-suche">Garn suchen</label>
           <input id="garn-suche" name="q" defaultValue={typeof q === "string" ? q : ""} placeholder="Marke, Name oder Farbe" className={eingabeClass()} autoFocus />
         </form>
@@ -52,8 +53,8 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
           <Link href="/scan?ohne=1" className={buttonClass("sekundaer")}>Selbst erfassen</Link>
         </Leer>
       ) : (
-        <div className="flex flex-col gap-5 px-4 pt-4 pb-24">
-          <dl className="bg-white grid grid-cols-4 divide-x divide-grau-200 rounded-lg py-3 text-center">
+        <div className="flex flex-col gap-6 px-5 pt-4 pb-24">
+          <dl className="grid grid-cols-4 rounded-lg bg-white px-2 py-4 text-center">
             <Kennzahl wert={zahl(knaeuel, 1)} label="Knäuel" />
             <Kennzahl wert={gramm(gewicht)} label="Garn" />
             <Kennzahl wert={String(alle.length)} label="Farben" />
@@ -62,12 +63,12 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
 
           {!suchtext && (
             <section aria-labelledby="sammlungen-titel" className="flex flex-col gap-3">
-              <h2 id="sammlungen-titel" className="text-lg font-semibold">Deine Sammlungen</h2>
+              <h2 id="sammlungen-titel" className="font-display text-[19px] leading-6 font-semibold">Deine Sammlungen</h2>
               <div className="grid grid-cols-2 gap-3">
-                <SammlungKachel href="/material/sammlung/favoriten" name="Favoriten" anzahl={alle.filter((g) => g.favorite).length} unter="von dir markiert" farben={alle.filter((g) => g.favorite).map((g) => g.colorHex)} herz />
-                <SammlungKachel href="/material/sammlung/projekte" name="In Projekt verwendet" anzahl={verwendet.size} unter="gerade verstrickt" farben={farbenVon([...verwendet] as string[])} />
+                <SammlungKachel href="/material/sammlung/favoriten" name="Favoriten" anzahl={alle.filter((g) => g.favorite).length} unter="von dir markiert" farben={alle.filter((g) => g.favorite).map((g) => g.colorHex)} symbol="herz" />
+                <SammlungKachel href="/material/sammlung/projekte" name="In Projekt verwendet" anzahl={verwendet.size} unter="gerade verstrickt" farben={farbenVon([...verwendet] as string[])} symbol="projekte" />
                 {sammlungen.map((s) => (
-                  <SammlungKachel key={s.id} href={`/material/sammlung/${s.id}`} name={s.name} anzahl={s.yarnIds.length} unter="eigene Sammlung" farben={farbenVon(s.yarnIds)} />
+                  <SammlungKachel key={s.id} href={`/material/sammlung/${s.id}`} name={s.name} anzahl={s.yarnIds.length} unter="eigene Sammlung" farben={farbenVon(s.yarnIds)} symbol="garn" />
                 ))}
                 <NeueSammlung />
               </div>
@@ -76,23 +77,19 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
 
           <section aria-labelledby="garne-titel" className="flex flex-col gap-3">
             <div>
-              <h2 id="garne-titel" className="text-lg font-semibold">{suchtext ? `Treffer für «${q}»` : "Meine Garne"}</h2>
-              <p className="flex gap-1.5 pt-1 text-xs text-text-sekundaer">
-                <span className="rounded-sm bg-grau-100 px-2 py-0.5">{sorten} Sorten</span>
-                <span className="rounded-sm bg-grau-100 px-2 py-0.5">{alle.length} Farben – {zahl(knaeuel, 1)} Knäuel</span>
+              <h2 id="garne-titel" className="font-display text-[19px] leading-6 font-semibold">{suchtext ? `Treffer für «${q}»` : "Meine Garne"}</h2>
+              <p className="flex flex-wrap gap-2 pt-2 text-xs font-medium text-sand-800">
+                <span className="rounded-sm bg-white px-2 py-1">{sorten} Sorten</span>
+                <span className="rounded-sm bg-white px-2 py-1">{alle.length} Farben</span>
+                <span className="rounded-sm bg-white px-2 py-1">{zahl(knaeuel, 1)} Knäuel</span>
               </p>
             </div>
-            {gruppen.length === 0 && <p className="text-sm text-text-sekundaer">Kein Garn gefunden.</p>}
+            {gruppen.length === 0 && <p className="text-sm text-sand-800">Kein Garn gefunden.</p>}
             {gruppen.map(({ gruppe, sorten }) => (
               <div key={gruppe.id} className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 rounded-md bg-grau-100 px-3 py-2 text-sm">
-                  <span className="h-0.5 w-5 rounded-full bg-ink" aria-hidden />
-                  <span className="font-medium">{gruppe.name}</span>
-                  <span className="text-text-hinweis">{sorten.length}</span>
-                  <span className="ml-auto text-text-sekundaer">{gruppe.nadel}</span>
-                </div>
+                <Gruppentitel id={gruppe.id} name={gruppe.name} anzahl={sorten.length} nadel={gruppe.nadel} />
                 {sorten.map((s) => (
-                  <SorteKarte key={s.key} name={s.name} brand={s.brand} farben={s.farben} />
+                  <SorteKarte key={s.key} name={s.name} brand={s.brand} farben={s.farben} fotos={fotos} />
                 ))}
               </div>
             ))}
@@ -101,9 +98,12 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
       )}
 
       {alle.length > 0 && (
-        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-4">
-          <Link href="/scan" className={buttonClass("primaer", "pointer-events-auto rounded-full shadow-lg")}>
-            <Icon name="plus" size={18} /> Scannen
+        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-5">
+          <Link href="/scan" className={buttonClass("primaer", "pointer-events-auto gap-3 pl-2 shadow-tabbar")}>
+            <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-gelb-300 text-ink">
+              <Icon name="scan" size={18} />
+            </span>
+            Scannen
           </Link>
         </div>
       )}
@@ -114,23 +114,27 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
 function Kennzahl({ wert, label }: { wert: string; label: string }) {
   return (
     <div className="flex flex-col">
-      <dd className="text-lg font-bold">{wert}</dd>
-      <dt className="text-xs text-text-hinweis">{label}</dt>
+      <dd className="font-display text-[19px] leading-6 font-semibold">{wert}</dd>
+      <dt className="pt-0.5 text-xs text-sand-800">{label}</dt>
     </div>
   );
 }
 
-function SammlungKachel({ href, name, anzahl, unter, farben, herz }: { href: string; name: string; anzahl: number; unter: string; farben: (string | null)[]; herz?: boolean }) {
+const SYMBOL_FARBE = { herz: "bg-pink-300", projekte: "bg-blau-300", garn: "bg-gelb-300" } as const;
+
+function SammlungKachel({ href, name, anzahl, unter, farben, symbol }: { href: string; name: string; anzahl: number; unter: string; farben: (string | null)[]; symbol: keyof typeof SYMBOL_FARBE }) {
   return (
-    <Link href={href} className="bg-white flex min-h-28 flex-col gap-1.5 rounded-lg p-3">
-      <span className="flex items-center justify-between">
-        <Farbpunkte farben={farben.length ? farben : [null, null, null]} size={18} />
-        {herz && <Icon name="herz" size={16} gefuellt />}
+    <Link href={href} className="flex min-h-36 flex-col gap-2 rounded-lg bg-white p-3 hover:bg-sand-100">
+      <span className="flex items-center justify-between gap-2">
+        <Farbpunkte farben={farben.length ? farben : [null, null, null]} size={24} einzeln max={3} />
+        <span className={`flex size-8 shrink-0 items-center justify-center rounded-full ${SYMBOL_FARBE[symbol]}`} aria-hidden>
+          <Icon name={symbol} size={16} />
+        </span>
       </span>
-      <span className="text-sm font-semibold">{name}</span>
-      <span className="flex flex-wrap gap-1 text-xs text-text-sekundaer">
-        <span className="rounded-sm bg-grau-100 px-1.5 py-0.5">{anzahl} {anzahl === 1 ? "Farbe" : "Farben"}</span>
-        <span className="rounded-sm bg-grau-100 px-1.5 py-0.5">{unter}</span>
+      <span className="pt-1 text-sm font-semibold">{name}</span>
+      <span className="flex flex-col items-start gap-1.5 text-xs font-medium text-sand-800">
+        <span className="rounded-sm bg-creme-50 px-2 py-1">{anzahl} {anzahl === 1 ? "Farbe" : "Farben"}</span>
+        <span className="rounded-sm bg-creme-50 px-2 py-1">{unter}</span>
       </span>
     </Link>
   );

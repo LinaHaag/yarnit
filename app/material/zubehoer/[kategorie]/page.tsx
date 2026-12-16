@@ -30,15 +30,17 @@ export default async function KategorieSeite({ params }: PageProps<"/material/zu
       <Kopfzeile zurueck="/material/zubehoer" />
       <NadelListe key={nadeln.map((n) => `${n.id}${n.count}`).join()} nadeln={nadeln} kategorie={kat} />
       {inVerwendung.length > 0 && (
-        <div className="flex flex-col gap-2 px-4 pt-4 pb-6">
+        <div className="flex flex-col gap-2 px-5 pt-4 pb-6">
           {inVerwendung.map((p) => (
-            <Link key={p.id} href={`/projekte/${p.id}`} className="flex items-center gap-3 rounded-lg bg-grau-100 px-4 py-3">
-              <Icon name="more" size={18} />
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs text-text-hinweis">{zahl(p.needles!.chosenMm!)} mm in Projekt verwendet</span>
-                <span className="block truncate text-sm font-medium">{p.name}</span>
+            <Link key={p.id} href={`/projekte/${p.id}`} className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 hover:bg-sand-100">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-salbei-300" aria-hidden>
+                <Icon name="projekte" size={20} />
               </span>
-              <Icon name="weiter" size={18} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold">{p.name}</span>
+                <span className="block text-xs text-sand-800">{zahl(p.needles!.chosenMm!)} mm in Projekt verwendet</span>
+              </span>
+              <Icon name="weiter" size={20} />
             </Link>
           ))}
         </div>

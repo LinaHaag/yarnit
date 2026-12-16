@@ -217,14 +217,19 @@ export function ErfassenKnopf({ start, label = "Erfassen", stil = "schwebend" }:
   const [offen, setOffen] = useState(false);
   const klasse =
     stil === "schwebend"
-      ? buttonClass("primaer", "rounded-full shadow-lg")
+      ? buttonClass("primaer", "gap-3 pl-2 shadow-tabbar")
       : stil === "breit"
         ? buttonClass("primaer", "w-full")
-        : "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-grau-400 text-sm";
+        : "flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-sand-600 text-sm font-semibold hover:bg-sand-100";
   return (
     <>
       <button type="button" className={klasse} onClick={() => setOffen(true)}>
-        {stil !== "breit" && <Icon name="plus" size={16} />}
+        {stil === "schwebend" && (
+          <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-gelb-300 text-ink">
+            <Icon name="plus" size={18} />
+          </span>
+        )}
+        {stil === "gestrichelt" && <Icon name="plus" size={20} />}
         {label}
       </button>
       {offen && <ZubehoerSheet offen onClose={() => setOffen(false)} start={start} />}
@@ -270,18 +275,18 @@ export function NadelListe({ nadeln, kategorie }: { nadeln: Werkzeug[]; kategori
           {bearbeiten ? "Fertig" : "Bearbeiten"}
         </Button>
       </div>
-      <div className="flex flex-col gap-3 px-4">
-        <h1 className="text-2xl leading-8 font-bold">{KATEGORIE_NAME[kategorie]}</h1>
-        <p className="flex gap-1.5 text-xs">
-          <span className="rounded-sm bg-grau-100 px-2 py-0.5">{sichtbar.reduce((s, n) => s + (anzahl[n.id] ?? n.count), 0)} Nadeln</span>
-          <span className="rounded-sm bg-grau-100 px-2 py-0.5">{new Set(sichtbar.map((n) => n.sizeMm)).size} Grössen</span>
+      <div className="flex flex-col gap-3 px-5">
+        <h1 className="font-display text-[30px] leading-9 font-bold tracking-tight">{KATEGORIE_NAME[kategorie]}</h1>
+        <p className="flex gap-2 text-xs font-medium text-sand-800">
+          <span className="rounded-sm bg-white px-2 py-1">{sichtbar.reduce((s, n) => s + (anzahl[n.id] ?? n.count), 0)} Nadeln</span>
+          <span className="rounded-sm bg-white px-2 py-1">{new Set(sichtbar.map((n) => n.sizeMm)).size} Grössen</span>
         </p>
         {sichtbar.length === 0 ? (
           <p className="py-6 text-center text-sm text-text-sekundaer">Noch keine Nadeln in dieser Kategorie.</p>
         ) : (
-          <ul className="bg-white rounded-lg ">
+          <ul className="rounded-lg bg-white px-4 py-2">
             {sichtbar.map((n) => (
-              <li key={n.id} className="bg-white flex min-h-14 items-center gap-2 border-b border-grau-200 px-3 last:border-b-0">
+              <li key={n.id} className="flex min-h-14 items-center gap-2 py-2">
                 <button
                   type="button"
                   disabled={bearbeiten}
@@ -289,9 +294,11 @@ export function NadelListe({ nadeln, kategorie }: { nadeln: Werkzeug[]; kategori
                   className="flex flex-1 cursor-pointer items-center gap-2 text-left disabled:cursor-default"
                   aria-label={bearbeiten ? undefined : `${zahl(n.sizeMm ?? 0)} mm bearbeiten`}
                 >
-                  <span className="font-semibold">{zahl(n.sizeMm ?? 0)} mm</span>
-                  {n.cableCm && <span className="rounded-sm bg-grau-100 px-1.5 py-0.5 text-xs text-text-sekundaer">{n.cableCm} cm</span>}
-                  {!bearbeiten && <span className="ml-auto text-sm text-text-hinweis">{n.count} Stück</span>}
+                  <span className="flex flex-col">
+                    <span className="text-[15px] font-semibold">{zahl(n.sizeMm ?? 0)} mm</span>
+                    {n.cableCm && <span className="text-xs text-sand-800">{n.cableCm} cm</span>}
+                  </span>
+                  {!bearbeiten && <span className="ml-auto text-[13px] text-sand-800">{n.count} Stück</span>}
                 </button>
                 {bearbeiten && (
                   <>
