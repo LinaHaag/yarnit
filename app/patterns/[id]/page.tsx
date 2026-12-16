@@ -69,7 +69,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
           <div className="flex flex-wrap gap-2">
             {p.technique && <Tag weiss>{TECHNIK_NAME[p.technique]}</Tag>}
             {p.object && <Tag weiss>{p.object}</Tag>}
-            <Tag weiss>{p.katalog ? "Beispiel-Pattern" : "Hochgeladen"}</Tag>
+            <Tag weiss>{p.katalog ? (p.sections.length > 0 ? "Beispiel-Pattern" : "Steckbrief") : "Hochgeladen"}</Tag>
             {inOrdnern.map((o) => (
               <Link key={o.id} href={`/patterns/ordner/${o.id}`}>
                 <Tag icon="ordner" weiss>{o.name}</Tag>
@@ -144,6 +144,16 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
               <h2 id="info" className="pb-1 text-[13px] font-semibold">Abkürzungen und Hinweise</h2>
               <p className="text-[13px] leading-[18px] whitespace-pre-line text-sand-800">{p.info}</p>
             </div>
+          </section>
+        )}
+
+        {p.katalog && p.sections.length === 0 && p.sourceUrl && (
+          <section aria-labelledby="anleitung" className="flex flex-col gap-2">
+            <h2 id="anleitung" className="font-display text-[19px] leading-6 font-semibold">Anleitung</h2>
+            <p className="text-sm leading-5 text-sand-800">
+              Die Anleitung gibt es beim Original. Öffne sie oben unter «Original» und lade sie dir dort herunter. Danach
+              kannst du sie in «Meine Patterns» erfassen.
+            </p>
           </section>
         )}
 

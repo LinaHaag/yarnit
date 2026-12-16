@@ -40,7 +40,7 @@ Nicht zu zweit auf demselben Branch committen.
 - **Eigenes Material** (Etappe 1, [docs/material.md](docs/material.md)): Garn nach Nadelstärke, Garnprofil, Sammlungen,
   Favoriten, Zubehör (seit 16.12.2026 Rundstricknadeln mehrfach, Anzahl-Vorgabe 2/5); Scanner legt Garn ins Material, «Ohne Strichcode erfassen». Tabellen in
   `supabase/migrations/0002_lofi_mvp.sql` (muss im Supabase-SQL-Editor laufen), Fotos im privaten Bucket `yarnit`.
-- **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter) und
+- **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter, seit 16.12.2026 dazu 5 Hobbii-Steckbriefe mit Link, ohne Anleitung: `npm run import-katalog`) und
   Meine Patterns (eigene + gemerkte), Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-
   Beschreibung, Fotos anhängen, manuell), Editor für Anleitung in Abschnitten. Seit 16.12.2026 (`feature/pattern-auslesen`)
   liest es klar gegliederte Texte aus (Abschnitte, Garne mit Knäueln, Material, Abkürzungen und Hinweise), rechnet
@@ -68,7 +68,7 @@ Nicht zu zweit auf demselben Branch committen.
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen
 (Supabase-URL, Secret Key, Publishable Key, optional Anthropic-Schlüssel), dann `npm run dev`. Schlüssel nie in Git
-oder in den Chat; sie bekommt man von Lara oder im Supabase-Dashboard. Startbestand neu laden: `npm run import-startbestand`.
+oder in den Chat; sie bekommt man von Lara oder im Supabase-Dashboard. Startbestand neu laden: `npm run import-startbestand`, Steckbriefe für Entdecken: `npm run import-katalog`.
 
 **Next.js-Eigenheiten hier:** Next 16 mit `cacheComponents`. Seiten, die vor dem Rendern weiterleiten, brauchen
 `export const instant = false`; vor Zeitwerten nach Request-Daten `await io()` aus `next/cache` (siehe `lib/supabase-auth.ts`).

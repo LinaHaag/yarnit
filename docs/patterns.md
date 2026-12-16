@@ -9,6 +9,14 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 - **Entdecken** zeigt Beispiel-Patterns (Tabelle `patterns` mit `user_id = null`, 6 Stück aus der Migration
   `0002_lofi_mvp.sql`). Die Quellen sind **Platzhalter** («Beispielquelle (Platzhalter)», example.com) und werden später
   durch echte Gratis-Patterns mit Erlaubnis ersetzt.
+- **Steckbriefe** (16.12.2026, Entscheid Lina): 5 gratis Hobbii-Patterns (Bubba, Nynne, Mini Lamb, Scallops rund und
+  rechteckig) stehen als **Steckbrief mit Link** in Entdecken: Garne mit Farbe, Nadel, Material, Grösse, eigene
+  Kurzbeschreibung und Link zur Hobbii-Seite unter «Original». **Keine Anleitung, kein PDF, kein Foto:** Die Anleitungen
+  sind gratis, aber urheberrechtlich geschützt (© Hobbii, «Alle Rechte vorbehalten»); Hobbiis AGB und
+  Datenschutzerklärung erlauben das Weiterverbreiten nicht. Daten in `data/katalog-patterns.json`, laden mit
+  `npm run import-katalog` (feste IDs `…0101` bis `…0105`, mehrmals laufen lassen ist gefahrlos). Im Detail Tag
+  «Steckbrief» und unter «Anleitung» der Hinweis, die Anleitung beim Original zu holen und selbst zu erfassen. Volle
+  Anleitungen erst mit Erlaubnis von Hobbii.
 - **Keine Wishlist:** Herz = merken. Gemerkte sind markiert und lassen sich filtern. **Meine Patterns** = eigene
   (hochgeladene/erfasste) plus gemerkte.
 - **Ordner** wählt man nicht beim Erfassen, sondern danach (Ordner-Icon im Detail, «Patterns hinzufügen» im Ordner).
