@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Bestaetigung, Bild, Farbpunkt, Icon, Kopfzeile, Tag } from "@/app/ui/bausteine";
+import { Bestaetigung, Bild, Garnkreis, Icon, Kopfzeile, Tag } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einProjekt, meineGarne, meinZubehoer, notizenZu, sitzung } from "@/lib/daten";
 import { eigeneNadelnImBereich, gramm, zahl } from "@/lib/rechnen";
@@ -21,38 +21,38 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
   const p = await einProjekt(db, id);
   if (!p) notFound();
   const [garne, zubehoer, notizen] = await Promise.all([meineGarne(db), meinZubehoer(db), notizenZu(db, p.id)]);
-  const links = await bildLinks(db, [p.imagePath, p.sourceFile, ...p.sourcePhotos, ...notizen.map((n) => n.photoPath)]);
+  const links = await bildLinks(db, [p.imagePath, p.sourceFile, ...p.sourcePhotos, ...notizen.map((n) => n.photoPath), ...garne.map((g) => g.photoPath)]);
   const hast = eigeneNadelnImBereich(p.needles, p.technique, zubehoer);
   const minuten = p.sourceMeta.dauer ? `${Math.floor(p.sourceMeta.dauer / 60)}:${String(p.sourceMeta.dauer % 60).padStart(2, "0")}` : null;
 
   const mitte = (
-    <div className="flex flex-col gap-4 px-4 pt-4">
+    <div className="flex flex-col gap-5 px-5 pt-5">
       {p.comment && (
-        <p className="flex items-start gap-2 rounded-lg bg-grau-100 px-3 py-2.5 text-sm"><Icon name="notiz" size={16} className="mt-0.5 shrink-0" /> {p.comment}</p>
+        <p className="flex items-start gap-3 rounded-lg bg-sand-100 p-4 text-[13px] leading-[18px]"><Icon name="notiz" size={20} className="shrink-0" /> {p.comment}</p>
       )}
-      <section aria-labelledby="dein-garn" className="flex flex-col gap-2">
-        <h2 id="dein-garn" className="text-lg font-semibold">Dein Garn</h2>
+      <section aria-labelledby="dein-garn" className="flex flex-col gap-3">
+        <h2 id="dein-garn" className="font-display text-[19px] leading-6 font-semibold">Dein Garn</h2>
         {p.yarns.length === 0 ? (
-          <p className="text-sm text-text-sekundaer">Kein Garn erfasst. <Link href={`/projekte/${p.id}/bearbeiten`} className="underline">Garn hinzufügen</Link></p>
+          <p className="text-sm text-sand-800">Kein Garn erfasst. <Link href={`/projekte/${p.id}/bearbeiten`} className="underline">Garn hinzufügen</Link></p>
         ) : (
-          <ul className="bg-white rounded-lg ">
+          <ul className="flex flex-col gap-2">
             {p.yarns.map((g) => {
               const y = garne.find((x) => x.id === g.stashYarnId);
               return (
-                <li key={g.id} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last:border-b-0">
-                  <Farbpunkt farbe={y?.colorHex ?? null} size={20} />
+                <li key={g.id} className="flex min-h-16 items-center gap-3 rounded-lg bg-white px-4 py-3">
+                  <Garnkreis farbe={y?.colorHex ?? null} foto={y?.photoPath ? links[y.photoPath] : null} size={36} />
                   {y ? (
                     <Link href={`/material/garn/${y.id}`} className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium">{y.name}</span>
-                      <span className="block text-xs text-text-hinweis">{y.colorName ? `${y.colorName} – ` : ""}{g.label}</span>
+                      <span className="block truncate text-sm font-semibold">{y.name}</span>
+                      <span className="block text-xs text-sand-800">{y.colorName ? `${y.colorName}, ` : ""}{g.label}</span>
                     </Link>
                   ) : (
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium">{g.label}{g.role ? ` – ${g.role}` : ""}</span>
-                      <span className="block text-xs text-text-hinweis">noch offen</span>
+                      <span className="block text-sm font-semibold">{g.label}{g.role ? ` – ${g.role}` : ""}</span>
+                      <span className="block text-xs text-sand-800">noch offen</span>
                     </span>
                   )}
-                  {g.grams != null && <span className="rounded-sm bg-grau-100 px-1.5 py-0.5 text-xs">{gramm(g.grams)}</span>}
+                  {g.grams != null && <span className="text-[13px] text-sand-800">{gramm(g.grams)}</span>}
                   {p.status === "laufend" && <GarnTauschen projektId={p.id} garn={g} garne={garne} />}
                 </li>
               );
@@ -62,34 +62,36 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
       </section>
 
       {p.needles && (
-        <section aria-labelledby="nadeln" className="flex flex-col gap-2">
-          <h2 id="nadeln" className="text-lg font-semibold">Nadeln</h2>
-          <div className="bg-white flex items-center gap-3 rounded-lg p-3">
-            <Icon name="nadel" size={20} />
+        <section aria-labelledby="nadeln" className="flex flex-col gap-3">
+          <h2 id="nadeln" className="font-display text-[19px] leading-6 font-semibold">Nadeln</h2>
+          <div className="flex flex-col gap-3 rounded-lg bg-white p-4">
+           <div className="flex items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blau-300" aria-hidden><Icon name="nadel" size={20} /></span>
             <span className="flex-1">
-              <span className="block text-sm font-semibold">
+              <span className="block text-[15px] font-semibold">
                 {NADEL_NAME[p.needles.type]} {p.needles.chosenMm ? `${zahl(p.needles.chosenMm)} mm` : `${zahl(p.needles.min)}${p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm`}
               </span>
               {p.needles.chosenMm ? (
-                <span className="block text-xs text-text-hinweis">Pattern: {zahl(p.needles.min)}{p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm</span>
+                <span className="block text-xs text-sand-800">Pattern: {zahl(p.needles.min)}{p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm</span>
               ) : p.needles.max !== p.needles.min ? (
-                <span className="block text-xs text-text-hinweis">Nimm eine Grösse im Bereich</span>
+                <span className="block text-xs text-sand-800">Nimm eine Grösse im Bereich</span>
               ) : null}
             </span>
-            {hast.length > 0 && <Tag dunkel>Hast du: {hast.map((h) => zahl(h)).join(" und ")} mm</Tag>}
+           </div>
+            {hast.length > 0 && <span><Tag dunkel>Hast du: {hast.map((h) => zahl(h)).join(" und ")} mm</Tag></span>}
           </div>
         </section>
       )}
 
       {p.materials.length > 0 && (
-        <section aria-labelledby="material">
-          <h2 id="material" className="pb-1 text-sm text-text-sekundaer">Weiteres Material</h2>
-          <ul>
+        <section aria-labelledby="material" className="flex flex-col gap-2 rounded-lg bg-white p-4">
+          <h2 id="material" className="text-xs text-sand-800">Weiteres Material</h2>
+          <ul className="flex flex-col gap-2">
             {p.materials.map((m, i) => (
-              <li key={i} className="bg-white flex min-h-10 items-center gap-2 border-b border-grau-200 text-sm">
-                <Icon name="plus" size={14} className="text-grau-500" />
+              <li key={i} className="flex min-h-12 items-center gap-3 text-[15px] font-semibold">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-creme-50" aria-hidden><Icon name="nadel" size={20} /></span>
                 <span className="flex-1">{m.name}</span>
-                {m.count != null && m.count > 1 && <span className="text-text-hinweis">{m.count} Stück</span>}
+                {m.count != null && m.count > 1 && <span className="text-[13px] font-normal text-sand-800">{m.count} Stück</span>}
               </li>
             ))}
           </ul>
@@ -97,25 +99,25 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
       )}
 
       {(p.sourceUrl || p.sourceFile || p.sourcePhotos.length > 0 || p.patternId) && (
-        <section aria-labelledby="original" className="flex flex-col gap-2">
-          <h2 id="original" className="text-lg font-semibold">Original</h2>
+        <section aria-labelledby="original" className="flex flex-col gap-3">
+          <h2 id="original" className="font-display text-[19px] leading-6 font-semibold">Original</h2>
           {p.sourceFile && links[p.sourceFile] && (
-            <a href={links[p.sourceFile]} target="_blank" rel="noopener noreferrer" className="bg-white flex items-center gap-3 rounded-lg p-3">
-              <Icon name="datei" size={20} /><span className="flex-1 truncate text-sm font-semibold">{p.sourceName ?? "Pattern.pdf"}</span><Icon name="extern" size={18} />
+            <a href={links[p.sourceFile]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-pink-300" aria-hidden><Icon name="datei" size={20} /></span><span className="flex-1 truncate text-sm font-semibold">{p.sourceName ?? "Pattern.pdf"}</span><Icon name="extern" size={20} />
             </a>
           )}
           {p.sourceUrl && (
-            <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="bg-white flex items-center gap-3 rounded-lg p-3">
-              <Icon name={p.sourceKind === "video" ? "video" : "link"} size={20} />
+            <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-pink-300" aria-hidden><Icon name={p.sourceKind === "video" ? "video" : "link"} size={20} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">{p.sourceKind === "video" ? "YouTube-Video" : (p.sourceName ?? "Webseite")}</span>
-                <span className="flex gap-1 pt-0.5">{minuten && <Tag>{minuten}</Tag>}<Tag>{new URL(p.sourceUrl).hostname.replace(/^www\./, "")}</Tag></span>
+                <span className="flex gap-2 pt-1">{minuten && <Tag>{minuten}</Tag>}<Tag>{new URL(p.sourceUrl).hostname.replace(/^www\./, "")}</Tag></span>
               </span>
-              <Icon name="extern" size={18} />
+              <Icon name="extern" size={20} />
             </a>
           )}
           {p.sourcePhotos.length > 0 && (
-            <ul className="ohne-scrollbalken -mx-4 flex gap-2 overflow-x-auto px-4">
+            <ul className="ohne-scrollbalken -mx-5 flex gap-2 overflow-x-auto px-5">
               {p.sourcePhotos.map((f, i) => links[f] && (
                 <li key={f} className="shrink-0">
                   <a href={links[f]} target="_blank" rel="noopener noreferrer" aria-label={`Seite ${i + 1} öffnen`}>
@@ -126,7 +128,7 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
               ))}
             </ul>
           )}
-          {p.patternId && <Link href={`/patterns/${p.patternId}`} className="flex min-h-11 items-center gap-2 text-sm font-medium"><Icon name="patterns" size={16} /> Zum Pattern</Link>}
+          {p.patternId && <Link href={`/patterns/${p.patternId}`} className="flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4"><Icon name="patterns" size={20} /> Zum Pattern</Link>}
         </section>
       )}
     </div>
@@ -136,13 +138,13 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
     <Seite>
       {neu === "1" && <div className="pt-3"><Bestaetigung>Projekt erstellt. Angaben kannst du jederzeit ergänzen.</Bestaetigung></div>}
       <Kopfzeile zurueck="/projekte" rechts={<ProjektMenue projekt={p} garne={garne} />} />
-      <div className="flex flex-col gap-3 px-4 pb-3">
-        {p.imagePath && links[p.imagePath] ? <Bild src={links[p.imagePath]} alt={`Bild: ${p.name}`} className="aspect-[4/3] w-full rounded-lg" /> : null}
-        <h1 className="text-2xl leading-8 font-bold">{p.name}</h1>
-        <div className="flex flex-wrap gap-1">
-          {p.technique && <Tag icon="nadel">{TECHNIK_NAME[p.technique]}</Tag>}
-          {p.object && <Tag>{p.object}</Tag>}
-          <Tag dunkel={p.status === "fertig"}>{p.status === "fertig" ? "Fertig" : "In Arbeit"}</Tag>
+      <div className="flex flex-col gap-3 px-5 pb-3">
+        {p.imagePath && links[p.imagePath] ? <Bild src={links[p.imagePath]} alt={`Bild: ${p.name}`} className="aspect-[3/2] w-full rounded-lg" /> : null}
+        <h1 className="font-display text-[30px] leading-9 font-bold tracking-tight">{p.name}</h1>
+        <div className="flex flex-wrap gap-2">
+          {p.technique && <Tag weiss>{TECHNIK_NAME[p.technique]}</Tag>}
+          {p.object && <Tag weiss>{p.object}</Tag>}
+          <Tag weiss dunkel={p.status === "fertig"}>{p.status === "fertig" ? "Fertig" : "In Arbeit"}</Tag>
         </div>
       </div>
       <div className="pb-6">

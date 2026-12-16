@@ -56,73 +56,72 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
   };
 
   return (
-    <main className="flex min-h-dvh flex-col px-4 pb-6">
-      <div className="flex items-center gap-2 pt-2">
-        <IconKnopf icon="x" label="Arbeitsmodus beenden" href={`/projekte/${projekt.id}`} umrandet />
-        <div className="min-w-0 flex-1">
-          <p className="text-xs text-text-hinweis">Arbeitsmodus</p>
-          <p className="truncate font-semibold">{projekt.name}</p>
-        </div>
-        <span className="shrink-0 text-sm font-semibold whitespace-nowrap">{Math.round(anteil * 100)} %</span>
+    <main className="flex min-h-dvh flex-col gap-3 px-5 pb-6">
+      <div className="flex items-center gap-2 py-2">
+        <IconKnopf icon="x" label="Arbeitsmodus beenden" href={`/projekte/${projekt.id}`} />
+        <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Arbeitsmodus</h1>
       </div>
-      <div className="pt-3"><Balken anteil={anteil} label="Fortschritt" /></div>
-      <div className="flex items-center justify-between pt-3 text-xs text-text-hinweis">
-        <span>Abschnitt {index + 1} von {abschnitte.length}</span>
-        <span className="flex gap-1" aria-hidden>
-          {abschnitte.map((x, i) => (
-            <span key={x.id} className={`size-1.5 rounded-full ${stand[x.id]?.done ? "bg-ink" : i === index ? "bg-grau-500" : "bg-grau-300"}`} />
-          ))}
-        </span>
+      <div className="flex flex-col gap-2">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="truncate text-[15px] font-semibold">{projekt.name}</p>
+          <span className="shrink-0 text-[15px] font-semibold whitespace-nowrap">{Math.round(anteil * 100)} %</span>
+        </div>
+        <Balken anteil={anteil} label="Fortschritt" />
+        <p className="text-xs text-sand-800">Abschnitt {index + 1} von {abschnitte.length}</p>
       </div>
 
-      <section aria-live="polite" className="mt-3 flex flex-1 flex-col gap-3 rounded-lg bg-grau-100 p-4">
-        <p className="text-sm text-text-sekundaer">{a.title}{s?.done ? " – erledigt ✓" : ""}</p>
-        <p className="text-2xl leading-8 font-semibold whitespace-pre-line">{a.text || a.title}</p>
+      <section aria-live="polite" className="flex flex-1 flex-col gap-4 rounded-lg bg-white p-5">
+        <p className="text-sm font-medium text-sand-800">{a.title}{s?.done ? ", erledigt" : ""}</p>
+        <p className="font-display text-[30px] leading-9 font-bold tracking-tight whitespace-pre-line">{a.text || a.title}</p>
         {garnHinweis.map(({ g, y }) => (
-          <span key={g.id} className="flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1 text-xs">
-            <Farbpunkt farbe={y?.colorHex ?? null} size={14} /> {g.label}{y ? ` – ${y.name}${y.colorName ? ` ${y.colorName}` : ""}` : ""}
+          <span key={g.id} className="flex w-fit items-center gap-2 rounded-full bg-creme-50 py-1.5 pr-4 pl-1.5 text-[13px]">
+            <Farbpunkt farbe={y?.colorHex ?? null} size={24} />
+            <span className="text-sand-800">{g.label}</span>
+            {y && <span className="font-semibold">{y.name}{y.colorName ? ` ${y.colorName}` : ""}</span>}
           </span>
         ))}
         {w > 1 && (
           <div className="mt-auto">
-            <div className="flex justify-between pb-1 text-sm">
-              <span>{a.repeatLabel || "Wiederholung"}</span>
+            <div className="flex justify-between pb-2 text-[13px]">
+              <span className="text-sand-800">{a.repeatLabel || "Wiederholung"}</span>
               <span className="font-semibold">{Math.min(w, (s?.repeatsDone ?? 0) + (s?.done ? 0 : 1))} von {w}</span>
             </div>
-            <div className="flex gap-1" aria-hidden>
+            <div className="flex gap-1.5" aria-hidden>
               {Array.from({ length: w }, (_, i) => (
-                <span key={i} className={`h-1.5 flex-1 rounded-full ${i < (s?.repeatsDone ?? 0) ? "bg-ink" : i === (s?.repeatsDone ?? 0) ? "bg-grau-500" : "bg-grau-300"}`} />
+                <span key={i} className={`h-2 flex-1 rounded-full ${i < (s?.repeatsDone ?? 0) ? "bg-gelb-300" : "bg-sand-100"}`} />
               ))}
             </div>
           </div>
         )}
       </section>
 
-      <div className="flex items-center justify-between gap-2 pt-4">
-        <RundenZaehler a={a} s={s} onChange={(n) => setze(a, n)} gross />
-        <Button stil="sekundaer" className="min-h-10 rounded-full px-3 text-sm" onClick={() => setNotizenOffen(true)}>
-          <Icon name="notiz" size={16} /> Notizen {eigeneNotizen.length || ""}
-        </Button>
+      <div className="flex items-center justify-between gap-2 rounded-lg bg-white py-3 pr-3 pl-5">
+        <RundenZaehler a={a} s={s} onChange={(n) => setze(a, n)} />
       </div>
+      <button type="button" onClick={() => setNotizenOffen(true)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg bg-white px-4 py-3 text-left hover:bg-sand-100">
+        <span className="flex size-10 items-center justify-center rounded-full bg-salbei-300" aria-hidden><Icon name="notiz" size={20} /></span>
+        <span className="flex-1 text-sm font-semibold">Notizen</span>
+        {eigeneNotizen.length > 0 && <span className="text-[13px] text-sand-800">{eigeneNotizen.length}</span>}
+        <Icon name="weiter" size={20} />
+      </button>
       <FehlerText fehler={fehler} />
 
-      <div className="flex items-center gap-2 pt-4">
-        <IconKnopf icon="back" label="Vorheriger Abschnitt" onClick={() => setIndex(Math.max(0, index - 1))} umrandet />
+      <div className="flex items-center gap-3 pt-1">
+        <IconKnopf icon="back" label="Vorheriger Abschnitt" onClick={() => setIndex(Math.max(0, index - 1))} />
         <Button className="flex-1" onClick={fertig} disabled={!!s?.done}>
-          <Icon name="check" size={18} /> {s?.done ? "Erledigt" : hauptAktion(a, s)}
+          {s?.done ? "Erledigt" : hauptAktion(a, s)}
         </Button>
-        <IconKnopf icon="weiter" label="Nächster Abschnitt" onClick={() => setIndex(Math.min(abschnitte.length - 1, index + 1))} umrandet />
+        <IconKnopf icon="weiter" label="Nächster Abschnitt" onClick={() => setIndex(Math.min(abschnitte.length - 1, index + 1))} />
       </div>
-      <p className="pt-2 text-center text-xs text-text-hinweis">
-        {index > 0 && `Vorher: ${abschnitte[index - 1].title}`}
-        {index > 0 && index < abschnitte.length - 1 && "   "}
-        {index < abschnitte.length - 1 && `Danach: ${abschnitte[index + 1].title}`}
+      <p className="flex justify-between gap-3 text-xs text-sand-800">
+        <span>{index > 0 && `Vorher: ${abschnitte[index - 1].title}`}</span>
+        <span className="text-right">{index < abschnitte.length - 1 && `Danach: ${abschnitte[index + 1].title}`}</span>
       </p>
 
       {notizenOffen && (
         <NotizSheet projektId={projekt.id} abschnitt={a} unter={null} onClose={() => setNotizenOffen(false)}>
           <div className="pb-3">
-            {eigeneNotizen.length === 0 && <p className="text-sm text-text-hinweis">Noch keine Notizen zu diesem Abschnitt.</p>}
+            {eigeneNotizen.length === 0 && <p className="text-sm text-sand-800">Noch keine Notizen zu diesem Abschnitt.</p>}
             {eigeneNotizen.map((n) => <NotizKarte key={n.id} n={n} foto={n.photoPath ? fotos[n.photoPath] : undefined} />)}
           </div>
         </NotizSheet>

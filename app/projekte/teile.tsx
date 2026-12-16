@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Balken, Button, Farbpunkt, Icon, Tag, buttonClass, eingabeClass } from "@/app/ui/bausteine";
+import { Balken, Button, Farbpunkt, Icon, KnopfPfeil, Tag, buttonClass, eingabeClass } from "@/app/ui/bausteine";
 import { Sheet, Stepper } from "@/app/ui/interaktiv";
 import { FehlerText, LoeschenBestaetigen, Menue, MenueEintrag, useAktion } from "@/app/material/teile";
 import { garnZuweisen, notizAnlegen, notizLoeschen, projektAbschliessen, projektLoeschen, projektWiederOeffnen, standSetzen } from "@/app/aktionen/projekte";
@@ -46,17 +46,17 @@ export function hauptAktion(a: Abschnitt, s: AbschnittStand | undefined, fertig 
 export function RundenZaehler({ a, s, onChange, gross = false }: { a: Abschnitt; s: AbschnittStand | undefined; onChange: (n: AbschnittStand) => void; gross?: boolean }) {
   const runde = s?.round ?? 0;
   return (
-    <div className={`flex items-center gap-2 ${gross ? "" : "text-sm"}`} role="group" aria-label="Rundenzähler">
-      <span className="text-text-sekundaer">Runde</span>
-      <button type="button" aria-label="Runde zurück" disabled={runde === 0} onClick={() => onChange(zaehlen(a, s, -1))} className={`flex ${gross ? "size-12" : "size-10"} cursor-pointer items-center justify-center rounded-full border border-grau-300 disabled:opacity-40`}>
-        <Icon name="minus" size={16} />
+    <div className={`flex items-center gap-3 ${gross ? "" : "text-sm"}`} role="group" aria-label="Rundenzähler">
+      <span className="font-semibold">Runde</span>
+      <button type="button" aria-label="Runde zurück" disabled={runde === 0} onClick={() => onChange(zaehlen(a, s, -1))} className={`flex ${gross ? "size-12" : "size-10"} cursor-pointer items-center justify-center rounded-full bg-creme-50 ring-1 ring-sand-100 ring-inset hover:bg-sand-100 disabled:opacity-40`}>
+        <Icon name="minus" size={20} />
       </button>
-      <output aria-live="polite" className={`min-w-10 text-center font-bold tabular-nums ${gross ? "text-3xl" : "text-xl"}`}>
+      <output aria-live="polite" className={`min-w-10 text-center font-semibold tabular-nums ${gross ? "font-display text-3xl" : "text-[15px]"}`}>
         {runde}
-        {a.rounds ? <span className="text-sm font-normal text-text-hinweis"> / {a.rounds}</span> : null}
+        {a.rounds ? <span className="text-sm font-normal text-sand-800"> / {a.rounds}</span> : null}
       </output>
-      <button type="button" aria-label="Runde weiter" onClick={() => onChange(zaehlen(a, s, 1))} className={`flex ${gross ? "size-14" : "size-10"} cursor-pointer items-center justify-center rounded-full bg-ink text-white`}>
-        <Icon name="plus" size={gross ? 22 : 16} />
+      <button type="button" aria-label="Runde weiter" onClick={() => onChange(zaehlen(a, s, 1))} className={`flex ${gross ? "size-14" : "size-10"} cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700`}>
+        <Icon name="plus" size={gross ? 24 : 20} />
       </button>
     </div>
   );
@@ -103,7 +103,7 @@ export function ProjektAblauf({
   return (
     <>
       {toast && (
-        <div role="status" className="sticky top-2 z-30 mx-4 flex items-center gap-3 rounded-md bg-ink px-3 py-2.5 text-sm text-white shadow-lg">
+        <div role="status" className="sticky top-2 z-30 mx-5 flex items-center gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] font-medium text-white shadow-tabbar">
           <span className="flex-1">{toast.text}</span>
           <button type="button" className="min-h-9 cursor-pointer font-semibold underline" onClick={() => { setze(toast.a, toast.alt ?? {}); setToast(null); }}>
             Rückgängig
@@ -112,64 +112,70 @@ export function ProjektAblauf({
       )}
 
       {abschnitte.length > 0 && (
-        <section aria-label="Fortschritt" className="mx-4 rounded-lg bg-grau-100 p-3">
-          <div className="flex items-baseline justify-between pb-2">
-            <span className="text-sm font-medium">Fortschritt</span>
-            <span className="text-2xl font-bold">{Math.round(anteil * 100)} %</span>
+        <section aria-label="Fortschritt" className="mx-5 rounded-lg bg-white p-4">
+          <div className="flex items-baseline justify-between pb-3">
+            <span className="text-[15px] font-semibold">Fortschritt</span>
+            <span className="font-display text-2xl font-semibold">{Math.round(anteil * 100)} %</span>
           </div>
           <Balken anteil={anteil} label="Fortschritt" />
-          <p className="pt-2 text-xs text-text-hinweis">
-            {erledigt(abschnitte, stand)} von {abschnitte.length} Abschnitten erledigt – berechnet aus deinen Häkchen
+          <p className="pt-3 text-xs text-sand-800">
+            {erledigt(abschnitte, stand)} von {abschnitte.length} Abschnitten erledigt, berechnet aus deinen Häkchen
           </p>
         </section>
       )}
 
       {!fertig && aktuell && (
-        <section aria-labelledby="hier" className="mx-4 mt-3 rounded-lg border-2 border-ink p-3">
-          <p className="text-xs font-semibold tracking-wide text-text-hinweis">DU BIST HIER</p>
-          <h2 id="hier" className="text-base font-semibold">{aktuell.abschnitt.title}</h2>
+        <section aria-labelledby="hier" className="mx-5 mt-3 flex flex-col gap-2 rounded-lg border-2 border-gelb-300 bg-white p-4">
+          <span><Tag dunkel>Du bist hier</Tag></span>
+          <h2 id="hier" className="font-display text-2xl leading-7 font-semibold">{aktuell.abschnitt.title}</h2>
           {wdh(aktuell.abschnitt) > 1 && (
-            <p className="text-sm text-text-sekundaer">
+            <p className="text-[13px] text-sand-800">
               {wdhName(aktuell.abschnitt)} {Math.min(wdh(aktuell.abschnitt), (stand[aktuell.abschnitt.id]?.repeatsDone ?? 0) + 1)} von {wdh(aktuell.abschnitt)}
             </p>
           )}
           {aktuell.naechster && (
-            <div className="bg-white mt-2 border-t border-grau-200 pt-2">
-              <p className="text-xs text-text-hinweis">Als Nächstes</p>
-              <p className="line-clamp-2 text-sm">{aktuell.naechster.title}{aktuell.naechster.text ? ` – ${aktuell.naechster.text}` : ""}</p>
+            <div className="mt-1 rounded-md bg-creme-50 px-3 py-3">
+              <p className="text-xs text-sand-800">Als Nächstes</p>
+              <p className="line-clamp-2 pt-0.5 text-[13px] font-medium">{aktuell.naechster.title}{aktuell.naechster.text ? ` – ${aktuell.naechster.text}` : ""}</p>
             </div>
           )}
           <div className="flex flex-col gap-2 pt-3">
-            <Link href={`/projekte/${projekt.id}/arbeiten`} className={buttonClass("primaer", "w-full")}>Arbeitsmodus starten</Link>
-            <a href={`#abschnitt-${aktuell.abschnitt.id}`} className={buttonClass("sekundaer", "w-full")}>Zur Stelle in der Anleitung</a>
+            <Link href={`/projekte/${projekt.id}/arbeiten`} className={buttonClass("primaer", "w-full pr-2")}>
+              <span className="flex-1 text-center">Arbeitsmodus starten</span>
+              <KnopfPfeil />
+            </Link>
+            <a href={`#abschnitt-${aktuell.abschnitt.id}`} className="flex min-h-11 items-center justify-center text-sm font-medium underline underline-offset-4">Zur Stelle in der Anleitung</a>
           </div>
         </section>
       )}
 
       {mitte}
 
-      <section aria-labelledby="anleitung" className="flex flex-col gap-2 px-4 pt-4">
-        <h2 id="anleitung" className="text-lg font-semibold">{abschnitte.length ? "Anleitung zum Abhaken" : "Anleitung"}</h2>
+      <section aria-labelledby="anleitung" className="flex flex-col gap-3 px-5 pt-5">
+        <h2 id="anleitung" className="font-display text-[19px] leading-6 font-semibold">{abschnitte.length ? "Anleitung zum Abhaken" : "Anleitung"}</h2>
         {info && (
-          <div className="rounded-lg bg-grau-100 p-3">
-            <p className="text-xs font-semibold">Gut zu wissen</p>
-            <p className="text-sm whitespace-pre-line">{info}</p>
+          <div className="flex gap-3 rounded-lg bg-sand-100 p-4">
+            <Icon name="info" size={20} />
+            <div>
+              <p className="pb-1 text-[13px] font-semibold">Gut zu wissen</p>
+              <p className="text-[13px] leading-[18px] whitespace-pre-line text-sand-800">{info}</p>
+            </div>
           </div>
         )}
         {abschnitte.length === 0 && (
-          <p className="text-sm text-text-sekundaer">
+          <p className="text-sm text-sand-800">
             Noch keine Anleitung. Schreib sie selbst, dann kannst du Abschnitte abhaken und siehst deinen Fortschritt.{" "}
             <Link href={`/projekte/${projekt.id}/bearbeiten`} className="font-medium underline">Anleitung schreiben</Link>
           </p>
         )}
         <FehlerText fehler={fehler} />
-        <ol className="flex flex-col gap-2">
+        <ol className="flex flex-col gap-3">
           {abschnitte.map((a) => {
             const s = stand[a.id];
             const hier = aktuell?.abschnitt.id === a.id && !fertig;
             const eigene = notizen.filter((n) => n.sectionId === a.id);
             return (
-              <li key={a.id} id={`abschnitt-${a.id}`} className={`bg-white scroll-mt-20 rounded-lg p-3 ${hier ? "border-2 border-ink" : ""}`}>
+              <li key={a.id} id={`abschnitt-${a.id}`} className={`scroll-mt-20 rounded-lg bg-white p-4 ${hier ? "border-2 border-gelb-300" : ""}`}>
                 <div className="flex items-start gap-3">
                   <button
                     type="button"
@@ -180,24 +186,24 @@ export function ProjektAblauf({
                     onClick={() => aendern(a, abhaken(a, s, !s?.done))}
                     className="-m-2 flex size-11 shrink-0 cursor-pointer items-center justify-center"
                   >
-                    <span className={`flex size-6 items-center justify-center rounded-full border-2 ${s?.done ? "border-ink bg-ink text-white" : "border-grau-500"}`}>
-                      {s?.done && <Icon name="check" size={14} />}
+                    <span className={`flex size-7 items-center justify-center rounded-full border-2 ${s?.done ? "border-ink bg-ink text-white" : hier ? "border-sand-100 border-t-gelb-300 border-r-gelb-300" : "border-sand-600"}`}>
+                      {s?.done && <Icon name="check" size={16} />}
                     </span>
                   </button>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="flex-1 text-sm font-semibold">{a.title}</h3>
-                      {wdh(a) > 1 && <Tag dunkel={hier}>{wdh(a)}×</Tag>}
+                      <h3 className="flex-1 text-[15px] font-semibold">{a.title}</h3>
+                      {wdh(a) > 1 && <Tag>{wdh(a)}×</Tag>}
                     </div>
-                    {a.text && <p className={`pt-1 text-sm leading-6 whitespace-pre-line ${s?.done ? "text-text-hinweis" : ""}`}>{a.text}</p>}
+                    {a.text && <p className={`pt-2 text-[13px] leading-[18px] whitespace-pre-line ${s?.done ? "text-sand-800" : ""}`}>{a.text}</p>}
                     {hier && wdh(a) > 1 && (
-                      <div className="mt-2 flex items-center justify-between rounded-md bg-grau-100 px-3 py-1.5">
-                        <span className="text-sm">{wdhName(a)} fertig</span>
+                      <div className="mt-3 flex items-center justify-between rounded-md bg-creme-50 py-2 pr-2 pl-4">
+                        <span className="text-[13px] font-medium">{wdhName(a)} fertig</span>
                         <Stepper label={`${wdhName(a)} fertig`} wert={s?.repeatsDone ?? 0} min={0} max={wdh(a)} onChange={(n) => aendern(a, wiederholungenSetzen(a, s, n))} einheit={`von ${wdh(a)}`} />
                       </div>
                     )}
                     {hier && (a.rounds || (s?.round ?? 0) > 0) && (
-                      <div className="mt-2">
+                      <div className="mt-3">
                         <RundenZaehler a={a} s={s} onChange={(n) => aendern(a, n)} />
                       </div>
                     )}
@@ -205,8 +211,8 @@ export function ProjektAblauf({
                       <NotizKarte key={n.id} n={n} foto={n.photoPath ? fotos[n.photoPath] : undefined} />
                     ))}
                     {!fertig && (
-                      <button type="button" onClick={() => setNotizFuer(a)} className="mt-1 flex min-h-10 cursor-pointer items-center gap-1 text-sm font-medium">
-                        <Icon name="plus" size={14} /> Notiz
+                      <button type="button" onClick={() => setNotizFuer(a)} className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+                        <Icon name="plus" size={20} /> Notiz
                       </button>
                     )}
                   </div>
@@ -238,12 +244,12 @@ function NotizenOhneAbschnitt({ projekt, notizen, fotos }: { projekt: Projekt; n
   if (projekt.sections.length && !notizen.length) return null;
   return (
     <div className="flex flex-col gap-1 pt-2">
-      <h3 className="text-sm font-semibold">Notizen zum Projekt</h3>
+      <h3 className="text-[15px] font-semibold">Notizen zum Projekt</h3>
       {notizen.map((n) => (
         <NotizKarte key={n.id} n={n} foto={n.photoPath ? fotos[n.photoPath] : undefined} />
       ))}
       {projekt.status !== "fertig" && (
-        <button type="button" onClick={() => setOffen(true)} className="flex min-h-10 cursor-pointer items-center gap-1 text-sm font-medium">
+        <button type="button" onClick={() => setOffen(true)} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
           <Icon name="plus" size={14} /> Notiz
         </button>
       )}
@@ -264,8 +270,8 @@ export function NotizKarte({ n, foto }: { n: Notiz; foto?: string }) {
   const router = useRouter();
   const { ausfuehren } = useAktion();
   return (
-    <div className="mt-2 flex items-start gap-2 rounded-md bg-grau-100 px-3 py-2">
-      <Icon name="notiz" size={14} className="mt-1 shrink-0" />
+    <div className="mt-3 flex items-start gap-3 rounded-md bg-creme-50 px-4 py-3">
+      <Icon name="notiz" size={20} className="shrink-0" />
       <div className="min-w-0 flex-1">
         {foto && (
           <a href={foto} target="_blank" rel="noopener noreferrer">
@@ -273,10 +279,10 @@ export function NotizKarte({ n, foto }: { n: Notiz; foto?: string }) {
             <img src={foto} alt="Foto zur Notiz" className="mb-1 max-h-40 rounded-sm object-cover" />
           </a>
         )}
-        {n.text && <p className="text-sm whitespace-pre-line">{n.text}</p>}
-        <p className="text-xs text-text-hinweis">{datum(n.createdAt)}</p>
+        {n.text && <p className="text-[13px] font-medium whitespace-pre-line">{n.text}</p>}
+        <p className="text-xs text-sand-800">{datum(n.createdAt)}</p>
       </div>
-      <button type="button" aria-label="Notiz löschen" onClick={() => ausfuehren(() => notizLoeschen(n.id), () => router.refresh())} className="-m-2 flex size-10 cursor-pointer items-center justify-center text-text-hinweis">
+      <button type="button" aria-label="Notiz löschen" onClick={() => ausfuehren(() => notizLoeschen(n.id), () => router.refresh())} className="-m-2 flex size-10 cursor-pointer items-center justify-center text-sand-800">
         <Icon name="x" size={14} />
       </button>
     </div>
@@ -301,7 +307,7 @@ export function NotizSheet({ projektId, abschnitt, unter, onClose, children }: {
         </Button>
       }
     >
-      {unter && <p className="pb-2 text-sm text-text-sekundaer">{abschnitt?.title} – {unter}</p>}
+      {unter && <p className="pb-2 text-sm text-sand-800">{abschnitt?.title} – {unter}</p>}
       {children}
       <label htmlFor="notiz-text" className="sr-only">Notiz</label>
       <textarea id="notiz-text" className={`${eingabeClass()} min-h-28 py-2`} value={text} onChange={(e) => setText(e.target.value)} placeholder="z. B. Garn B straffer halten, sonst wellt sich das Square." />
@@ -328,7 +334,7 @@ export function NotizSheet({ projektId, abschnitt, unter, onClose, children }: {
           <img src={foto.url} alt="Angehängtes Foto" className="size-12 rounded-sm object-cover" />
         )}
       </div>
-      <p className="pt-3 text-xs text-text-hinweis">Die Notiz steht direkt unter dem Abschnitt in der Anleitung – so siehst du sie beim nächsten Mal.</p>
+      <p className="pt-3 text-xs text-sand-800">Die Notiz steht direkt unter dem Abschnitt in der Anleitung – so siehst du sie beim nächsten Mal.</p>
       <FehlerText fehler={fehler} />
     </Sheet>
   );
@@ -347,11 +353,11 @@ export function GarnWahlListe({ bedarf, garne, gewaehlt, onWahl }: { bedarf: Pic
   const weitere = garne.filter((y) => !ids.has(y.id) && such(y));
   const zeile = (y: StashYarn, rechts: ReactNode) => (
     <li key={y.id}>
-      <button type="button" aria-pressed={gewaehlt === y.id} onClick={() => onWahl(gewaehlt === y.id ? null : y.id)} className={`bg-white flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-lg px-3 text-left ${gewaehlt === y.id ? "border-2 border-ink" : ""}`}>
+      <button type="button" aria-pressed={gewaehlt === y.id} onClick={() => onWahl(gewaehlt === y.id ? null : y.id)} className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-lg bg-creme-50 px-3 text-left ${gewaehlt === y.id ? "border-2 border-ink" : ""}`}>
         <Farbpunkt farbe={y.colorHex} size={20} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">{y.name}{y.colorName ? ` – ${y.colorName}` : ""}</span>
-          <span className="flex gap-1 text-xs text-text-hinweis">
+          <span className="flex gap-1 text-xs text-sand-800">
             {y.grams != null && <span>{gramm(y.grams * y.skeins)}</span>}
             {y.meters != null && <span>{zahl(y.meters * y.skeins, 0)} m</span>}
           </span>
@@ -361,17 +367,17 @@ export function GarnWahlListe({ bedarf, garne, gewaehlt, onWahl }: { bedarf: Pic
     </li>
   );
   const titel = (t: string, n: number) => (
-    <p className="flex justify-between pt-3 pb-1 text-sm font-semibold"><span>{t}</span><span className="font-normal text-text-hinweis">{n}</span></p>
+    <p className="flex justify-between pt-3 pb-1 text-sm font-semibold"><span>{t}</span><span className="font-normal text-sand-800">{n}</span></p>
   );
   return (
     <div>
       <label htmlFor="garn-wahl-suche" className="sr-only">Garn suchen</label>
       <input id="garn-wahl-suche" className={eingabeClass()} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Garn suchen" />
-      {garne.length === 0 && <p className="py-4 text-sm text-text-sekundaer">Noch kein Garn im Material. <Link href="/scan" className="underline">Garn scannen</Link></p>}
+      {garne.length === 0 && <p className="py-4 text-sm text-sand-800">Noch kein Garn im Material. <Link href="/scan" className="underline">Garn scannen</Link></p>}
       {reicht.length > 0 && <>{titel(bedarf.meters ? "Vorschläge – gleiche Dicke, reicht" : "Vorschläge – gleiche Dicke", reicht.length)}<ul className="flex flex-col gap-2">{reicht.map((t) => zeile(t.yarn, t.menge === "reicht" ? <Tag dunkel>Reicht</Tag> : null))}</ul></>}
       {wenig.length > 0 && <>{titel("Passt, aber zu wenig", wenig.length)}<ul className="flex flex-col gap-2">{wenig.map((t) => zeile(t.yarn, <Tag umrandet>fehlen ~{t.fehltGramm ? `${zahl(t.fehltGramm, 0)} g` : `${zahl(t.fehltMeter, 0)} m`}</Tag>))}</ul></>}
       {weitere.length > 0 && <>{titel("Weitere Garne", weitere.length)}<ul className="flex flex-col gap-2">{weitere.map((y) => zeile(y, bedarf.weightClass != null ? <Tag umrandet>andere Dicke</Tag> : null))}</ul></>}
-      {bedarf.meters ? <p className="pt-3 text-xs text-text-hinweis">«Reicht» und «fehlen» sind geschätzt aus der Lauflänge.</p> : null}
+      {bedarf.meters ? <p className="pt-3 text-xs text-sand-800">«Reicht» und «fehlen» sind geschätzt aus der Lauflänge.</p> : null}
     </div>
   );
 }
@@ -384,7 +390,7 @@ export function GarnTauschen({ projektId, garn, garne }: { projektId: string; ga
   const { laeuft, fehler, ausfuehren } = useAktion();
   return (
     <>
-      <button type="button" onClick={() => setOffen(true)} className="flex min-h-9 cursor-pointer items-center text-xs font-medium text-text-sekundaer underline-offset-2 hover:underline">
+      <button type="button" onClick={() => setOffen(true)} className="flex min-h-9 cursor-pointer items-center text-xs font-medium text-sand-800 underline-offset-2 hover:underline">
         {garn.stashYarnId ? "Garn tauschen" : "Garn wählen"}
       </button>
       <Sheet offen={offen} onClose={() => setOffen(false)} titel={`${garn.label}${garn.role ? ` – ${garn.role}` : ""}`} fuss={<Button className="w-full" laedt={laeuft} onClick={() => ausfuehren(() => garnZuweisen(projektId, garn.id, wahl), () => { setOffen(false); router.refresh(); })}>Übernehmen</Button>}>
@@ -424,23 +430,23 @@ export function Abschliessen({ projekt, garne, offen, onClose }: { projekt: Proj
     >
       {zugewiesen.length ? (
         <>
-          <p className="pb-3 text-sm text-text-sekundaer">Sollen wir das verbrauchte Garn von deinem Material abziehen? Der Vorschlag kommt aus dem Pattern – passe ihn an, wenn du mehr oder weniger gebraucht hast.</p>
+          <p className="pb-3 text-sm text-sand-800">Sollen wir das verbrauchte Garn von deinem Material abziehen? Der Vorschlag kommt aus dem Pattern – passe ihn an, wenn du mehr oder weniger gebraucht hast.</p>
           <ul>
             {zugewiesen.map(({ g, y }) => (
-              <li key={y.id} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200">
+              <li key={y.id} className="flex min-h-14 items-center gap-3 rounded-lg bg-creme-50 px-3">
                 <Farbpunkt farbe={y.colorHex} size={20} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{y.name}{y.colorName ? ` – ${y.colorName}` : ""}</span>
-                  <span className="block text-xs text-text-hinweis">{g.label} · du hast {zahl(y.skeins, 1)} Knäuel</span>
+                  <span className="block text-xs text-sand-800">{g.label} · du hast {zahl(y.skeins, 1)} Knäuel</span>
                 </span>
                 <Stepper label={`Knäuel ${y.name} abziehen`} wert={abzug[y.id] ?? 0} min={0} max={y.skeins} schritt={0.5} onChange={(n) => setAbzug({ ...abzug, [y.id]: n })} />
               </li>
             ))}
           </ul>
-          <p className="pt-2 text-xs text-text-hinweis">Angaben in Knäuel. Du kannst die Menge später im Garnprofil korrigieren.</p>
+          <p className="pt-2 text-xs text-sand-800">Angaben in Knäuel. Du kannst die Menge später im Garnprofil korrigieren.</p>
         </>
       ) : (
-        <p className="text-sm text-text-sekundaer">Diesem Projekt ist kein Garn aus deinem Material zugewiesen, darum ziehen wir nichts ab.</p>
+        <p className="text-sm text-sand-800">Diesem Projekt ist kein Garn aus deinem Material zugewiesen, darum ziehen wir nichts ab.</p>
       )}
       <FehlerText fehler={fehler} />
     </Sheet>
