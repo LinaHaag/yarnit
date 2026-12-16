@@ -1,6 +1,7 @@
+import { randomUUID } from "node:crypto";
 import { apiPerson, authClient } from "@/lib/supabase-auth";
 import { BUCKET } from "@/lib/daten";
-import { holen, pdfText } from "@/lib/pattern-import";
+import { holen, pdfText, pdfTitelbild } from "@/lib/pattern-import";
 import { entwurfAusText, meta, seitenText, youtubeAus, youtubeId, type Entwurf } from "@/lib/pattern-text";
 
 /**
@@ -20,7 +21,9 @@ export async function POST(request: Request) {
       const { data, error } = await db.storage.from(BUCKET).download(pfad);
       if (error || !data) return Response.json({ error: "Das PDF ist nicht mehr da. Bitte nochmals hochladen." }, { status: 404 });
       const name = typeof body.name === "string" ? body.name.slice(0, 200) : "Pattern.pdf";
-      const { text, seiten } = await pdfText(await data.arrayBuffer());
+      const bytes = await data.arrayBuffer();
+      // Kopie, weil PDF.js den Speicher beim Lesen übernimmt (danach wäre er fürs Titelbild leer).
+      const { text, seiten } = await pdfText(bytes.slice(0));
       const entwurf = entwurfAusText(text, {
         title: name.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ").trim(),
         sourceKind: "pdf",
@@ -29,7 +32,21 @@ export async function POST(request: Request) {
         sourceMeta: { seiten, bytes: data.size },
       });
       if (entwurf.nichtLesbar) entwurf.nichtLesbar = "In diesem PDF finden wir keinen Text (wohl eingescannte Seiten). Du kannst die Angaben von Hand erfassen; das PDF bleibt als Original gespeichert.";
-      return Response.json({ entwurf });
+      // Titelbild aus dem PDF gleich als Pattern-Bild ablegen; klappt das nicht, geht es ohne Bild weiter.
+      let bildUrl: string | null = null;
+      const bild = await pdfTitelbild(bytes).catch((err) => {
+        console.error("Titelbild aus PDF:", err);
+        return null;
+      });
+      if (bild) {
+        const bildPfad = `${person.id}/pattern/${randomUUID()}.${bild.typ === "image/jpeg" ? "jpg" : "png"}`;
+        const hoch = await db.storage.from(BUCKET).upload(bildPfad, bild.bytes, { contentType: bild.typ, upsert: false });
+        if (!hoch.error) {
+          entwurf.imagePath = bildPfad;
+          bildUrl = (await db.storage.from(BUCKET).createSignedUrl(bildPfad, 60 * 60)).data?.signedUrl ?? null;
+        }
+      }
+      return Response.json({ entwurf, bildUrl });
     }
 
     if (typeof body?.link === "string") {

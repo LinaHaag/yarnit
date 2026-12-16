@@ -55,6 +55,12 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
   (Mitteilungen, Datenschutz, Hilfe) aus Figma fehlt im Code, weil es die Funktionen noch nicht gibt.
 - Damit sind alle Bereiche im Hi-Fi. Offen: Scan-Flow (Section 03) im Detail, Logos für Apple/Google.
 
+## Zahlen (Entscheid 16.12.2026)
+
+Überall Schweizer Schreibweise mit Dezimalpunkt: «4.5 mm», «1.5 Knäuel», «3.5–4.5 mm». Angezeigt mit `zahl()` aus
+`lib/rechnen.ts` (`de-CH`), auch in Eingabefeldern, Hilfetexten und beim Scanner. Eintippen mit Komma geht weiterhin.
+Ausnahme: Text, der wörtlich aus einem Pattern übernommen wird (Anleitung, Hinweise), bleibt wie im Original.
+
 ## Icons (16.12.2026)
 
 - Lucide, Strichstärke 1.75, alle Namen in `ICONS` in `app/ui/bausteine.tsx`. Der Stift (`edit`) heisst immer

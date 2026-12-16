@@ -56,7 +56,7 @@ type Zeile = "code" | "name" | "farbe" | "nadel" | "lauflaenge" | "faser" | "par
 
 const num = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", ".")));
 const str = (v: string) => (v.trim() === "" ? null : v.trim());
-const toText = (v: number | null | undefined) => (v == null ? "" : String(v).replace(".", ","));
+const toText = (v: number | null | undefined) => (v == null ? "" : String(v));
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 const SOURCE_BADGE: Record<ReadingSource, { typ: "ki" | "info"; text: string } | null> = {
@@ -520,7 +520,7 @@ export default function YarnForm({
 
 const NADEL_VON: readonly (number | null)[] = [null, ...NADELGROESSEN];
 const NADEL_BIS: readonly (number | null)[] = [null, ...NADELGROESSEN];
-const formatMm = (mm: number) => String(mm).replace(".", ",");
+const formatMm = (mm: number) => String(mm);
 const rundeNadel = (mm: number | null | undefined) => (mm == null ? null : naechsteNadelgroesse(mm));
 /** «bis» nur, wenn die Banderole einen Bereich nennt. */
 function bisAus(n: { min: number; max: number } | null | undefined) {

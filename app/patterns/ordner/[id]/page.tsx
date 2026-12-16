@@ -23,7 +23,7 @@ export default async function OrdnerSeite({ params }: PageProps<"/patterns/ordne
   const waehlbar = patterns.filter((p) => !p.katalog || likes.has(p.id) || o.patternIds.includes(p.id));
   return (
     <Seite>
-      <Kopfzeile titel={o.name} zurueck="/patterns?tab=meine" rechts={<OrdnerMenue id={o.id} name={o.name} />} />
+      <Kopfzeile titel={o.name} zurueck="/patterns" rechts={<OrdnerMenue id={o.id} name={o.name} />} />
       <div className="flex flex-col gap-4 px-5 pb-8">
         {drin.length === 0 ? (
           <Leer icon="ordner" titel="Noch leer" text="Füge eigene oder gemerkte Patterns hinzu oder speichere ein Pattern über das Ordner-Icon im Detail." />

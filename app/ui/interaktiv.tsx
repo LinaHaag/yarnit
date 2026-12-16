@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon, type IconName } from "./bausteine";
+import { zahl } from "@/lib/rechnen";
 
 // ── Tab-Bar ─────────────────────────────────────────────────────────────────────────────────────────
 
@@ -157,6 +158,7 @@ export function Stepper({
   label,
   einheit,
   gross = false,
+  eintippen = false,
 }: {
   wert: number;
   onChange: (n: number) => void;
@@ -166,28 +168,54 @@ export function Stepper({
   label: string;
   einheit?: string;
   gross?: boolean;
+  /** Zahl in der Mitte auch eintippen (z. B. 1.5 oder 3.25 Knäuel), nicht nur mit +/-. */
+  eintippen?: boolean;
 }) {
   const knopf = gross ? "size-16" : "size-11";
+  const [text, setText] = useState<string | null>(null);
   return (
     <span className="inline-flex items-center gap-3" role="group" aria-label={label}>
       <button
         type="button"
         aria-label={`${label} weniger`}
         disabled={wert <= min}
-        onClick={() => onChange(Math.max(min, +(wert - schritt).toFixed(2)))}
+        onClick={() => {
+          setText(null);
+          onChange(Math.max(min, +(wert - schritt).toFixed(2)));
+        }}
         className={`${knopf} flex cursor-pointer items-center justify-center rounded-full bg-creme-50 ring-1 ring-sand-100 ring-inset hover:bg-sand-100 disabled:opacity-40`}
       >
         <Icon name="minus" size={20} />
       </button>
-      <output aria-live="polite" className="min-w-6 text-center text-[15px] font-semibold tabular-nums">
-        {String(wert).replace(".", ",")}
-        {einheit && <span className="sr-only"> {einheit}</span>}
-      </output>
+      {eintippen ? (
+        <input
+          aria-label={label}
+          inputMode="decimal"
+          value={text ?? zahl(wert)}
+          onFocus={(e) => e.target.select()}
+          onChange={(e) => {
+            setText(e.target.value);
+            const n = Number(e.target.value.replace(/[’']/g, "").replace(",", "."));
+            if (e.target.value.trim() && Number.isFinite(n) && n >= min && n <= max) onChange(Math.round(n * 100) / 100);
+            else if (!e.target.value.trim()) onChange(min);
+          }}
+          onBlur={() => setText(null)}
+          className="h-11 w-14 rounded-md bg-creme-50 text-center text-[15px] font-semibold tabular-nums outline-none focus:ring-2 focus:ring-ink"
+        />
+      ) : (
+        <output aria-live="polite" className="min-w-6 text-center text-[15px] font-semibold tabular-nums">
+          {zahl(wert)}
+          {einheit && <span className="sr-only"> {einheit}</span>}
+        </output>
+      )}
       <button
         type="button"
         aria-label={`${label} mehr`}
         disabled={wert >= max}
-        onClick={() => onChange(Math.min(max, +(wert + schritt).toFixed(2)))}
+        onClick={() => {
+          setText(null);
+          onChange(Math.min(max, +(wert + schritt).toFixed(2)));
+        }}
         className={`${knopf} flex cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700 disabled:opacity-40`}
       >
         <Icon name="plus" size={gross ? 24 : 20} />

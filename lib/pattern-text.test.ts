@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entwurfAusText, istInterneAdresse, istUeberschrift, lauflaengeAus, nadelnAus, seitenText, technikAus, youtubeAus, youtubeId } from "./pattern-text";
+import { entwurfAusText, istInterneAdresse, istUeberschrift, lauflaengeAus, nadelnAus, nichtssagend, verbrauchAus, seitenText, technikAus, youtubeAus, youtubeId } from "./pattern-text";
 
 describe("youtubeId", () => {
   it("erkennt die üblichen Link-Formen", () => {
@@ -108,6 +108,75 @@ describe("entwurfAusText mit Überschriften", () => {
     expect(e.info).toContain("Grösse: Einheitsgrösse");
     expect(e.info).toContain("Abkürzungen\nfM = feste Masche(n)");
     expect(e.info).not.toContain("Schreib uns");
+  });
+});
+
+/** Älterer Shop-Aufbau (eigener Beispieltext): Überschriften mit Doppelpunkt, Grössen in Klammern, Kennung am Seitenende. */
+const ALT = `Beispielshop - Copyright © 2019 - Alle Rechte vorbehalten
+.
+Seite 1
+Lina – Stulpen
+No. 1234-5
+Material:
+Wolle Weich Fb. 7
+Mohair Hauch Fb. 2
+Häkelnadel Nr. 5
+Stopfnadel
+Verbrauch:
+Ca. Wolle Weich/Mohair Hauch
+40/20 (50/25) 60/30g
+Größe:
+S (M) L
+Abkürzungen:
+fM: feste Masche
+hMg: hinteres Maschengliedshop-pattern-sku:pattern-1234-5
+Seite 2
+Anleitung:
+1. 30(34)38 Lm anschlagen.
+2. fM in das hMg, wiederhole bis du insgesamt 24
+Reihen hast.
+Beschreibung:
+Reihe 1
+1. Lm anschlagen.`;
+
+describe("entwurfAusText mit älterem Aufbau", () => {
+  const e = entwurfAusText(ALT, { title: "download" });
+  it("nimmt den Titel aus der ersten Zeile, wenn der Dateiname nichts sagt", () => {
+    expect(e.title).toBe("Lina – Stulpen");
+    expect(entwurfAusText(ALT, { title: "Meine Stulpen" }).title).toBe("Meine Stulpen");
+  });
+  it("erkennt Objekt und Nadel ohne «mm»", () => {
+    expect(e.object).toBe("Accessoire");
+    expect(e.needles).toEqual({ type: "haekelnadel", min: 5, max: 5 });
+  });
+  it("macht Garne mit Farbe und Verbrauch der ersten Grösse; Stopfnadel bleibt Material", () => {
+    expect(e.yarns!.map((g) => [g.role, g.grams])).toEqual([["Wolle Weich, Fb. 7", 40], ["Mohair Hauch, Fb. 2", 20]]);
+    expect(e.materials).toEqual([{ name: "Stopfnadel", count: null }]);
+    expect(e.info).toContain("Verbrauch: Ca. Wolle Weich/Mohair Hauch 40/20 (50/25) 60/30g (übernommen: erste Grösse)");
+  });
+  it("verliert keinen Text vor der Shop-Kennung und hält Abkürzungen getrennt", () => {
+    expect(e.info).toContain("fM: feste Masche\nhMg: hinteres Maschenglied");
+    expect(e.info).not.toContain("sku");
+  });
+  it("liest «insgesamt 24 Reihen» und macht die Schritt-Erklärung zu einem Abschnitt ohne Runden", () => {
+    expect(e.sections!.map((a) => [a.title, a.rounds])).toEqual([["Anleitung", 24], ["Beschreibung", null]]);
+    expect(e.description).toBeUndefined();
+  });
+});
+
+describe("Einzelne Leser", () => {
+  it("Verbrauch für ein und mehrere Garne", () => {
+    expect(verbrauchAus(["Ca. Wolle/Mohair", "25/12 (30/14) 35/16g"])).toEqual({ namen: ["Wolle", "Mohair"], gramm: [25, 12] });
+    expect(verbrauchAus(["300 (350) 400 g"])).toEqual({ namen: [], gramm: [300] });
+    expect(verbrauchAus(["3 Knäuel"])).toBeNull();
+  });
+  it("Nadel mit «Nr.» und ohne Einheit, aber keine Luftmaschen", () => {
+    expect(nadelnAus("Häkelnadel Nr. 4,5", "haekeln")).toEqual({ type: "haekelnadel", min: 4.5, max: 4.5 });
+    expect(nadelnAus("in die 2. lm ab der Nadel häkeln", "haekeln")).toBeNull();
+  });
+  it("erkennt nichtssagende Dateinamen", () => {
+    for (const t of ["download", "download (2)", "scan_0012", ""]) expect(nichtssagend(t)).toBe(true);
+    expect(nichtssagend("Bubba der Frosch")).toBe(false);
   });
 });
 

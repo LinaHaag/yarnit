@@ -138,7 +138,7 @@ export default function ProjektEroeffnen({
           <h2 className="font-display pt-3 text-[19px] leading-6 font-semibold">Aus deinen Patterns</h2>
           {patterns.length === 0 ? (
             <p className="text-sm text-sand-800">
-              Noch keine eigenen oder gemerkten Patterns. <Link href="/patterns" className="underline">Patterns entdecken</Link> oder <Link href="/patterns/neu" className="underline">Pattern erfassen</Link>.
+              Noch keine eigenen oder gemerkten Patterns. <Link href="/patterns?tab=entdecken" className="underline">Patterns entdecken</Link> oder <Link href="/patterns/neu" className="underline">Pattern erfassen</Link>.
             </p>
           ) : (
             <ul className="flex flex-col gap-3">

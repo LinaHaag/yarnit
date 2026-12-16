@@ -71,6 +71,10 @@ describe("verfuegbarkeit", () => {
     expect(v.allesDa).toBe(false);
     expect(v.fehlt).toEqual({ label: "Garn A", gramm: 75, art: "zu-wenig" });
   });
+  it("sagt nicht «Fehlt», wenn das Pattern keine Garndicke hat", () => {
+    const ohneDicke = { ...p, yarns: [{ ...p.yarns[0], weightClass: null }] };
+    expect(verfuegbarkeit(ohneDicke, [garn({})], [nadel("haekelnadel", 4)]).fehlt).toEqual({ label: "Garn A", gramm: null, art: "dicke-fehlt" });
+  });
   it("sagt «Fehlt», wenn gar kein passendes Garn da ist", () => {
     const v = verfuegbarkeit(p, [], [nadel("haekelnadel", 4)]);
     expect(v.fehlt).toEqual({ label: "Garn A", gramm: 100, art: "kein-garn" });

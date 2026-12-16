@@ -488,11 +488,11 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
             </div>
             <dl className="bg-white divide-y divide-grau-200 rounded-lg px-3">
               <Fakt label="Farbe" wert={farbe} />
-              {step.kind === "saved" && <Fakt label="Anzahl" wert={`${String(step.info.knaeuel).replace(".", ",")} Knäuel${step.info.zusammengelegt ? " (dazugezählt)" : ""}`} />}
+              {step.kind === "saved" && <Fakt label="Anzahl" wert={`${String(step.info.knaeuel)} Knäuel${step.info.zusammengelegt ? " (dazugezählt)" : ""}`} />}
               <Fakt label="Zusammensetzung" wert={formatFaser(y.fiber)} />
               <Fakt label="Garndicke" wert={formatGarndicke(y.weightClass)} />
-              <Fakt label="Gewicht" wert={y.grams != null ? `${String(y.grams).replace(".", ",")} g / Knäuel` : null} />
-              <Fakt label="Lauflänge" wert={y.meters != null ? `${String(y.meters).replace(".", ",")} m / Knäuel` : null} />
+              <Fakt label="Gewicht" wert={y.grams != null ? `${String(y.grams)} g / Knäuel` : null} />
+              <Fakt label="Lauflänge" wert={y.meters != null ? `${String(y.meters)} m / Knäuel` : null} />
               <Fakt label="Nadelstärke" wert={formatNadel(y.needleMm)} />
               {y.barcode && <Fakt label="Strichcode" wert={<span className="font-mono text-text-sekundaer">{y.barcode}</span>} />}
             </dl>

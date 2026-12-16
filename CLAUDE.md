@@ -38,13 +38,16 @@ Nicht zu zweit auf demselben Branch committen.
   Tab-Bar mit «+». Login ist überall Pflicht (`proxy.ts`, `sitzung()` in `lib/daten.ts`). Alle Entscheide vom 11.12.2026:
   [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md), Abschnitt «Entscheide für den Lo-Fi im Code».
 - **Eigenes Material** (Etappe 1, [docs/material.md](docs/material.md)): Garn nach Nadelstärke, Garnprofil, Sammlungen,
-  Favoriten, Zubehör; Scanner legt Garn ins Material, «Ohne Strichcode erfassen». Tabellen in
+  Favoriten, Zubehör (seit 16.12.2026 Rundstricknadeln mehrfach, Anzahl-Vorgabe 2/5); Scanner legt Garn ins Material, «Ohne Strichcode erfassen». Tabellen in
   `supabase/migrations/0002_lofi_mvp.sql` (muss im Supabase-SQL-Editor laufen), Fotos im privaten Bucket `yarnit`.
 - **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter) und
   Meine Patterns (eigene + gemerkte), Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-
   Beschreibung, Fotos anhängen, manuell), Editor für Anleitung in Abschnitten. Seit 16.12.2026 (`feature/pattern-auslesen`)
   liest es klar gegliederte Texte aus (Abschnitte, Garne mit Knäueln, Material, Abkürzungen und Hinweise), rechnet
-  Knäuel ↔ Gesamtmenge und schätzt die Garndicke aus der Lauflänge.
+  Knäuel ↔ Gesamtmenge und schätzt die Garndicke aus der Lauflänge. Seit 16.12.2026 (`feature/pattern-auslesen-2`): älterer Shop-Aufbau
+  (Nynne-Test), Titelbild aus dem PDF, Lauflänge aus der Wolldatenbank zum Antippen, «Meine Patterns» ist Standard,
+  «Pattern bearbeiten» mit offenen Feldern, Knäuel mit +/-, «Rückgängig» beim Abschnitt-Löschen. Grösse wählen erst beim
+  Projekt starten (später).
 - **Projekte** (Etappe 3, [docs/projekte.md](docs/projekte.md)): Übersicht (Karussell), Projekt eröffnen aus Pattern oder
   von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus, Abschliessen mit
   Garn-Abzug; Home zeigt «Weiter mit» und einen eigenen Rundenzähler ohne Projekt (`app/rundenzaehler.tsx`, pro Gerät).
@@ -57,7 +60,7 @@ Nicht zu zweit auf demselben Branch committen.
 - **Lo-Fi in Figma** (Seite «Lo-Fi - aktiv», [docs/design-lofi.md](docs/design-lofi.md)): am 12.12.2026 mit der App abgeglichen,
   mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
 
-- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026). Im Code in Etappen: Etappe 1 (Farben, Schriften, Bausteine, Tab-Bar, Login) auf `feature/hifi-1-grundlage`, Etappe 2 (Home, Material) auf `feature/hifi-2-home-material`, Etappe 3 (Patterns) auf `feature/hifi-3-patterns`, Etappe 4 (Projekte) auf `feature/hifi-4-projekte`, Etappe 5 (Profil, dazu Zubehör mehrfach erfassen, modulare Rundstricknadeln und Seile, Pattern-Filter mit Mehrfachauswahl) auf `feature/hifi-5-profil` (16.12.2026). Migration `0003_zubehoer_modular_seile.sql` muss in Supabase laufen.
+- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Zahlen überall mit Punkt («4.5 mm»). Design Library und alle 79 Screens (12.12.2026). Im Code in Etappen: Etappe 1 (Farben, Schriften, Bausteine, Tab-Bar, Login) auf `feature/hifi-1-grundlage`, Etappe 2 (Home, Material) auf `feature/hifi-2-home-material`, Etappe 3 (Patterns) auf `feature/hifi-3-patterns`, Etappe 4 (Projekte) auf `feature/hifi-4-projekte`, Etappe 5 (Profil, dazu Zubehör mehrfach erfassen, modulare Rundstricknadeln und Seile, Pattern-Filter mit Mehrfachauswahl) auf `feature/hifi-5-profil` (16.12.2026). Migration `0003_zubehoer_modular_seile.sql` muss in Supabase laufen.
 
 **Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).

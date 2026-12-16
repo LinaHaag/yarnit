@@ -17,6 +17,20 @@ const sortiert = (l: number[]) => [...new Set(l)].sort((a, b) => a - b);
 
 type Start = Partial<Werkzeug> & { category?: ZubehoerKategorie };
 
+/**
+ * Vorgabe für die Anzahl pro Grösse (Entscheid 16.12.2026). Gezählt werden einzelne Nadeln: Stricknadeln und modulare
+ * Rundstricknadeln (Spitzen) 2 = ein Paar, Nadelspiel 5. Alles andere 1. Man kann die Zahl ändern.
+ */
+export function vorgabeAnzahl(kat: ZubehoerKategorie, modular: boolean): number {
+  if (kat === "stricknadel" || (kat === "rundstricknadel" && modular)) return 2;
+  if (kat === "nadelspiel") return 5;
+  return 1;
+}
+
+/** Eine Grösse mit Seillänge (nur fixe Rundstricknadeln); Schlüssel für die Anzahl in Schritt 2. */
+type Kombi = { w: number; seil: number | null };
+const schluessel = (k: Kombi) => `${k.w}|${k.seil ?? ""}`;
+
 /** Eigene Zahl aus dem Textfeld lesen (Komma oder Punkt); null, wenn ungültig. */
 function eigeneZahl(text: string, seil: boolean): number | null {
   const n = Number(text.trim().replace(",", "."));
@@ -28,7 +42,8 @@ function eigeneZahl(text: string, seil: boolean): number | null {
 /**
  * Sheet «Zubehör erfassen / bearbeiten» (Lo-Fi 04 Zubehör).
  * Nadeln: Schritt 1 Kategorie und Grössen (mehrere wählbar, eigene Grösse kommt als Tag dazu), Schritt 2 Anzahl pro
- * Grösse, dann speichern. Rundstricknadeln einzeln, mit Seillänge (auch eigene) oder «Modular» (Spitzen ohne Seil).
+ * Grösse (Vorgabe je Nadeltyp, `vorgabeAnzahl`), dann speichern. Rundstricknadeln: «Modular» an = mehrere Grössen
+ * (nur Spitzen); aus = mehrere Grössen mit einer Seillänge oder mehrere Seillängen mit einer Grösse (Länge offen = fix).
  * Seile für modulare Rundstricknadeln: Längen wie Grössen. «Sonstiges/Eigenes»: Foto, Name, Anzahl, Varianten.
  */
 export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClose: () => void; start?: Start }) {
@@ -41,9 +56,10 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
   const [auswahl, setAuswahl] = useState<number[]>(startWert != null ? [startWert] : []);
   const [eigene, setEigene] = useState<number[]>(startWert != null && !(startKat === "seil" ? SEILE : GROESSEN).includes(startWert) ? [startWert] : []);
   const [eingabe, setEingabe] = useState("");
-  const [anzahl, setAnzahl] = useState<Record<number, number>>(startWert != null ? { [startWert]: start?.count ?? 1 } : {});
   const startSeil = startKat === "rundstricknadel" ? (start?.cableCm ?? null) : null;
-  const [seil, setSeil] = useState<number | null>(startSeil);
+  const [anzahl, setAnzahl] = useState<Record<string, number>>(startWert != null ? { [schluessel({ w: startWert, seil: startSeil })]: start?.count ?? 1 } : {});
+  // Fixe Rundstricknadeln: mehrere Seillängen nur zusammen mit einer Grösse (und umgekehrt).
+  const [seile, setSeile] = useState<number[]>(startSeil != null ? [startSeil] : []);
   const [seilEigene, setSeilEigene] = useState<number[]>(startSeil != null && !SEILE.includes(startSeil) ? [startSeil] : []);
   const [seilEingabe, setSeilEingabe] = useState("");
   const [modular, setModular] = useState(start?.modular ?? false);
@@ -57,8 +73,12 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
   const sonstiges = kat === "sonstiges";
   const istSeil = kat === "seil";
   const rundstrick = kat === "rundstricknadel";
-  // Rundstricknadeln (wegen Seil und Kombinationen) und Bearbeiten: nur eine Grösse.
-  const einzeln = bearbeiten || rundstrick;
+  // Bearbeiten: nur eine Grösse. Fixe Rundstricknadeln mit mehreren Seillängen: nur eine Grösse.
+  const fixRund = rundstrick && !modular;
+  const einzeln = bearbeiten || (fixRund && seile.length > 1);
+  // Seillänge: mehrere nur, solange höchstens eine Grösse gewählt ist.
+  const seilEinzeln = bearbeiten || auswahl.length > 1;
+  const kombis: Kombi[] = auswahl.flatMap((w): Kombi[] => (fixRund && seile.length ? seile.map((sl) => ({ w, seil: sl })) : [{ w, seil: null }]));
   const basis = istSeil ? SEILE : GROESSEN;
   const einheit = istSeil ? "cm" : "mm";
   const optionen = sortiert([...basis, ...eigene]);
@@ -92,15 +112,21 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
     if (n == null) return setFehler("Bitte eine Seillänge in ganzen cm eingeben (bis 300).");
     setFehler(null);
     if (!SEILE.includes(n)) setSeilEigene(sortiert([...seilEigene, n]));
-    setSeil(n);
+    setSeile(seilEinzeln ? [n] : sortiert([...seile, n]));
     setSeilEingabe("");
   };
 
-  const eintrag = (w: number, count: number): WerkzeugEingabe => ({
+  const waehleSeil = (sl: number) => {
+    setFehler(null);
+    if (seilEinzeln) setSeile(seile.includes(sl) ? [] : [sl]);
+    else setSeile(seile.includes(sl) ? seile.filter((x) => x !== sl) : sortiert([...seile, sl]));
+  };
+
+  const eintrag = (w: number, count: number, seil: number | null = null): WerkzeugEingabe => ({
     category: kat,
     name: null,
     sizeMm: istSeil ? null : w,
-    cableCm: istSeil ? w : rundstrick && !modular ? seil : null,
+    cableCm: istSeil ? w : fixRund ? seil : null,
     modular: rundstrick ? modular : undefined,
     count,
     variants: [],
@@ -116,7 +142,8 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
   const weiter = () => {
     if (auswahl.length === 0) return setFehler(istSeil ? "Bitte wähle mindestens eine Länge." : "Bitte wähle mindestens eine Grösse.");
     setFehler(null);
-    setAnzahl(Object.fromEntries(auswahl.map((w) => [w, anzahl[w] ?? 1])));
+    const vorgabe = vorgabeAnzahl(kat, modular);
+    setAnzahl(Object.fromEntries(kombis.map((k) => [schluessel(k), anzahl[schluessel(k)] ?? vorgabe])));
     setSchritt(2);
   };
 
@@ -140,9 +167,10 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
     }
     if (bearbeiten) {
       if (auswahl.length === 0) return setFehler("Bitte wähle eine Grösse.");
-      return ausfuehren(() => zubehoerSpeichern(start!.id!, eintrag(auswahl[0], einzelAnzahl)), nachSpeichern);
+      return ausfuehren(() => zubehoerSpeichern(start!.id!, eintrag(auswahl[0], einzelAnzahl, seile[0] ?? null)), nachSpeichern);
     }
-    ausfuehren(() => zubehoerMehrereSpeichern(auswahl.map((w) => eintrag(w, anzahl[w] ?? 1))), nachSpeichern);
+    const vorgabe = vorgabeAnzahl(kat, modular);
+    ausfuehren(() => zubehoerMehrereSpeichern(kombis.map((k) => eintrag(k.w, anzahl[schluessel(k)] ?? vorgabe, k.seil))), nachSpeichern);
   };
 
   const titel = sonstiges
@@ -154,7 +182,7 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
     <div className="flex flex-col gap-1">
       {zweiSchritte && schritt === 1 ? (
         <Button className="w-full" onClick={weiter}>
-          Weiter{auswahl.length > 1 ? ` mit ${auswahl.length} ${istSeil ? "Längen" : "Grössen"}` : ""}
+          Weiter{kombis.length > 1 ? ` mit ${kombis.length} ${istSeil ? "Längen" : fixRund && seile.length > 1 ? "Seillängen" : "Grössen"}` : ""}
         </Button>
       ) : (
         <Button className="w-full" laedt={laeuft} onClick={speichern}>
@@ -167,9 +195,9 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
     </div>
   );
 
-  const beschreibung = (w: number) => {
-    const teile = [`${zahl(w)} ${einheit}`];
-    if (rundstrick) teile.push(modular ? "Modular, ohne Seil" : seil ? `Seil ${seil} cm` : "Seillänge offen");
+  const beschreibung = (k: Kombi) => {
+    const teile = [`${zahl(k.w)} ${einheit}`];
+    if (rundstrick) teile.push(modular ? "Modular, ohne Seil" : k.seil ? `Seil ${k.seil} cm` : "Seillänge offen (fixe Rundstricknadel)");
     return teile;
   };
 
@@ -181,15 +209,16 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
             {KATEGORIE_EINZAHL[kat]}: Anzahl pro {istSeil ? "Länge" : "Grösse"}. Gleiche {istSeil ? "Seile" : "Nadeln"}, die du schon hast, zählen wir dazu.
           </p>
           <ul className="flex flex-col gap-2">
-            {auswahl.map((w) => {
-              const [haupt, neben] = beschreibung(w);
+            {kombis.map((k) => {
+              const [haupt, neben] = beschreibung(k);
+              const key = schluessel(k);
               return (
-                <li key={w} className="flex min-h-16 items-center gap-3 rounded-lg bg-creme-50 py-2 pr-2 pl-4">
+                <li key={key} className="flex min-h-16 items-center gap-3 rounded-lg bg-creme-50 py-2 pr-2 pl-4">
                   <span className="flex flex-1 flex-col">
                     <span className="text-[15px] font-semibold">{haupt}</span>
                     {neben && <span className="text-xs text-sand-800">{neben}</span>}
                   </span>
-                  <Stepper label={`Anzahl ${haupt}`} wert={anzahl[w] ?? 1} min={1} max={999} onChange={(n) => setAnzahl({ ...anzahl, [w]: n })} />
+                  <Stepper label={`Anzahl ${haupt}${neben ? `, ${neben}` : ""}`} wert={anzahl[key] ?? vorgabeAnzahl(kat, modular)} min={1} max={999} onChange={(n) => setAnzahl({ ...anzahl, [key]: n })} />
                 </li>
               );
             })}
@@ -239,7 +268,7 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
             />
           ) : (
             <>
-              <Gruppe titel={istSeil ? "Seillänge" : einzeln ? "Grösse" : "Grössen (mehrere möglich)"}>
+              <Gruppe titel={istSeil ? "Seillänge" : bearbeiten ? "Grösse" : einzeln ? "Grösse (eine, weil mehrere Seillängen gewählt)" : "Grössen (mehrere möglich)"}>
                 <MehrfachChips
                   label={istSeil ? "Seillängen" : "Grössen"}
                   optionen={optionen.map((w) => ({ wert: w, label: `${zahl(w)} ${einheit}` }))}
@@ -252,7 +281,7 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
                   wert={eingabe}
                   onChange={setEingabe}
                   onHinzu={eigeneHinzu}
-                  placeholder={istSeil ? "z. B. 150" : "z. B. 3,75"}
+                  placeholder={istSeil ? "z. B. 150" : "z. B. 3.75"}
                 />
               </Gruppe>
               {rundstrick && (
@@ -265,9 +294,19 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
                     <input type="checkbox" className={schalterClass} checked={modular} onChange={(e) => setModular(e.target.checked)} />
                   </label>
                   {!modular && (
-                    <Gruppe titel="Seillänge">
-                      <ChipWahl label="Seillänge" leer optionen={sortiert([...SEILE, ...seilEigene]).map((s) => ({ wert: s, label: `${s} cm` }))} wert={seil} onChange={setSeil} />
+                    <Gruppe titel={seilEinzeln ? "Seillänge (eine, weil mehrere Grössen gewählt)" : "Seillängen (mehrere möglich bei einer Grösse)"}>
+                      <MehrfachChips
+                        label="Seillängen"
+                        optionen={sortiert([...SEILE, ...seilEigene]).map((sl) => ({ wert: sl, label: `${sl} cm` }))}
+                        gewaehlt={seile}
+                        onWahl={waehleSeil}
+                        einzeln={seilEinzeln}
+                      />
                       <EigeneEingabe label="Andere Seillänge (cm)" wert={seilEingabe} onChange={setSeilEingabe} onHinzu={seilHinzu} placeholder="z. B. 150" />
+                      <p className="pt-1 text-xs text-sand-800">
+                        Mehrere Grössen mit einer Seillänge oder mehrere Seillängen mit einer Grösse. Ohne Seillänge gilt sie als fixe
+                        Rundstricknadel. Andere Kombinationen erfasst du einfach ein zweites Mal.
+                      </p>
                     </Gruppe>
                   )}
                 </>

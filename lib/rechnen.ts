@@ -26,9 +26,9 @@ export const gramm = (g: number) => (g >= 1000 ? `${zahl(g / 1000, 1)} kg` : `${
 // ── Material: Gruppen nach Nadelstärke (Lo-Fi «Meine Garne») ───────────────────────────────────────
 
 export const NADEL_GRUPPEN = [
-  { id: "duenn", name: "Dünn", nadel: "Nadel bis 3,5 mm", bis: 3.75 },
-  { id: "mittel", name: "Mittel", nadel: "Nadel 3,75–4,5 mm", bis: 4.75 },
-  { id: "eher-dick", name: "Eher dick", nadel: "Nadel 4,75–5,5 mm", bis: 5.75 },
+  { id: "duenn", name: "Dünn", nadel: "Nadel bis 3.5 mm", bis: 3.75 },
+  { id: "mittel", name: "Mittel", nadel: "Nadel 3.75–4.5 mm", bis: 4.75 },
+  { id: "eher-dick", name: "Eher dick", nadel: "Nadel 4.75–5.5 mm", bis: 5.75 },
   { id: "dick", name: "Dick", nadel: "Nadel 6 mm und mehr", bis: Infinity },
 ] as const;
 export const OHNE_NADEL = { id: "ohne", name: "Ohne Nadelangabe", nadel: "Nadelstärke fehlt", bis: NaN } as const;
@@ -153,8 +153,11 @@ export function eigeneNadelnFuerGarn(nadel: NadelBereich | null, zubehoer: Werkz
 export type Verfuegbarkeit = {
   /** Für jedes Garn des Patterns ein passendes eigenes Garn, das reicht (oder Menge unbekannt), und eine Nadel. */
   allesDa: boolean;
-  /** Das erste Garn, das fehlt: gar kein passendes Garn («Fehlt») oder zu wenig (geschätzt fehlende Gramm, «300 g fehlen»). */
-  fehlt: { label: string; gramm: number | null; art: "kein-garn" | "zu-wenig" } | null;
+  /**
+   * Das erste Garn, das fehlt: gar kein passendes Garn («Fehlt»), zu wenig (geschätzt fehlende Gramm, «300 g fehlen»)
+   * oder das Pattern nennt keine Garndicke (dann kann die App nicht suchen).
+   */
+  fehlt: { label: string; gramm: number | null; art: "kein-garn" | "zu-wenig" | "dicke-fehlt" } | null;
 };
 
 export function verfuegbarkeit(
@@ -168,7 +171,10 @@ export function verfuegbarkeit(
     const t = passendeGarne(g, garne);
     if (t.some((x) => x.menge !== "zu-wenig")) continue;
     garnOk = false;
-    if (!fehlt) {
+    if (!fehlt && g.weightClass == null) {
+      // Ohne Dicke im Pattern kann die App gar nicht suchen: nicht «Fehlt» behaupten.
+      fehlt = { label: g.label, gramm: null, art: "dicke-fehlt" };
+    } else if (!fehlt) {
       const best = t[0];
       fehlt = best ? { label: g.label, gramm: best.fehltGramm ?? (g.grams ?? null), art: "zu-wenig" } : { label: g.label, gramm: g.grams ?? null, art: "kein-garn" };
     }

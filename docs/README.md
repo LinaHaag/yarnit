@@ -17,6 +17,7 @@ Den Kurzüberblick (was schon gebaut ist, was offen ist, Einrichten) gibt es in 
 | [profil.md](profil.md) | Profil: Statistik aus echten Daten, Grössentabelle mit eigenen Massen, Weg zum Konto |
 | [projekte.md](projekte.md) | Projekte: Übersicht, Projekt eröffnen (3 Schritte), Detail mit Abhaken, Rundenzähler und Notizen, Arbeitsmodus, Abschliessen mit Garn-Abzug |
 | [veroeffentlichen.md](veroeffentlichen.md) | Test-Link auf Vercel: Adresse, Schlüssel, neu veröffentlichen, nötige Supabase-Einstellungen |
+| [test-befunde.md](test-befunde.md) | Sammelliste aus dem Durchtesten: Fehler, Wünsche und Designpunkte, nach Bereich, noch nicht umgesetzt (u. a. Test «Pattern aus PDF erfassen» vom 16.12.2026) |
 | [scanner.md](scanner.md) | Wolle scannen: Recherche zu Wolldatenbanken (Ravelry, Open Products Facts, Wollshops u. a.), Startbestand mit 667 echten Strichcodes, Speicher in Supabase, Ablauf, Umsetzung, Design (Hell & Klar) |
 
 Neue Kontext-Datei? Lege sie hier im Ordner an (z. B. `ziele.md`, `features.md`, `architektur.md`) und trage sie in die Tabelle oben ein.

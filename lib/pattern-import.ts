@@ -16,6 +16,35 @@ export async function pdfText(daten: ArrayBuffer): Promise<{ text: string; seite
   return { text, seiten: totalPages };
 }
 
+/**
+ * Titelbild aus dem PDF (Entscheid 16.12.2026: automatisch als Pattern-Bild, im Editor ersetzbar). Nimmt auf den ersten
+ * zwei Seiten das Foto, das auf der Seite die grösste Fläche hat; Logos, Banner und kleine Bilder fallen weg.
+ * Gibt JPEG (über sharp, max. 1600 px) oder, falls sharp fehlt, PNG zurück; null ohne passendes Bild.
+ */
+export async function pdfTitelbild(daten: ArrayBuffer): Promise<{ bytes: Uint8Array; typ: "image/jpeg" | "image/png" } | null> {
+  const { extractImages, getDocumentProxy } = await import("unpdf");
+  const pdf = await getDocumentProxy(new Uint8Array(daten));
+  let bestes: { data: Uint8Array; flaeche: number } | null = null;
+  for (let s = 1; s <= Math.min(2, pdf.numPages); s++) {
+    const bilder = await extractImages(pdf, s, { format: "png" }).catch(() => []);
+    for (const b of bilder) {
+      const flaeche = b.bounds.width * b.bounds.height;
+      const verhaeltnis = Math.max(b.width, b.height) / Math.max(1, Math.min(b.width, b.height));
+      if (b.width < 300 || b.height < 200 || verhaeltnis > 2.5 || flaeche < 120 * 120) continue;
+      if (!bestes || flaeche > bestes.flaeche) bestes = { data: b.data, flaeche };
+    }
+    if (bestes) break;
+  }
+  if (!bestes) return null;
+  try {
+    const sharp = (await import("sharp")).default;
+    const jpeg = await sharp(bestes.data).resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 82 }).toBuffer();
+    return { bytes: new Uint8Array(jpeg), typ: "image/jpeg" };
+  } catch {
+    return bestes.data.byteLength <= 8 * 1024 * 1024 ? { bytes: bestes.data, typ: "image/png" } : null;
+  }
+}
+
 // ── Links ──────────────────────────────────────────────────────────────────────────────────────────
 
 async function pruefeZiel(url: URL) {

@@ -40,6 +40,6 @@ describe("Pattern-Filter", () => {
     expect(f).toMatchObject({ technik: ["stricken"], dicke: [0, 3], nadel: ["7+"], allesDa: true, objekt: ["Mütze", "Schal"] });
     expect(f.sort).toBeUndefined();
     expect(filterAus({ technik: "haekeln,stricken" }).technik).toBeUndefined();
-    expect(filterAdresse("/patterns", { ...f, tab: "meine" })).toBe("/patterns?tab=meine&technik=stricken&objekt=M%C3%BCtze%2CSchal&dicke=0%2C3&nadel=7%2B&allesda=1");
+    expect(filterAdresse("/patterns", { ...f, tab: "entdecken" })).toBe("/patterns?tab=entdecken&technik=stricken&objekt=M%C3%BCtze%2CSchal&dicke=0%2C3&nadel=7%2B&allesda=1");
   });
 });

@@ -13,6 +13,7 @@ export default function PatternBearbeiten({ pattern, bildUrl }: { pattern: Patte
   return (
     <PatternEditor
       titel="Pattern bearbeiten"
+      allesOffen
       start={{ ...eingabe, sourceKind: eingabe.sourceKind === "katalog" ? "manuell" : eingabe.sourceKind }}
       bildUrl={bildUrl}
       onZurueck={() => router.push(`/patterns/${id}`)}
