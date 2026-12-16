@@ -126,6 +126,9 @@ export function PatternEditor({
                     <Feld label="Name/Rolle (optional)">
                       <input className={eingabeClass(false, true)} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Bouclé oder Hauptfarbe" />
                     </Feld>
+                    <Feld label="Farbe (optional)">
+                      <input className={eingabeClass(false, true)} value={g.color ?? ""} onChange={(e) => setGarn(i, { color: e.target.value || null })} placeholder="z. B. Oatmilk 03, leer lassen, wenn egal" />
+                    </Feld>
                     <DatenbankVorschlag g={g} onUebernehmen={(teil) => { setGarn(i, teil); setNeuAufbau((n) => n + 1); }} />
                     <GarnMengeFelder key={neuAufbau} g={g} onChange={(teil) => setGarn(i, teil)} />
                     <div>
@@ -213,7 +216,7 @@ export function PatternEditor({
 }
 
 function GarnTags({ g }: { g: PatternGarn }) {
-  const t = [g.weightClass != null ? DICKE_KURZ[g.weightClass] : null, g.skeins ? `${zahl(g.skeins)} Knäuel` : null, g.grams ? `${zahl(g.grams)} g` : null, g.meters ? `${zahl(g.meters, 0)} m` : null].filter(Boolean);
+  const t = [g.color || null, g.weightClass != null ? DICKE_KURZ[g.weightClass] : null, g.skeins ? `${zahl(g.skeins)} Knäuel` : null, g.grams ? `${zahl(g.grams)} g` : null, g.meters ? `${zahl(g.meters, 0)} m` : null].filter(Boolean);
   return t.length ? <span className="flex flex-wrap gap-2">{t.map((x) => <Tag key={x}>{x}</Tag>)}</span> : null;
 }
 

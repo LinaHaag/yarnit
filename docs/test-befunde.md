@@ -145,34 +145,35 @@ ausliest**, ohne Korrektur von Hand. So sieht man, was das automatische Erfassen
 - Mini Lamb: Abschnitte Kopf und Körper (21 Runden), Hut (10), Ohren, Schwanz, Zusammenfügen, Tulpe (14).
 
 **Was schlecht lief**
-- [ ] **Farben: gleiches Garn in mehreren Farben** (Fehler): Die App kennt keine Farbe pro Garn.
+- [x] **Farben: gleiches Garn in mehreren Farben** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): Ein Eintrag pro Farbe, Farbe im eigenen Feld, Lauflänge gilt für alle Farben. Die App kennt keine Farbe pro Garn.
   - Scallops: «3 Knäuel Oatmilk (03)» und «1 Knäuel Cognac (17)» sind dasselbe Garn. Garn B heisst nur «Cognac» und hat
     weder Lauflänge noch Dicke, obwohl beides von Garn A bekannt ist.
   - Mini Lamb: «1 Knäuel Friends Cotton 8/8 in den Farben» und darunter die Farben je auf einer Zeile. Die Farben
     landen im weiteren Material («Oatmilk 03», «Candyfloss 45») oder vermischt im nächsten Garnnamen («Chocolate 12,
     Friends Cotton 8/6 in den Farben»).
-- [ ] **«GARNQUALITÄT» nicht erkannt** (Fehler): Mini Lamb nennt Lauflänge und Faser unter «GARNQUALITÄT» statt «GARN».
+- [x] **«GARNQUALITÄT» nicht erkannt** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`). Mini Lamb nennt Lauflänge und Faser unter «GARNQUALITÄT» statt «GARN».
   Der Block wurde ein Abschnitt der Anleitung; darum fehlen bei allen drei Garnen Lauflänge und Dicke.
-- [ ] **Zweite Nadel fehlt** (Fehler): «Häkelnadel 2,5 mm (nur für die Tulpe)» ging verloren, nur 3 mm blieb.
-- [ ] **Umbruch im Material** (Fehler): «Das Garn wird mit doppeltem Faden / verarbeitet» wurde zu zwei Materialien. Ist
+- [x] **Zweite Nadel fehlt** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): Weitere Nadeln mit anderer Grösse stehen im weiteren Material («Häkelnadel 2.5 mm (nur für die Tulpe)»). «Häkelnadel 2,5 mm (nur für die Tulpe)» ging verloren, nur 3 mm blieb.
+- [x] **Umbruch im Material** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): Zeilen werden verbunden, Sätze wie dieser kommen als «Hinweis:» in die Hinweise. «Das Garn wird mit doppeltem Faden / verarbeitet» wurde zu zwei Materialien. Ist
   ein Hinweis (doppelfädig), gehört in die Hinweise.
-- [ ] **Tipps als Abschnitte** (Fehler): Bei Scallops wurden «Unsichtbar abmaschen» und «Magischer Ring» Abschnitte der
+- [x] **Tipps als Abschnitte** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): Nach «INFO UND TIPPS» sind Blöcke ohne Runden Hinweise; die Anleitung beginnt bei «Los geht’s» bzw. «Runde 1». Bei Scallops wurden «Unsichtbar abmaschen» und «Magischer Ring» Abschnitte der
   Anleitung. Die eigentliche Anleitung (Runde 1–14, beginnt mit «Los geht’s!» ohne Überschrift) hängt im Abschnitt
   «Wellenrand». Technik-Erklärungen unter «INFO UND TIPPS» gehören in die Hinweise.
-- [ ] **Überschriften-Varianten** (Fehler): «INFORMATIONEN ZUR ANLEITUNG» (Mehrzahl), «ABMESSUNGEN» und «FOTOANLEITUNG»
+- [x] **Überschriften-Varianten** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): Fotoanleitung → Hinweise, Abmessungen/Maße → Grösse-Angaben, Informationen → Kurzbeschreibung. «INFORMATIONEN ZUR ANLEITUNG» (Mehrzahl), «ABMESSUNGEN» und «FOTOANLEITUNG»
   wurden Abschnitte statt Kurzbeschreibung bzw. Hinweise. «MAßE» (mit ß) klebt als Text in der Grössen-Zeile.
-- [ ] **Kurzbeschreibung leer** (Wunsch): Bei beiden steht eine Beschreibung im PDF, sie ist aber länger als 600
+- [x] **Kurzbeschreibung leer** (Wunsch): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): erste Sätze (bis ca. 350 Zeichen), der ganze Text in den Hinweisen. Bei beiden steht eine Beschreibung im PDF, sie ist aber länger als 600
   Zeichen und landete in den Hinweisen (Scallops) bzw. als Abschnitt (Mini Lamb). Besser: die ersten zwei, drei Sätze
   als Kurzbeschreibung.
-- [ ] **«(2 STÜCK)» nicht als Wiederholung** (Fehler): «LAMMOHREN (2 STÜCK)» sollte 2 Wiederholungen ergeben (wie «x 2»).
-- [ ] **Objekt leer** (Wunsch): Tischset und Lamm/Osterfreunde haben kein Stichwort. Vorschlag: Lamm, Osterhase,
+- [x] **«(2 STÜCK)» nicht als Wiederholung** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`). «LAMMOHREN (2 STÜCK)» sollte 2 Wiederholungen ergeben (wie «x 2»).
+- [x] **Objekt leer** (Wunsch): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): Lamm, Schaf, Hase, Osterfreunde … → Amigurumi; Tischset, Untersetzer, Topflappen → Anderes. Tischset und Lamm/Osterfreunde haben kein Stichwort. Vorschlag: Lamm, Osterhase,
   Kuscheltier, «Mini-…freunde» → Amigurumi; Tischset, Untersetzer, Topflappen → Anderes (oder neues Objekt «Wohnen»).
 
 **Fragen von Lina (16.12.2026)**
 - **Klappt das automatische Bild?** Ja, bei allen vier getesteten Hobbii-PDFs. Grenzen: Ein PDF ohne Foto auf den ersten
   zwei Seiten (oder ein eingescanntes) bekommt kein Bild; bei anderen Shops könnte statt dem Foto eine Zeichnung kommen.
   Im Editor lässt es sich ersetzen.
-- **Was ist, wenn Farben bei Wolle relevant sind?** Siehe «Farben» oben. Entscheid offen, Vorschlag: pro Garn ein
+- **Was ist, wenn Farben bei Wolle relevant sind?** Entschieden 16.12.2026 (Lina), umgesetzt (16.12.2026, `feature/pattern-farben`): Farbfeld
+  **optional**; ohne Farbe zeigt die Detailansicht nichts dazu (oft ist die Farbe Geschmackssache). Ursprünglicher Vorschlag: pro Garn ein
   optionales Feld **Farbe** (Name und Nummer, z. B. «Oatmilk 03»), ein Eintrag pro Farbe mit eigener Menge. Beim
   Vergleich mit dem eigenen Material zählt wie heute die Dicke; hast du genau dieses Garn in dieser Farbe, zeigt die App
   das zusätzlich an («Gleiches Garn, gleiche Farbe»).

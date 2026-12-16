@@ -83,6 +83,8 @@ export type PatternGarn = {
   id: string;
   label: string;
   role: string | null;
+  /** Farbe laut Pattern («Oatmilk 03»), optional: oft ist die Farbe Geschmackssache. Ohne Farbe zeigt die App nichts dazu. */
+  color?: string | null;
   weightClass: number | null;
   /** Dicke wurde aus der Lauflänge geschätzt (nicht selbst gewählt). */
   weightEstimated?: boolean;

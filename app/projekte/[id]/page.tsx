@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Bestaetigung, Bild, Garnkreis, Icon, Kopfzeile, Tag, ZUBEHOER_ICON } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einProjekt, meineGarne, meinZubehoer, notizenZu, sitzung } from "@/lib/daten";
-import { eigeneNadelnText, gramm, zahl } from "@/lib/rechnen";
+import { eigeneNadelnText, garnBezeichnung, gramm, zahl } from "@/lib/rechnen";
 import { TECHNIK_NAME } from "@/lib/typen";
 import { GarnTauschen, ProjektAblauf, ProjektMenue } from "../teile";
 
@@ -48,7 +48,7 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
                     </Link>
                   ) : (
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold">{g.label}{g.role ? ` – ${g.role}` : ""}</span>
+                      <span className="block text-sm font-semibold">{g.label}{garnBezeichnung(g) ? ` – ${garnBezeichnung(g)}` : ""}</span>
                       <span className="block text-xs text-sand-800">noch offen</span>
                     </span>
                   )}

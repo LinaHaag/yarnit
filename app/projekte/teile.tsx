@@ -8,7 +8,7 @@ import { Sheet, Stepper } from "@/app/ui/interaktiv";
 import { FehlerText, LoeschenBestaetigen, Menue, MenueEintrag, useAktion } from "@/app/material/teile";
 import { garnZuweisen, notizAnlegen, notizLoeschen, projektAbschliessen, projektLoeschen, projektWiederOeffnen, standSetzen } from "@/app/aktionen/projekte";
 import { hochladen } from "@/lib/hochladen";
-import { abhaken, abzugVorschlag, aktuellerAbschnitt, erledigt, fortschritt, gramm, passendeGarne, wiederholungenSetzen, wiederholungFertig, zaehlen, zahl } from "@/lib/rechnen";
+import { abhaken, abzugVorschlag, garnBezeichnung, aktuellerAbschnitt, erledigt, fortschritt, gramm, passendeGarne, wiederholungenSetzen, wiederholungFertig, zaehlen, zahl } from "@/lib/rechnen";
 import type { Abschnitt, AbschnittStand, Notiz, PatternGarn, Projekt, StashYarn } from "@/lib/typen";
 
 // ── Stand (Häkchen, Wiederholungen, Runden) ────────────────────────────────────────────────────────
@@ -393,7 +393,7 @@ export function GarnTauschen({ projektId, garn, garne }: { projektId: string; ga
       <button type="button" onClick={() => setOffen(true)} className="flex min-h-9 cursor-pointer items-center text-xs font-medium text-sand-800 underline-offset-2 hover:underline">
         {garn.stashYarnId ? "Garn tauschen" : "Garn wählen"}
       </button>
-      <Sheet offen={offen} onClose={() => setOffen(false)} titel={`${garn.label}${garn.role ? ` – ${garn.role}` : ""}`} fuss={<Button className="w-full" laedt={laeuft} onClick={() => ausfuehren(() => garnZuweisen(projektId, garn.id, wahl), () => { setOffen(false); router.refresh(); })}>Übernehmen</Button>}>
+      <Sheet offen={offen} onClose={() => setOffen(false)} titel={`${garn.label}${garnBezeichnung(garn) ? ` – ${garnBezeichnung(garn)}` : ""}`} fuss={<Button className="w-full" laedt={laeuft} onClick={() => ausfuehren(() => garnZuweisen(projektId, garn.id, wahl), () => { setOffen(false); router.refresh(); })}>Übernehmen</Button>}>
         <GarnWahlListe bedarf={garn} garne={garne} gewaehlt={wahl} onWahl={setWahl} />
         <FehlerText fehler={fehler} />
       </Sheet>

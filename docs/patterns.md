@@ -49,6 +49,17 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
     Übernehmen?». Erst beim Antippen kommen Knäuelgrösse, Lauflänge und Dicke dazu, die Meter werden aus den Gramm
     gerechnet (`lib/garn-vorschlag.ts`, getestet). Nur teilweise gleiche Namen («Alpaca» ≠ «Alpaca Silk») gelten nicht.
   - Lange Texte lassen sich mit «An Leerzeilen in Abschnitte teilen» zerlegen.
+- **Farbe pro Garn** (Entscheid 16.12.2026): optionales Feld «Farbe» (`PatternGarn.color`, z. B. «Oatmilk 03»). Gleiches
+  Garn in mehreren Farben = ein Eintrag pro Farbe mit eigener Menge. Ohne Farbe zeigt die Detailansicht nichts dazu
+  (kein leeres Feld). Hast du ein Garn mit gleichem Namen (und gleicher Farbnummer oder gleichem Farbnamen), zeigt die
+  Detailansicht «Gleiches Garn» bzw. «Gleiche Farbe» und nennt es zuerst (`gleichesGarn` in `lib/rechnen.ts`). Passend
+  ist weiterhin, was die gleiche Dicke hat. Keine Migration nötig (Garne sind JSON).
+  - **Auslesen:** «Name» + «3 Knäuel Oatmilk (03)» + «1 Knäuel Cognac (17)», «1 Knäuel Name in den Farben» mit Farben auf
+    den Zeilen darunter, «in der Farbe Rose 09», «Name Fb. 22». Lauflänge aus GARN/GARNQUALITÄT gilt für jede Farbe.
+- **Weitere Erkennung** (16.12.2026, Test Scallops und Mini Lamb): Blöcke nach «INFO UND TIPPS» ohne Runden sind Tipps
+  (Hinweise), die Anleitung beginnt bei «Los geht’s» oder «Runde 1». Weitere Nadeln mit anderer Grösse ins weitere
+  Material. Sätze im Material («wird mit doppeltem Faden verarbeitet») als «Hinweis:». «(2 STÜCK)» = 2 Wiederholungen.
+  Lange Beschreibung: erste Sätze als Kurzbeschreibung. Überschriften mit ß («MAßE») werden erkannt.
 - **Garnmenge mit Knäueln** (16.12.2026): Pro Garn «Name/Rolle», Anzahl Knäuel, g und m pro Knäuel sowie Gesamtmenge.
   Die App rechnet gegenseitig aus (`garnMengeRechnen` in `lib/garndicke.ts`): Knäuel × Knäuelgrösse = Gesamt; Gesamt und
   Knäuel → Knäuelgrösse; Gesamt und Knäuelgrösse → Knäuel (auf halbe aufgerundet). Die Anzahl Knäuel hat +/- in halben
