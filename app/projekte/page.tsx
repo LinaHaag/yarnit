@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Balken, Bild, Icon, Leer, ProfilKnopf, SeitenTitel, Tag, buttonClass } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
-import { bildLinks, meineProjekte, sitzung } from "@/lib/daten";
-import { fortschritt, standText } from "@/lib/rechnen";
-import { TECHNIK_NAME } from "@/lib/typen";
+import { bildLinks, meineProjekte, sitzung, vorname } from "@/lib/daten";
+import { aktuellerAbschnitt, fortschritt } from "@/lib/rechnen";
+import { TECHNIK_NAME, type Projekt } from "@/lib/typen";
 
 export const metadata: Metadata = { title: "Projekte – Yarnit" };
 export const instant = false;
@@ -13,7 +13,7 @@ export const instant = false;
 export default async function ProjekteSeite({ searchParams }: PageProps<"/projekte">) {
   const { status } = await searchParams;
   const fertigAnsicht = status === "fertig";
-  const { db } = await sitzung();
+  const { db, person } = await sitzung();
   const projekte = await meineProjekte(db);
   const laufend = projekte.filter((p) => p.status === "laufend");
   const liste = projekte.filter((p) => p.status === (fertigAnsicht ? "fertig" : "laufend"));
@@ -21,30 +21,30 @@ export default async function ProjekteSeite({ searchParams }: PageProps<"/projek
 
   return (
     <Seite>
-      <SeitenTitel titel="Projekte" rechts={<ProfilKnopf />} />
+      <SeitenTitel titel="Projekte" rechts={<ProfilKnopf name={vorname(person)} />} />
       {projekte.length === 0 ? (
-        <Leer icon="nadel" titel="Noch keine Projekte" text="Starte ein Projekt aus deinen Patterns oder von Null an – mit Anleitung zum Abhaken und Rundenzähler.">
+        <Leer icon="nadel" titel="Noch keine Projekte" text="Starte ein Projekt aus deinen Patterns oder von Null an, mit Anleitung zum Abhaken und Rundenzähler.">
           <Link href="/projekte/neu" className={buttonClass("primaer")}>Neues Projekt beginnen</Link>
           <Link href="/patterns" className={buttonClass("sekundaer")}>Patterns ansehen</Link>
         </Leer>
       ) : (
-        <div className="flex flex-col gap-5 pt-2 pb-8">
+        <div className="flex flex-col gap-6 pt-2 pb-8">
           {laufend.length > 0 && (
             <section aria-labelledby="weiter">
-              <h2 id="weiter" className="px-4 pb-2 font-semibold">Weitermachen</h2>
-              <ul className="ohne-scrollbalken flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1">
+              <h2 id="weiter" className="font-display text-[19px] leading-6 font-semibold px-5 pb-3">Weitermachen</h2>
+              <ul className="ohne-scrollbalken flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1">
                 {laufend.map((p) => {
                   const f = fortschritt(p.sections, p.state);
                   return (
                     <li key={p.id} className="w-[78%] shrink-0 snap-start">
-                      <Link href={`/projekte/${p.id}`} className="bg-white flex h-full flex-col gap-2 rounded-lg p-3">
-                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="aspect-[16/10] w-full rounded-md" />
-                        <span className="line-clamp-1 font-semibold">{p.name}</span>
-                        <span className="line-clamp-1 text-sm text-text-sekundaer">{standText(p) ?? "Ohne Anleitung"}</span>
+                      <Link href={`/projekte/${p.id}`} className="flex h-full flex-col gap-3 rounded-lg bg-white p-3 pb-4 hover:bg-sand-100">
+                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" icon={p.imagePath ? undefined : "projekte"} className="aspect-[4/3] w-full rounded-md" />
+                        <span className="font-display line-clamp-1 px-1 text-2xl leading-7 font-semibold">{p.name}</span>
+                        <StandTags p={p} />
                         {p.sections.length > 0 && (
-                          <span className="flex items-center gap-2">
+                          <span className="flex items-center gap-3 px-1">
                             <Balken anteil={f} label={`Fortschritt ${p.name}`} />
-                            <span className="shrink-0 text-sm font-semibold whitespace-nowrap">{Math.round(f * 100)} %</span>
+                            <span className="shrink-0 text-[13px] font-semibold whitespace-nowrap">{Math.round(f * 100)} %</span>
                           </span>
                         )}
                       </Link>
@@ -55,51 +55,66 @@ export default async function ProjekteSeite({ searchParams }: PageProps<"/projek
             </section>
           )}
 
-          <section aria-labelledby="alle" className="flex flex-col gap-2 px-4">
+          <section aria-labelledby="alle" className="flex flex-col gap-3 px-5">
             <div className="flex items-baseline justify-between">
-              <h2 id="alle" className="font-semibold">Alle Projekte</h2>
-              <span className="text-sm text-text-hinweis">{projekte.length}</span>
+              <h2 id="alle" className="font-display text-[19px] leading-6 font-semibold">Alle Projekte</h2>
+              <span className="text-[13px] text-sand-800">{projekte.length}</span>
             </div>
             <nav aria-label="Status" className="flex gap-2">
               {[{ id: "laufend", label: "Laufend", href: "/projekte" }, { id: "fertig", label: "Fertig", href: "/projekte?status=fertig" }].map((c) => {
                 const an = (c.id === "fertig") === fertigAnsicht;
                 return (
-                  <Link key={c.id} href={c.href} aria-current={an ? "page" : undefined} className={`flex min-h-9 items-center rounded-full px-3.5 text-sm ${an ? "bg-gelb-300 font-semibold text-ink" : "bg-white ring-1 ring-sand-100 ring-inset"}`}>
+                  <Link key={c.id} href={c.href} aria-current={an ? "page" : undefined} className={`flex min-h-11 items-center rounded-full px-4 text-[13px] ${an ? "bg-gelb-300 font-semibold text-ink" : "bg-white font-medium hover:bg-sand-100"}`}>
                     {c.label} {c.id === "fertig" ? projekte.length - laufend.length : laufend.length}
                   </Link>
                 );
               })}
             </nav>
             {liste.length === 0 ? (
-              <p className="py-4 text-sm text-text-sekundaer">{fertigAnsicht ? "Noch kein Projekt abgeschlossen." : "Gerade kein laufendes Projekt."}</p>
+              <p className="py-4 text-sm text-sand-800">{fertigAnsicht ? "Noch kein Projekt abgeschlossen." : "Gerade kein laufendes Projekt."}</p>
             ) : (
-              <ul>
+              <ul className="flex flex-col gap-3">
                 {liste.map((p) => {
                   const f = fortschritt(p.sections, p.state);
                   return (
                     <li key={p.id}>
-                      <Link href={`/projekte/${p.id}`} className="bg-white flex min-h-16 items-center gap-3 border-b border-grau-200 py-2">
-                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="size-12 shrink-0 rounded-sm" />
+                      <Link href={`/projekte/${p.id}`} className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-2 pr-4 hover:bg-sand-100">
+                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" icon={p.imagePath ? undefined : "nadel"} className="size-14 shrink-0 rounded-md" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold">{p.name}</span>
-                          <span className="flex flex-wrap gap-1 pt-0.5">
+                          <span className="flex flex-wrap gap-1.5 pt-1">
                             {p.technique && <Tag>{TECHNIK_NAME[p.technique]}</Tag>}
-                            {p.status === "fertig" ? <Tag dunkel>Fertig</Tag> : p.sections.length > 0 && <Tag>{Math.round(f * 100)} %</Tag>}
+                            {p.status === "fertig" && <Tag dunkel>Fertig</Tag>}
                           </span>
                         </span>
-                        <Icon name="weiter" size={18} className="text-grau-500" />
+                        {p.status !== "fertig" && p.sections.length > 0 && <span className="text-[13px] font-medium">{Math.round(f * 100)} %</span>}
+                        <Icon name="weiter" size={20} />
                       </Link>
                     </li>
                   );
                 })}
               </ul>
             )}
-            <Link href="/projekte/neu" className={buttonClass("sekundaer", "mt-2 w-full")}>
-              <Icon name="plus" size={16} /> Neues Projekt
+            <Link href="/projekte/neu" className={buttonClass("sekundaer", "w-full")}>
+              <Icon name="plus" size={20} /> Neues Projekt
             </Link>
           </section>
         </div>
       )}
     </Seite>
+  );
+}
+
+/** Aktueller Abschnitt und Wiederholung als Tags (Karussell «Weitermachen»). */
+function StandTags({ p }: { p: Projekt }) {
+  const a = aktuellerAbschnitt(p.sections, p.state)?.abschnitt;
+  if (!a) return <span className="px-1 text-[13px] text-sand-800">{p.sections.length ? "Alles abgehakt" : "Ohne Anleitung"}</span>;
+  const w = Math.max(1, a.repeats ?? 1);
+  const jetzt = Math.min(w, (p.state[a.id]?.repeatsDone ?? 0) + 1);
+  return (
+    <span className="flex flex-wrap gap-2 px-1">
+      <Tag>{a.title}</Tag>
+      {w > 1 && <Tag>{jetzt} von {w}</Tag>}
+    </span>
   );
 }

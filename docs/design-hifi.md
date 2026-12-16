@@ -41,4 +41,12 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
     (`eingabeClass(fehler, creme)`), in Sheets automatisch Creme.
   - `Tag`: Standard Creme (für weisse Karten), `weiss` für Tags direkt auf dem Creme-Hintergrund.
   - Vollbild-Flows (Scan, Erfassen, Projekt eröffnen, Bearbeiten) haben jetzt auch den Creme-Hintergrund.
-- **Nächste Etappen:** Projekte, Profil, jeweils Screen für Screen nach Figma.
+- **Etappe 4 – Projekte** (Branch `feature/hifi-4-projekte`, 16.12.2026):
+  - Übersicht: Karussell «Weitermachen» mit grossem Bild, Abschnitt und Wiederholung als Tags, gelber Balken;
+    «Alle Projekte» als weisse Karten mit Prozent rechts; Initialen oben rechts.
+  - Detail: Fortschritt als weisse Karte, «Du bist hier» mit gelbem Rand und Pfeil-Knopf, Garn mit Garnkreis,
+    Nadel-Karte, weiteres Material, Original mit pinkem Kreis, Abschnitte als Karten (aktueller mit gelbem Rand).
+  - Arbeitsmodus: grosser Anleitungstext in weisser Karte, Wiederholungen als gelbe Balken, Runden- und Notizen-Karte.
+  - Projekt eröffnen: «Von Null an» mit gelbem Kreis, Patterns als Karten, Schritte mit Display-Titel und weissen
+    Material-Karten.
+- **Nächste Etappe:** Profil, Screen für Screen nach Figma.
