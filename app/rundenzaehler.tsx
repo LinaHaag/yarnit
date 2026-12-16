@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { HOECHSTENS, rueckgaengig, weiterzaehlen, zaehlerLesen, zaehlerSchluessel, zuruecksetzen, type HomeZaehler } from "@/lib/home-zaehler";
+import { Icon } from "@/app/ui/bausteine";
 
 const EREIGNIS = "yarnit:home-rundenzaehler";
 /** Ersatz, wenn der Browser das Speichern verbietet: zählt dann bis zum Neuladen. */
@@ -43,33 +44,33 @@ export default function HomeRundenzaehler({ personId }: { personId: string }) {
   // Vor jeder Änderung frisch lesen, damit schnelles Tippen und andere Tabs nichts verlieren.
   const aendern = (f: (z: HomeZaehler) => HomeZaehler) => schreiben(schluessel, f(zaehlerLesen(lesen(schluessel))));
   const zurueckholen = z.vorher !== null;
-  const knopf = "flex size-12 cursor-pointer items-center justify-center rounded-full text-2xl leading-none disabled:cursor-default disabled:opacity-40";
+  const knopf = "flex cursor-pointer items-center justify-center rounded-full disabled:cursor-default disabled:opacity-40";
   return (
-    <section aria-labelledby="rundenzaehler" className="bg-white flex flex-col gap-2 rounded-lg p-4">
+    <section aria-labelledby="rundenzaehler" className="flex flex-col gap-3 rounded-lg bg-white p-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="rundenzaehler" className="font-semibold">
+        <h2 id="rundenzaehler" className="font-display text-[19px] leading-6 font-semibold">
           Rundenzähler
         </h2>
         <button
           type="button"
           disabled={!zurueckholen && z.runden === 0}
           onClick={() => aendern(zurueckholen ? rueckgaengig : zuruecksetzen)}
-          className="-my-2 min-h-11 cursor-pointer text-sm font-medium disabled:cursor-default disabled:opacity-40"
+          className="-my-2 min-h-11 cursor-pointer text-sm font-medium text-ink disabled:cursor-default disabled:opacity-40"
         >
           {zurueckholen ? "Rückgängig" : "Zurücksetzen"}
         </button>
       </div>
       <div className="flex items-center justify-between gap-3">
         <p aria-live="polite" className="flex items-baseline gap-2">
-          <span className="text-4xl font-bold tabular-nums">{z.runden}</span>
-          <span className="text-sm text-text-sekundaer">{z.runden === 1 ? "Runde" : "Runden"}</span>
+          <span className="font-display text-[60px] leading-[64px] font-bold tracking-[-0.03em] tabular-nums">{z.runden}</span>
+          <span className="text-[13px] text-sand-800">{z.runden === 1 ? "Runde" : "Runden"}</span>
         </p>
-        <div className="flex gap-2">
-          <button type="button" aria-label="Eine Runde weniger" disabled={z.runden === 0} onClick={() => aendern((a) => weiterzaehlen(a, -1))} className={`${knopf} border border-grau-300`}>
-            −
+        <div className="flex items-center gap-3">
+          <button type="button" aria-label="Eine Runde weniger" disabled={z.runden === 0} onClick={() => aendern((a) => weiterzaehlen(a, -1))} className={`${knopf} size-11 bg-creme-50 hover:bg-sand-100`}>
+            <Icon name="minus" size={20} />
           </button>
-          <button type="button" aria-label="Eine Runde mehr" disabled={z.runden >= HOECHSTENS} onClick={() => aendern((a) => weiterzaehlen(a, 1))} className={`${knopf} bg-ink text-white`}>
-            +
+          <button type="button" aria-label="Eine Runde mehr" disabled={z.runden >= HOECHSTENS} onClick={() => aendern((a) => weiterzaehlen(a, 1))} className={`${knopf} size-16 bg-ink text-white hover:bg-ink-700`}>
+            <Icon name="plus" size={26} />
           </button>
         </div>
       </div>

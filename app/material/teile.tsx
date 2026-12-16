@@ -35,8 +35,8 @@ export function useAktion() {
 export function FehlerText({ fehler }: { fehler: string | null }) {
   if (!fehler) return null;
   return (
-    <p role="alert" className="flex items-start gap-2 rounded-md bg-grau-100 px-3 py-2.5 text-sm">
-      <Icon name="warn" size={16} className="mt-0.5" /> {fehler}
+    <p role="alert" className="flex items-start gap-3 rounded-lg bg-ziegel-100 px-4 py-3 text-[13px] font-medium text-ziegel-600">
+      <Icon name="warn" size={20} /> {fehler}
     </p>
   );
 }
@@ -84,13 +84,15 @@ export function GarnFoto({ id, url, farbe }: { id: string; url: string | null; f
   const [laedt, setLaedt] = useState(false);
   const { fehler, ausfuehren, setFehler } = useAktion();
   return (
-    <div className="flex flex-col items-center gap-2">
-      <span className="flex size-36 items-center justify-center overflow-hidden rounded-full" style={{ background: bild ? undefined : (farbe ?? "#e3e3e3") }}>
+    <div className="flex flex-col items-center gap-1">
+      <span className="flex h-44 w-full items-center justify-center overflow-hidden rounded-lg bg-white">
         {bild ? (
           // eslint-disable-next-line @next/next/no-img-element -- signierter Link aus Supabase
           <img src={bild} alt="Foto des Garns" className="size-full object-cover" />
+        ) : farbe ? (
+          <span aria-hidden className="size-32 rounded-full border border-black/10" style={{ background: farbe }} />
         ) : (
-          !farbe && <Icon name="bild" size={36} className="text-grau-500" />
+          <Icon name="bild" size={36} className="text-sand-700" />
         )}
       </span>
       <label className="flex min-h-11 cursor-pointer items-center text-sm font-medium has-[:focus-visible]:outline-2">
@@ -132,7 +134,7 @@ export function NeueSammlung() {
       <button
         type="button"
         onClick={() => setOffen(true)}
-        className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-grau-400 text-sm"
+        className="flex min-h-36 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-sand-600 text-sm font-semibold hover:bg-sand-100"
       >
         <Icon name="plus" size={20} />
         Neue Sammlung
@@ -174,8 +176,8 @@ export function SammlungenWahl({ yarnId, sammlungen, drin }: { yarnId: string; s
   const { laeuft, fehler, ausfuehren } = useAktion();
   return (
     <>
-      <Button stil="sekundaer" className="w-full" onClick={() => setOffen(true)}>
-        <Icon name="ordner" size={18} />
+      <Button stil="text" className="self-start px-0 hover:bg-transparent" onClick={() => setOffen(true)}>
+        <Icon name="plus" size={20} />
         {drin.length ? `In ${drin.length} ${drin.length === 1 ? "Sammlung" : "Sammlungen"}` : "Zu Sammlung hinzufügen"}
       </Button>
       <Sheet

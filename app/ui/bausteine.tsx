@@ -46,7 +46,7 @@ export const buttonClass = (stil: ButtonStil = "primaer", extra = "") =>
 /** Gelber Kreis mit Pfeil rechts im Primär-Knopf (Library «Button/Primary», Symbol=Rechts). */
 export function KnopfPfeil() {
   return (
-    <span aria-hidden className="-mr-4 flex size-8 items-center justify-center rounded-full bg-gelb-300 text-ink">
+    <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-gelb-300 text-ink">
       <Icon name="weiter" size={18} />
     </span>
   );
@@ -66,7 +66,7 @@ export function Button({
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { stil?: ButtonStil; laedt?: boolean; pfeil?: boolean }) {
   return (
-    <button {...rest} disabled={disabled || laedt} aria-busy={laedt || undefined} className={buttonClass(stil, className)}>
+    <button {...rest} disabled={disabled || laedt} aria-busy={laedt || undefined} className={buttonClass(stil, `${pfeil ? "pr-2" : ""} ${className}`)}>
       {laedt ? (
         <>
           <Spinner />
@@ -192,12 +192,20 @@ export function Farbpunkt({ farbe, size = 20 }: { farbe?: string | null; size?: 
   );
 }
 
+/** Garnkreis (Hi-Fi): zeigt das Foto des Garns, sonst die beim Erfassen gewählte Farbe. */
+export function Garnkreis({ farbe, foto, size = 36 }: { farbe?: string | null; foto?: string | null; size?: number }) {
+  if (foto)
+    // eslint-disable-next-line @next/next/no-img-element -- signierter Supabase-Link
+    return <img src={foto} alt="" aria-hidden className="shrink-0 rounded-full border border-black/10 object-cover" style={{ width: size, height: size }} />;
+  return <Farbpunkt farbe={farbe} size={size} />;
+}
+
 /** Mehrere Farbpunkte überlappend (Sammlungen, Material-Kachel auf Home). */
-export function Farbpunkte({ farben, size = 22 }: { farben: (string | null)[]; size?: number }) {
+export function Farbpunkte({ farben, size = 22, einzeln = false, max = 4 }: { farben: (string | null)[]; size?: number; einzeln?: boolean; max?: number }) {
   return (
-    <span className="flex">
-      {farben.slice(0, 4).map((f, i) => (
-        <span key={i} className={i ? "-ml-2" : ""}>
+    <span className={`flex ${einzeln ? "gap-2" : ""}`}>
+      {farben.slice(0, max).map((f, i) => (
+        <span key={i} className={i && !einzeln ? "-ml-2" : ""}>
           <span className="block rounded-full ring-2 ring-white">
             <Farbpunkt farbe={f ?? "#b3b3b3"} size={size} />
           </span>
@@ -271,10 +279,17 @@ export function SeitenTitel({ titel, rechts, unter }: { titel: ReactNode; rechts
 }
 
 /** Profil-Knopf oben rechts (Home, Projekte, Patterns). */
-export function ProfilKnopf() {
+/** Rundes Profil-Symbol oben rechts. Mit `name` zeigt es die Initialen (wie im Hi-Fi), sonst ein Personen-Icon. */
+export function ProfilKnopf({ name }: { name?: string }) {
+  const kuerzel = (name ?? "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
   return (
-    <Link href="/profil" aria-label="Profil" className="flex size-11 items-center justify-center rounded-full bg-sand-100 text-ink">
-      <Icon name="person" size={20} />
+    <Link href="/profil" aria-label="Profil" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand-100 text-[15px] font-semibold text-ink">
+      {kuerzel || <Icon name="person" size={20} />}
     </Link>
   );
 }

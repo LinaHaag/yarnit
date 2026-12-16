@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Farbpunkte, Icon, ProfilKnopf, buttonClass } from "@/app/ui/bausteine";
+import { Farbpunkte, Icon, ProfilKnopf } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
 import {
+  bildLinks,
   meineGarne,
   meineProjekte,
   meinZubehoer,
@@ -10,7 +11,7 @@ import {
   vorname,
 } from "@/lib/daten";
 import HomeRundenzaehler from "./rundenzaehler";
-import WeiterMit from "./weiter-mit";
+import WeiterMit, { KeinProjekt } from "./weiter-mit";
 import { zahl } from "@/lib/rechnen";
 
 export const metadata: Metadata = { title: "Home – Yarnit" };
@@ -40,77 +41,56 @@ export default async function Home() {
     timeZone: "Europe/Zurich",
   }).format(new Date());
 
+  const bilder = zuletzt?.imagePath ? await bildLinks(db, [zuletzt.imagePath]) : {};
+  const farben = [...new Set(garne.map((g) => g.colorHex).filter((f): f is string => Boolean(f)))];
+  const kachel = "flex items-center gap-3 rounded-lg bg-white p-4 text-[15px] leading-5 font-semibold hover:bg-sand-100";
+
   return (
     <Seite>
-      <div className="flex items-start justify-between px-4 pt-5">
+      <div className="flex items-start justify-between gap-2 px-5 pt-5">
         <div>
-          <h1 className="text-[28px] leading-9 font-bold">
+          <h1 className="font-display text-[30px] leading-9 font-bold tracking-tight">
             Hoi{name ? `, ${name}` : ""}
           </h1>
-          <p className="text-sm text-text-sekundaer">{heute}</p>
+          <p className="pt-1 text-[13px] text-sand-800">{heute}</p>
         </div>
-        <ProfilKnopf />
+        <ProfilKnopf name={vorname(person)} />
       </div>
 
-      <div className="flex flex-col gap-3 px-4 pt-4 pb-6">
+      <div className="flex flex-col gap-3 px-5 pt-4 pb-6">
         {zuletzt ? (
-          <WeiterMit key={zuletzt.id + zuletzt.updatedAt} projekt={zuletzt} />
+          <WeiterMit key={zuletzt.id + zuletzt.updatedAt} projekt={zuletzt} bild={zuletzt.imagePath ? bilder[zuletzt.imagePath] : null} />
         ) : (
-          <section
-            aria-label="Weiter mit"
-            className="rounded-lg bg-grau-100 p-4"
-          >
-            <p className="text-xs font-semibold tracking-wide text-text-hinweis">
-              WEITER MIT
-            </p>
-            <p className="pt-1 text-base font-semibold">Noch kein Projekt</p>
-            <p className="text-sm text-text-sekundaer">
-              Starte eines aus deinen Patterns oder von Null an.
-            </p>
-            <Link
-              href="/projekte/neu"
-              className={buttonClass("primaer", "mt-3")}
-            >
-              Neues Projekt beginnen
-            </Link>
-          </section>
+          <KeinProjekt />
         )}
 
         <div className="grid grid-cols-2 gap-3">
-          <Link
-            href="/material"
-            className="bg-white row-span-2 flex flex-col gap-2 rounded-lg p-4"
-          >
-            <Icon name="garn" size={22} />
-            <span className="font-semibold">Material</span>
-            <span className="flex flex-wrap gap-1.5 text-xs text-text-sekundaer">
-              <span className="rounded-sm bg-grau-100 px-2 py-0.5">
-                {zahl(knaeuel, 1)} Knäuel
-              </span>
-              <span className="rounded-sm bg-grau-100 px-2 py-0.5">
-                {nadeln} Nadeln
-              </span>
+          <Link href="/material" className="row-span-2 flex flex-col gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
+            <span className="flex size-10 items-center justify-center rounded-full bg-pink-300" aria-hidden>
+              <Icon name="garn" size={20} />
             </span>
-            <span className="mt-auto pt-2">
-              <Farbpunkte
-                farben={garne.slice(0, 4).map((g) => g.colorHex)}
-                size={26}
-              />
+            <span className="font-display pt-2 text-[19px] leading-6 font-semibold">Material</span>
+            <span className="flex flex-wrap gap-2">
+              <span className="rounded-sm bg-creme-50 px-2 py-1 text-xs font-medium text-sand-800">{zahl(knaeuel, 1)} Knäuel</span>
+              <span className="rounded-sm bg-creme-50 px-2 py-1 text-xs font-medium text-sand-800">{nadeln} Nadeln</span>
             </span>
+            {farben.length > 0 && (
+              <span className="mt-auto pt-1">
+                <Farbpunkte farben={farben} size={24} einzeln max={5} />
+              </span>
+            )}
           </Link>
-          <Link
-            href="/scan"
-            className="bg-white flex flex-col gap-2 rounded-lg p-4"
-          >
-            <Icon name="scan" size={22} />
-            <span className="font-medium">Scannen</span>
+          <Link href="/scan" className={kachel}>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blau-300" aria-hidden>
+              <Icon name="scan" size={20} />
+            </span>
+            Scannen
           </Link>
-          <Link
-            href="/patterns/neu"
-            className="bg-white flex flex-col gap-2 rounded-lg p-4"
-          >
-            <Icon name="plus" size={22} />
-            <span className="font-medium">Pattern hinzufügen</span>
+          <Link href="/patterns/neu" className={kachel}>
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-salbei-300" aria-hidden>
+              <Icon name="plus" size={20} />
+            </span>
+            Pattern hinzufügen
           </Link>
         </div>
 
