@@ -19,14 +19,16 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   Anleitungen erst mit Erlaubnis von Hobbii.
 - **Mehr Steckbriefe mit Bild** (16.12.2026, Entscheid Lara, Branch `feature/katalog-bilder`, noch nicht in `main`):
   44 weitere Gratis-Patterns von hobbii.ch (Liste «Gratis», Seite 2) als Steckbriefe (IDs `…0106` bis `…0149`), dazu
-  Bilder für alle 49. **Bilder werden nicht kopiert**, sondern live von Hobbiis CDN angezeigt (`bildUrl` in der Datei →
-  `image_path`, erlaubt ist nur `cdn.shopify.com/s/files/1/0626/1935/3249/files/`, `EXTERNE_BILDER` in `lib/daten.ts`),
-  mit «Bild: Hobbii» im Detail. Begründung: Ohne Bild weiss man nicht, was man häkelt. Rechtlich nur vertretbar, solange
-  Yarnit nicht öffentlich ist: Die Bilder erscheinen **nur, wenn `ERLAUBTE_EMAILS` gesetzt ist** (Zugang nur fürs Team,
-  `lib/zugang.ts`). Wird Yarnit für mehr Leute geöffnet, braucht es die Erlaubnis von Hobbii (bzw. der Designer) oder die
-  Bilder müssen raus. Nicht übernommen: «Everyday T-Shirt» (tunesisch häkeln, kennt die App nicht) und «Twinlace»
-  (Seite nur auf Englisch). Garne und Nadeln stehen nicht auf Hobbiis Seite, nur in den PDFs: Diese Steckbriefe haben
-  deshalb keine Garnliste («Garn und Nadel stehen in der Anleitung beim Original»).
+  Bilder für alle 49. Begründung: Ohne Bild weiss man nicht, was man häkelt. **Bilder werden nicht kopiert**, sondern
+  live von Hobbiis CDN angezeigt (`bildUrl` in der Datei → `image_path`; erlaubt ist nur
+  `cdn.shopify.com/s/files/1/0626/1935/3249/files/`, `EXTERNE_BILDER` in `lib/daten.ts`), mit «Bild: Hobbii» im Detail.
+  Yarnit bleibt offen (keine Zugangsliste). **Rechtliche Grauzone, bewusst so entschieden:** Die Bilder sind
+  urheberrechtlich geschützt (© Hobbii bzw. Designer), es gibt keine Erlaubnis. Einbinden ohne Kopie gilt in der EU oft
+  als zulässig, sicher ist es nicht (Schweiz weniger klar). Risiko: Abmahnung oder gesperrte Bild-Adressen. Bei einer
+  Beschwerde oder vor einem grösseren Start: Bilder entfernen (`bildUrl` löschen, `npm run import-katalog`) oder
+  Erlaubnis von Hobbii holen. Nicht übernommen: «Everyday T-Shirt» (tunesisch häkeln, kennt die App nicht) und
+  «Twinlace» (Seite nur auf Englisch). Garne und Nadeln stehen nicht auf Hobbiis Seite, nur in den PDFs: Diese
+  Steckbriefe haben deshalb keine Garnliste («Garn und Nadel stehen in der Anleitung beim Original»).
 - **Keine Wishlist:** Herz = merken. Gemerkte sind markiert und lassen sich filtern. **Meine Patterns** = eigene
   (hochgeladene/erfasste) plus gemerkte.
 - **Ordner** wählt man nicht beim Erfassen, sondern danach (Ordner-Icon im Detail, «Patterns hinzufügen» im Ordner).

@@ -4,7 +4,6 @@ import { createClient, type User } from "@supabase/supabase-js";
 import { io } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { AUTH_COOKIE_OPTIONS } from "./auth-cookies";
-import { darfRein } from "./zugang";
 
 /**
  * Login über Supabase Auth. Alles läuft auf dem Server (Server Actions), die Sitzung liegt in Cookies.
@@ -40,12 +39,11 @@ export async function authClient() {
   });
 }
 
-/** Angemeldete Person oder null. Wer nicht auf der Zugangsliste steht (lib/zugang.ts), gilt als nicht angemeldet. */
+/** Angemeldete Person oder null. */
 export async function aktuellePerson() {
   if (!authKonfiguriert()) return null;
   const supabase = await authClient();
   const { data } = await supabase.auth.getUser();
-  if (data.user && !darfRein(data.user.email)) return null;
   return data.user;
 }
 

@@ -1,7 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_COOKIE_OPTIONS } from "./lib/auth-cookies";
-import { darfRein } from "./lib/zugang";
 
 /** Seiten, die man ohne Anmeldung sieht. Alles andere braucht ein Konto. */
 const OEFFENTLICH = ["/login", "/registrieren", "/passwort-vergessen", "/auth/callback"];
@@ -30,12 +29,10 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getUser();
-  // Nicht auf der Zugangsliste (z. B. über Apple/Google angemeldet) zählt wie nicht angemeldet.
-  const drin = Boolean(data.user) && darfRein(data.user?.email);
-  if (!drin && !istOeffentlich(request.nextUrl.pathname)) {
+  if (!data.user && !istOeffentlich(request.nextUrl.pathname)) {
     const ziel = request.nextUrl.clone();
     ziel.pathname = "/login";
-    ziel.search = data.user ? "?fehler=zugang" : "";
+    ziel.search = "";
     return NextResponse.redirect(ziel);
   }
   return response;

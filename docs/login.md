@@ -82,14 +82,6 @@ Seit Etappe 1 ist auch der Scanner hinter dem Login.
 - Authentication → URL Configuration: Site URL und Redirect URL `http://localhost:3000/auth/callback` (später die echte Adresse) eintragen.
 - Apple und Google unter Authentication → Providers aktivieren, sonst zeigen diese Knöpfe einen Fehler.
 
-## Zugang nur fürs Team (16.12.2026, Branch `feature/katalog-bilder`)
-
-`ERLAUBTE_EMAILS` (in `.env.local` und in Vercel, nie in Git) begrenzt Yarnit auf bestimmte Adressen (`lib/zugang.ts`).
-Anmelden und Registrieren lehnen andere Adressen ab («Yarnit ist im Moment nur für unser Team offen.»), `aktuellePerson()`
-behandelt sie wie nicht angemeldet (gilt damit auch für API und Server-Aktionen), `proxy.ts` schickt sie mit
-`?fehler=zugang` zum Login (auch nach Apple/Google). Leer = keine Beschränkung. Zusätzlich in Supabase
-«Allow new users to sign up» ausschalten.
-
 ## Offen
 
 - Datenschutzerklärung und Nutzungsbedingungen fehlen, «Registrieren» verweist aber darauf. Vor einem grösseren Test klären.
