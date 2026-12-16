@@ -289,3 +289,42 @@ describe("entwurfAusText mit Farben", () => {
     expect(e.object).toBe("Amigurumi");
   });
 });
+
+// Anleitung ohne Überschriften, Teile nur an der Zeile erkennbar («Reihe …», dann «Umrandung Runde …»).
+const TEILE = `HÄKELANLEITUNG
+Wellen eckig
+PATTERN INFORMATION
+Ein eckiges Set mit Wellenrand. Schnell gehäkelt und pflegeleicht.
+INFO UND TIPPS
+Kurz erklärt.
+RAND
+Der Rand wird ganz am Schluss gehäkelt, nachdem die Fläche fertig ist. Dafür arbeitest du mehrere Maschen in dieselbe
+Lücke, damit sich die Wellen bilden. Achte darauf, dass du die Lücken gleichmässig verteilst, sonst wird der Rand schief.
+Los geht's! Diese Anleitung wird in Reihen gearbeitet.
+Reihe 1: 21 Lm, hStb x 20. 1 Lm und wenden.
+[20]
+Reihen 2-12: hStb x 20. 1 Lm und wenden. [20]
+Jetzt wird die Umrandung rund um das ganze Set gehäkelt.
+Umrandung Runde 1: 1 Lm. Häkle 2 fM in die Ecke.
+fM x 18 am oberen Rand. Km in die erste M.
+Umrandung Runde 2: 3 Lm, [Km, üb 1 M, 5 Stb] x 8.
+Ta-da! Das war's.
+Eine Designerin`;
+
+describe("entwurfAusText: Teile ohne Überschrift", () => {
+  it("trennt Fläche und Umrandung, Übergangssatz zur Umrandung, ohne Gruss am Schluss", () => {
+    const e = entwurfAusText(TEILE, { title: "x" });
+    expect(e.description).toBe("Ein eckiges Set mit Wellenrand. Schnell gehäkelt und pflegeleicht.");
+    expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([
+      ["Anleitung", 12],
+      ["Umrandung", 2],
+    ]);
+    expect(e.sections![0].text).toContain("[20]");
+    expect(e.sections![1].text.startsWith("Jetzt wird die Umrandung")).toBe(true);
+    expect(e.sections![1].text).not.toContain("Ta-da");
+  });
+  it("einheitliche Runden bleiben ein Abschnitt", () => {
+    const e = entwurfAusText("HÄKELANLEITUNG\nKreis\nANLEITUNG\nRunde 1: 6 fM\nRunde 2: 12 fM\nRunde 3: 18 fM", { title: "x" });
+    expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([["Anleitung", 3]]);
+  });
+});

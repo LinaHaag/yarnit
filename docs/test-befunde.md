@@ -131,6 +131,19 @@ Textverlust, Verbrauch, Grösse, Breite, Maschenprobe und alle Abkürzungen in d
 Aufbauten nur teilweise. Am dringendsten ist der Textverlust (unbemerkt falsche Anleitung). Danach Nadel, Garne,
 Verbrauch und Titel. Für Grössen und Patterns ganz ohne Gliederung lohnt sich das Auslesen mit KI.
 
+### Pattern aus PDF erfassen: Test mit «Scallops – Rechteckiges Tischset» (16.12.2026, Lina)
+
+- [x] **Ganze Anleitung in einem Schritt** (Fehler): Nach «Los geht’s» landete alles in einem Abschnitt, obwohl die
+  Anleitung zwei Teile hat («Reihe 1 … Reihen 2-24», dann «Umrandung Runde 1-3»), aber ohne eigene Überschriften.
+  ✅ Erledigt (16.12.2026, `feature/pattern-farben`): Wechselt das Wort vor «Runde/Reihe» («Umrandung Runde 1:»),
+  beginnt ein neuer Abschnitt mit diesem Namen. Der Übergangssatz («Jetzt wird die Umrandung … gehäkelt») gehört zum
+  neuen Abschnitt, Fortsetzungszeilen wie «[40]» bleiben beim alten. Ergebnis: «Anleitung» (24 Reihen), «Umrandung» (3).
+- [x] **«PATTERN INFORMATION» als Anleitungsschritt** (Fehler): ✅ Erledigt (16.12.2026, `feature/pattern-farben`): wird
+  Kurzbeschreibung.
+- [x] **Gruss am Schluss im letzten Schritt** («Ta-da! Das war’s.», «Viel Spass!» und Name): ✅ Erledigt (16.12.2026,
+  `feature/pattern-farben`): fällt weg.
+- Gut: Garne mit Farben (Oatmilk, Hunter Green), Dicke, Nadel, Material, Bild und Abkürzungen und Hinweise stimmten.
+
 ### Pattern aus PDF erfassen: Test mit «Scallops – Rundes Tischset» und «Mini Lamb» (16.12.2026)
 
 Beide Hobbii-PDFs über die App erfasst (lokal, nach `feature/pattern-auslesen-2`) und **so gespeichert, wie die App sie

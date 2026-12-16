@@ -48,7 +48,7 @@ Nicht zu zweit auf demselben Branch committen.
   (Nynne-Test), Titelbild aus dem PDF, Lauflänge aus der Wolldatenbank zum Antippen, «Meine Patterns» ist Standard,
   «Pattern bearbeiten» mit offenen Feldern, Knäuel mit +/-, «Rückgängig» beim Abschnitt-Löschen. Grösse wählen erst beim
   Projekt starten (später). Seit 16.12.2026 (`feature/pattern-farben`): optionale **Farbe pro Garn** (ein Eintrag pro
-  Farbe, «Gleiche Farbe» im Detail), besseres Auslesen (Tipps, GARNQUALITÄT, zweite Nadel, Objekte).
+  Farbe, «Gleiche Farbe» im Detail), besseres Auslesen (Tipps, GARNQUALITÄT, zweite Nadel, Objekte, Teile wie «Umrandung Runde 1» als eigene Abschnitte).
 - **Projekte** (Etappe 3, [docs/projekte.md](docs/projekte.md)): Übersicht (Karussell), Projekt eröffnen aus Pattern oder
   von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus, Abschliessen mit
   Garn-Abzug; Home zeigt «Weiter mit» und einen eigenen Rundenzähler ohne Projekt (`app/rundenzaehler.tsx`, pro Gerät).

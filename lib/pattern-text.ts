@@ -48,7 +48,7 @@ function blockArt(titel: string): BlockArt {
   if (/^(?:garne?|wolle|yarns?|garnangaben|garnqualität(?:en)?|garnqualitaet|garninformationen?|yarn info(?:rmation)?)$/.test(t)) return "garn";
   if (/^(?:verbrauch|garnverbrauch|benötigte menge|garnmenge|yarn requirements?|yardage)$/.test(t)) return "verbrauch";
   if (/^(?:grössen?|grosse|groesse|masse|fertige masse|abmessungen|breite|länge|laenge|höhe|umfang|kopfumfang|durchmesser|sizes?|measurements|finished size|width|length)$/.test(t)) return "groesse";
-  if (/information(?:en)? zur anleitung|^beschreibung$|^über (?:die|das|diese) |^about/.test(t)) return "beschreibung";
+  if (/information(?:en)? zur anleitung|^pattern ?information|^anleitungsinformation|^beschreibung$|^über (?:die|das|diese) |^about/.test(t)) return "beschreibung";
   if (/abkürzung|abkuerzung|abbreviation|infos? und tipps|^hinweise?$|^tipps?$|^tips$|^notes?$|maschenprobe|^gauge$|^stiche$|^stitches$|^wichtig|fotoanleitung|^so geht/.test(t)) return "hinweise";
   if (/hashtag|bestelle|^fragen$|kontakt|copyright|social|questions|^shop|viel (?:spass|vergnügen)/.test(t)) return "weg";
   return "anleitung";
@@ -246,9 +246,58 @@ export function verbrauchAus(zeilen: string[]): { namen: string[]; gramm: number
   return gramm.length ? { namen, gramm } : null;
 }
 
+/** Teil vor der Rundenangabe: «Umrandung Runde 1:», «Ärmel Reihe 3-5:». Höchstens drei Wörter, Doppelpunkt nach der Zahl. */
+const TEIL_RUNDE = /^(\p{Lu}[\p{L}-]*(?:\s+[\p{L}-]+){0,2}?)\s+(?=(?:rd|rde|rnd|runden?|reihen?|rows?|rounds?)\.?\s*\d+(?:\s*(?:-|–|bis)\s*\d+)?(?:\s*\([^)]*\))?\s*:)/iu;
+
+/** Rundenzeile mit Teil davor? Gibt den Teil («Umrandung») und die Zeile ohne Teil zurück. */
+function teilUndRunde(z: string): { teil: string; rest: string } | null {
+  if (RUNDE.test(z)) return { teil: "", rest: z };
+  const m = z.match(TEIL_RUNDE);
+  return m ? { teil: m[1], rest: z.slice(m[0].length) } : null;
+}
+
+/**
+ * Teilt einen Block an Wechseln wie «Reihe 1 … Reihen 2-24» → «Umrandung Runde 1 …» in eigene Abschnitte (viele
+ * Shop-Anleitungen haben dort keine Überschrift). Text zwischen zwei Teilen («Jetzt wird die Umrandung gehäkelt»)
+ * gehört zum nächsten Teil; Fortsetzungszeilen einer Runde (klein geschrieben oder «[40]») bleiben beim vorherigen.
+ */
+function nachTeilen(titel: string, zeilen: string[]): { titel: string; zeilen: string[] }[] {
+  const teile = zeilen.map((z) => teilUndRunde(z)?.teil ?? null);
+  if (new Set(teile.filter((t) => t !== null).map((t) => t.toLowerCase())).size < 2) return [{ titel, zeilen }];
+  type Teil = { titel: string; zeilen: string[]; teil: string };
+  const name = (teil: string) => (teil ? teil.charAt(0).toUpperCase() + teil.slice(1) : titel);
+  const aus: Teil[] = [];
+  let aktuell: Teil | null = null;
+  let letzteRunde = -1;
+  for (let i = 0; i < zeilen.length; i++) {
+    const teil = teile[i];
+    if (teil !== null && aktuell && teil.toLowerCase() !== aktuell.teil.toLowerCase()) {
+      // Grenze: erste Zeile nach der letzten Runde des alten Teils, die ein neuer Satz ist.
+      let grenze = letzteRunde + 1;
+      while (grenze < i && (/^\p{Ll}|^[[(]/u.test(zeilen[grenze]) || !/[.!?:)\]]$/.test(zeilen[grenze - 1] ?? "."))) grenze++;
+      const start = i - aktuell.zeilen.length; // aktuell.zeilen sind zeilen[start … i-1]
+      const neu: Teil = { titel: name(teil), zeilen: aktuell.zeilen.splice(grenze - start), teil };
+      aus.push(aktuell);
+      aktuell = neu;
+    }
+    if (!aktuell) aktuell = { titel: name(teil ?? ""), zeilen: [], teil: teil ?? "" };
+    aktuell.zeilen.push(zeilen[i]);
+    if (teil !== null) letzteRunde = i;
+  }
+  if (aktuell) aus.push(aktuell);
+  return aus.filter((a) => a.zeilen.length).map(({ titel, zeilen }) => ({ titel, zeilen }));
+}
+
+/** Gruss am Schluss («Ta-da! Das war’s.», «Viel Spass!» und der Name darunter) gehört nicht zur Anleitung. */
+function ohneSchluss(zeilen: string[]): string[] {
+  const i = zeilen.findIndex((z, j) => j >= zeilen.length - 3 && /^(?:ta-?da|viel spa(?:ss|ß)|viel vergnügen|have fun|happy (?:crocheting|knitting)|enjoy)(?!\p{L})/iu.test(z));
+  return i > 0 ? zeilen.slice(0, i) : zeilen;
+}
+
 function rundenAus(zeilen: string[]): number | null {
   let max = 0;
-  for (const z of zeilen) {
+  for (const roh of zeilen) {
+    const z = teilUndRunde(roh)?.rest ?? roh;
     const m = z.match(RUNDE);
     if (m) max = Math.max(max, Number(m[2] ?? m[1]));
   }
@@ -362,6 +411,8 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
       case "weg":
         break;
       default: {
+        b.zeilen = ohneSchluss(b.zeilen);
+        const inhalt = zeilenVerbinden(b.zeilen);
         if (!inhalt) break;
         if (tipps) {
           // Anleitungsbeginn im Block («Los geht’s!» oder «Runde 1») nach längerem Erklärtext: davor Tipp, danach Anleitung.
@@ -375,11 +426,13 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
           if (start > 0 && davor.length >= 200) {
             info.push(`${b.titel}\n${zeilenVerbinden(b.zeilen.slice(0, start))}`);
             const rest = b.zeilen.slice(start);
-            sections.push({ id: `a${sections.length + 1}`, title: "Anleitung", text: zeilenVerbinden(rest), repeats: null, rounds: rundenAus(rest) });
+            for (const t of nachTeilen("Anleitung", rest)) sections.push({ id: `a${sections.length + 1}`, title: kurz(t.titel, 120), text: zeilenVerbinden(t.zeilen), repeats: null, rounds: rundenAus(t.zeilen) });
             break;
           }
         }
-        sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: b.mal, rounds: rundenAus(b.zeilen) });
+        const teile = nachTeilen(b.titel, b.zeilen);
+        if (teile.length === 1) sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: b.mal, rounds: rundenAus(b.zeilen) });
+        else for (const t of teile) sections.push({ id: `a${sections.length + 1}`, title: kurz(t.titel, 120), text: zeilenVerbinden(t.zeilen), repeats: null, rounds: rundenAus(t.zeilen) });
       }
     }
   }

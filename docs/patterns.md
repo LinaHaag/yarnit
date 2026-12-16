@@ -56,6 +56,10 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   ist weiterhin, was die gleiche Dicke hat. Keine Migration nötig (Garne sind JSON).
   - **Auslesen:** «Name» + «3 Knäuel Oatmilk (03)» + «1 Knäuel Cognac (17)», «1 Knäuel Name in den Farben» mit Farben auf
     den Zeilen darunter, «in der Farbe Rose 09», «Name Fb. 22». Lauflänge aus GARN/GARNQUALITÄT gilt für jede Farbe.
+- **Teile ohne Überschrift** (16.12.2026, Test Scallops rechteckig): Wechselt in einem Block das Wort vor der
+  Rundenangabe («Reihe 1 …» → «Umrandung Runde 1 …»), teilt die App dort in eigene Abschnitte (`nachTeilen` in
+  `lib/pattern-text.ts`). Einheitliche «Runde 1, 2, 3 …» bleiben ein Abschnitt. «PATTERN INFORMATION» ist die
+  Kurzbeschreibung, der Gruss am Schluss («Ta-da!», «Viel Spass!») fällt weg.
 - **Weitere Erkennung** (16.12.2026, Test Scallops und Mini Lamb): Blöcke nach «INFO UND TIPPS» ohne Runden sind Tipps
   (Hinweise), die Anleitung beginnt bei «Los geht’s» oder «Runde 1». Weitere Nadeln mit anderer Grösse ins weitere
   Material. Sätze im Material («wird mit doppeltem Faden verarbeitet») als «Hinweis:». «(2 STÜCK)» = 2 Wiederholungen.
