@@ -55,7 +55,7 @@ export default async function ProfilSeite() {
                 <Kachel icon="garn" farbe="bg-pink-300" label="Knäuel im Vorrat" wert={zahl(s.vorratKnaeuel, 1)} unter={`${gramm(s.vorratG)} in ${s.farben} Farben`} />
                 <Kachel icon="projekte" farbe="bg-blau-300" label="Projekte gestartet" wert={String(s.gestartet)} unter={seit ? `seit ${seit}` : "noch keins"} />
                 <Kachel icon="check" farbe="bg-salbei-300" label="Abgeschlossen" wert={String(s.abgeschlossen)} unter={`${Math.round(s.quote * 100)} % fertig gemacht`} />
-                <Kachel icon="nadel" farbe="bg-gelb-300" label="Gerade offen" wert={String(s.offen)} unter={s.offen === 1 ? "Projekt in Arbeit" : "Projekte in Arbeit"} />
+                <Kachel icon="projekte" farbe="bg-gelb-300" label="Gerade offen" wert={String(s.offen)} unter={s.offen === 1 ? "Projekt in Arbeit" : "Projekte in Arbeit"} />
               </dl>
               {s.gestartet > 0 && (
                 <div className="flex flex-col gap-3 rounded-lg bg-white p-4">

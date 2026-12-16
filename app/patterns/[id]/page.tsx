@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Bestaetigung, Bild, Garnkreis, Icon, KnopfPfeil, Kopfzeile, Tag, buttonClass } from "@/app/ui/bausteine";
+import { Bestaetigung, Bild, Garnkreis, Icon, KnopfPfeil, Kopfzeile, Tag, ZUBEHOER_ICON, buttonClass } from "@/app/ui/bausteine";
 import { Aufklappen } from "@/app/ui/interaktiv";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einPattern, meineGarne, meineLikes, meineOrdner, meinZubehoer, sitzung } from "@/lib/daten";
@@ -57,12 +57,12 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
             <img src={links[p.imagePath]} alt={`Bild: ${p.title}`} className="relative h-full w-full object-contain" />
           </div>
         ) : p.katalog ? (
-          <Bild alt="" icon="nadel" className="aspect-[3/2] w-full rounded-lg" />
+          <Bild alt="" icon="patterns" className="aspect-[3/2] w-full rounded-lg" />
         ) : null}
         <header className="flex flex-col gap-3">
           <div className="flex items-start gap-3">
             {!p.imagePath && !p.katalog && (
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-blau-300"><Icon name="nadel" size={24} /></span>
+              <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-blau-300"><Icon name="patterns" size={24} /></span>
             )}
             <h1 className="font-display text-[30px] leading-9 font-bold tracking-tight">{p.title}</h1>
           </div>
@@ -104,7 +104,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
             <h2 id="nadeln" className="font-display text-[19px] leading-6 font-semibold">Nadeln</h2>
             <div className="flex flex-col gap-3 rounded-lg bg-white p-4">
              <div className="flex items-center gap-3">
-              <Icon name="nadel" size={20} />
+              <Icon name={ZUBEHOER_ICON[p.needles.type]} size={20} />
               <span className="flex-1">
                 <span className="block text-[15px] font-semibold">
                   {NADEL_NAME[p.needles.type]} {zahl(p.needles.min)}{p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm

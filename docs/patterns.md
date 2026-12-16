@@ -39,7 +39,7 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   (`garndickeAusLauflaenge`, z. B. 160 m/100 g → Aran) und markiert sie als «geschätzt» (`weightEstimated`). Wählt man
   selbst eine Dicke, gilt diese. Unter den Chips steht pro Dicke die typische Lauflänge und Nadel.
 - **Detail** (16.12.2026): Bild immer ganz sichtbar in der Mitte, dahinter dasselbe Bild unscharf. Nadel- und
-  Garn-Zeilen nur mit Icon (Häkelnadel-Icon «nadel» ist eigens gezeichnet, `app/ui/bausteine.tsx`), weiteres Material
+  Garn-Zeilen nur mit Icon (Icon passend zum Nadeltyp, siehe design-hifi.md «Icons»), weiteres Material
   ohne Icons. Ohne passendes Garn steht «Fehlt – Du hast kein passendes Garn registriert», «~x g fehlen» nur, wenn ein
   passendes Garn da ist, aber nicht reicht.
 - **Anleitung = Abschnitte** mit Titel, Text und optional Wiederholungen und Runden je Wiederholung (für den

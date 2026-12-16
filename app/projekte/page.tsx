@@ -23,7 +23,7 @@ export default async function ProjekteSeite({ searchParams }: PageProps<"/projek
     <Seite>
       <SeitenTitel titel="Projekte" rechts={<ProfilKnopf name={vorname(person)} />} />
       {projekte.length === 0 ? (
-        <Leer icon="nadel" titel="Noch keine Projekte" text="Starte ein Projekt aus deinen Patterns oder von Null an, mit Anleitung zum Abhaken und Rundenzähler.">
+        <Leer icon="projekte" titel="Noch keine Projekte" text="Starte ein Projekt aus deinen Patterns oder von Null an, mit Anleitung zum Abhaken und Rundenzähler.">
           <Link href="/projekte/neu" className={buttonClass("primaer")}>Neues Projekt beginnen</Link>
           <Link href="/patterns" className={buttonClass("sekundaer")}>Patterns ansehen</Link>
         </Leer>
@@ -79,7 +79,7 @@ export default async function ProjekteSeite({ searchParams }: PageProps<"/projek
                   return (
                     <li key={p.id}>
                       <Link href={`/projekte/${p.id}`} className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-2 pr-4 hover:bg-sand-100">
-                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" icon={p.imagePath ? undefined : "nadel"} className="size-14 shrink-0 rounded-md" />
+                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" icon={p.imagePath ? undefined : "projekte"} className="size-14 shrink-0 rounded-md" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold">{p.name}</span>
                           <span className="flex flex-wrap gap-1.5 pt-1">

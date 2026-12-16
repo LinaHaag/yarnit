@@ -107,7 +107,7 @@ export default function ProjektEroeffnen({
 
   const patternKarte = pattern && (
     <div className="flex items-center gap-3 rounded-lg bg-white p-2">
-      <Bild src={pattern.imagePath ? bilder[pattern.imagePath] : null} alt="" icon={pattern.imagePath ? undefined : "nadel"} className="size-14 shrink-0 rounded-md" />
+      <Bild src={pattern.imagePath ? bilder[pattern.imagePath] : null} alt="" icon={pattern.imagePath ? undefined : "patterns"} className="size-14 shrink-0 rounded-md" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold">{pattern.title}</span>
         <span className="flex flex-wrap gap-1.5 pt-1">
@@ -145,7 +145,7 @@ export default function ProjektEroeffnen({
               {patterns.map((p) => (
                 <li key={p.id}>
                   <button type="button" onClick={() => waehlePattern(p)} className="flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-lg bg-white p-2 pr-4 text-left hover:bg-sand-100">
-                    <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" icon={p.imagePath ? undefined : "nadel"} className="size-14 shrink-0 rounded-md" />
+                    <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" icon={p.imagePath ? undefined : "patterns"} className="size-14 shrink-0 rounded-md" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{p.title}</span>
                       <span className="flex gap-1.5 pt-1">{p.technique && <Tag>{TECHNIK_NAME[p.technique]}</Tag>}{p.katalog && <Tag>Gemerkt</Tag>}</span>
