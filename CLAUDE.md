@@ -12,7 +12,7 @@ Im Ordner [`docs/`](docs/) sammeln wir den Kontext zum Projekt (z. B. Ziele, Fea
 
 <!-- Weitere Abschnitte folgen. -->
 
-## Stand des Projekts (zuletzt aktualisiert: 11.12.2026)
+## Stand des Projekts (zuletzt aktualisiert: 12.12.2026)
 
 Kurzüberblick, damit niemand doppelt baut. Details stehen in den verlinkten Dateien in `docs/`.
 **Halte diesen Abschnitt aktuell:** Wenn du eine Funktion fertig baust, etwas Grosses umbaust oder eine Entscheidung
@@ -33,12 +33,31 @@ Nicht zu zweit auf demselben Branch committen.
 - **Login** (`app/(auth)/`, [docs/login.md](docs/login.md)): Anmelden, Registrieren, Passwort vergessen/neu, Konto,
   mit Supabase Auth (E-Mail & Passwort; Knöpfe für Apple/Google sind im Code, die Anbieter
   müssen in Supabase eingerichtet sein). Man muss angemeldet sein, um die App zu nutzen.
-- **Design «Hell & Klar»:** UI weiss, Türkis = Hauptaktion, Pink = aktiv, Pastell nur für Inhalte (Wolle, Projekte).
-  Bausteine in `app/scan/ui.tsx`. Ein Wollknäuel für die ganze App: `app/scan/knaeuel.tsx` (Sticker-Stil).
-  Login und Registrieren haben eine Woll-Szene als Kopf (`app/(auth)/login-kopf.tsx`).
+- **Lo-Fi im Code** (Etappen auf Branches `feature/lofi-1…4`, [docs/design-lofi.md](docs/design-lofi.md)): Die App sieht
+  bewusst aus wie der Lo-Fi in Figma (grau, Inter, nur Handy), das finale Design kommt später. Bausteine in `app/ui/`,
+  Tab-Bar mit «+». Login ist überall Pflicht (`proxy.ts`, `sitzung()` in `lib/daten.ts`). Alle Entscheide vom 11.12.2026:
+  [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md), Abschnitt «Entscheide für den Lo-Fi im Code».
+- **Eigenes Material** (Etappe 1, [docs/material.md](docs/material.md)): Garn nach Nadelstärke, Garnprofil, Sammlungen,
+  Favoriten, Zubehör; Scanner legt Garn ins Material, «Ohne Strichcode erfassen». Tabellen in
+  `supabase/migrations/0002_lofi_mvp.sql` (muss im Supabase-SQL-Editor laufen), Fotos im privaten Bucket `yarnit`.
+- **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter) und
+  Meine Patterns (eigene + gemerkte), Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-
+  Beschreibung, Fotos anhängen, manuell), Editor für Anleitung in Abschnitten.
+- **Projekte** (Etappe 3, [docs/projekte.md](docs/projekte.md)): Übersicht (Karussell), Projekt eröffnen aus Pattern oder
+  von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus, Abschliessen mit
+  Garn-Abzug; Home zeigt «Weiter mit» und einen eigenen Rundenzähler ohne Projekt (`app/rundenzaehler.tsx`, pro Gerät).
+- **Profil** (Etappe 4, [docs/profil.md](docs/profil.md)): Garn-Geschichte aus echten Daten (verarbeitet, Vorrat, Projekte,
+  «Am liebsten»), Grössentabelle mit eigenen Massen, Weg zum Konto. Maschenproben und Laden-Modus sind gestrichen.
 
-**Noch offen:** Projekte, Patterns, eigenes Material («Volle Knäuel / Angebrochen», «Nachkaufen»), «Passt zu»,
-Tab-Bar, Veröffentlichen auf Vercel, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
+- **Test-Link** ([docs/veroeffentlichen.md](docs/veroeffentlichen.md)): https://yarnit-eight.vercel.app, Vercel-Projekt
+  `yarnit`, neu veröffentlichen mit `npx vercel deploy --prod`. Migration 0002 ist in Supabase ausgeführt.
+
+- **Lo-Fi in Figma** (Seite «Lo-Fi - aktiv», [docs/design-lofi.md](docs/design-lofi.md)): am 12.12.2026 mit der App abgeglichen,
+  mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
+
+- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026), noch nicht im Code.
+
+**Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen

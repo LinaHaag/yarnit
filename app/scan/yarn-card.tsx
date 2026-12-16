@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Yarn } from "@/lib/yarn-schema";
 import { GARNDICKE } from "@/lib/garndicke";
-import { Icon } from "./ui";
+import { Icon } from "@/app/ui/bausteine";
 
 type Fiber = { material: string; percent: number };
 const zahl = (n: number) => String(n).replace(".", ",");
@@ -44,7 +44,7 @@ export function KartenZeile({
           type="button"
           aria-label={`${label} bearbeiten`}
           onClick={onBearbeiten}
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-sekundaer hover:bg-white"
+          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink hover:bg-grau-100"
         >
           <Icon name="edit" size={20} />
         </button>
@@ -55,7 +55,7 @@ export function KartenZeile({
 
 export function Karte({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-col divide-y divide-white rounded-l bg-surface-alt px-3 py-1">
+    <div className="flex flex-col divide-y divide-grau-200 rounded-l border border-grau-200 bg-white px-3 py-1">
       {children}
     </div>
   );

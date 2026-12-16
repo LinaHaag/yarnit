@@ -1,0 +1,375 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { Button, Feld, Icon, IconKnopf, Schritte, Tag, eingabeClass } from "@/app/ui/bausteine";
+import { ChipWahl, Stepper } from "@/app/ui/interaktiv";
+import { FehlerText } from "@/app/material/teile";
+import { hochladen } from "@/lib/hochladen";
+import { DICKE_KURZ, zahl } from "@/lib/rechnen";
+import { OBJEKTE, TECHNIK_NAME, type Abschnitt, type NadelTyp, type PatternEingabe, type PatternGarn } from "@/lib/typen";
+
+const NADEL_TYP: Record<NadelTyp, string> = { haekelnadel: "Häkelnadel", stricknadel: "Stricknadel", rundstricknadel: "Rundstricknadel", nadelspiel: "Nadelspiel" };
+const BUCHSTABEN = "ABCDEFGHIJKL";
+const neueId = () => Math.random().toString(36).slice(2, 10);
+const zahlAus = (s: string) => {
+  const n = Number(s.replace(/[’']/g, "").replace(",", "."));
+  return s.trim() && n > 0 ? n : null;
+};
+
+type Zeile = string;
+
+/**
+ * Pattern-Editor (Lo-Fi «Pattern erfassen», Screens 5–7): alle Angaben als zugeklappte Zeilen mit Wert und Stift.
+ * Antippen klappt eine Zeile auf, «Fertig» wieder zu. Wird auch fürs Bearbeiten und für die Anleitung im Projekt genutzt.
+ */
+export function PatternEditor({
+  start,
+  titel = "Ergebnis",
+  mitSchritten = false,
+  hinweis,
+  nurAnleitung = false,
+  knopf = "Speichern",
+  onSpeichern,
+  onZurueck,
+  bildUrl = null,
+  extra,
+  ohneBeschreibung = false,
+}: {
+  start: PatternEingabe;
+  titel?: string;
+  mitSchritten?: boolean;
+  hinweis?: ReactNode;
+  /** Nur Name und Anleitung (Projekt ohne Pattern-Angaben). */
+  nurAnleitung?: boolean;
+  knopf?: string;
+  onSpeichern: (p: PatternEingabe) => Promise<string | null>;
+  onZurueck: () => void;
+  bildUrl?: string | null;
+  /** Zusätzliche Felder unter der Liste (z. B. Kommentar im Projekt). */
+  extra?: ReactNode;
+  /** Projekte haben keine Kurzbeschreibung (dafür einen Kommentar). */
+  ohneBeschreibung?: boolean;
+}) {
+  const [p, setP] = useState<PatternEingabe>(start);
+  const [offen, setOffen] = useState<Set<Zeile>>(new Set(start.title ? [] : ["name"]));
+  const [laeuft, setLaeuft] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const [bild, setBild] = useState<string | null>(bildUrl);
+  const set = (teil: Partial<PatternEingabe>) => setP((x) => ({ ...x, ...teil }));
+  const umschalten = (z: Zeile) => setOffen((o) => (o.has(z) ? new Set([...o].filter((x) => x !== z)) : new Set([...o, z])));
+  const zeile = (z: Zeile) => ({ offen: offen.has(z), onToggle: () => umschalten(z) });
+
+  const setGarn = (i: number, g: Partial<PatternGarn>) => set({ yarns: p.yarns.map((y, j) => (j === i ? { ...y, ...g } : y)) });
+  const zeilen = p.sections.reduce((n, a) => n + (a.rounds ?? 0) * Math.max(1, a.repeats ?? 1), 0);
+
+  async function speichern() {
+    if (!p.title.trim()) {
+      setOffen(new Set([...offen, "name"]));
+      return setFehler("Bitte gib einen Namen ein.");
+    }
+    setLaeuft(true);
+    setFehler(null);
+    const problem = await onSpeichern({
+      ...p,
+      title: p.title.trim(),
+      sections: p.sections.map((a) => ({ ...a, title: a.title.trim() || "Abschnitt" })),
+      materials: p.materials.filter((m) => m.name.trim()),
+    });
+    setLaeuft(false);
+    if (problem) setFehler(problem);
+  }
+
+  return (
+    <main className="flex min-h-dvh flex-col bg-white">
+      <div className="flex items-center gap-1 px-1 pt-1">
+        <IconKnopf icon="back" label="Zurück" onClick={onZurueck} />
+        <h1 className="flex-1 pr-11 text-center text-base font-semibold">{titel}</h1>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-28">
+        {mitSchritten && <Schritte aktiv={1} namen={["Quelle", "Ergebnis", "Speichern"]} />}
+        {hinweis && <div className="rounded-m bg-grau-100 px-3 py-2.5 text-sm">{hinweis}</div>}
+
+        <div className="divide-y divide-grau-200 rounded-l border border-grau-200 px-3">
+          <EditZeile label="Name" wert={p.title || null} {...zeile("name")}>
+            <input className={eingabeClass()} value={p.title} onChange={(e) => set({ title: e.target.value })} placeholder="z. B. Raglan-Pulli «Herbstlaub»" aria-label="Name" />
+          </EditZeile>
+
+          {!nurAnleitung && (
+            <>
+              <BildZeile url={bild} pfad={p.imagePath} onChange={(pfad, url) => { set({ imagePath: pfad }); setBild(url); }} onFehler={setFehler} />
+              <EditZeile label="Technik" wert={p.technique ? <Tag>{TECHNIK_NAME[p.technique]}</Tag> : null} {...zeile("technik")}>
+                <ChipWahl label="Technik" leer optionen={[{ wert: "haekeln", label: "Häkeln" }, { wert: "stricken", label: "Stricken" }] as const} wert={p.technique} onChange={(t) => set({ technique: t })} />
+              </EditZeile>
+              <EditZeile label="Objekt" wert={p.object ? <Tag>{p.object}</Tag> : null} {...zeile("objekt")}>
+                <ChipWahl label="Objekt" leer optionen={OBJEKTE.map((o) => ({ wert: o as string, label: o }))} wert={p.object} onChange={(o) => set({ object: o })} />
+              </EditZeile>
+              {!ohneBeschreibung && <EditZeile label="Kurzbeschreibung" wert={p.description} {...zeile("beschreibung")}>
+                <textarea className={`${eingabeClass()} min-h-24 py-2`} value={p.description ?? ""} onChange={(e) => set({ description: e.target.value || null })} aria-label="Kurzbeschreibung" />
+              </EditZeile>}
+
+              {p.yarns.map((g, i) => (
+                <EditZeile
+                  key={g.id}
+                  label={`${g.label}${g.role ? ` – ${g.role}` : ""}`}
+                  wert={<GarnTags g={g} />}
+                  {...zeile(`garn-${g.id}`)}
+                >
+                  <div className="flex flex-col gap-3">
+                    <Feld label="Rolle (optional)">
+                      <input className={eingabeClass()} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Hauptfarbe" />
+                    </Feld>
+                    <div>
+                      <p className="pb-2 text-xs text-text-hinweis">Garndicke</p>
+                      <ChipWahl label="Garndicke" leer optionen={DICKE_KURZ.map((d, w) => ({ wert: w, label: d }))} wert={g.weightClass} onChange={(w) => setGarn(i, { weightClass: w })} />
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Feld label="Menge (g)">
+                        <input className={eingabeClass()} inputMode="decimal" defaultValue={g.grams ?? ""} onChange={(e) => setGarn(i, { grams: zahlAus(e.target.value) })} />
+                      </Feld>
+                      <Feld label="Lauflänge (m)">
+                        <input className={eingabeClass()} inputMode="decimal" defaultValue={g.meters ?? ""} onChange={(e) => setGarn(i, { meters: zahlAus(e.target.value) })} />
+                      </Feld>
+                    </div>
+                    <p className="text-xs text-text-hinweis">Gesamtmenge fürs ganze Pattern. Ohne Lauflänge zeigt die App nicht an, ob dein Garn reicht.</p>
+                    <Button stil="text" className="self-start px-0" onClick={() => set({ yarns: p.yarns.filter((_, j) => j !== i) })}>
+                      <Icon name="loeschen" size={16} /> Garn entfernen
+                    </Button>
+                  </div>
+                </EditZeile>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  const id = neueId();
+                  set({ yarns: [...p.yarns, { id, label: `Garn ${BUCHSTABEN[p.yarns.length] ?? p.yarns.length + 1}`, role: null, weightClass: null, grams: null, meters: null }] });
+                  setOffen(new Set([...offen, `garn-${id}`]));
+                }}
+                className="flex min-h-12 w-full cursor-pointer items-center gap-2 text-sm"
+              >
+                <Icon name="plus" size={16} /> Garn hinzufügen
+              </button>
+
+              <EditZeile label="Nadeln" wert={p.needles ? <Tag>{NADEL_TYP[p.needles.type]} {zahl(p.needles.min)}{p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm</Tag> : null} {...zeile("nadeln")}>
+                <NadelEditor wert={p.needles} technik={p.technique} onChange={(n) => set({ needles: n })} />
+              </EditZeile>
+
+              <EditZeile label="Weiteres Material" wert={p.materials.length ? <span className="flex flex-wrap gap-1">{p.materials.map((m, i) => <Tag key={i}>{m.name}{m.count ? ` ${m.count}` : ""}</Tag>)}</span> : null} {...zeile("material")}>
+                <div className="flex flex-col">
+                  {p.materials.map((m, i) => (
+                    <div key={i} className="flex items-center gap-2 border-b border-grau-200 py-1.5">
+                      <input aria-label={`Material ${i + 1}`} className="min-h-10 min-w-0 flex-1 bg-transparent text-sm outline-none" value={m.name} placeholder="z. B. Maschenmarkierer" onChange={(e) => set({ materials: p.materials.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} />
+                      <Stepper label={m.name || "Anzahl"} wert={m.count ?? 1} min={1} max={999} onChange={(n) => set({ materials: p.materials.map((x, j) => (j === i ? { ...x, count: n } : x)) })} />
+                      <IconKnopf icon="x" label="Material entfernen" onClick={() => set({ materials: p.materials.filter((_, j) => j !== i) })} />
+                    </div>
+                  ))}
+                  <button type="button" onClick={() => set({ materials: [...p.materials, { name: "", count: 1 }] })} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
+                    <Icon name="plus" size={16} /> Material hinzufügen
+                  </button>
+                </div>
+              </EditZeile>
+
+              <EditZeile label="Gut zu wissen (Grösse, Abkürzungen …)" wert={p.info} {...zeile("info")}>
+                <textarea className={`${eingabeClass()} min-h-24 py-2`} value={p.info ?? ""} onChange={(e) => set({ info: e.target.value || null })} aria-label="Gut zu wissen" />
+              </EditZeile>
+            </>
+          )}
+
+          <EditZeile
+            label="Anleitung"
+            wert={p.sections.length ? <span className="flex gap-1"><Tag>{p.sections.length} {p.sections.length === 1 ? "Abschnitt" : "Abschnitte"}</Tag>{zeilen > 0 && <Tag>{zeilen} Reihen</Tag>}</span> : null}
+            {...zeile("anleitung")}
+          >
+            <AnleitungEditor abschnitte={p.sections} onChange={(s) => set({ sections: s })} />
+          </EditZeile>
+
+          {!nurAnleitung && p.sourceKind !== "manuell" && (
+            <div className="flex flex-col gap-1 py-3">
+              <span className="text-xs text-text-hinweis">Original</span>
+              <span className="flex flex-wrap gap-1">
+                <Tag>{p.sourceKind === "pdf" ? "PDF" : p.sourceKind === "fotos" ? "Fotos" : p.sourceKind === "video" ? "Video" : "Link"}</Tag>
+                {p.sourceMeta.seiten ? <Tag>{p.sourceMeta.seiten} Seiten</Tag> : null}
+                {p.sourcePhotos.length ? <Tag>{p.sourcePhotos.length} Fotos</Tag> : null}
+                {p.sourceName && <Tag>{p.sourceName}</Tag>}
+              </span>
+            </div>
+          )}
+        </div>
+        {extra}
+        <FehlerText fehler={fehler} />
+      </div>
+      <div className="sticky bottom-0 border-t border-grau-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <Button className="w-full" laedt={laeuft} onClick={speichern}>
+          {knopf}
+        </Button>
+      </div>
+    </main>
+  );
+}
+
+function GarnTags({ g }: { g: PatternGarn }) {
+  const t = [g.weightClass != null ? DICKE_KURZ[g.weightClass] : null, g.grams ? `${zahl(g.grams)} g` : null, g.meters ? `${zahl(g.meters, 0)} m` : null].filter(Boolean);
+  return t.length ? <span className="flex gap-1">{t.map((x) => <Tag key={x}>{x}</Tag>)}</span> : null;
+}
+
+/** Zugeklappte Zeile mit Wert und Stift; offen mit «Fertig». */
+export function EditZeile({ label, wert, offen, onToggle, children }: { label: string; wert: ReactNode; offen: boolean; onToggle: () => void; children: ReactNode }) {
+  return (
+    <div className="py-1">
+      <button type="button" aria-expanded={offen} onClick={onToggle} className="flex min-h-12 w-full cursor-pointer items-center gap-3 text-left">
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs text-text-hinweis">{label}</span>
+          {!offen && (
+            <span className="block pt-0.5 text-sm">
+              {wert ? typeof wert === "string" ? <span className="line-clamp-2">{wert}</span> : wert : <span className="text-text-hinweis">Leer – antippen zum Ergänzen</span>}
+            </span>
+          )}
+        </span>
+        {offen ? <span className="text-sm font-semibold">Fertig</span> : <Icon name="edit" size={18} />}
+      </button>
+      {offen && <div className="pb-3">{children}</div>}
+    </div>
+  );
+}
+
+function BildZeile({ url, pfad, onChange, onFehler }: { url: string | null; pfad: string | null; onChange: (pfad: string | null, url: string | null) => void; onFehler: (f: string) => void }) {
+  const [laedt, setLaedt] = useState(false);
+  return (
+    <label className="flex min-h-14 cursor-pointer items-center gap-3 py-2 has-[:focus-visible]:outline-2">
+      <span className="min-w-0 flex-1">
+        <span className="block text-xs text-text-hinweis">Bild (optional)</span>
+        <span className="block pt-0.5 text-sm">{laedt ? "Lädt …" : pfad ? "Bild gewählt – antippen zum Ersetzen" : "Kein Bild – antippen zum Hinzufügen"}</span>
+      </span>
+      {url ? (
+        // eslint-disable-next-line @next/next/no-img-element -- signierter Link
+        <img src={url} alt="" className="size-11 rounded-s object-cover" />
+      ) : (
+        <Icon name="plus" size={18} />
+      )}
+      <input
+        type="file"
+        accept="image/*"
+        className="sr-only"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (!f) return;
+          setLaedt(true);
+          try {
+            const h = await hochladen(f, "pattern");
+            onChange(h.pfad, h.url);
+          } catch (err) {
+            onFehler((err as Error).message);
+          } finally {
+            setLaedt(false);
+          }
+        }}
+      />
+    </label>
+  );
+}
+
+function NadelEditor({ wert, technik, onChange }: { wert: PatternEingabe["needles"]; technik: PatternEingabe["technique"]; onChange: (n: PatternEingabe["needles"]) => void }) {
+  const typ = wert?.type ?? (technik === "stricken" ? "stricknadel" : "haekelnadel");
+  const [von, setVon] = useState(wert ? String(wert.min).replace(".", ",") : "");
+  const [bis, setBis] = useState(wert && wert.max !== wert.min ? String(wert.max).replace(".", ",") : "");
+  const setzen = (t: NadelTyp, v: string, b: string) => {
+    const min = zahlAus(v);
+    const max = zahlAus(b) ?? min;
+    onChange(min && max ? { type: t, min: Math.min(min, max), max: Math.max(min, max) } : null);
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <ChipWahl label="Nadeltyp" optionen={(Object.keys(NADEL_TYP) as NadelTyp[]).map((t) => ({ wert: t, label: NADEL_TYP[t] }))} wert={typ} onChange={(t) => t && setzen(t, von, bis)} />
+      <div className="grid grid-cols-2 gap-2">
+        <Feld label="von (mm)">
+          <input className={eingabeClass()} inputMode="decimal" value={von} onChange={(e) => { setVon(e.target.value); setzen(typ, e.target.value, bis); }} />
+        </Feld>
+        <Feld label="bis (mm)">
+          <input className={eingabeClass()} inputMode="decimal" value={bis} onChange={(e) => { setBis(e.target.value); setzen(typ, von, e.target.value); }} />
+        </Feld>
+      </div>
+      <p className="text-xs text-text-hinweis">Steht nur eine Grösse im Pattern, bleibt «bis» leer.</p>
+    </div>
+  );
+}
+
+/** Anleitung als Abschnitte: Titel, Text, optional Wiederholungen und Runden pro Wiederholung (für den Rundenzähler). */
+export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnitt[]; onChange: (a: Abschnitt[]) => void }) {
+  const setA = (i: number, teil: Partial<Abschnitt>) => onChange(abschnitte.map((a, j) => (j === i ? { ...a, ...teil } : a)));
+  const verschieben = (i: number, d: -1 | 1) => {
+    const n = [...abschnitte];
+    [n[i], n[i + d]] = [n[i + d], n[i]];
+    onChange(n);
+  };
+  const teilen = (i: number) => {
+    const teile = abschnitte[i].text.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+    const neu = teile.map((t) => {
+      const [erste, ...rest] = t.split("\n");
+      const kurz = erste.length <= 60 && rest.length > 0;
+      return { id: neueId(), title: kurz ? erste.replace(/:$/, "") : erste.slice(0, 50) + (erste.length > 50 ? " …" : ""), text: kurz ? rest.join("\n") : t };
+    });
+    onChange([...abschnitte.slice(0, i), ...neu, ...abschnitte.slice(i + 1)]);
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-xs text-text-hinweis">
+        Jeder Abschnitt lässt sich im Projekt abhaken. Mit «Wiederholungen» und «Runden» zählt der Rundenzähler mit (z. B. 6 Squares à 3 Runden).
+      </p>
+      {abschnitte.map((a, i) => (
+        <fieldset key={a.id} className="flex flex-col gap-2 rounded-l bg-grau-100 p-3">
+          <legend className="sr-only">Abschnitt {i + 1}</legend>
+          <div className="flex items-center gap-1">
+            <span className="text-xs text-text-hinweis">Abschnitt {i + 1}</span>
+            <span className="flex-1" />
+            <IconKnopf icon="auf" label="Nach oben" onClick={() => i > 0 && verschieben(i, -1)} />
+            <IconKnopf icon="ab" label="Nach unten" onClick={() => i < abschnitte.length - 1 && verschieben(i, 1)} />
+            <IconKnopf icon="loeschen" label={`Abschnitt ${i + 1} löschen`} onClick={() => onChange(abschnitte.filter((_, j) => j !== i))} />
+          </div>
+          <input className={`${eingabeClass()} bg-white`} aria-label="Titel" value={a.title} placeholder="z. B. Passe" onChange={(e) => setA(i, { title: e.target.value })} />
+          <textarea className={`${eingabeClass()} min-h-28 bg-white py-2`} aria-label="Text" value={a.text} placeholder="R1: 96 ch, zur Runde schliessen …" onChange={(e) => setA(i, { text: e.target.value })} />
+          <div className="grid grid-cols-2 gap-2">
+            <Feld label="Wiederholungen">
+              <input className={`${eingabeClass()} bg-white`} inputMode="numeric" value={a.repeats ?? ""} placeholder="1" onChange={(e) => setA(i, { repeats: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
+            </Feld>
+            <Feld label="Runden je Wiederholung">
+              <input className={`${eingabeClass()} bg-white`} inputMode="numeric" value={a.rounds ?? ""} placeholder="–" onChange={(e) => setA(i, { rounds: Math.round(zahlAus(e.target.value) ?? 0) || null })} />
+            </Feld>
+          </div>
+          {(a.repeats ?? 1) > 1 && (
+            <Feld label="Was wird wiederholt? (optional)">
+              <input className={`${eingabeClass()} bg-white`} value={a.repeatLabel ?? ""} placeholder="z. B. Square" onChange={(e) => setA(i, { repeatLabel: e.target.value || null })} />
+            </Feld>
+          )}
+          {/\n\s*\n/.test(a.text) && a.text.length > 300 && (
+            <Button stil="text" className="self-start px-0 text-sm" onClick={() => teilen(i)}>
+              An Leerzeilen in Abschnitte teilen
+            </Button>
+          )}
+        </fieldset>
+      ))}
+      <Button stil="sekundaer" onClick={() => onChange([...abschnitte, { id: neueId(), title: `Abschnitt ${abschnitte.length + 1}`, text: "" }])}>
+        <Icon name="plus" size={16} /> Abschnitt hinzufügen
+      </Button>
+    </div>
+  );
+}
+
+/** Leeres Pattern für «Manuell erfassen». */
+export const LEERES_PATTERN: PatternEingabe = {
+  title: "",
+  technique: null,
+  object: null,
+  description: null,
+  imagePath: null,
+  sourceKind: "manuell",
+  sourceUrl: null,
+  sourceName: null,
+  sourceFile: null,
+  sourcePhotos: [],
+  sourceMeta: {},
+  info: null,
+  yarns: [],
+  needles: null,
+  materials: [],
+  sections: [],
+};

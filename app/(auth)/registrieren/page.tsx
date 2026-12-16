@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Konto erstellen – Yarnit" };
 
 export default function RegistrierenSeite() {
   return (
-    <AuthSeite titel="Konto erstellen" zurueck="/login" szene>
+    <AuthSeite titel="Konto erstellen" zurueck="/login">
       <RegistrierenFormular />
     </AuthSeite>
   );

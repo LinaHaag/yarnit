@@ -10,6 +10,13 @@ Den Kurzüberblick (was schon gebaut ist, was offen ist, Einrichten) gibt es in 
 | [`anforderungen.md`](anforderungen.md) | Anforderungen als User Stories (35 Stück) mit Akzeptanzkriterien, Priorität und Status. Themen: Sicherheit, Datenschutz, Responsive UX, Barrierefreiheit, Dokumentation, Versionierung, Qualitätssicherung, Zuverlässigkeit, Performance und Beispiel-Funktionen. Die Übersichtstabelle hat eine Spalte **Progress** (`Open`, `In Progress`, `Blocked`, `Done`). Dort tragt ihr den Fortschritt ein. |
 | [funktionen-machbarkeit.md](funktionen-machbarkeit.md) | Funktionen aus dem Lo-Fi: Machbarkeit, Umsetzung, Workarounds (Fokus KI), offene Entscheidungen |
 | [login.md](login.md) | Login: Umsetzung im Code (Supabase Auth, Seiten, Einrichten), Entscheidung E-Mail & Passwort (Variante A), Lo-Fi in Figma (Abschnitt «10 · Login»: Anmelden, Fehler, Registrieren, Passwort zurücksetzen), offene Punkte |
+| [design-lofi.md](design-lofi.md) | Look im Moment: Lo-Fi im Code (grau, Inter, nur Handy), Bausteine in `app/ui/`, Tab-Bar |
+| [design-hifi.md](design-hifi.md) | Finales Design in Figma: Design Library und 79 Hi-Fi-Screens, noch nicht im Code |
+| [material.md](material.md) | Eigenes Material: Garn nach Nadelstärke, Garnprofil, Sammlungen, Zubehör, Entscheide, Daten |
+| [patterns.md](patterns.md) | Patterns: Entdecken / Meine Patterns, Herz, Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-Beschreibung, Fotos, manuell) |
+| [profil.md](profil.md) | Profil: Statistik aus echten Daten, Grössentabelle mit eigenen Massen, Weg zum Konto |
+| [projekte.md](projekte.md) | Projekte: Übersicht, Projekt eröffnen (3 Schritte), Detail mit Abhaken, Rundenzähler und Notizen, Arbeitsmodus, Abschliessen mit Garn-Abzug |
+| [veroeffentlichen.md](veroeffentlichen.md) | Test-Link auf Vercel: Adresse, Schlüssel, neu veröffentlichen, nötige Supabase-Einstellungen |
 | [scanner.md](scanner.md) | Wolle scannen: Recherche zu Wolldatenbanken (Ravelry, Open Products Facts, Wollshops u. a.), Startbestand mit 667 echten Strichcodes, Speicher in Supabase, Ablauf, Umsetzung, Design (Hell & Klar) |
 
 Neue Kontext-Datei? Lege sie hier im Ordner an (z. B. `ziele.md`, `features.md`, `architektur.md`) und trage sie in die Tabelle oben ein.

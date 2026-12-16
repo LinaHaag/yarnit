@@ -1,9 +1,12 @@
 import { normalizeGtin } from "@/lib/gtin";
 import { newYarnInput } from "@/lib/yarn-schema";
 import { getYarn, updateYarn } from "@/lib/yarn-store";
+import { apiPerson } from "@/lib/supabase-auth";
 
 /** GET /api/yarns/:barcode → das Garn, oder 404 wenn noch unbekannt. */
 export async function GET(_req: Request, ctx: RouteContext<"/api/yarns/[barcode]">) {
+  const { antwort } = await apiPerson();
+  if (antwort) return antwort;
   const { barcode } = await ctx.params;
   const code = normalizeGtin(barcode);
   if (!code) {
@@ -18,9 +21,11 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/yarns/[barcode]
 
 /**
  * PUT /api/yarns/:barcode: korrigiert die Angaben eines gespeicherten Garns.
- * Noch ohne Login: jede:r kann korrigieren (siehe docs/scanner.md, «Offen»).
+ * Nur angemeldet. Jede angemeldete Person kann korrigieren; der Verlauf steht in yarn_changes.
  */
 export async function PUT(request: Request, ctx: RouteContext<"/api/yarns/[barcode]">) {
+  const { antwort } = await apiPerson();
+  if (antwort) return antwort;
   const { barcode } = await ctx.params;
   const code = normalizeGtin(barcode);
   if (!code) {

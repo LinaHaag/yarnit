@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Stepper } from "@/app/ui/interaktiv";
 import { normalizeGtin } from "@/lib/gtin";
-import { type LabelReading, type Yarn, type YarnLine } from "@/lib/yarn-schema";
+import { type LabelReading, type Yarn, type YarnFields, type YarnLine } from "@/lib/yarn-schema";
 import type { ReadingSource } from "./scanner";
-import { Icon, Badge, Button, Feld, Kopf, Schritte, eingabeClass } from "./ui";
+import { Icon, Badge, Button, Feld, Kopf, Schritte, eingabeClass } from "@/app/ui/bausteine";
 import { Karte, KartenZeile, formatFarbe, formatFaser, formatLauflaenge, formatNadel } from "./yarn-card";
 import { GARNDICKE, NADELGROESSEN, garndickeAusNadel, naechsteNadelgroesse } from "@/lib/garndicke";
 import { Zahlenrad } from "./zahlenrad";
@@ -17,13 +18,26 @@ type Props = {
   source: ReadingSource;
   photoUrl: string | null;
   lines: YarnLine[];
-  onSaved: (yarn: Yarn) => void;
+  onSaved: (yarn: Yarn, daten: GarnDaten) => void;
   onCancel: () => void;
   /** Gesetzt: ein gespeichertes Garn wird korrigiert (PUT statt POST, Strichcode fest). */
   bearbeiten?: boolean;
   /** Gespeicherte Farbe beim Bearbeiten. */
   farbtonStart?: string | null;
+  /** Garn ohne Strichcode (von Hand erfasst): kein Strichcode-Feld, nur ins eigene Material. */
+  ohneStrichcode?: boolean;
+  /** Zeigt «Anzahl Knäuel» und «Färbepartie» (Erfassen fürs eigene Material). */
+  mitKnaeuel?: boolean;
+  startKnaeuel?: number;
+  startPartie?: string | null;
+  /** Eigenes Speichern statt der Wolldatenbank (z. B. Garnprofil bearbeiten). Gibt einen Fehlertext oder null zurück. */
+  speichern?: (daten: GarnDaten) => Promise<string | null>;
+  titel?: string;
+  hinweis?: string;
 };
+
+/** Was das Formular beim Speichern weitergibt. */
+export type GarnDaten = YarnFields & { barcode: string | null; colorHex: string | null; knaeuel: number; partie: string | null };
 
 /** Gespeichertes Garn als Startwerte fürs Formular. */
 export const readingFromYarn = (y: Yarn): LabelReading => ({
@@ -38,7 +52,7 @@ const zuZeilen = (fiber: { material: string; percent: number }[]): FiberRow[] =>
   fiber.length
     ? fiber.map((f) => ({ material: f.material, percent: Math.round(f.percent) || null, eigen: !istBekanntesMaterial(f.material) }))
     : [{ material: "", percent: 100, eigen: false }];
-type Zeile = "code" | "name" | "farbe" | "nadel" | "lauflaenge" | "faser";
+type Zeile = "code" | "name" | "farbe" | "nadel" | "lauflaenge" | "faser" | "partie";
 
 const num = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", ".")));
 const str = (v: string) => (v.trim() === "" ? null : v.trim());
@@ -62,7 +76,26 @@ export function barcodeProblem(code: string): string | null {
 }
 
 /** Ergebnis-Seite (Figma: Scan-Flow Variante C). Erst nach Prüfen und «Speichern» geht das Garn in die Datenbank. */
-export default function YarnForm({ barcode, reading, source, photoUrl, lines, onSaved, onCancel, bearbeiten = false, farbtonStart = null }: Props) {
+export default function YarnForm({
+  barcode,
+  reading,
+  source,
+  photoUrl,
+  lines,
+  onSaved,
+  onCancel,
+  bearbeiten = false,
+  farbtonStart = null,
+  ohneStrichcode = false,
+  mitKnaeuel = false,
+  startKnaeuel = 1,
+  startPartie = null,
+  speichern,
+  titel,
+  hinweis,
+}: Props) {
+  const [knaeuel, setKnaeuel] = useState(startKnaeuel);
+  const [partie, setPartie] = useState(startPartie ?? reading.dyeLot ?? "");
   const [code, setCode] = useState(barcode ?? reading.barcode ?? "");
   const [brand, setBrand] = useState(reading.brand ?? "");
   const [name, setName] = useState(reading.name ?? "");
@@ -82,7 +115,7 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
 
   // Felder, die offen (zum Tippen) sind. Von Hand: alle. Sonst nur die leeren Pflichtfelder.
   const [offen, setOffen] = useState<Set<Zeile>>(() => {
-    if (source === "manual") return new Set<Zeile>(["code", "name"]);
+    if (source === "manual") return new Set<Zeile>(ohneStrichcode ? ["name"] : ["code", "name"]);
     const s = new Set<Zeile>();
     if (!barcode) s.add("code");
     if (!reading.brand || !reading.name) s.add("name");
@@ -129,7 +162,7 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const cf = barcodeProblem(code);
+    const cf = ohneStrichcode ? null : barcodeProblem(code);
     const nf = !brand.trim() || !name.trim() ? "Hersteller und Name fehlen. Bitte von der Banderole abtippen." : null;
     setCodeFehler(cf);
     setNameFehler(nf);
@@ -151,8 +184,16 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
       fiber: faser,
     };
 
+    const daten: GarnDaten = { ...body, barcode: ohneStrichcode ? null : code, knaeuel, partie: str(partie) };
     setSaving(true);
     setError(null);
+    if (speichern || ohneStrichcode) {
+      const problem = speichern ? await speichern(daten) : null;
+      setSaving(false);
+      if (problem) return setError(problem);
+      const jetzt = new Date().toISOString();
+      return onSaved({ ...body, barcode: daten.barcode ?? "", createdAt: jetzt, updatedAt: jetzt, source: "label-photo" }, daten);
+    }
     const senden = (neu: boolean) =>
       fetch(neu ? "/api/yarns" : `/api/yarns/${code}`, {
         method: neu ? "POST" : "PUT",
@@ -165,7 +206,7 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
     const data = res ? await res.json().catch(() => ({})) : {};
     setSaving(false);
     if (!res?.ok) return setError(data.error ?? "Speichern hat nicht geklappt. Bitte nochmals versuchen.");
-    onSaved(data.yarn as Yarn);
+    onSaved(data.yarn as Yarn, daten);
   }
 
   const badge = SOURCE_BADGE[source];
@@ -173,14 +214,14 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
 
   return (
     <form onSubmit={submit} noValidate className="flex min-h-dvh flex-col bg-hintergrund-seite">
-      <Kopf titel={bearbeiten ? "Angaben bearbeiten" : "Ergebnis"} onZurueck={onCancel} />
+      <Kopf titel={titel ?? (bearbeiten ? "Angaben bearbeiten" : "Ergebnis")} onZurueck={onCancel} />
       <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-4">
-        {bearbeiten ? (
+        {hinweis || bearbeiten ? (
           <p className="text-sm leading-5 text-text-sekundaer">
-            Korrigiere, was nicht stimmt, oder ergänze fehlende Angaben. Die Änderung gilt für alle, die diesen Strichcode scannen.
+            {hinweis ?? "Korrigiere, was nicht stimmt, oder ergänze fehlende Angaben. Die Änderung gilt für alle, die diesen Strichcode scannen."}
           </p>
         ) : (
-          <Schritte aktiv={1} />
+          !ohneStrichcode && <Schritte aktiv={1} />
         )}
 
         {photoUrl && (
@@ -298,9 +339,16 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
             </div>
           </KlappZeile>
 
+          {mitKnaeuel && (
+            <div className="flex items-center justify-between gap-2 py-2">
+              <span className="text-xs leading-4 font-medium tracking-[0.2px] text-text-hinweis">Anzahl Knäuel</span>
+              <Stepper label="Anzahl Knäuel" wert={knaeuel} min={0} max={999} onChange={setKnaeuel} />
+            </div>
+          )}
+
           <KlappZeile label="Nadelstärke" wert={formatNadel(nadel)} offen={offen.has("nadel")} onToggle={() => umschalten("nadel")}>
             <div className="flex flex-col gap-2 pb-3">
-              <div className="flex gap-3 rounded-l bg-white p-2">
+              <div className="flex gap-3 rounded-l bg-grau-100 p-2">
                 <Zahlenrad
                   label="von"
                   werte={NADEL_VON}
@@ -350,7 +398,7 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
           <KlappZeile label="Zusammensetzung" wert={formatFaser(faser)} offen={offen.has("faser")} onToggle={() => umschalten("faser")}>
             <div className="flex flex-col gap-2 pb-3">
               {fibers.map((f, i) => (
-                <div key={i} className="flex items-center gap-2 rounded-l bg-white p-2">
+                <div key={i} className="flex items-center gap-2 rounded-l bg-grau-100 p-2">
                   <div className="w-20 shrink-0">
                     <Zahlenrad
                       label={`Anteil ${f.material || `Material ${i + 1}`}`}
@@ -410,16 +458,26 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
                 >
                   + Material hinzufügen
                 </Button>
-                <span className={`text-right text-sm leading-5 whitespace-nowrap ${summe === 100 || summe === 0 ? "text-text-hinweis" : "font-semibold text-status-warnung"}`}>
+                <span className={`text-right text-sm leading-5 whitespace-nowrap ${summe === 100 || summe === 0 ? "text-text-hinweis" : "font-semibold"}`}>
                   {summe === 100 ? "✓ 100 %" : summe === 0 ? "" : `${summe} % von 100`}
                 </span>
               </div>
             </div>
           </KlappZeile>
 
-          {reading.dyeLot && <KartenZeile label="Färbepartie (nur dein Knäuel)" wert={reading.dyeLot} />}
+          {mitKnaeuel ? (
+            <KlappZeile label="Färbepartie (nur dein Knäuel)" wert={str(partie)} offen={offen.has("partie")} onToggle={() => umschalten("partie")}>
+              <div className="pb-3">
+                <Feld label="Partie / Dye Lot">
+                  <input className={input} value={partie} onChange={(e) => setPartie(e.target.value)} placeholder="z. B. 4711" />
+                </Feld>
+              </div>
+            </KlappZeile>
+          ) : (
+            reading.dyeLot && <KartenZeile label="Färbepartie (nur dein Knäuel)" wert={reading.dyeLot} />
+          )}
 
-          {barcode && !offen.has("code") ? (
+          {ohneStrichcode ? null : barcode && !offen.has("code") ? (
             <KartenZeile label="Strichcode" wert={<span className="font-mono">{code}</span>} />
           ) : (
             <KlappZeile
@@ -449,7 +507,7 @@ export default function YarnForm({ barcode, reading, source, photoUrl, lines, on
 
         <div className="mt-auto flex flex-col gap-2 pt-2">
           <Button type="submit" laedt={saving} className="w-full">
-            {bearbeiten ? "Änderungen speichern" : "Speichern"}
+            {bearbeiten || speichern ? "Änderungen speichern" : "Speichern"}
           </Button>
           <Button type="button" stil="text" className="w-full" onClick={onCancel}>
             Abbrechen
@@ -495,7 +553,7 @@ function KlappZeile({
           {!offen && <span className={`text-base leading-6 ${wert ? "text-text-primaer" : "text-text-hinweis italic"}`}>{wert || leer}</span>}
         </span>
         <span className="flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full text-text-sekundaer">
-          {offen ? <span className="text-sm font-semibold text-text-marke">Fertig</span> : <Icon name="edit" size={20} />}
+          {offen ? <span className="text-sm font-semibold">Fertig</span> : <Icon name="edit" size={18} />}
         </span>
       </button>
       {offen && children}

@@ -2,7 +2,14 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_COOKIE_OPTIONS } from "./lib/auth-cookies";
 
-/** Frischt die Supabase-Sitzung auf und schützt /konto (ohne Anmeldung → /login). */
+/** Seiten, die man ohne Anmeldung sieht. Alles andere braucht ein Konto. */
+const OEFFENTLICH = ["/login", "/registrieren", "/passwort-vergessen", "/auth/callback"];
+const istOeffentlich = (pfad: string) => OEFFENTLICH.some((p) => pfad === p || pfad.startsWith(`${p}/`));
+
+/**
+ * Frischt die Supabase-Sitzung auf und schützt die ganze App: ohne Anmeldung → /login
+ * (API-Routen prüfen die Anmeldung selbst und antworten mit 401).
+ */
 export async function proxy(request: NextRequest) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY;
@@ -22,7 +29,7 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getUser();
-  if (!data.user && request.nextUrl.pathname.startsWith("/konto")) {
+  if (!data.user && !istOeffentlich(request.nextUrl.pathname)) {
     const ziel = request.nextUrl.clone();
     ziel.pathname = "/login";
     ziel.search = "";

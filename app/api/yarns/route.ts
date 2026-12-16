@@ -1,12 +1,15 @@
 import { normalizeGtin } from "@/lib/gtin";
 import { newYarnInput, type Yarn, type YarnLine } from "@/lib/yarn-schema";
 import { addYarn, listYarns } from "@/lib/yarn-store";
+import { apiPerson } from "@/lib/supabase-auth";
 
 /**
  * GET /api/yarns: alle bekannten Garnlinien (Marke + Name, eine pro Linie, die neueste gewinnt).
  * Für Vorschläge im Formular und zum Erkennen von Marke/Name im Banderolen-Text.
  */
 export async function GET() {
+  const { antwort } = await apiPerson();
+  if (antwort) return antwort;
   const lines = new Map<string, { line: YarnLine; updatedAt: string }>();
   for (const y of await listYarns()) {
     const key = `${y.brand}\u0000${y.name}`.toLowerCase();
@@ -24,6 +27,8 @@ export async function GET() {
 
 /** POST /api/yarns: speichert ein neues Garn, nachdem die Nutzerin die Angaben bestätigt hat. */
 export async function POST(request: Request) {
+  const { antwort } = await apiPerson();
+  if (antwort) return antwort;
   const body = await request.json().catch(() => null);
   const parsed = newYarnInput.safeParse(body);
   if (!parsed.success) {

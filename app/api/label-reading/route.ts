@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { connection } from "next/server";
 import { claudeConfigured, LabelUnreadableError, readLabel, type ImageMediaType } from "@/lib/read-label";
+import { apiPerson } from "@/lib/supabase-auth";
 
 const MEDIA_TYPES: ImageMediaType[] = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 // Claude nimmt Bilder bis 5 MB. Der Client verkleinert Fotos vorher.
@@ -8,12 +9,16 @@ const MAX_BYTES = 5 * 1024 * 1024;
 
 /** GET: ist Claude auf dem Server eingerichtet? Sonst liest der Browser selbst (Tesseract). */
 export async function GET() {
+  const { antwort } = await apiPerson();
+  if (antwort) return antwort;
   await connection(); // zur Laufzeit prüfen, nicht beim Build
   return Response.json({ claude: claudeConfigured() });
 }
 
 /** POST multipart/form-data mit Feld "image": liest die Banderole mit Claude aus. */
 export async function POST(request: Request) {
+  const { antwort } = await apiPerson();
+  if (antwort) return antwort;
   if (!claudeConfigured()) {
     return Response.json({ error: "Auslesen mit Claude ist nicht eingerichtet." }, { status: 503 });
   }

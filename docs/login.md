@@ -50,9 +50,11 @@ Erreichbar über «···» oben rechts im Profil.
 | Aktionen | `app/(auth)/actions.ts` | Server Actions: anmelden, registrieren, Passwort vergessen / neu / ändern, Apple / Google, abmelden, Konto löschen. |
 | Seiten | `app/(auth)/…` | `/login`, `/registrieren`, `/passwort-vergessen`, `/passwort-neu`, `/konto`, `/konto/passwort`, `/konto/loeschen` |
 | Rückkehr | `app/auth/callback/route.ts` | Mail-Links und Apple / Google: Code gegen Sitzung tauschen, dann weiter. |
-| Startseite | `app/page.tsx` | Vorläufig: «Hallo …», Links zu Scanner und Konto, bis «01 Home» gebaut ist. |
+| Login-Pflicht | `proxy.ts`, `lib/daten.ts` (`sitzung`), `lib/supabase-auth.ts` (`apiPerson`) | Seit Etappe 1: Ohne Anmeldung leitet jede Seite ausser Login, Registrieren, Passwort vergessen und `/auth/callback` auf `/login` um. Die API-Routen antworten mit 401. |
 
-Look «Hell & Klar» mit den Bausteinen aus `app/scan/ui.tsx` (Türkis-Button, Felder, Bottom-Sheet).
+**Seit Etappe 1 im Lo-Fi-Look** ([design-lofi.md](design-lofi.md)): grauer Kreis mit Garn-Icon statt Woll-Szene, schwarze Knöpfe. Der folgende Absatz beschreibt den früheren Look und bleibt als Verlauf stehen. Konto löschen entfernt jetzt auch alle eigenen Daten und Dateien (Material, Projekte, Patterns, Fotos).
+
+Früher: Look «Hell & Klar» mit den Bausteinen aus `app/scan/ui.tsx` (Türkis-Button, Felder, Bottom-Sheet).
 **Woll-Szene auf Anmelden und Registrieren (11.12.2026):** `app/(auth)/login-kopf.tsx` statt einzelnem Knäuel: Pastell-Fläche mit vier
 Wollknäueln in den Markenfarben (Türkis, Pink, Gelb, Lila) und gehäkeltem Rand (Picots) als Übergang zum weissen
 Formular. Die Knäuel sind im Sticker-Stil gezeichnet (`app/scan/knaeuel.tsx`, nach einer Vorlage von Lara
@@ -65,7 +67,7 @@ Registrieren nutzt die kompakte Fassung (`<AuthSeite szene>`, 120 px): Die Kopfz
 über der Szene, damit Platz gespart wird. Auf dem Handy bleiben «Konto erstellen», Apple und Google sichtbar; der
 Hinweis zu den Nutzungsbedingungen und «Schon ein Konto? Anmelden» brauchen etwa 60 px Scrollen (vorher fast null).
 Zurück zum Login geht auch über den Pfeil oben.
-Der Scanner ist noch **nicht** hinter dem Login.
+Seit Etappe 1 ist auch der Scanner hinter dem Login.
 
 **Sicherheit (Stand 11.12.2026):**
 - Passwörter nur als bcrypt-Hash bei Supabase; Secret Key nur auf dem Server (`server-only`), `.env*` nicht in Git.
@@ -82,7 +84,7 @@ Der Scanner ist noch **nicht** hinter dem Login.
 
 ## Offen
 
-- Muss man die E-Mail bestätigen, bevor man loslegen kann (Supabase «Confirm email»)? Wenn ja, fehlt ein Screen «Bestätige deine E-Mail».
+- Datenschutzerklärung und Nutzungsbedingungen fehlen, «Registrieren» verweist aber darauf. Vor einem grösseren Test klären.
 - Zustand «Link abgelaufen» beim Zurücksetzen (mit «Neuen Link senden») ist noch nicht gezeichnet.
 - Konto löschen: sofort endgültig oder mit Frist zum Wiederherstellen? Export vorher anbieten?
 - Einstieg ins Konto über «···» oder ein Zahnrad?

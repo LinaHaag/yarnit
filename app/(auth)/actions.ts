@@ -134,8 +134,23 @@ export async function kontoLoeschen(_: FormStatus, form: FormData): Promise<Form
     // Nur Apple / Google, kein Passwort: «LÖSCHEN» eintippen.
     return { fehler: "Bitte tippe LÖSCHEN ein, um zu bestätigen." };
   }
+  // Fotos und PDFs zuerst löschen (Tabellen hängen am Konto und werden von Supabase mitgelöscht).
+  await loescheDateien(data.user.id).catch(() => {});
   const { error } = await adminClient().auth.admin.deleteUser(data.user.id);
   if (error) return { fehler: "Das Konto konnte nicht gelöscht werden. Versuch es später nochmal." };
   await supabase.auth.signOut();
   redirect("/login?geloescht=1");
+}
+
+/** Alle Dateien der Person im Bucket «yarnit» (Ordner <user_id>/…, auch Unterordner). */
+async function loescheDateien(userId: string) {
+  const speicher = adminClient().storage.from("yarnit");
+  const pfade: string[] = [];
+  const ordner = [userId];
+  while (ordner.length) {
+    const o = ordner.pop()!;
+    const { data } = await speicher.list(o, { limit: 1000 });
+    for (const e of data ?? []) (e.id ? pfade : ordner).push(`${o}/${e.name}`);
+  }
+  for (let i = 0; i < pfade.length; i += 100) await speicher.remove(pfade.slice(i, i + 100));
 }

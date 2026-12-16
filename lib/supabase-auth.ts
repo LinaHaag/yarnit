@@ -22,6 +22,8 @@ export function authKonfiguriert(): boolean {
 export async function authClient() {
   if (!authKonfiguriert()) throw new Error("SUPABASE_URL und SUPABASE_PUBLISHABLE_KEY fehlen in .env.local");
   const store = await cookies();
+  // Der Client liest die Sitzung schon beim Erstellen mit Date.now(): darf nicht im Prerender laufen.
+  await io();
   return createServerClient(URL!, PUBLISHABLE!, {
     cookieOptions: AUTH_COOKIE_OPTIONS,
     cookies: {
@@ -41,8 +43,6 @@ export async function authClient() {
 export async function aktuellePerson() {
   if (!authKonfiguriert()) return null;
   const supabase = await authClient();
-  // getUser() prüft den Ablauf der Sitzung mit Date.now(): darf nicht im Prerender laufen.
-  await io();
   const { data } = await supabase.auth.getUser();
   return data.user;
 }
@@ -70,4 +70,11 @@ export async function appUrl(): Promise<string> {
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   return `${proto}://${host}`;
+}
+
+/** Für API-Routen: angemeldete Person oder eine 401-Antwort. */
+export async function apiPerson(): Promise<{ person: User; antwort?: never } | { person?: never; antwort: Response }> {
+  const person = authKonfiguriert() ? await aktuellePerson() : null;
+  if (!person) return { antwort: Response.json({ error: "Bitte melde dich an." }, { status: 401 }) };
+  return { person };
 }

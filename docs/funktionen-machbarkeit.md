@@ -25,6 +25,31 @@ Stand: 11.12.2026. Ausführliche Bewertung aller Funktionen aus dem Lo-Fi (Figma
 
 1. Nur Web-App (PWA) oder zusätzlich nativer Wrapper (Scan auf iPhone, Teilen-Menü, offline)?
 2. YouTube im ersten Release: nur Beschreibung/Kapitel/eigene Marker oder zweiter KI-Anbieter mit Video?
-3. Führende Fortschritts-Logik: Reihenzähler oder abgehakte Reihen (Lo-Fi, offene Frage 7)?
+3. ~~Führende Fortschritts-Logik.~~ Entschieden am 11.12.2026: **abgehakte Abschnitte** (siehe unten).
 4. ~~Backend/Datenbank-Anbieter.~~ Entschieden am 11.12.2026: **Supabase** (Postgres, Region Europa), Hosting geplant auf Vercel. Details: [scanner.md](scanner.md).
 5. Strichcode-Strategie (eigene, ggf. gemeinsame Liste). Recherche und Vorschlag: [scanner.md](scanner.md).
+
+## Entscheide für den Lo-Fi im Code (11.12.2026)
+
+Vom Team beantwortet, bevor der Lo-Fi gebaut wurde. Details in den Dateien pro Bereich.
+
+- **Echte Daten** in Supabase, Login überall Pflicht. Beispieldaten nur für die Beispiel-Patterns in «Entdecken».
+- **Look:** bewusst Lo-Fi ([design-lofi.md](design-lofi.md)), nur Handy.
+- **Ohne KI beim Testen:** PDF → Text des PDFs als Anleitung (von Hand anpassbar). Fotos → nur angehängt, Rest von Hand.
+  Link/YouTube → Beschreibung als Anleitung, Link wird gespeichert. Dazu «Pattern manuell erfassen».
+- **Fortschritt** kommt nur aus abgehakten Abschnitten (Wiederholungen zählen anteilig). Der **Rundenzähler** ist
+  unabhängig davon: pro Abschnitt zählt man Runden; sind alle Wiederholungen gezählt, wird der Abschnitt abgehakt. Man kann
+  auch ohne Zählen abhaken. Neue Wiederholung = Runde zurück auf 0.
+- **Home:** «Weiter mit» = zuletzt bearbeitetes laufendes Projekt mit aktuellem Abschnitt und Fortschritt; ohne
+  Projekt der Knopf «Neues Projekt beginnen». Slider-Idee gestrichen. **Geändert am 12.12.2026:** Der Rundenzähler auf Home
+  gehört zu keinem Projekt und ist einzeln zurücksetzbar.
+- **KI bleibt das Ziel (12.12.2026):** Pattern erfassen und Banderole lesen sind im Lo-Fi mit KI gezeichnet. Das MVP ohne KI
+  ist eine Abweichung und dort orange markiert.
+- **Projekte:** nur «laufend» und «fertig» (kein «pausiert»). Übersicht Variante B (Karussell). Projekt eröffnen
+  Variante B (3 Schritte). Projekt von Null an: nur Name Pflicht. Anleitung und Projekt immer bearbeitbar. Notizen mit
+  Fotos. Keine Grössen-Varianten im Pattern (sprengt den Rahmen).
+- **Material:** siehe [material.md](material.md).
+- **Patterns:** keine Wishlist mehr, gelikte Patterns sind markiert und filterbar. «Meine Patterns» = hochgeladene +
+  gelikte. Ordner wählt man nicht beim Erfassen, sondern danach. Quellen in «Entdecken» sind Platzhalter.
+- **Profil:** Statistik aus echten Daten, Grössentabelle mit eigenen Massen (nur für sich).
+- **Gestrichen:** Laden-Modus, Maschenproben, Nachkaufen, Volle Knäuel / Angebrochen.

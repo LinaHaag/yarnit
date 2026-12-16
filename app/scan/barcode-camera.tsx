@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BarcodeDetector, prepareZXingModule } from "barcode-detector/ponyfill";
-import { Icon } from "./ui";
+import { Icon } from "@/app/ui/bausteine";
 
 let zxingPrepared = false;
 function prepareOnce() {
