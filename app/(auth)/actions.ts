@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { adminClient, appUrl, authClient, authKonfiguriert, hatPasswort } from "@/lib/supabase-auth";
+import { darfRein, KEIN_ZUGANG } from "@/lib/zugang";
 
 /** Antwort einer Formular-Aktion: Fehlertext, eingegebene Werte (bleiben stehen) oder Erfolg. */
 export type FormStatus = { fehler?: string; email?: string; name?: string; gesendet?: boolean; info?: string };
@@ -21,6 +22,7 @@ export async function anmelden(_: FormStatus, form: FormData): Promise<FormStatu
   const email = text(form, "email");
   const password = String(form.get("passwort") ?? "");
   if (!emailOk(email) || !password) return { email, fehler: "Bitte E-Mail und Passwort eingeben." };
+  if (!darfRein(email)) return { email, fehler: KEIN_ZUGANG };
   const supabase = await authClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
@@ -40,6 +42,7 @@ export async function registrieren(_: FormStatus, form: FormData): Promise<FormS
   if (!name) return { name, email, fehler: "Bitte gib einen Namen ein." };
   if (!emailOk(email)) return { name, email, fehler: "Bitte gib eine gültige E-Mail ein." };
   if (password.length < MIN_PASSWORT) return { name, email, fehler: `Das Passwort braucht mindestens ${MIN_PASSWORT} Zeichen.` };
+  if (!darfRein(email)) return { name, email, fehler: KEIN_ZUGANG };
   const supabase = await authClient();
   const { data, error } = await supabase.auth.signUp({
     email,

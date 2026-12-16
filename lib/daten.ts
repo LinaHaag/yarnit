@@ -1,4 +1,5 @@
 import "server-only";
+import { zugangBeschraenkt } from "./zugang";
 import { redirect } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { aktuellePerson, authClient } from "./supabase-auth";
@@ -294,12 +295,24 @@ export async function meineMasse(db: Db): Promise<Mass[]> {
 
 export const BUCKET = "yarnit";
 
-/** Kurzlebige Links zum Anzeigen. Unbekannte oder fremde Pfade fallen weg. */
+/**
+ * Bilder der Hobbii-Steckbriefe in «Entdecken» liegen nicht bei uns, sondern werden direkt von Hobbiis CDN angezeigt
+ * (keine Kopie, siehe docs/patterns.md). Nur diese eine Adresse ist erlaubt.
+ */
+const EXTERNE_BILDER = "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/";
+
+export function istExternesBild(pfad: string | null | undefined): pfad is string {
+  return Boolean(pfad?.startsWith(EXTERNE_BILDER));
+}
+
+/** Kurzlebige Links zum Anzeigen. Unbekannte oder fremde Pfade fallen weg; erlaubte externe Bilder bleiben wie sie sind. */
 export async function bildLinks(db: Db, pfade: (string | null | undefined)[]): Promise<Record<string, string>> {
-  const liste = [...new Set(pfade.filter((p): p is string => Boolean(p)))];
-  if (liste.length === 0) return {};
-  const { data } = await db.storage.from(BUCKET).createSignedUrls(liste, 60 * 60);
   const links: Record<string, string> = {};
+  // Nur zeigen, solange Yarnit auf das Team beschränkt ist (ERLAUBTE_EMAILS), sonst wäre es öffentlich.
+  if (zugangBeschraenkt()) for (const p of pfade) if (istExternesBild(p)) links[p] = p;
+  const liste = [...new Set(pfade.filter((p): p is string => Boolean(p) && !istExternesBild(p)))];
+  if (liste.length === 0) return links;
+  const { data } = await db.storage.from(BUCKET).createSignedUrls(liste, 60 * 60);
   for (const d of data ?? []) if (d.signedUrl && d.path) links[d.path] = d.signedUrl;
   return links;
 }

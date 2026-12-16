@@ -3,7 +3,7 @@
 //   node --env-file=.env.local scripts/import-katalog.mjs     (oder: npm run import-katalog)
 //
 // Feste IDs: Mehrmals laufen lassen ist gefahrlos, Einträge werden aktualisiert statt verdoppelt.
-// Nur Steckbriefe mit Link zum Original, ohne Anleitung, PDF und Foto (siehe «hinweis» in der Datei).
+// Nur Steckbriefe mit Link zum Original, ohne Anleitung und PDF. Bilder nur als Link auf Hobbii (siehe «hinweis» in der Datei).
 import { readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 
@@ -22,7 +22,8 @@ const rows = daten.patterns.map((p) => ({
   technique: p.technique,
   object: p.object,
   description: p.description,
-  image_path: null,
+  // Nur eine Adresse auf Hobbiis CDN (Anzeige, keine Kopie), siehe lib/daten.ts «EXTERNE_BILDER».
+  image_path: p.bildUrl ?? null,
   source_kind: "katalog",
   source_url: p.sourceUrl,
   source_name: p.sourceName,

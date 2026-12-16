@@ -1,5 +1,5 @@
 {
-  "hinweis": "Steckbriefe für «Entdecken». Nur Fakten (Garne, Nadel, Material, Grösse) und ein Link zur Originalseite. Keine Anleitung, kein PDF, kein Foto: Die Anleitungen sind gratis, aber urheberrechtlich geschützt (© Hobbii, «Alle Rechte vorbehalten»). Entscheid Lina 16.12.2026. Kurzbeschreibungen selbst geschrieben.",
+  "hinweis": "Steckbriefe für «Entdecken»: Fakten, eigene Kurzbeschreibung, Link zum Original. Keine Anleitung und kein PDF (© Hobbii bzw. Designer). Bilder werden nur angezeigt, nicht kopiert: «bildUrl» zeigt auf Hobbiis CDN (Entscheid Lara 16.12.2026, nur solange Yarnit auf das Team beschränkt ist, siehe docs/patterns.md).",
   "abgerufen": "2026-12-16",
   "patterns": [
     {
@@ -12,11 +12,49 @@
       "sourceName": "Hobbii (gratis Anleitung)",
       "info": "Design: Katja Leander Hansen · Hobbii Design\nZwei Garne zusammen gehäkelt.",
       "yarns": [
-        { "id": "g1", "label": "Garn A", "role": "Bouclé", "color": "Forest Green (19)", "weightClass": 4, "weightEstimated": true, "grams": 100, "meters": 160, "skeins": 2, "skeinGrams": 50, "skeinMeters": 80 },
-        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/4", "color": "Jungle Green (111)", "weightClass": 1, "weightEstimated": true, "grams": 50, "meters": 160, "skeins": 1, "skeinGrams": 50, "skeinMeters": 160 }
+        {
+          "id": "g1",
+          "label": "Garn A",
+          "role": "Bouclé",
+          "color": "Forest Green (19)",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 100,
+          "meters": 160,
+          "skeins": 2,
+          "skeinGrams": 50,
+          "skeinMeters": 80
+        },
+        {
+          "id": "g2",
+          "label": "Garn B",
+          "role": "Friends Cotton 8/4",
+          "color": "Jungle Green (111)",
+          "weightClass": 1,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 160,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 160
+        }
       ],
-      "needles": { "type": "haekelnadel", "min": 5, "max": 5 },
-      "materials": [{ "name": "Füllwatte", "count": null }, { "name": "Sicherheitsaugen 9 mm", "count": 2 }]
+      "needles": {
+        "type": "haekelnadel",
+        "min": 5,
+        "max": 5
+      },
+      "materials": [
+        {
+          "name": "Füllwatte",
+          "count": null
+        },
+        {
+          "name": "Sicherheitsaugen 9 mm",
+          "count": 2
+        }
+      ],
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/DSC_0595-hca00d2f8dbbe.jpg?v=1793378979&width=1200"
     },
     {
       "id": "00000000-0000-4000-8000-000000000102",
@@ -28,11 +66,32 @@
       "sourceName": "Hobbii (gratis Anleitung)",
       "info": "Design: Hobbii Design\nGrösse: 50 (54) 58 cm Kopfumfang, Breite ca. 11.5 cm. Garnmenge für die kleinste Grösse.",
       "yarns": [
-        { "id": "g1", "label": "Garn A", "role": "Alpaca Silk", "color": "Fb. 22", "weightClass": null, "grams": 25, "meters": null },
-        { "id": "g2", "label": "Garn B", "role": "Kid Silk", "color": "Fb. 13", "weightClass": null, "grams": 12, "meters": null }
+        {
+          "id": "g1",
+          "label": "Garn A",
+          "role": "Alpaca Silk",
+          "color": "Fb. 22",
+          "weightClass": null,
+          "grams": 25,
+          "meters": null
+        },
+        {
+          "id": "g2",
+          "label": "Garn B",
+          "role": "Kid Silk",
+          "color": "Fb. 13",
+          "weightClass": null,
+          "grams": 12,
+          "meters": null
+        }
       ],
-      "needles": { "type": "haekelnadel", "min": 4.5, "max": 4.5 },
-      "materials": []
+      "needles": {
+        "type": "haekelnadel",
+        "min": 4.5,
+        "max": 4.5
+      },
+      "materials": [],
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/nynne2--12-hdd557c128987.jpg?v=1793378507&width=1200"
     },
     {
       "id": "00000000-0000-4000-8000-000000000103",
@@ -44,22 +103,108 @@
       "sourceName": "Hobbii (gratis Anleitung)",
       "info": "Design: Khuc Cay · Hobbii Design\nHöhe ca. 10 cm.",
       "yarns": [
-        { "id": "g1", "label": "Garn A", "role": "Friends Cotton 8/8", "color": "Oatmilk 03", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 },
-        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/8", "color": "Chocolate 12", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 },
-        { "id": "g3", "label": "Garn C", "role": "Friends Cotton 8/6", "color": "Candyfloss 45", "weightClass": 3, "weightEstimated": true, "grams": 50, "meters": 105, "skeins": 1, "skeinGrams": 50, "skeinMeters": 105 },
-        { "id": "g4", "label": "Garn D", "role": "Friends Cotton 8/6", "color": "Shamrock 104", "weightClass": 3, "weightEstimated": true, "grams": 50, "meters": 105, "skeins": 1, "skeinGrams": 50, "skeinMeters": 105 },
-        { "id": "g5", "label": "Garn E", "role": "Bouclé", "color": "Rose 09", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 80, "skeins": 1, "skeinGrams": 50, "skeinMeters": 80 }
+        {
+          "id": "g1",
+          "label": "Garn A",
+          "role": "Friends Cotton 8/8",
+          "color": "Oatmilk 03",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 75,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 75
+        },
+        {
+          "id": "g2",
+          "label": "Garn B",
+          "role": "Friends Cotton 8/8",
+          "color": "Chocolate 12",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 75,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 75
+        },
+        {
+          "id": "g3",
+          "label": "Garn C",
+          "role": "Friends Cotton 8/6",
+          "color": "Candyfloss 45",
+          "weightClass": 3,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 105,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 105
+        },
+        {
+          "id": "g4",
+          "label": "Garn D",
+          "role": "Friends Cotton 8/6",
+          "color": "Shamrock 104",
+          "weightClass": 3,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 105,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 105
+        },
+        {
+          "id": "g5",
+          "label": "Garn E",
+          "role": "Bouclé",
+          "color": "Rose 09",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 80,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 80
+        }
       ],
-      "needles": { "type": "haekelnadel", "min": 3, "max": 3 },
+      "needles": {
+        "type": "haekelnadel",
+        "min": 3,
+        "max": 3
+      },
       "materials": [
-        { "name": "Häkelnadel 2.5 mm (nur für die Tulpe)", "count": null },
-        { "name": "Sicherheitsaugen 6 mm", "count": 2 },
-        { "name": "Füllmaterial", "count": null },
-        { "name": "Maschenmarkierer", "count": null },
-        { "name": "Schere", "count": null },
-        { "name": "Wollnadel", "count": null },
-        { "name": "Rouge und Pinsel (für die Wangen)", "count": null }
-      ]
+        {
+          "name": "Häkelnadel 2.5 mm (nur für die Tulpe)",
+          "count": null
+        },
+        {
+          "name": "Sicherheitsaugen 6 mm",
+          "count": 2
+        },
+        {
+          "name": "Füllmaterial",
+          "count": null
+        },
+        {
+          "name": "Maschenmarkierer",
+          "count": null
+        },
+        {
+          "name": "Schere",
+          "count": null
+        },
+        {
+          "name": "Wollnadel",
+          "count": null
+        },
+        {
+          "name": "Rouge und Pinsel (für die Wangen)",
+          "count": null
+        }
+      ],
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/minilamb1-h045de244f7bc.jpg?v=1793380448&width=1200"
     },
     {
       "id": "00000000-0000-4000-8000-000000000104",
@@ -71,11 +216,49 @@
       "sourceName": "Hobbii (gratis Anleitung)",
       "info": "Design: Stuck on You Crochet · Hobbii Design\nDurchmesser 35 cm. Mit doppeltem Faden gehäkelt.",
       "yarns": [
-        { "id": "g1", "label": "Garn A", "role": "Friends Cotton 8/8", "color": "Oatmilk (03)", "weightClass": 4, "weightEstimated": true, "grams": 150, "meters": 225, "skeins": 3, "skeinGrams": 50, "skeinMeters": 75 },
-        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/8", "color": "Cognac (17)", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 }
+        {
+          "id": "g1",
+          "label": "Garn A",
+          "role": "Friends Cotton 8/8",
+          "color": "Oatmilk (03)",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 150,
+          "meters": 225,
+          "skeins": 3,
+          "skeinGrams": 50,
+          "skeinMeters": 75
+        },
+        {
+          "id": "g2",
+          "label": "Garn B",
+          "role": "Friends Cotton 8/8",
+          "color": "Cognac (17)",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 75,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 75
+        }
       ],
-      "needles": { "type": "haekelnadel", "min": 6, "max": 6 },
-      "materials": [{ "name": "Stopfnadel", "count": null }, { "name": "Maschenmarkierer (optional)", "count": null }]
+      "needles": {
+        "type": "haekelnadel",
+        "min": 6,
+        "max": 6
+      },
+      "materials": [
+        {
+          "name": "Stopfnadel",
+          "count": null
+        },
+        {
+          "name": "Maschenmarkierer (optional)",
+          "count": null
+        }
+      ],
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/img-1767-h76b773e3a907.jpg?v=1793378924&width=1200"
     },
     {
       "id": "00000000-0000-4000-8000-000000000105",
@@ -87,11 +270,665 @@
       "sourceName": "Hobbii (gratis Anleitung)",
       "info": "Design: Stuck on You Crochet · Hobbii Design\nGrösse 45 × 35 cm. Mit doppeltem Faden gehäkelt.",
       "yarns": [
-        { "id": "g1", "label": "Garn A", "role": "Friends Cotton 8/8", "color": "Oatmilk (03)", "weightClass": 4, "weightEstimated": true, "grams": 250, "meters": 375, "skeins": 5, "skeinGrams": 50, "skeinMeters": 75 },
-        { "id": "g2", "label": "Garn B", "role": "Friends Cotton 8/8", "color": "Hunter Green (116)", "weightClass": 4, "weightEstimated": true, "grams": 50, "meters": 75, "skeins": 1, "skeinGrams": 50, "skeinMeters": 75 }
+        {
+          "id": "g1",
+          "label": "Garn A",
+          "role": "Friends Cotton 8/8",
+          "color": "Oatmilk (03)",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 250,
+          "meters": 375,
+          "skeins": 5,
+          "skeinGrams": 50,
+          "skeinMeters": 75
+        },
+        {
+          "id": "g2",
+          "label": "Garn B",
+          "role": "Friends Cotton 8/8",
+          "color": "Hunter Green (116)",
+          "weightClass": 4,
+          "weightEstimated": true,
+          "grams": 50,
+          "meters": 75,
+          "skeins": 1,
+          "skeinGrams": 50,
+          "skeinMeters": 75
+        }
       ],
-      "needles": { "type": "haekelnadel", "min": 6, "max": 6 },
-      "materials": [{ "name": "Stopfnadel", "count": null }, { "name": "Maschenmarkierer (optional)", "count": null }]
+      "needles": {
+        "type": "haekelnadel",
+        "min": 6,
+        "max": 6
+      },
+      "materials": [
+        {
+          "name": "Stopfnadel",
+          "count": null
+        },
+        {
+          "name": "Maschenmarkierer (optional)",
+          "count": null
+        }
+      ],
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/img-1781-heb722cd14f09.jpg?v=1793380420&width=1200"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000106",
+      "title": "Einfacher Hexenhut",
+      "technique": "haekeln",
+      "object": "Mütze",
+      "description": "Spitzer Hexenhut mit Krempe, von oben nach unten in einer Spirale gehäkelt. Über Zunahmen leicht an den Kopf anzupassen.",
+      "sourceUrl": "https://hobbii.ch/products/hp-ftemzk-simple-witch-hat",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/IMG20260810135834_3-hf8fcc0b6c823.jpg?v=1793381698&width=1200",
+      "info": "Design: Once Upon a Cheerio\nSchwierigkeit: Anfänger\nGrösse: Einheitsgrösse (Kopfumfang ca. 53–56 cm), Länge 51 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000107",
+      "title": "Altenkirchen Ember – Schultertuch",
+      "technique": "stricken",
+      "object": "Schal",
+      "description": "Grosses asymmetrisches Dreieckstuch, an einer Ecke begonnen und mit Zunahmen in jeder zweiten Reihe gestrickt. Gutes erstes Tuch.",
+      "sourceUrl": "https://hobbii.ch/products/hp-qkhsyx-altenkirchen-ember-shawl",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Altenkirschen_Shawl-01-h2a7513e8548b.jpg?v=1793380578&width=1200",
+      "info": "Design: Katharina Müller – My Favourite Stitches\nSchwierigkeit: Anfänger\nGrösse: ca. 200 × 135 × 150 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000108",
+      "title": "Rav Blaze – Schultertuch",
+      "technique": "stricken",
+      "object": "Schal",
+      "description": "Dreieckstuch mit zwei Fäden gleichzeitig, vom Hals nach unten mit kleinem Lochmuster gestrickt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-hsc56e-rav-blaze-shawl",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Rav_Shawl-8-h8a8501a67337.jpg?v=1793381667&width=1200",
+      "info": "Design: Sys Fredens\nSchwierigkeit: Fortgeschritten\nGrösse: ca. 164 × 90 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000109",
+      "title": "Romance Wicked – Tuch",
+      "technique": "haekeln",
+      "object": "Schal",
+      "description": "Luftiges Halbkreistuch aus einem einzigen Knäuel Farbverlaufsgarn, mit hohen Maschen und Spitzenmotiven.",
+      "sourceUrl": "https://hobbii.ch/products/hp-kx6jnb-romance-wicked-shawl",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Romance_Shawl-11-h5c09422bdb43.jpg?v=1793380570&width=1200",
+      "info": "Design: It Was Yarn – Kate Kosenko (Veselunka)\nSchwierigkeit: Fortgeschritten\nGrösse: Radius 55 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000110",
+      "title": "Cheerful Sparkle – Kinderrock",
+      "technique": "stricken",
+      "object": "Anderes",
+      "description": "Einfacher Kinderrock aus Baumwolle mit einem Faden Paillettengarn für etwas Glitzer. Schnell gestrickt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-pew7cd-cheerful-sparkle-children-s-skirt",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Cheerful_Kids_Skirt_Resized_-01-hdb7bdb246047.jpg?v=1793381687&width=1200",
+      "info": "Design: Wolle Rapunzel\nSchwierigkeit: Anfänger\nGrösse: 2 (3) 4 (5) Jahre\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000111",
+      "title": "Arrowhead Cardigan",
+      "technique": "haekeln",
+      "object": "Pulli",
+      "description": "Weite Häkeljacke mit Pfeilmuster, Rumpf- und Ärmellänge anpassbar. Mit 10–14 cm Mehrweite gedacht.",
+      "sourceUrl": "https://hobbii.ch/products/hp-fkyysj-arrowhead-cardigan",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/PXL_20260622_104128904-h1cbd67240bd6.jpg?v=1793380541&width=1200",
+      "info": "Design: Nomad Stitches\nSchwierigkeit: Fortgeschritten\nGrösse: 10 Grössen, Brustumfang 82–173,5 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000112",
+      "title": "Flower Power Top",
+      "technique": "haekeln",
+      "object": "Pulli",
+      "description": "Anliegendes Sommertop mit Blumenmotiven. Rumpflänge anpassbar, auf Wunsch mit Formgebung für die Brust.",
+      "sourceUrl": "https://hobbii.ch/products/hp-mnpwq5-flower-power-top",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/PXL_20260622_101952049-h45499f460be1.jpg?v=1793380541&width=1200",
+      "info": "Design: Nomad Stitches\nSchwierigkeit: Fortgeschritten\nGrösse: 9 Grössen, ohne Mehrweite\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000113",
+      "title": "Summer Lotus Sparkle – Pullover",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Leichter Raglan-Pullover mit I-Cord-Kanten, von oben nach unten mit Baumwolle und Paillettengarn zusammen gestrickt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-ytbyb6-summer-lotus-sparkle-blouse",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Summer_Lotus_Moonlace_Resized-13-hff1f8dfb7334.jpg?v=1793380540&width=1200",
+      "info": "Design: Maria Sølvtofte\nSchwierigkeit: Fortgeschritten\nGrösse: XS–2XL, Umfang 77–112 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000114",
+      "title": "Wendy Fluffy – Pullover",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Flauschiger Raglan-Pullover von oben nach unten, zwei Fäden zusammen, mit verkürzten Reihen am Hals.",
+      "sourceUrl": "https://hobbii.ch/products/hp-ytr4k5-wendy-fluffy-sweater",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Resized_Fluffy_Wendy_Beige-2-h52b8901bc65c.jpg?v=1793380501&width=1200",
+      "info": "Design: Sys Fredens\nSchwierigkeit: Fortgeschritten\nGrösse: S–XXL, Breite 46–57 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000115",
+      "title": "Vignale Sparkle – Kurzer Cardigan",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Kurze, luftige Jacke aus Mohair-Seide, von unten nach oben in Hin- und Rückreihen gestrickt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-pdafeg-vignale-sparkle-cropped-cardigan",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Vignale_Short_Cardigan_Moonlace_Edition_-_00012-h0e6999e07562.jpg?v=1793380556&width=1200",
+      "info": "Design: @lynxrows\nSchwierigkeit: Fortgeschritten\nGrösse: XS–XL, Brustumfang 67–116 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000116",
+      "title": "Summer Breeze Sparkle – Strandtasche",
+      "technique": "haekeln",
+      "object": "Tasche",
+      "description": "Grosse Strandtasche, vom runden Boden aus mit einfachem Stäbchenmuster nach oben gehäkelt, Henkel aus festen Maschen.",
+      "sourceUrl": "https://hobbii.ch/products/hp-rrdv3f-summer-breeze-sparkle-beach-bag",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Summer_Breeze_Beach_Bag_Moonlace-2-ha02ef0e0a069.jpg?v=1793381678&width=1200",
+      "info": "Design: Tine Sommer Hansen\nSchwierigkeit: Anfänger\nGrösse: ca. 46 × 52 cm (ohne Henkel)\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000117",
+      "title": "Alpine – Pullover",
+      "technique": "haekeln",
+      "object": "Pulli",
+      "description": "Gehäkelter Pullover mit Strukturmuster, mit etwa 5 cm Mehrweite gedacht.",
+      "sourceUrl": "https://hobbii.ch/products/hp-kctjmd-alpine-sweater",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/1000032820-h24eb071879f5.jpg?v=1793380549&width=1200",
+      "info": "Design: Crafty Maz Designs\nSchwierigkeit: Fortgeschritten\nGrösse: XS–2XL, Brustumfang 71–122 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000118",
+      "title": "Love for Squares – Decke",
+      "technique": "haekeln",
+      "object": "Decke",
+      "description": "Decke aus grossen Quadrat-Motiven. Die Grösse bestimmst du über die Anzahl Motive (2 × 2 bis 5 × 5).",
+      "sourceUrl": "https://hobbii.ch/products/hp-qeqyk5-love-for-squares-blanket",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/20260404_123006-h7c1cab129848.jpg?v=1793380517&width=1200",
+      "info": "Design: Crafty Maz Designs\nSchwierigkeit: Fortgeschritten\nGrösse: 86 × 86 bis 208 × 208 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000119",
+      "title": "Summer Splash Nellie",
+      "technique": "stricken",
+      "object": "Amigurumi",
+      "description": "Gestrickter Babyelefant im gestreiften Badeanzug, der in einem Schwimmring liegt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-kht3h6-summer-splash-nellie",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/summer_splash_nellie_5_-h4d4e9d541311.jpg?v=1793380521&width=1200",
+      "info": "Design: Claire Fairall\nSchwierigkeit: Fortgeschritten\nGrösse: 24 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000120",
+      "title": "Milo der Dino",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Weicher Dino mit langem Hals aus flauschigem Garn. Einfache Form, die Teile werden zusammengenäht.",
+      "sourceUrl": "https://hobbii.ch/products/hp-fwccrm-milo-the-dino",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/DSC_0621-hc058c5337fa9.jpg?v=1793380493&width=1200",
+      "info": "Design: Katja Leander Hansen\nSchwierigkeit: Anfänger\nGrösse: 26 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000121",
+      "title": "Widget und Bolt – die Roboter",
+      "technique": "stricken",
+      "object": "Amigurumi",
+      "description": "Zwei gestrickte Roboter, ein grosser und ein kleiner, als Spielzeug-Duo.",
+      "sourceUrl": "https://hobbii.ch/products/hp-dhqet6-widget-and-bolt-the-robots",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Bolt_and_Widget_hobbii_3_-h2bcff1367a70.jpg?v=1793381622&width=1200",
+      "info": "Design: Claire Fairall\nSchwierigkeit: Fortgeschritten\nGrösse: 26 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000122",
+      "title": "Coastal Gleam – Tuch",
+      "technique": "haekeln",
+      "object": "Schal",
+      "description": "Langes Tuch mit offenem Lochmuster und gehäkelten Muscheln an einer Seite.",
+      "sourceUrl": "https://hobbii.ch/products/hp-ync77f-coastal-gleam-shawl",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/PXL_20260214_154108227.MP-hfb0c7c6b4c28.jpg?v=1793380477&width=1200",
+      "info": "Design: It Was Yarn – Kate Kosenko (Veselunka)\nSchwierigkeit: Fortgeschritten\nGrösse: ca. 240 × 40 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000123",
+      "title": "Lavender Field – T-Shirt",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Gestricktes T-Shirt mit Rundpasse und kurzen Ärmeln, Ärmellänge anpassbar.",
+      "sourceUrl": "https://hobbii.ch/products/hp-ynrppj-lavender-field-t-shirt",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/sari_nordlund_hobbii_summer-19_1_-h57cd98b4fa71.jpg?v=1793380540&width=1200",
+      "info": "Design: Sari Nordlund\nSchwierigkeit: Fortgeschritten\nGrösse: 9 Grössen, Brustumfang 77–153 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000124",
+      "title": "Tide Lace – Top",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Anliegendes Träger-Top mit Lochmuster, ohne oder mit leichter negativer Mehrweite.",
+      "sourceUrl": "https://hobbii.ch/products/hp-xt3eg6-tide-lace-camisole",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/sari_nordlund_hobbii_summer-9-h224e5bd09c85.jpg?v=1793380489&width=1200",
+      "info": "Design: Sari Nordlund\nSchwierigkeit: Fortgeschritten\nGrösse: 9 Grössen, Brustumfang 76,5–156,5 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000125",
+      "title": "Breeze Wave – Kleid",
+      "technique": "haekeln",
+      "object": "Anderes",
+      "description": "Locker sitzendes Häkelkleid aus mitteldickem Garn, einfache Konstruktion. Grösse nach dem Hüftumfang wählen.",
+      "sourceUrl": "https://hobbii.ch/products/hp-k4kddx-breeze-wave-dress",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/PXL_20260307_150258626-h14bdf7b59c34.jpg?v=1793378979&width=1200",
+      "info": "Design: It Was Yarn – Kate Kosenko (Veselunka)\nSchwierigkeit: Fortgeschritten\nGrösse: 5 Grössen, Hüftbreite 50–78 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000126",
+      "title": "Sasha – Kleid",
+      "technique": "stricken",
+      "object": "Anderes",
+      "description": "Gestricktes Kleid mit etwa 10 cm Mehrweite an der Brust.",
+      "sourceUrl": "https://hobbii.ch/products/hp-qfsmq3-sasha-dress",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/IMG_3912-h8752bda4e4f0.jpg?v=1793378979&width=1200",
+      "info": "Design: Le Pull · Copenhagen Fibers\nSchwierigkeit: Fortgeschritten\nGrösse: XS–4XL, Brustumfang 78–134 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000127",
+      "title": "Maddy – Top",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Eng anliegendes Strick-Top mit deutlich negativer Mehrweite.",
+      "sourceUrl": "https://hobbii.ch/products/hp-ddqvmr-maddy-top",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/maddy_2e-hbf60b3bc033a.jpg?v=1793378976&width=1200",
+      "info": "Design: Le Pull · Copenhagen Fibers\nSchwierigkeit: Fortgeschritten\nGrösse: XS–4XL, Brustumfang 78–134 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000128",
+      "title": "Jackie – Baskenmütze",
+      "technique": "haekeln",
+      "object": "Mütze",
+      "description": "Luftige Baskenmütze im klassischen Granny-Muster, von oben nach unten in Runden gehäkelt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-f6g77f-jackie-beret",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/copy_E6607CD0-E0E9-40BF-9609-F86843C3A55B-h2429a972a15c.jpg?v=1793381635&width=1200",
+      "info": "Design: Le Pull · Copenhagen Fibers\nSchwierigkeit: Anfänger\nGrösse: S (54–56 cm), M (57–59 cm)\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000129",
+      "title": "BB – Scrunchie",
+      "technique": "haekeln",
+      "object": "Accessoire",
+      "description": "Voluminöses Haargummi, direkt um einen Gummi gehäkelt, mit Randdetails und angenähtem Band.",
+      "sourceUrl": "https://hobbii.ch/products/hp-sasrfa-bb-scrunchie",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/bbh2-h682780d1f09e.jpg?v=1793380477&width=1200",
+      "info": "Design: Le Pull · Copenhagen Fibers\nSchwierigkeit: Anfänger\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000130",
+      "title": "Selina – Kimono-Jacke",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Gerade geschnittene Kimono-Jacke aus einfachen Teilen.",
+      "sourceUrl": "https://hobbii.ch/products/hp-mdw7dv-selina-kimono-cardigan",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/schachenmayr-booklet-alva-silk-4-designs-hf30bc1dcf8ef.jpg?v=1793380464&width=1200",
+      "info": "Design: Käte Stödter · Schachenmayr\nSchwierigkeit: Anfänger\nGrösse: XS–XL, Länge 68–72 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000131",
+      "title": "Simona – Tuch",
+      "technique": "stricken",
+      "object": "Schal",
+      "description": "Rechteckiges Tuch mit zartem Lochmuster über fünf Reihen, Anfang und Ende kraus rechts.",
+      "sourceUrl": "https://hobbii.ch/products/hp-ctr6xn-simona-shawl",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Simona_-_Shawl_Simona_Shawl-ha28913be6196.jpg?v=1794301809&width=1200",
+      "info": "Design: Käte Stödter · Schachenmayr\nSchwierigkeit: Fortgeschritten\nGrösse: ca. 40 × 180 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000132",
+      "title": "Selia – Damen-Pullunder",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Sommerlicher Pullunder in Einzelteilen, von unten nach oben gestrickt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-eba5eg-selia-vest",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Selia_Vest_Schachenmayr-0-hd14a59fd79a5.jpg?v=1794299710&width=1200",
+      "info": "Design: Käte Stödter · Schachenmayr\nSchwierigkeit: Anfänger\nGrösse: XS–XL, Länge 60–66 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000133",
+      "title": "Sarina – Schal",
+      "technique": "stricken",
+      "object": "Schal",
+      "description": "Schal in einem Stück mit Strukturmuster aus rechten und linken Maschen nach Strickschrift, Ränder kraus rechts.",
+      "sourceUrl": "https://hobbii.ch/products/hp-atmc4y-sarina-shawl",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/486649582_3927809000698877_4420301877860885215_n-h90eed1d1e07c.jpg?v=1793380460&width=1200",
+      "info": "Design: Käte Stödter · Schachenmayr\nSchwierigkeit: Anfänger\nGrösse: ca. 25 × 180 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000134",
+      "title": "Strawberry Kleidchen",
+      "technique": "haekeln",
+      "object": "Anderes",
+      "description": "Gehäkeltes Mädchenkleid mit Erdbeer-Motiv, mit Glitzer- oder Baumwollgarn.",
+      "sourceUrl": "https://hobbii.ch/products/hp-1003813-strawberry-dress",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/strawberry-dress1-square-he62f35942ebf.jpg?v=1793380484&width=1200",
+      "info": "Design: Catalina Ungureanu – ByKaterina · Hobbii Design\nSchwierigkeit: Fortgeschritten\nGrösse: 6 Monate bis 8 Jahre\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000135",
+      "title": "Kawaii Panda – Körbchen",
+      "technique": "haekeln",
+      "object": "Anderes",
+      "description": "Kleiner Panda-Korb fürs Kinderzimmer aus Textilgarn und Baumwolle. Schnelles Projekt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-1003818-kawaii-panda-basket",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/20200510284748294734334767-square-he68a64ac16b3.jpg?v=1793378970&width=1200",
+      "info": "Design: Jennifer Santos – Super Cute Design\nSchwierigkeit: Anfänger\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000136",
+      "title": "Binky Clown",
+      "technique": "stricken",
+      "object": "Amigurumi",
+      "description": "Gestrickte Clownpuppe in Pastellfarben mit Kleidern zum Kuscheln.",
+      "sourceUrl": "https://hobbii.ch/products/hp-mb3rhg-binky-clown",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Binky_clown_Hobbii_6_-h108a01d56ede.jpg?v=1793381645&width=1200",
+      "info": "Design: Claire Fairall\nSchwierigkeit: Fortgeschritten\nGrösse: 25 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000137",
+      "title": "Trio Crochet Top",
+      "technique": "haekeln",
+      "object": "Pulli",
+      "description": "Häkeltop aus nur drei Rechtecken, ganz ohne Formgebung. Gut für den Einstieg in Kleidung.",
+      "sourceUrl": "https://hobbii.ch/products/hp-st3rg6-trio-crochet-top",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Design_uden_navn_57_-ha9cb77a55b4e.jpg?v=1793380455&width=1200",
+      "info": "Design: Wonder.netting\nSchwierigkeit: Anfänger\nGrösse: XS–XXL\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000138",
+      "title": "Bird Garland",
+      "technique": "haekeln",
+      "object": "Anderes",
+      "description": "Girlande aus vier Vögeln und drei Blumen, beliebig verlängerbar und frei zu besticken.",
+      "sourceUrl": "https://hobbii.ch/products/hp-pzdtnf-bird-garland",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/GarlandA-h588a8c9a75c6.jpg?v=1793378971&width=1200",
+      "info": "Design: Amour Fou Crochet\nSchwierigkeit: Anfänger\nGrösse: ca. 100 cm lang\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000139",
+      "title": "Bird Nest",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Vogelnest mit kleinem Vogel, in Spiralrunden gehäkelt. Garn und Nadel wie angegeben nehmen, sonst passt der Vogel nicht.",
+      "sourceUrl": "https://hobbii.ch/products/hp-vch4c6-bird-nest",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/BirdNestA-haf350740dc80.jpg?v=1793380452&width=1200",
+      "info": "Design: Amour Fou Crochet\nSchwierigkeit: Anfänger\nGrösse: Nest ca. 24 cm, Vogel ca. 6 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000140",
+      "title": "Spring Birds",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Mehrere Vögel auf einem Ast, in Spiralrunden gehäkelt und zusammengenäht.",
+      "sourceUrl": "https://hobbii.ch/products/hp-mcp4cm-spring-birds",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/SpringBirdsB-hd2d341be4d32.jpg?v=1793378969&width=1200",
+      "info": "Design: Amour Fou Crochet\nSchwierigkeit: Fortgeschritten\nGrösse: Vögel je 9 cm, Ast 22 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000141",
+      "title": "Yarn Yolk – Tischset",
+      "technique": "haekeln",
+      "object": "Anderes",
+      "description": "Eiförmiges, gestreiftes Tischset für Ostern, etwa 100 g pro Stück.",
+      "sourceUrl": "https://hobbii.ch/products/hp-dntd5p-yarn-yolk-placemat",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/PXL_20260214_150557015-h8e625df6f08c.jpg?v=1793381613&width=1200",
+      "info": "Design: It Was Yarn – Kate Kosenko (Veselunka)\nSchwierigkeit: Fortgeschritten\nGrösse: 43 × 31,5 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000142",
+      "title": "Mini Bunny – Mini-Osterfreunde",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Kleiner Hase in etwa zwei Stunden. Kopf, Körper, Arme und Beine in einem Stück, kaum Nähen.",
+      "sourceUrl": "https://hobbii.ch/products/hp-n7xvjn-mini-bunny-mini-easter-friends",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/minibunny3-h715c9b5e55c1.jpg?v=1793378948&width=1200",
+      "info": "Design: Khuc Cay\nSchwierigkeit: Anfänger\nGrösse: ca. 10 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000143",
+      "title": "Mini Chick – Mini-Osterfreunde",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Kleines Küken in etwa zwei Stunden. Kopf, Körper, Arme und Beine in einem Stück, kaum Nähen.",
+      "sourceUrl": "https://hobbii.ch/products/hp-bvg5hx-mini-chick-mini-easter-friends",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/minichick1-h920381e4fd71.jpg?v=1793378949&width=1200",
+      "info": "Design: Khuc Cay\nSchwierigkeit: Anfänger\nGrösse: ca. 10 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000144",
+      "title": "Deep Tide – Pullover",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Sehr weiter Pullover, von oben nach unten glatt rechts gestrickt, mit etwa 25 cm Bewegungsspielraum.",
+      "sourceUrl": "https://hobbii.ch/products/hp-wcwhtb-deep-tide-sweater",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/1-h23aed2bbc455.jpg?v=1796068213&width=1200",
+      "info": "Design: Neringa Rūkė · Copenhagen Fibers\nSchwierigkeit: Anfänger\nGrösse: 8 Grössen, Brustumfang 101,5–161 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000145",
+      "title": "Copper Crest – Pullover",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Körpernaher Pullover im Rippenmuster, von oben nach unten gestrickt.",
+      "sourceUrl": "https://hobbii.ch/products/hp-dbshvz-copper-crest-sweater",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/20251126-DSC06997-h0bc44c2659e4.jpg?v=1793381620&width=1200",
+      "info": "Design: Neringa Rūkė · Copenhagen Fibers\nSchwierigkeit: Fortgeschritten\nGrösse: 8 Grössen, Brustumfang 84–141 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000146",
+      "title": "Hazy Whisper – Pullover",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Pullover von oben nach unten glatt rechts, mit etwa 5 cm Bewegungsspielraum.",
+      "sourceUrl": "https://hobbii.ch/products/hp-m7mwrn-hazy-whisper-sweater",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/1-h7c47f67c6e07.jpg?v=1796071814&width=1200",
+      "info": "Design: Neringa Rūkė · Copenhagen Fibers\nSchwierigkeit: Fortgeschritten\nGrösse: 8 Grössen, Brustumfang 87,5–145 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000147",
+      "title": "Umber Cloud – Pullover",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Übergrosser, kurzer Pullover mit etwa 30 cm Bewegungsspielraum.",
+      "sourceUrl": "https://hobbii.ch/products/hp-zzt4jk-umber-cloud-sweater",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/1-h724a4b3b3e55.jpg?v=1796067014&width=1200",
+      "info": "Design: Neringa Rūkė · Copenhagen Fibers\nSchwierigkeit: Fortgeschritten\nGrösse: 8 Grössen, Brustumfang 113–165,5 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000148",
+      "title": "Celestia Sand – Pullover",
+      "technique": "stricken",
+      "object": "Pulli",
+      "description": "Hüftlanger Pullover mit etwa 15 cm Bewegungsspielraum.",
+      "sourceUrl": "https://hobbii.ch/products/hp-yjxm5b-celestia-sand-sweater",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/20251126-DSC07008-hac3df72bfedc.jpg?v=1793381643&width=1200",
+      "info": "Design: Neringa Rūkė · Copenhagen Fibers\nSchwierigkeit: Fortgeschritten\nGrösse: 8 Grössen, Brustumfang 91–155,5 cm\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000149",
+      "title": "Bianca Hare",
+      "technique": "haekeln",
+      "object": "Amigurumi",
+      "description": "Häsin in Spiralrunden, Kopf und Körper in einem Stück, dazu drei Accessoires.",
+      "sourceUrl": "https://hobbii.ch/products/hp-haavmt-bianca-hare",
+      "sourceName": "Hobbii (gratis Anleitung)",
+      "bildUrl": "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/Copy_of_Bianca_Hare_02_Square-h98e89d5c47e5.jpg?v=1793380440&width=1200",
+      "info": "Design: Pica Pau\nSchwierigkeit: Fortgeschritten\nGrösse: ca. 26 cm (ohne Ohren)\nGarn und Nadel stehen in der Anleitung beim Original.",
+      "yarns": [],
+      "needles": null,
+      "materials": []
     }
   ]
 }
