@@ -49,7 +49,13 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
       />
       <article className="flex flex-col gap-5 px-5 pb-8">
         {p.imagePath ? (
-          <Bild src={links[p.imagePath]} alt={`Bild: ${p.title}`} className="aspect-[3/2] w-full rounded-lg" />
+          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-sand-100">
+            {/* Unscharfer Hintergrund aus demselben Bild, davor das ganze Bild in der Mitte. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- signierter Link */}
+            <img src={links[p.imagePath]} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" />
+            {/* eslint-disable-next-line @next/next/no-img-element -- signierter Link */}
+            <img src={links[p.imagePath]} alt={`Bild: ${p.title}`} className="relative h-full w-full object-contain" />
+          </div>
         ) : p.katalog ? (
           <Bild alt="" icon="nadel" className="aspect-[3/2] w-full rounded-lg" />
         ) : null}
@@ -72,6 +78,8 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
           </div>
           {v.allesDa ? (
             <p className="flex items-center gap-2 text-xs text-sand-800"><Tag dunkel weiss>Alles da</Tag> Garn und Nadel aus deinem Material</p>
+          ) : v.fehlt?.art === "kein-garn" ? (
+            <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>Fehlt</Tag> Du hast kein passendes Garn registriert</p>
           ) : v.fehlt?.gramm ? (
             <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>~{zahl(v.fehlt.gramm, 0)} g fehlen</Tag> {v.fehlt.label} reicht noch nicht (geschätzt)</p>
           ) : null}
@@ -96,7 +104,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
             <h2 id="nadeln" className="font-display text-[19px] leading-6 font-semibold">Nadeln</h2>
             <div className="flex flex-col gap-3 rounded-lg bg-white p-4">
              <div className="flex items-center gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blau-300" aria-hidden><Icon name="nadel" size={20} /></span>
+              <Icon name="nadel" size={20} />
               <span className="flex-1">
                 <span className="block text-[15px] font-semibold">
                   {NADEL_NAME[p.needles.type]} {zahl(p.needles.min)}{p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm
@@ -116,8 +124,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
             <h2 id="material" className="text-xs text-sand-800">Weiteres Material</h2>
             <ul className="flex flex-col gap-2">
               {p.materials.map((m, i) => (
-                <li key={i} className="flex min-h-12 items-center gap-3 text-[15px] font-semibold">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-creme-50" aria-hidden><Icon name="nadel" size={20} /></span>
+                <li key={i} className="flex min-h-10 items-center gap-3 text-[15px] font-semibold">
                   <span className="flex-1">{m.name}</span>
                   {m.count != null && m.count > 1 && <span className="text-[13px] font-normal text-sand-800">{m.count} Stück</span>}
                 </li>
@@ -132,7 +139,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
           <section aria-labelledby="info" className="flex gap-3 rounded-lg bg-sand-100 p-4">
             <Icon name="info" size={20} />
             <div>
-              <h2 id="info" className="pb-1 text-[13px] font-semibold">Gut zu wissen</h2>
+              <h2 id="info" className="pb-1 text-[13px] font-semibold">Abkürzungen und Hinweise</h2>
               <p className="text-[13px] leading-[18px] whitespace-pre-line text-sand-800">{p.info}</p>
             </div>
           </section>
@@ -191,16 +198,21 @@ function GarnKarte({ g, garne, fotos }: { g: PatternGarn; garne: StashYarn[]; fo
         <Icon name="garn" size={20} /> {g.label}{g.role ? ` – ${g.role}` : ""}
       </p>
       <dl className="grid grid-cols-3 gap-3 text-xs text-sand-800">
-        <div><dt>Dicke</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.weightClass != null ? DICKE_KURZ[g.weightClass] : "–"}</dd></div>
+        <div><dt>Dicke{g.weightEstimated ? " (geschätzt)" : ""}</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.weightClass != null ? DICKE_KURZ[g.weightClass] : "–"}</dd></div>
         <div><dt>Menge</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.grams ? `${zahl(g.grams)} g` : "–"}</dd></div>
         <div><dt>Lauflänge</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.meters ? `${zahl(g.meters, 0)} m` : "–"}</dd></div>
       </dl>
+      {g.skeins ? (
+        <p className="text-xs text-sand-800">
+          {zahl(g.skeins)} Knäuel{g.skeinGrams || g.skeinMeters ? ` à ${[g.skeinGrams ? `${zahl(g.skeinGrams)} g` : null, g.skeinMeters ? `${zahl(g.skeinMeters, 0)} m` : null].filter(Boolean).join(" = ")}` : ""}
+        </p>
+      ) : null}
       <div className="flex flex-col gap-2">
         <p className="text-xs text-sand-800">Aus deinem Material{g.meters ? " (Menge geschätzt)" : ""}</p>
         {g.weightClass == null ? (
           <p className="text-[13px] text-sand-800">Ohne Garndicke im Pattern können wir nichts vorschlagen.</p>
         ) : treffer.length === 0 ? (
-          <p className="text-[13px] text-sand-800">Kein Garn in dieser Dicke in deinem Material.</p>
+          <p className="text-[13px] text-sand-800">Fehlt: Du hast kein passendes Garn in dieser Dicke registriert.</p>
         ) : (
           <>
             {reicht.length === 0 && <p className="text-[13px]">Kein Garn reicht ganz. Passend, aber zu wenig:</p>}

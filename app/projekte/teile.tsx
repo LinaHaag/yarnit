@@ -157,7 +157,7 @@ export function ProjektAblauf({
           <div className="flex gap-3 rounded-lg bg-sand-100 p-4">
             <Icon name="info" size={20} />
             <div>
-              <p className="pb-1 text-[13px] font-semibold">Gut zu wissen</p>
+              <p className="pb-1 text-[13px] font-semibold">Abkürzungen und Hinweise</p>
               <p className="text-[13px] leading-[18px] whitespace-pre-line text-sand-800">{info}</p>
             </div>
           </div>

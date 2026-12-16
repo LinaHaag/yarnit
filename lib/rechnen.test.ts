@@ -69,7 +69,11 @@ describe("verfuegbarkeit", () => {
   it("sagt, wie viel fehlt", () => {
     const v = verfuegbarkeit(p, [garn({ skeins: 1 })], [nadel("haekelnadel", 4)]);
     expect(v.allesDa).toBe(false);
-    expect(v.fehlt).toEqual({ label: "Garn A", gramm: 75 });
+    expect(v.fehlt).toEqual({ label: "Garn A", gramm: 75, art: "zu-wenig" });
+  });
+  it("sagt «Fehlt», wenn gar kein passendes Garn da ist", () => {
+    const v = verfuegbarkeit(p, [], [nadel("haekelnadel", 4)]);
+    expect(v.fehlt).toEqual({ label: "Garn A", gramm: 100, art: "kein-garn" });
   });
 });
 

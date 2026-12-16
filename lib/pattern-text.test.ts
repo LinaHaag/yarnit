@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entwurfAusText, istInterneAdresse, nadelnAus, seitenText, technikAus, youtubeAus, youtubeId } from "./pattern-text";
+import { entwurfAusText, istInterneAdresse, istUeberschrift, lauflaengeAus, nadelnAus, seitenText, technikAus, youtubeAus, youtubeId } from "./pattern-text";
 
 describe("youtubeId", () => {
   it("erkennt die üblichen Link-Formen", () => {
@@ -39,6 +39,87 @@ describe("entwurfAusText", () => {
   });
   it("meldet zu wenig Text als nicht lesbar", () => {
     expect(entwurfAusText("  Seite 1  ", {}).nichtLesbar).toBeTruthy();
+  });
+});
+
+/** Aufbau wie ein typisches Shop-PDF (eigener Beispieltext): Titelseite, Material, Garn, Abkürzungen, Teile. */
+const BEISPIEL = `HÄKELANLEITUNG
+Olli die Eule
+Design: Erika Muster | Beispiel Design
+Olli die Eule | Nr. 1 | © Beispiel 2026 | 1
+MATERIAL
+Wollgarn Weich
+3 Knäuel Farbe Moosgrün (12)
+Baumwolle Fein
+1 Knäuel Farbe Weiss (01)
+Häkelnadel 4 mm
+Füllwatte
+2 Sicherheitsaugen 8 mm
+GARN
+Wollgarn Weich, Beispiel
+100 % Wolle
+50 g = 100 m
+Baumwolle Fein, Beispiel
+100 % Baumwolle
+50 g = 170 m
+GRÖSSE
+Einheitsgrösse
+INFORMATION ZUR ANLEITUNG
+Olli ist ein kleiner Kuschelfreund
+für Anfänger.
+FRAGEN
+Schreib uns.
+ABKÜRZUNGEN
+fM = feste Masche(n)
+MR = Magischer Ring
+KÖRPER
+Rd 1: 6 fM in einen MR (6)
+Rd 2: *2 fM in eine M* (12)
+Rd 3-10 (8 Runden): 1 fM in jede M (12)
+Den Körper ausstopfen, dabei gut
+formen.
+FLÜGEL x 2
+Rd 1: 6 fM in einen MR (6)
+Rd 2-4: 1 fM in jede M (6)
+Olli die Eule | Nr. 1 | © Beispiel 2026 | 2`;
+
+describe("entwurfAusText mit Überschriften", () => {
+  const e = entwurfAusText(BEISPIEL, { title: "datei" });
+  it("liest Titel, Technik, Objekt und Kurzbeschreibung", () => {
+    expect(e).toMatchObject({ title: "Olli die Eule", technique: "haekeln", object: "Amigurumi", description: "Olli ist ein kleiner Kuschelfreund für Anfänger." });
+  });
+  it("macht pro Teil einen Abschnitt mit Wiederholungen und Runden", () => {
+    expect(e.sections!.map((a) => [a.title, a.repeats, a.rounds])).toEqual([["Körper", null, 10], ["Flügel", 2, 4]]);
+    expect(e.sections![0].text).toContain("Den Körper ausstopfen, dabei gut formen.");
+    expect(e.sections![1].text).not.toContain("©");
+  });
+  it("liest Garne mit Knäueln, Lauflänge und geschätzter Dicke", () => {
+    expect(e.yarns).toEqual([
+      { id: "g1", label: "Garn A", role: "Wollgarn Weich, Moosgrün (12)", weightClass: 3, weightEstimated: true, grams: 150, meters: 300, skeins: 3, skeinGrams: 50, skeinMeters: 100 },
+      { id: "g2", label: "Garn B", role: "Baumwolle Fein, Weiss (01)", weightClass: 1, weightEstimated: true, grams: 50, meters: 170, skeins: 1, skeinGrams: 50, skeinMeters: 170 },
+    ]);
+  });
+  it("liest Nadel und weiteres Material", () => {
+    expect(e.needles).toEqual({ type: "haekelnadel", min: 4, max: 4 });
+    expect(e.materials).toEqual([{ name: "Füllwatte", count: null }, { name: "Sicherheitsaugen 8 mm", count: 2 }]);
+  });
+  it("sammelt Abkürzungen und Hinweise, lässt Shop-Blöcke weg", () => {
+    expect(e.info).toContain("Design: Erika Muster");
+    expect(e.info).toContain("Grösse: Einheitsgrösse");
+    expect(e.info).toContain("Abkürzungen\nfM = feste Masche(n)");
+    expect(e.info).not.toContain("Schreib uns");
+  });
+});
+
+describe("Überschriften und Lauflänge", () => {
+  it("erkennt Überschriften", () => {
+    for (const z of ["KOPF", "AUGEN x 2", "INFOS UND TIPPS", "Passe:"]) expect(istUeberschrift(z)).toBe(true);
+    for (const z of ["Rd 1: 6 fM in einen MR (6)", "MR = Magischer Ring", "Füllwatte", "#hobbiidesign", "fM"]) expect(istUeberschrift(z)).toBe(false);
+  });
+  it("liest Lauflängen in beiden Richtungen", () => {
+    expect(lauflaengeAus("50 g = 80 m")).toEqual({ g: 50, m: 80 });
+    expect(lauflaengeAus("Lauflänge 210 m / 100 g")).toEqual({ g: 100, m: 210 });
+    expect(lauflaengeAus("Füllwatte")).toBeNull();
   });
 });
 

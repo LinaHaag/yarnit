@@ -66,7 +66,7 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
           <h2 id="nadeln" className="font-display text-[19px] leading-6 font-semibold">Nadeln</h2>
           <div className="flex flex-col gap-3 rounded-lg bg-white p-4">
            <div className="flex items-center gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blau-300" aria-hidden><Icon name="nadel" size={20} /></span>
+            <Icon name="nadel" size={20} />
             <span className="flex-1">
               <span className="block text-[15px] font-semibold">
                 {NADEL_NAME[p.needles.type]} {p.needles.chosenMm ? `${zahl(p.needles.chosenMm)} mm` : `${zahl(p.needles.min)}${p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm`}
@@ -88,8 +88,7 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
           <h2 id="material" className="text-xs text-sand-800">Weiteres Material</h2>
           <ul className="flex flex-col gap-2">
             {p.materials.map((m, i) => (
-              <li key={i} className="flex min-h-12 items-center gap-3 text-[15px] font-semibold">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-creme-50" aria-hidden><Icon name="nadel" size={20} /></span>
+              <li key={i} className="flex min-h-10 items-center gap-3 text-[15px] font-semibold">
                 <span className="flex-1">{m.name}</span>
                 {m.count != null && m.count > 1 && <span className="text-[13px] font-normal text-sand-800">{m.count} Stück</span>}
               </li>

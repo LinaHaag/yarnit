@@ -1,28 +1,285 @@
 import { isIP } from "node:net";
-import { parseNadel } from "./garndicke";
-import type { NadelTyp, PatternEingabe, Technik } from "./typen";
+import { garndickeAusLauflaenge, garndickeAusNadel, parseNadel } from "./garndicke";
+import type { Abschnitt, NadelTyp, PatternEingabe, PatternGarn, Technik, WeiteresMaterial } from "./typen";
 
 /**
  * Pattern erfassen ohne KI: aus Text (PDF, YouTube-Beschreibung, Webseite) einen Entwurf machen.
- * Erkannt werden nur einfache Dinge (Technik, Nadelgrösse); alles andere füllt die Person von Hand aus.
- * Reine Funktionen (ohne Netz), getestet in lib/pattern-text.test.ts.
+ * Erkannt werden Überschriften (GROSSBUCHSTABEN oder «Titel:») und daraus Abschnitte mit Wiederholungen («x 2») und
+ * Runden («Rd 5-13»), dazu Material (Garne mit Knäueln, weiteres Material), Garnangaben («50 g = 80 m»),
+ * Abkürzungen und Hinweise, Kurzbeschreibung, Technik, Objekt und Nadeln. Was nicht erkannt wird, ergänzt man im
+ * Schritt «Ergebnis». Reine Funktionen (ohne Netz), getestet in lib/pattern-text.test.ts.
  */
 
 export type Entwurf = Partial<PatternEingabe> & { nichtLesbar?: string };
 
 const MAX_TEXT = 20000;
 
-/** Macht aus rohem Text einen Entwurf: eine Anleitung «Anleitung» mit dem ganzen Text, plus Technik und Nadeln. */
+/** Was ein Block mit dieser Überschrift ist. */
+type BlockArt = "titel" | "material" | "garn" | "groesse" | "beschreibung" | "hinweise" | "weg" | "anleitung";
+type Block = { titel: string | null; mal: number | null; art: BlockArt; zeilen: string[] };
+
+/** Fusszeilen und Druckvermerke, die auf jeder Seite stehen. */
+const FUSSZEILE = /©|powered by|pattern-sku|^seite \d+(?: von \d+)?$|^page \d+(?: of \d+)?$|\|\s*\d+\s*$/i;
+
+/** Runden-/Reihenangabe am Zeilenanfang: «Rd 1:», «Runde 5-13», «R 3», «Row 12». */
+const RUNDE = /^(?:rd|rde|rnd|runden?|r|reihen?|rows?|rounds?)\.?\s*(\d+)(?:\s*(?:-|–|bis)\s*(\d+))?(?!\d)/i;
+
+const klein = (t: string) => t.toLowerCase().replace(/ß/g, "ss");
+
+/** Ist die Zeile eine Überschrift? «KOPF», «AUGEN x 2», «INFOS UND TIPPS», «Kopf:». */
+export function istUeberschrift(zeile: string): boolean {
+  const t = zeile.trim();
+  if (t.length < 3 || t.length > 50 || /^\d/.test(t) || RUNDE.test(t) || /[=#@]|https?:/.test(t)) return false;
+  const ohneMal = t.replace(/\s*[x×]\s*\d+\s*$/i, "");
+  const buchstaben = ohneMal.replace(/[^\p{L}]/gu, "");
+  if (buchstaben.length < 3) return false;
+  if (buchstaben === buchstaben.toUpperCase()) return true;
+  return /^\p{Lu}[\p{L} \-/&]{1,38}:$/u.test(t);
+}
+
+function blockArt(titel: string): BlockArt {
+  const t = klein(titel);
+  if (/^(?:häkel|strick)anleitung$|^(?:crochet|knitting) pattern$/.test(t)) return "titel";
+  if (/^(?:material(?:ien)?|benötigtes material|du brauchst|was du brauchst|materials?|you will need|supplies)$/.test(t)) return "material";
+  if (/^(?:garne?|wolle|yarns?|garnangaben)$/.test(t)) return "garn";
+  if (/^(?:grössen?|grosse|groesse|masse|fertige masse|sizes?|measurements|finished size)$/.test(t)) return "groesse";
+  if (/information zur anleitung|^beschreibung$|^über (?:die|das|diese) |^about/.test(t)) return "beschreibung";
+  if (/abkürzung|abkuerzung|abbreviation|infos? und tipps|^hinweise?$|^tipps?$|^tips$|^notes?$|maschenprobe|^gauge$|^stiche$|^stitches$|^wichtig/.test(t)) return "hinweise";
+  if (/hashtag|bestelle|^fragen$|kontakt|copyright|social|questions|^shop|viel (?:spass|vergnügen)/.test(t)) return "weg";
+  return "anleitung";
+}
+
+/** «AUGEN x 2» → «Augen», 2 Mal. */
+function titelUndMal(zeile: string): { titel: string; mal: number | null } {
+  const m = zeile.trim().match(/^(.*?)\s*[x×]\s*(\d+)\s*$/i);
+  const roh = (m ? m[1] : zeile.trim()).replace(/:$/, "").trim();
+  const istGross = roh === roh.toUpperCase();
+  const titel = istGross ? roh.charAt(0) + roh.slice(1).toLowerCase() : roh;
+  const mal = m ? Number(m[2]) : null;
+  return { titel, mal: mal && mal > 1 && mal < 1000 ? mal : null };
+}
+
+/** Umbrochene Zeilen wieder zusammenfügen (PDF bricht mitten im Satz um), Anleitungszeilen bleiben einzeln. */
+export function zeilenVerbinden(zeilen: string[]): string {
+  const aus: string[] = [];
+  for (const z of zeilen) {
+    const vorher = aus[aus.length - 1];
+    if (vorher !== undefined && !/[.!?:)\]]$/.test(vorher) && /^[\p{Ll}(–-]/u.test(z) && !RUNDE.test(z)) aus[aus.length - 1] = `${vorher} ${z}`;
+    else aus.push(z);
+  }
+  return aus.join("\n");
+}
+
+function inBloecke(text: string): Block[] {
+  const bloecke: Block[] = [{ titel: null, mal: null, art: "anleitung", zeilen: [] }];
+  for (const roh of text.split("\n")) {
+    const z = roh.trim();
+    if (!z || FUSSZEILE.test(z)) continue;
+    if (istUeberschrift(z)) {
+      const { titel, mal } = titelUndMal(z);
+      bloecke.push({ titel, mal, art: blockArt(titel), zeilen: [] });
+    } else bloecke[bloecke.length - 1].zeilen.push(z);
+  }
+  return bloecke;
+}
+
+const zahl = (s: string) => Number(s.replace(",", "."));
+const KNAEUEL = /^(\d+(?:[.,]\d+)?)\s*(?:knäuel|knaeuel|strang|stränge|skeins?|balls?|hanks?)\b\s*(.*)$/i;
+/** «50 g = 80 m», «50 g / 80 m», «80 m auf 50 g». */
+const LAUFLAENGE = /(\d+(?:[.,]\d+)?)\s*g(?:r|ramm)?\b\s*(?:=|\/|:|≈|~|–|-|entspricht|ca\.?|pro|,)?\s*(?:ca\.?\s*)?(\d+(?:[.,]\d+)?)\s*m\b/i;
+const LAUFLAENGE_UMGEKEHRT = /(\d+(?:[.,]\d+)?)\s*m\b\s*(?:\/|=|pro|auf|per|je)\s*(\d+(?:[.,]\d+)?)\s*g\b/i;
+
+export function lauflaengeAus(zeile: string): { g: number; m: number } | null {
+  const a = zeile.match(LAUFLAENGE);
+  if (a) return { g: zahl(a[1]), m: zahl(a[2]) };
+  const b = zeile.match(LAUFLAENGE_UMGEKEHRT);
+  return b ? { g: zahl(b[2]), m: zahl(b[1]) } : null;
+}
+
+const vergleich = (t: string) => klein(t).replace(/[^\p{L}\d]/gu, "");
+const kurz = (t: string, max: number) => (t.length > max ? `${t.slice(0, max - 1).trim()}…` : t);
+
+type GarnRoh = { name: string; farbe: string | null; skeins: number | null; grams: number | null; g: number | null; m: number | null };
+
+/** MATERIAL-Block: Garne (Name, darunter «2 Knäuel Farbe …»), Nadeln (übersprungen), weiteres Material. */
+function materialAus(zeilen: string[]): { garne: GarnRoh[]; material: WeiteresMaterial[] } {
+  const garne: GarnRoh[] = [];
+  const material: WeiteresMaterial[] = [];
+  for (let i = 0; i < zeilen.length; i++) {
+    const z = zeilen[i];
+    const naechste = zeilen[i + 1];
+    if (naechste && KNAEUEL.test(naechste) && !KNAEUEL.test(z) && !nadelnAus(z, null)) {
+      const k = naechste.match(KNAEUEL)!;
+      garne.push({ name: z.replace(/[,:]$/, ""), farbe: farbeAus(k[2]), skeins: zahl(k[1]), grams: null, ...(lauflaengeAus(naechste) ? { g: lauflaengeAus(naechste)!.g, m: lauflaengeAus(naechste)!.m } : { g: null, m: null }) });
+      i++;
+      continue;
+    }
+    const k = z.match(KNAEUEL);
+    if (k) {
+      const rest = k[2].replace(/^(?:von|of|à|a)\s+/i, "");
+      garne.push({ name: rest.replace(/\s*\(.*$/, "") || `Garn ${garne.length + 1}`, farbe: null, skeins: zahl(k[1]), grams: null, g: null, m: null });
+      continue;
+    }
+    const gramm = z.match(/^(\d+(?:[.,]\d+)?)\s*g(?:r|ramm)?\b\s+(?:von\s+|of\s+)?(.{3,})$/i);
+    if (gramm && !/füll|watte|stuffing/i.test(gramm[2])) {
+      const l = lauflaengeAus(z);
+      garne.push({ name: gramm[2].replace(/\s*\(.*$/, "").replace(LAUFLAENGE, "").trim(), farbe: null, skeins: null, grams: zahl(gramm[1]), g: l?.g ?? null, m: l?.m ?? null });
+      continue;
+    }
+    if (nadelnAus(z, null)) continue;
+    const anzahl = z.match(/^(\d+)\s*(?:x|×|stk\.?|stück)?\s+(?!(?:g|gr|m|cm|mm|ml)\b)(.+)$/i);
+    const name = kurz((anzahl ? anzahl[2] : z).replace(/^[-•*–]\s*/, ""), 60);
+    if (name.length >= 2) material.push({ name, count: anzahl ? Number(anzahl[1]) : null });
+  }
+  return { garne, material };
+}
+
+function farbeAus(rest: string): string | null {
+  const f = rest.replace(/^(?:in\s+)?(?:der\s+)?(?:farbe|fb\.?|colou?r)\s*:?\s*/i, "").replace(/^in\s+/i, "").trim();
+  return f || null;
+}
+
+/** GARN-Block: pro Garn ein Name («Bouclé, Hobbii»), Fasern und «50 g = 80 m». */
+function garnAngabenAus(zeilen: string[]): { name: string; g: number; m: number }[] {
+  const aus: { name: string; g: number; m: number }[] = [];
+  let name: string | null = null;
+  for (const z of zeilen) {
+    const l = lauflaengeAus(z);
+    if (l) {
+      aus.push({ name: name ?? z.replace(LAUFLAENGE, "").replace(/[,;]\s*$/, "").trim(), ...l });
+      name = null;
+    } else if (!/%/.test(z) && !/^\d/.test(z)) name = name ?? z;
+  }
+  return aus;
+}
+
+function rundenAus(zeilen: string[]): number | null {
+  let max = 0;
+  for (const z of zeilen) {
+    const m = z.match(RUNDE);
+    if (m) max = Math.max(max, Number(m[2] ?? m[1]));
+  }
+  return max >= 2 && max < 10000 ? max : null;
+}
+
+const OBJEKT_WOERTER: [string, RegExp][] = [
+  ["Amigurumi", /amigurumi|kuschel(?:tier|freund)|stofftier|plüschtier|figur\b/i],
+  ["Mütze", /mütze|beanie|\bhat\b/i],
+  ["Socken", /socke/i],
+  ["Schal", /schal\b|\bloop\b|scarf/i],
+  ["Pulli", /pulli|pullover|sweater|jumper|cardigan|strickjacke/i],
+  ["Decke", /decke\b|blanket/i],
+  ["Tasche", /tasche|\bbag\b|beutel/i],
+];
+
+export function objektAus(t: string): string | null {
+  return OBJEKT_WOERTER.find(([, re]) => re.test(t))?.[0] ?? null;
+}
+
+/**
+ * Macht aus rohem Text einen Entwurf. Ohne erkennbare Überschriften wird der ganze Text ein Abschnitt «Anleitung».
+ */
 export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Entwurf {
   const text = aufraeumen(roh).slice(0, MAX_TEXT);
   if (text.replace(/\s/g, "").length < 40) return { ...grund, nichtLesbar: "Hier finden wir keine lesbare Anleitung." };
   const technique = technikAus(text);
-  return {
+  const bloecke = inBloecke(text);
+
+  let title = grund.title;
+  let description = grund.description ?? null;
+  const info: string[] = [];
+  const sections: Abschnitt[] = [];
+  let garne: GarnRoh[] = [];
+  const materials: WeiteresMaterial[] = [];
+  const angaben: { name: string; g: number; m: number }[] = [];
+  let materialText = "";
+
+  for (const b of bloecke) {
+    if (b.titel === null) {
+      // Text vor der ersten Überschrift: nur behalten, wenn er nach Anleitung aussieht.
+      if (bloecke.length > 1 && (rundenAus(b.zeilen) || b.zeilen.join(" ").length >= 150))
+        sections.push({ id: `a${sections.length + 1}`, title: "Einleitung", text: zeilenVerbinden(b.zeilen) });
+      continue;
+    }
+    const inhalt = zeilenVerbinden(b.zeilen);
+    switch (b.art) {
+      case "titel": {
+        const erste = b.zeilen.find((z) => !/^design/i.test(z));
+        if (erste && erste.length <= 100) title = erste;
+        const design = b.zeilen.find((z) => /^design\s*:/i.test(z));
+        if (design) info.unshift(design.replace(/\s*\|\s*/g, " · "));
+        break;
+      }
+      case "material": {
+        const m = materialAus(b.zeilen);
+        garne = garne.concat(m.garne);
+        materials.push(...m.material);
+        materialText += `${b.zeilen.join("\n")}\n`;
+        break;
+      }
+      case "garn":
+        angaben.push(...garnAngabenAus(b.zeilen));
+        break;
+      case "groesse":
+        if (b.zeilen.length) info.push(`${b.titel}: ${b.zeilen.join(", ")}`);
+        break;
+      case "beschreibung":
+        if (!description && b.zeilen.length) description = kurz(b.zeilen.join(" ").replace(/\s+/g, " "), 2000);
+        else if (inhalt) info.push(`${b.titel}\n${inhalt}`);
+        break;
+      case "hinweise":
+        if (inhalt) info.push(`${b.titel}\n${inhalt}`);
+        break;
+      case "weg":
+        break;
+      default:
+        if (!inhalt) break;
+        sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: b.mal, rounds: rundenAus(b.zeilen) });
+    }
+  }
+
+  // Garnangaben (Lauflänge) zu den Garnen aus dem Material legen; Garne nur im GARN-Block kommen dazu.
+  for (const a of angaben) {
+    const v = vergleich(a.name);
+    const treffer = garne.find((g) => g.g == null && (v.startsWith(vergleich(g.name)) || vergleich(g.name).startsWith(v.split(/hobbii|drops|lana|schachenmayr/)[0] || v)));
+    if (treffer) Object.assign(treffer, { g: a.g, m: a.m });
+    else garne.push({ name: a.name.replace(/,.*$/, ""), farbe: null, skeins: null, grams: null, g: a.g, m: a.m });
+  }
+
+  const needles = nadelnAus(materialText, technique) ?? nadelnAus(text, technique);
+  const yarns: PatternGarn[] = garne.slice(0, 12).map((g, i) => {
+    const grams = g.grams ?? (g.skeins && g.g ? g.skeins * g.g : null);
+    const meters = g.skeins && g.m ? g.skeins * g.m : grams && g.g && g.m ? Math.round((grams / g.g) * g.m) : null;
+    const ausLauflaenge = garndickeAusLauflaenge(g.g, g.m);
+    const weightClass = ausLauflaenge ?? (garne.length === 1 ? garndickeAusNadel(needles) : null);
+    return {
+      id: `g${i + 1}`,
+      label: `Garn ${"ABCDEFGHIJKL"[i]}`,
+      role: kurz([g.name, g.farbe].filter(Boolean).join(", "), 60) || null,
+      weightClass,
+      weightEstimated: weightClass != null,
+      grams,
+      meters,
+      skeins: g.skeins,
+      skeinGrams: g.g,
+      skeinMeters: g.m,
+    };
+  });
+
+  const object = objektAus([title, description, info.join(" ")].filter(Boolean).join(" ")) ?? objektAus(text.slice(0, 1500));
+  const ergebnis: Entwurf = {
     ...grund,
+    title,
     technique,
-    needles: nadelnAus(text, technique),
-    sections: [{ id: "a1", title: "Anleitung", text }],
+    needles,
+    sections: sections.length ? sections : [{ id: "a1", title: "Anleitung", text }],
   };
+  if (object) ergebnis.object = object;
+  if (description) ergebnis.description = description;
+  if (info.length) ergebnis.info = kurz(info.join("\n\n"), 5000);
+  if (yarns.length) ergebnis.yarns = yarns;
+  if (materials.length) ergebnis.materials = materials.slice(0, 30);
+  return ergebnis;
 }
 
 export function aufraeumen(t: string) {

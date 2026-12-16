@@ -10,8 +10,12 @@ export const garnSchema = z.object({
   label: text(40).min(1),
   role: optText(60),
   weightClass: z.number().int().min(0).max(7).nullable(),
+  weightEstimated: z.boolean().optional(),
   grams: zahlOderNull(20000),
   meters: zahlOderNull(200000),
+  skeins: zahlOderNull(500).optional(),
+  skeinGrams: zahlOderNull(5000).optional(),
+  skeinMeters: zahlOderNull(20000).optional(),
 });
 export const nadelSchema = z
   .object({ type: z.enum(["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel"]), min: z.number().positive().max(30), max: z.number().positive().max(30) })

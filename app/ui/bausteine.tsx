@@ -8,9 +8,16 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import {
   Camera, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CirclePlay, Clipboard, Ellipsis, ExternalLink,
   FileText, Flag, Folder, FolderPlus, Heart, House, Image as ImageIcon, Info, LayoutGrid, Link as LinkIcon, List, Minus,
-  NotebookText, Pencil, PenLine, Plus, Ruler, ScanLine, Scissors, Search, SlidersHorizontal, Sparkles, StickyNote,
-  Trash2, TriangleAlert, Undo2, Mail, Upload, User, Volleyball, X, Zap, BookOpen, Grid3x3, type LucideIcon,
+  NotebookText, Pencil, Plus, Ruler, ScanLine, Scissors, Search, SlidersHorizontal, Sparkles, StickyNote,
+  Trash2, TriangleAlert, Undo2, Mail, Upload, User, Volleyball, X, Zap, BookOpen, Grid3x3, createLucideIcon, type LucideIcon,
 } from "lucide-react";
+
+/** Häkelnadel (eigenes Icon im Lucide-Stil): schräger Schaft, Griffplatte, Haken oben rechts. */
+const Haekelnadel = createLucideIcon("haekelnadel", [
+  ["path", { d: "M4.5 19.5 18 6", key: "schaft" }],
+  ["path", { d: "M18 6a1.4 1.4 0 0 0-2-2l-.7.7 1.3 1.3", key: "haken" }],
+  ["path", { d: "M6 16l2 2 4-4-2-2z", key: "griff" }],
+]);
 
 const ICONS = {
   ai: Sparkles, back: ChevronLeft, edit: Pencil, flash: Zap, minus: Minus, more: Ellipsis, plus: Plus, scan: ScanLine,
@@ -18,7 +25,7 @@ const ICONS = {
   herz: Heart, ordner: Folder, "ordner-plus": FolderPlus, filter: SlidersHorizontal, kamera: Camera, upload: Upload,
   link: LinkIcon, check: Check, weiter: ChevronRight, auf: ChevronUp, ab: ChevronDown, loeschen: Trash2, notiz: StickyNote,
   person: User, schere: Scissors, mass: Ruler, video: CirclePlay, datei: FileText, extern: ExternalLink, liste: List,
-  kacheln: LayoutGrid, bild: ImageIcon, info: Info, ablage: Clipboard, zurueck: Undo2, flagge: Flag, nadel: PenLine,
+  kacheln: LayoutGrid, bild: ImageIcon, info: Info, ablage: Clipboard, zurueck: Undo2, flagge: Flag, nadel: Haekelnadel,
   raster: Grid3x3, mail: Mail,
 } satisfies Record<string, LucideIcon>;
 

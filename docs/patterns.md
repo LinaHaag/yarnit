@@ -1,6 +1,6 @@
 # Patterns (Bibliothek, Detail, Erfassen)
 
-Stand: 11.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfassen». Gebaut in Etappe 2 (`feature/lofi-2-patterns`).
+Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfassen». Gebaut in Etappe 2 (`feature/lofi-2-patterns`).
 
 ## Entscheide (11.12.2026)
 
@@ -23,8 +23,25 @@ Stand: 11.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
     gespeichert. Andere Webseiten → sichtbarer Text der Seite. Verlinkte PDFs werden wie PDFs gelesen.
   - **Fotos** («Anleitung scannen»): Seiten werden nur angehängt, alles andere von Hand.
   - **Manuell erfassen:** leerer Editor.
-  - Erkannt werden nur Technik (häkeln/stricken) und Nadelgrösse; alles andere prüft und ergänzt man im Schritt «Ergebnis».
+  - **Auslesen ohne KI** (seit 16.12.2026, `entwurfAusText` in `lib/pattern-text.ts`): Überschriften in GROSSBUCHSTABEN
+    oder «Titel:» teilen den Text in Blöcke. Teile wie «KOPF», «AUGEN x 2» werden Abschnitte (Wiederholungen aus «x 2»,
+    Runden aus der höchsten «Rd/Runde/Reihe»-Nummer). MATERIAL → Garne («Bouclé» + «2 Knäuel Farbe …»), Nadel, weiteres
+    Material («2 Sicherheitsaugen 9 mm»). GARN → Lauflänge pro Knäuel («50 g = 80 m»), daraus Gesamtmenge und geschätzte
+    Garndicke. ABKÜRZUNGEN, INFOS UND TIPPS, GRÖSSE, MASSE und «Design:» → «Abkürzungen und Hinweise»; INFORMATION ZUR
+    ANLEITUNG → Kurzbeschreibung; Titel nach «HÄKELANLEITUNG»; Objekt aus Stichwörtern (z. B. Kuschelfreund → Amigurumi).
+    Shop-Blöcke (Hashtags, Bestellen, Fragen) und Fusszeilen fallen weg. Ohne Überschriften bleibt der ganze Text ein
+    Abschnitt. Getestet mit einem Beispiel im Aufbau eines Shop-PDFs; alles prüft man im Schritt «Ergebnis».
   - Lange Texte lassen sich mit «An Leerzeilen in Abschnitte teilen» zerlegen.
+- **Garnmenge mit Knäueln** (16.12.2026): Pro Garn «Name/Rolle», Anzahl Knäuel, g und m pro Knäuel sowie Gesamtmenge.
+  Die App rechnet gegenseitig aus (`garnMengeRechnen` in `lib/garndicke.ts`): Knäuel × Knäuelgrösse = Gesamt; Gesamt und
+  Knäuel → Knäuelgrösse; Gesamt und Knäuelgrösse → Knäuel (auf halbe aufgerundet).
+- **Garndicke geschätzt** (16.12.2026): Lässt man die Dicke offen, schätzt die App sie aus den Metern pro 100 g
+  (`garndickeAusLauflaenge`, z. B. 160 m/100 g → Aran) und markiert sie als «geschätzt» (`weightEstimated`). Wählt man
+  selbst eine Dicke, gilt diese. Unter den Chips steht pro Dicke die typische Lauflänge und Nadel.
+- **Detail** (16.12.2026): Bild immer ganz sichtbar in der Mitte, dahinter dasselbe Bild unscharf. Nadel- und
+  Garn-Zeilen nur mit Icon (Häkelnadel-Icon «nadel» ist eigens gezeichnet, `app/ui/bausteine.tsx`), weiteres Material
+  ohne Icons. Ohne passendes Garn steht «Fehlt – Du hast kein passendes Garn registriert», «~x g fehlen» nur, wenn ein
+  passendes Garn da ist, aber nicht reicht.
 - **Anleitung = Abschnitte** mit Titel, Text und optional Wiederholungen und Runden je Wiederholung (für den
   Rundenzähler im Projekt). Keine Grössen-Varianten (zu gross fürs MVP).
 
@@ -33,7 +50,7 @@ Stand: 11.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 | Screen | Route | Datei |
 | --- | --- | --- |
 | Bibliothek (Entdecken / Meine Patterns, Ordner, Chips, Suche, Filter-Sheet, leerer Zustand) | `/patterns` | `app/patterns/page.tsx`, `teile.tsx`, `karte.tsx` |
-| Pattern-Detail (Garn mit passenden eigenen Garnen, Nadeln mit «Hast du», Material, Original, Gut zu wissen, Anleitung, Herz, «Als Projekt starten», In Ordner speichern) | `/patterns/[id]` (`?neu=1` zeigt «Pattern gespeichert») | `app/patterns/[id]/page.tsx` |
+| Pattern-Detail (Garn mit passenden eigenen Garnen, Nadeln mit «Hast du», Material, Original, Abkürzungen und Hinweise, Anleitung, Herz, «Als Projekt starten», In Ordner speichern) | `/patterns/[id]` (`?neu=1` zeigt «Pattern gespeichert») | `app/patterns/[id]/page.tsx` |
 | Bearbeiten (nur eigene) | `/patterns/[id]/bearbeiten` | `…/bearbeiten/formular.tsx` |
 | Ordner | `/patterns/ordner/[id]` | `app/patterns/ordner/[id]/page.tsx` |
 | Pattern erfassen: Start, Seiten scannen, wird gelesen, nicht lesbar, Ergebnis prüfen | `/patterns/neu` | `app/patterns/neu/erfassen.tsx`, Editor `app/patterns/editor.tsx` |
@@ -50,5 +67,7 @@ vor dem Live-Gang über einen festen Resolver oder einen Proxy abrufen.
 ## Offen
 
 - Echte Gratis-Patterns mit Erlaubnis statt der Platzhalter.
-- Mit KI-Schlüssel: Garn, Nadeln, Material und Abschnitte aus PDF/Fotos auslesen (siehe funktionen-machbarkeit.md).
+- Mit KI-Schlüssel: Patterns mit anderem Aufbau und Fotos auslesen (das Auslesen ohne KI deckt nur klar gegliederte
+  Texte ab, siehe funktionen-machbarkeit.md).
+- Doppelfädig (zwei Garne zusammen) wird nicht eigens erfasst; die Garne stehen einzeln da.
 - YouTube liest die Beschreibung aus der Watch-Seite; das kann brechen, wenn YouTube die Seite ändert (Alternative: YouTube Data API mit Schlüssel).
