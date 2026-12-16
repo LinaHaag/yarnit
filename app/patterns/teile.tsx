@@ -114,7 +114,7 @@ export function NeuerOrdner() {
   const { laeuft, fehler, ausfuehren } = useAktion();
   return (
     <>
-      <button type="button" onClick={() => setOffen(true)} className="flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-l border border-grau-200 text-sm">
+      <button type="button" onClick={() => setOffen(true)} className="bg-white flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-l text-sm">
         <Icon name="plus" size={18} /> Neuer Ordner
       </button>
       <Sheet offen={offen} onClose={() => setOffen(false)} titel="Neuer Ordner">
@@ -165,7 +165,7 @@ export function OrdnerWahl({ patternId, titel, ordner }: { patternId: string; ti
         <ul>
           {ordner.map((o) => (
             <li key={o.id}>
-              <label className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
+              <label className="bg-white flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
                 <Icon name="ordner" size={18} />
                 <span className="flex-1">
                   <span className="block text-sm">{o.name}</span>
@@ -253,7 +253,7 @@ export function PatternsHinzufuegen({ ordnerId, drin, alle }: { ordnerId: string
           <ul>
             {alle.map((p) => (
               <li key={p.id}>
-                <label className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
+                <label className="bg-white flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
                   <span className="flex-1 text-sm">{p.title}</span>
                   <input type="checkbox" className="size-5 accent-ink" checked={wahl.has(p.id)} onChange={(e) => { const n = new Set(wahl); if (e.target.checked) n.add(p.id); else n.delete(p.id); setWahl(n); }} />
                 </label>

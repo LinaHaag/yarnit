@@ -143,9 +143,9 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
                 onChange={(a) => a && setArt(a)}
               />
               {art !== "keine" && (
-                <div className="mt-2 rounded-l border border-grau-200">
+                <div className="bg-white mt-2 rounded-l ">
                   {varianten.map((v, i) => (
-                    <div key={i} className="flex items-center gap-2 border-b border-grau-200 px-3 py-1.5 last:border-b-0">
+                    <div key={i} className="bg-white flex items-center gap-2 border-b border-grau-200 px-3 py-1.5 last:border-b-0">
                       <input
                         aria-label={art === "farben" ? `Farbe ${i + 1}` : `Grösse ${i + 1}`}
                         className="min-h-10 min-w-0 flex-1 bg-transparent text-sm outline-none"
@@ -279,9 +279,9 @@ export function NadelListe({ nadeln, kategorie }: { nadeln: Werkzeug[]; kategori
         {sichtbar.length === 0 ? (
           <p className="py-6 text-center text-sm text-text-sekundaer">Noch keine Nadeln in dieser Kategorie.</p>
         ) : (
-          <ul className="rounded-l border border-grau-200">
+          <ul className="bg-white rounded-l ">
             {sichtbar.map((n) => (
-              <li key={n.id} className="flex min-h-14 items-center gap-2 border-b border-grau-200 px-3 last:border-b-0">
+              <li key={n.id} className="bg-white flex min-h-14 items-center gap-2 border-b border-grau-200 px-3 last:border-b-0">
                 <button
                   type="button"
                   disabled={bearbeiten}

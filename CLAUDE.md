@@ -12,7 +12,7 @@ Im Ordner [`docs/`](docs/) sammeln wir den Kontext zum Projekt (z. B. Ziele, Fea
 
 <!-- Weitere Abschnitte folgen. -->
 
-## Stand des Projekts (zuletzt aktualisiert: 12.12.2026)
+## Stand des Projekts (zuletzt aktualisiert: 16.12.2026)
 
 Kurzüberblick, damit niemand doppelt baut. Details stehen in den verlinkten Dateien in `docs/`.
 **Halte diesen Abschnitt aktuell:** Wenn du eine Funktion fertig baust, etwas Grosses umbaust oder eine Entscheidung
@@ -55,7 +55,7 @@ Nicht zu zweit auf demselben Branch committen.
 - **Lo-Fi in Figma** (Seite «Lo-Fi - aktiv», [docs/design-lofi.md](docs/design-lofi.md)): am 12.12.2026 mit der App abgeglichen,
   mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
 
-- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026), noch nicht im Code.
+- **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026). Im Code in Etappen: Etappe 1 (Farben, Schriften, Bausteine, Tab-Bar, Login) auf `feature/hifi-1-grundlage` (16.12.2026).
 
 **Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).

@@ -134,7 +134,7 @@ export function ProjektAblauf({
             </p>
           )}
           {aktuell.naechster && (
-            <div className="mt-2 border-t border-grau-200 pt-2">
+            <div className="bg-white mt-2 border-t border-grau-200 pt-2">
               <p className="text-xs text-text-hinweis">Als Nächstes</p>
               <p className="line-clamp-2 text-sm">{aktuell.naechster.title}{aktuell.naechster.text ? ` – ${aktuell.naechster.text}` : ""}</p>
             </div>
@@ -169,7 +169,7 @@ export function ProjektAblauf({
             const hier = aktuell?.abschnitt.id === a.id && !fertig;
             const eigene = notizen.filter((n) => n.sectionId === a.id);
             return (
-              <li key={a.id} id={`abschnitt-${a.id}`} className={`scroll-mt-20 rounded-l p-3 ${hier ? "border-2 border-ink" : "border border-grau-200"}`}>
+              <li key={a.id} id={`abschnitt-${a.id}`} className={`bg-white scroll-mt-20 rounded-l p-3 ${hier ? "border-2 border-ink" : ""}`}>
                 <div className="flex items-start gap-3">
                   <button
                     type="button"
@@ -219,7 +219,7 @@ export function ProjektAblauf({
       </section>
 
       {!fertig && aktuell && (
-        <div className="sticky bottom-[76px] z-10 mt-4 border-t border-grau-200 bg-white px-4 py-3">
+        <div className="sticky bottom-[100px] z-10 mt-4 bg-creme-50 px-5 py-3">
           <Button
             className="w-full"
             onClick={() => aendern(aktuell.abschnitt, wdh(aktuell.abschnitt) > 1 ? wiederholungFertig(aktuell.abschnitt, stand[aktuell.abschnitt.id]) : abhaken(aktuell.abschnitt, stand[aktuell.abschnitt.id], true))}
@@ -347,7 +347,7 @@ export function GarnWahlListe({ bedarf, garne, gewaehlt, onWahl }: { bedarf: Pic
   const weitere = garne.filter((y) => !ids.has(y.id) && such(y));
   const zeile = (y: StashYarn, rechts: ReactNode) => (
     <li key={y.id}>
-      <button type="button" aria-pressed={gewaehlt === y.id} onClick={() => onWahl(gewaehlt === y.id ? null : y.id)} className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-l px-3 text-left ${gewaehlt === y.id ? "border-2 border-ink" : "border border-grau-200"}`}>
+      <button type="button" aria-pressed={gewaehlt === y.id} onClick={() => onWahl(gewaehlt === y.id ? null : y.id)} className={`bg-white flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-l px-3 text-left ${gewaehlt === y.id ? "border-2 border-ink" : ""}`}>
         <Farbpunkt farbe={y.colorHex} size={20} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-medium">{y.name}{y.colorName ? ` – ${y.colorName}` : ""}</span>
@@ -427,7 +427,7 @@ export function Abschliessen({ projekt, garne, offen, onClose }: { projekt: Proj
           <p className="pb-3 text-sm text-text-sekundaer">Sollen wir das verbrauchte Garn von deinem Material abziehen? Der Vorschlag kommt aus dem Pattern – passe ihn an, wenn du mehr oder weniger gebraucht hast.</p>
           <ul>
             {zugewiesen.map(({ g, y }) => (
-              <li key={y.id} className="flex min-h-14 items-center gap-3 border-b border-grau-200">
+              <li key={y.id} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200">
                 <Farbpunkt farbe={y.colorHex} size={20} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">{y.name}{y.colorName ? ` – ${y.colorName}` : ""}</span>

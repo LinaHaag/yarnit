@@ -68,7 +68,7 @@ export default async function PatternsSeite({ searchParams }: PageProps<"/patter
                 {ordner.map((o) => {
                   const da = o.patternIds.filter((id) => infos.find((p) => p.id === id)?.allesDa).length;
                   return (
-                    <Link key={o.id} href={`/patterns/ordner/${o.id}`} className="flex min-h-16 flex-col justify-center gap-1 rounded-l border border-grau-200 px-3 py-2">
+                    <Link key={o.id} href={`/patterns/ordner/${o.id}`} className="bg-white flex min-h-16 flex-col justify-center gap-1 rounded-l px-3 py-2">
                       <span className="truncate text-sm font-semibold">{o.name}</span>
                       <span className="flex flex-wrap gap-1 text-xs">
                         <span className="rounded-s bg-grau-100 px-1.5 py-0.5">{o.patternIds.length} {o.patternIds.length === 1 ? "Pattern" : "Patterns"}</span>
@@ -89,7 +89,7 @@ export default async function PatternsSeite({ searchParams }: PageProps<"/patter
                 key={c.id}
                 href={chipAdresse(c.id)}
                 aria-current={chip === c.id ? "page" : undefined}
-                className={`flex min-h-9 shrink-0 items-center rounded-full px-3.5 text-sm ${chip === c.id ? "bg-ink font-medium text-white" : "border border-grau-300"}`}
+                className={`flex min-h-9 shrink-0 items-center rounded-full px-3.5 text-sm ${chip === c.id ? "bg-gelb-300 font-semibold text-ink" : "bg-white ring-1 ring-sand-100 ring-inset"}`}
               >
                 {c.label}
               </Link>

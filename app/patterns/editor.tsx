@@ -89,7 +89,7 @@ export function PatternEditor({
         {mitSchritten && <Schritte aktiv={1} namen={["Quelle", "Ergebnis", "Speichern"]} />}
         {hinweis && <div className="rounded-m bg-grau-100 px-3 py-2.5 text-sm">{hinweis}</div>}
 
-        <div className="divide-y divide-grau-200 rounded-l border border-grau-200 px-3">
+        <div className="bg-white divide-y divide-grau-200 rounded-l px-3">
           <EditZeile label="Name" wert={p.title || null} {...zeile("name")}>
             <input className={eingabeClass()} value={p.title} onChange={(e) => set({ title: e.target.value })} placeholder="z. B. Raglan-Pulli «Herbstlaub»" aria-label="Name" />
           </EditZeile>
@@ -156,7 +156,7 @@ export function PatternEditor({
               <EditZeile label="Weiteres Material" wert={p.materials.length ? <span className="flex flex-wrap gap-1">{p.materials.map((m, i) => <Tag key={i}>{m.name}{m.count ? ` ${m.count}` : ""}</Tag>)}</span> : null} {...zeile("material")}>
                 <div className="flex flex-col">
                   {p.materials.map((m, i) => (
-                    <div key={i} className="flex items-center gap-2 border-b border-grau-200 py-1.5">
+                    <div key={i} className="bg-white flex items-center gap-2 border-b border-grau-200 py-1.5">
                       <input aria-label={`Material ${i + 1}`} className="min-h-10 min-w-0 flex-1 bg-transparent text-sm outline-none" value={m.name} placeholder="z. B. Maschenmarkierer" onChange={(e) => set({ materials: p.materials.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} />
                       <Stepper label={m.name || "Anzahl"} wert={m.count ?? 1} min={1} max={999} onChange={(n) => set({ materials: p.materials.map((x, j) => (j === i ? { ...x, count: n } : x)) })} />
                       <IconKnopf icon="x" label="Material entfernen" onClick={() => set({ materials: p.materials.filter((_, j) => j !== i) })} />
@@ -197,7 +197,7 @@ export function PatternEditor({
         {extra}
         <FehlerText fehler={fehler} />
       </div>
-      <div className="sticky bottom-0 border-t border-grau-200 bg-white px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 border-t border-sand-100 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <Button className="w-full" laedt={laeuft} onClick={speichern}>
           {knopf}
         </Button>

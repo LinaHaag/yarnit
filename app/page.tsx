@@ -79,7 +79,7 @@ export default async function Home() {
         <div className="grid grid-cols-2 gap-3">
           <Link
             href="/material"
-            className="row-span-2 flex flex-col gap-2 rounded-l border border-grau-200 p-4"
+            className="bg-white row-span-2 flex flex-col gap-2 rounded-l p-4"
           >
             <Icon name="garn" size={22} />
             <span className="font-semibold">Material</span>
@@ -100,14 +100,14 @@ export default async function Home() {
           </Link>
           <Link
             href="/scan"
-            className="flex flex-col gap-2 rounded-l border border-grau-200 p-4"
+            className="bg-white flex flex-col gap-2 rounded-l p-4"
           >
             <Icon name="scan" size={22} />
             <span className="font-medium">Scannen</span>
           </Link>
           <Link
             href="/patterns/neu"
-            className="flex flex-col gap-2 rounded-l border border-grau-200 p-4"
+            className="bg-white flex flex-col gap-2 rounded-l p-4"
           >
             <Icon name="plus" size={22} />
             <span className="font-medium">Pattern hinzufügen</span>

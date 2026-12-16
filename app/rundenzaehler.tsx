@@ -45,7 +45,7 @@ export default function HomeRundenzaehler({ personId }: { personId: string }) {
   const zurueckholen = z.vorher !== null;
   const knopf = "flex size-12 cursor-pointer items-center justify-center rounded-full text-2xl leading-none disabled:cursor-default disabled:opacity-40";
   return (
-    <section aria-labelledby="rundenzaehler" className="flex flex-col gap-2 rounded-l border border-grau-200 p-4">
+    <section aria-labelledby="rundenzaehler" className="bg-white flex flex-col gap-2 rounded-l p-4">
       <div className="flex items-center justify-between gap-2">
         <h2 id="rundenzaehler" className="font-semibold">
           Rundenzähler

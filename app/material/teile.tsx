@@ -209,7 +209,7 @@ export function SammlungenWahl({ yarnId, sammlungen, drin }: { yarnId: string; s
         <ul className="flex flex-col">
           {sammlungen.map((s) => (
             <li key={s.id}>
-              <label className="flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
+              <label className="bg-white flex min-h-12 cursor-pointer items-center gap-3 border-b border-grau-200">
                 <Icon name="ordner" size={18} />
                 <span className="flex-1">{s.name}</span>
                 <input

@@ -53,7 +53,7 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
         </Leer>
       ) : (
         <div className="flex flex-col gap-5 px-4 pt-4 pb-24">
-          <dl className="grid grid-cols-4 divide-x divide-grau-200 rounded-l border border-grau-200 py-3 text-center">
+          <dl className="bg-white grid grid-cols-4 divide-x divide-grau-200 rounded-l py-3 text-center">
             <Kennzahl wert={zahl(knaeuel, 1)} label="Knäuel" />
             <Kennzahl wert={gramm(gewicht)} label="Garn" />
             <Kennzahl wert={String(alle.length)} label="Farben" />
@@ -101,7 +101,7 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
       )}
 
       {alle.length > 0 && (
-        <div className="pointer-events-none sticky bottom-24 z-10 -mt-16 flex justify-end px-4">
+        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-4">
           <Link href="/scan" className={buttonClass("primaer", "pointer-events-auto rounded-full shadow-lg")}>
             <Icon name="plus" size={18} /> Scannen
           </Link>
@@ -122,7 +122,7 @@ function Kennzahl({ wert, label }: { wert: string; label: string }) {
 
 function SammlungKachel({ href, name, anzahl, unter, farben, herz }: { href: string; name: string; anzahl: number; unter: string; farben: (string | null)[]; herz?: boolean }) {
   return (
-    <Link href={href} className="flex min-h-28 flex-col gap-1.5 rounded-l border border-grau-200 p-3">
+    <Link href={href} className="bg-white flex min-h-28 flex-col gap-1.5 rounded-l p-3">
       <span className="flex items-center justify-between">
         <Farbpunkte farben={farben.length ? farben : [null, null, null]} size={18} />
         {herz && <Icon name="herz" size={16} gefuellt />}

@@ -61,7 +61,7 @@ export default async function GarnSeite({ params }: PageProps<"/material/garn/[i
                 key={f.id}
                 href={`/material/garn/${f.id}`}
                 aria-current={f.id === y.id ? "page" : undefined}
-                className={`flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm ${f.id === y.id ? "bg-ink text-white" : "border border-grau-300"}`}
+                className={`flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm ${f.id === y.id ? "bg-gelb-300 font-semibold text-ink" : "bg-white ring-1 ring-sand-100 ring-inset"}`}
               >
                 <Farbpunkt farbe={f.colorHex} size={14} />
                 {[f.colorCode, f.colorName].filter(Boolean).join(" ") || "Ohne Farbname"}
@@ -97,7 +97,7 @@ export default async function GarnSeite({ params }: PageProps<"/material/garn/[i
           </Link>
         ))}
 
-        <dl className="divide-y divide-grau-200 rounded-l border border-grau-200 px-3">
+        <dl className="bg-white divide-y divide-grau-200 rounded-l px-3">
           <Fakt label="Farbe" wert={farbe || null} />
           <Fakt label="Zusammensetzung" wert={formatFaser(y.fiber)} />
           <Fakt label="Garndicke" wert={formatGarndicke(y.weightClass)} />
@@ -131,7 +131,7 @@ export default async function GarnSeite({ params }: PageProps<"/material/garn/[i
             <p className="text-sm text-text-sekundaer">Noch nichts Passendes in deinen Patterns oder Projekten.</p>
           ) : (
             passt.map((x) => (
-              <Link key={x.key} href={x.href} className="flex items-center gap-3 rounded-l border border-grau-200 p-3">
+              <Link key={x.key} href={x.href} className="bg-white flex items-center gap-3 rounded-l p-3">
                 <span className="platzhalter-kreuz size-10 shrink-0 rounded-s" aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold">{x.titel}</span>

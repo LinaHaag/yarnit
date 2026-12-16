@@ -232,11 +232,11 @@ export default function PatternErfassen() {
             <h1 className="flex-1 pr-11 text-center text-base font-semibold">Pattern wird gelesen</h1>
           </div>
           <div className="flex flex-col items-center gap-4 px-4 pt-8">
-            <div className="flex size-28 items-center justify-center rounded-full border-4 border-grau-200 border-t-ink motion-safe:animate-spin" aria-hidden />
+            <div className="bg-white flex size-28 items-center justify-center rounded-full border-4 border-grau-200 border-t-ink motion-safe:animate-spin" aria-hidden />
             <p className="max-w-full truncate rounded-s bg-grau-100 px-2 py-0.5 text-xs">{schritt.quelle}</p>
             <ul className="flex w-full flex-col gap-2">
               <li className="flex items-center justify-between rounded-l bg-grau-100 px-4 py-3 text-sm">Quelle laden <Spinner size={14} /></li>
-              <li className="flex items-center justify-between rounded-l border border-grau-200 px-4 py-3 text-sm text-text-hinweis">Text übernehmen <span>…</span></li>
+              <li className="bg-white flex items-center justify-between rounded-l px-4 py-3 text-sm text-text-hinweis">Text übernehmen <span>…</span></li>
             </ul>
             <p className="text-center text-xs text-text-hinweis">Dauert ein paar Sekunden.</p>
           </div>

@@ -63,7 +63,7 @@ export default async function ProfilSeite() {
                 <Kachel icon="nadel" label="Gerade offen" wert={String(s.offen)} unter={s.offen === 1 ? "Projekt in Arbeit" : "Projekte in Arbeit"} />
               </dl>
               {s.gestartet > 0 && (
-                <div className="rounded-l border border-grau-200 p-3">
+                <div className="bg-white rounded-l p-3">
                   <p className="flex justify-between pb-2 text-sm font-medium"><span>Deine Projekte</span><span>{s.gestartet}</span></p>
                   <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden>
                     <span className="bg-ink" style={{ flex: s.abgeschlossen }} />
@@ -92,7 +92,7 @@ export default async function ProfilSeite() {
 
         <section aria-labelledby="fuer-projekte" className="flex flex-col gap-2">
           <h2 id="fuer-projekte" className="text-lg font-semibold">Für deine Projekte</h2>
-          <Link href="/profil/masse" className="flex items-center gap-3 rounded-l border border-grau-200 p-3">
+          <Link href="/profil/masse" className="bg-white flex items-center gap-3 rounded-l p-3">
             <span className="flex size-10 items-center justify-center rounded-full bg-grau-100"><Icon name="mass" size={18} /></span>
             <span className="flex-1">
               <span className="block font-medium">Grössentabelle</span>
@@ -100,7 +100,7 @@ export default async function ProfilSeite() {
             </span>
             <Icon name="weiter" size={18} />
           </Link>
-          <Link href="/konto" className="flex min-h-12 items-center rounded-l border border-grau-200 px-3 text-sm">
+          <Link href="/konto" className="bg-white flex min-h-12 items-center rounded-l px-3 text-sm">
             <span className="flex-1">Konto & Einstellungen</span>
             <Icon name="weiter" size={18} />
           </Link>
@@ -112,7 +112,7 @@ export default async function ProfilSeite() {
 
 function Kachel({ icon, label, wert, unter }: { icon: Parameters<typeof Icon>[0]["name"]; label: string; wert: string; unter: string }) {
   return (
-    <div className="flex flex-col rounded-l border border-grau-200 p-3">
+    <div className="bg-white flex flex-col rounded-l p-3">
       <dt className="flex items-center gap-1.5 text-xs text-text-sekundaer"><Icon name={icon} size={14} /> {label}</dt>
       <dd className="text-2xl font-bold">{wert}</dd>
       <dd className="text-xs text-text-hinweis">{unter}</dd>

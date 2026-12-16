@@ -94,7 +94,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
         {p.needles && (
           <section aria-labelledby="nadeln" className="flex flex-col gap-2">
             <h2 id="nadeln" className="text-lg font-semibold">Nadeln</h2>
-            <div className="flex items-center gap-3 rounded-l border border-grau-200 p-3">
+            <div className="bg-white flex items-center gap-3 rounded-l p-3">
               <Icon name="nadel" size={20} />
               <span className="flex-1">
                 <span className="block text-sm font-semibold">
@@ -112,7 +112,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
             <h2 id="material" className="pb-1 text-sm text-text-sekundaer">Weiteres Material</h2>
             <ul>
               {p.materials.map((m, i) => (
-                <li key={i} className="flex min-h-10 items-center gap-2 border-b border-grau-200 text-sm">
+                <li key={i} className="bg-white flex min-h-10 items-center gap-2 border-b border-grau-200 text-sm">
                   <Icon name="plus" size={14} className="text-grau-500" />
                   <span className="flex-1">{m.name}</span>
                   {m.count != null && m.count > 1 && <span className="text-text-hinweis">{m.count} Stück</span>}
@@ -141,7 +141,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
         )}
       </article>
 
-      <div className="sticky bottom-[76px] z-10 flex items-center gap-2 border-t border-grau-200 bg-white px-4 py-3">
+      <div className="sticky bottom-[100px] z-10 flex items-center gap-2 bg-creme-50 px-5 py-3">
         <HerzKnopf id={p.id} gemerkt={likes.has(p.id)} />
         <Link href={`/projekte/neu?pattern=${p.id}`} className={buttonClass("primaer", "flex-1")}>
           Als Projekt starten
@@ -170,14 +170,14 @@ function GarnKarte({ g, garne }: { g: PatternGarn; garne: StashYarn[] }) {
     </li>
   );
   return (
-    <div className="rounded-l border border-grau-200 p-3">
+    <div className="bg-white rounded-l p-3">
       <p className="flex items-center gap-2 text-sm font-semibold">
         <Icon name="garn" size={16} /> {g.label}{g.role ? ` – ${g.role}` : ""}
       </p>
       <dl className="grid grid-cols-3 gap-2 pt-2 text-xs text-text-hinweis">
         <div><dt>Dicke</dt><dd className="text-sm font-semibold text-ink">{g.weightClass != null ? DICKE_KURZ[g.weightClass] : "–"}</dd></div>
-        <div className="border-l border-grau-200 pl-2"><dt>Menge</dt><dd className="text-sm font-semibold text-ink">{g.grams ? `${zahl(g.grams)} g` : "–"}</dd></div>
-        <div className="border-l border-grau-200 pl-2"><dt>Lauflänge</dt><dd className="text-sm font-semibold text-ink">{g.meters ? `${zahl(g.meters, 0)} m` : "–"}</dd></div>
+        <div className="bg-white border-l border-grau-200 pl-2"><dt>Menge</dt><dd className="text-sm font-semibold text-ink">{g.grams ? `${zahl(g.grams)} g` : "–"}</dd></div>
+        <div className="bg-white border-l border-grau-200 pl-2"><dt>Lauflänge</dt><dd className="text-sm font-semibold text-ink">{g.meters ? `${zahl(g.meters, 0)} m` : "–"}</dd></div>
       </dl>
       <div className="pt-3">
         <p className="text-xs text-text-hinweis">Aus deiner Material-Library{g.meters ? " (Menge geschätzt)" : ""}</p>
@@ -216,7 +216,7 @@ function Original({ p, links }: { p: Pattern; links: Record<string, string> }) {
     <section aria-labelledby="original" className="flex flex-col gap-2">
       <h2 id="original" className="text-lg font-semibold">Original</h2>
       {p.sourceFile && links[p.sourceFile] && (
-        <a href={links[p.sourceFile]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-l border border-grau-200 p-3">
+        <a href={links[p.sourceFile]} target="_blank" rel="noopener noreferrer" className="bg-white flex items-center gap-3 rounded-l p-3">
           <Icon name="datei" size={20} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold">{p.sourceName ?? "Pattern.pdf"}</span>
@@ -230,7 +230,7 @@ function Original({ p, links }: { p: Pattern; links: Record<string, string> }) {
         </a>
       )}
       {p.sourceUrl && (
-        <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-l border border-grau-200 p-3">
+        <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer" className="bg-white flex items-center gap-3 rounded-l p-3">
           <Icon name={p.sourceKind === "video" ? "video" : "link"} size={20} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold">{p.sourceKind === "video" ? "YouTube-Video" : (p.sourceName ?? "Webseite")}</span>
@@ -249,7 +249,7 @@ function Original({ p, links }: { p: Pattern; links: Record<string, string> }) {
               <li key={f} className="shrink-0">
                 <a href={links[f]} target="_blank" rel="noopener noreferrer" aria-label={`Seite ${i + 1} öffnen`}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- signierter Link */}
-                  <img src={links[f]} alt={`Seite ${i + 1}`} className="h-36 w-28 rounded-m border border-grau-200 object-cover" />
+                  <img src={links[f]} alt={`Seite ${i + 1}`} className="bg-white h-36 w-28 rounded-m object-cover" />
                 </a>
               </li>
             ) : null,

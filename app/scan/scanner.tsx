@@ -486,7 +486,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
               {step.kind === "saved" && <Tag icon="check" umrandet>Gespeichert</Tag>}
               {step.kind === "updated" && <Tag icon="check" umrandet>Änderungen gespeichert</Tag>}
             </div>
-            <dl className="divide-y divide-grau-200 rounded-l border border-grau-200 px-3">
+            <dl className="bg-white divide-y divide-grau-200 rounded-l px-3">
               <Fakt label="Farbe" wert={farbe} />
               {step.kind === "saved" && <Fakt label="Anzahl" wert={`${String(step.info.knaeuel).replace(".", ",")} Knäuel${step.info.zusammengelegt ? " (dazugezählt)" : ""}`} />}
               <Fakt label="Zusammensetzung" wert={formatFaser(y.fiber)} />

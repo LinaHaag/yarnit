@@ -31,7 +31,7 @@ export function PatternKachel({ p, bild, gemerkt, allesDa }: { p: Pattern; bild:
 export function PatternZeile({ p, bild, allesDa }: { p: Pattern; bild: string | null; allesDa: boolean }) {
   return (
     <li>
-      <Link href={`/patterns/${p.id}`} className="flex min-h-16 items-center gap-3 border-b border-grau-200 py-2">
+      <Link href={`/patterns/${p.id}`} className="bg-white flex min-h-16 items-center gap-3 border-b border-grau-200 py-2">
         <Bild src={bild} alt="" icon={bild || p.katalog ? undefined : "nadel"} className="size-12 shrink-0 rounded-s" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold">{p.title}</span>

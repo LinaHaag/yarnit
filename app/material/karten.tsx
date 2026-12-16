@@ -23,7 +23,7 @@ export function SorteKarte({ name, brand, farben }: { name: string; brand: strin
           Gewicht insgesamt
           <span className="block text-base font-semibold text-ink">{g ? gramm(g) : "–"}</span>
         </span>
-        <span className="border-l border-grau-200 pl-3">
+        <span className="bg-white border-l border-grau-200 pl-3">
           Lauflänge insgesamt
           <span className="block text-base font-semibold text-ink">{m ? `${zahl(m, 0)} m` : "–"}</span>
         </span>
@@ -32,19 +32,19 @@ export function SorteKarte({ name, brand, farben }: { name: string; brand: strin
   );
   if (farben.length === 1)
     return (
-      <Link href={`/material/garn/${farben[0].id}`} className="block rounded-l border border-grau-200 p-3">
+      <Link href={`/material/garn/${farben[0].id}`} className="bg-white block rounded-l p-3">
         {kopf}
       </Link>
     );
   return (
-    <div className="rounded-l border border-grau-200">
+    <div className="bg-white rounded-l ">
       <Link href={`/material/garn/${farben[0].id}`} className="block p-3">
         {kopf}
       </Link>
       <ul>
         {farben.map((f) => (
           <li key={f.id}>
-            <Link href={`/material/garn/${f.id}`} className="flex min-h-12 items-center gap-2.5 border-t border-grau-200 px-3">
+            <Link href={`/material/garn/${f.id}`} className="bg-white flex min-h-12 items-center gap-2.5 border-t border-grau-200 px-3">
               <Farbpunkt farbe={f.colorHex} size={18} />
               <span className="flex-1 text-sm">{[f.colorCode, f.colorName].filter(Boolean).join(" ") || "Ohne Farbname"}</span>
               <span className="rounded-s bg-grau-100 px-1.5 py-0.5 text-xs">{zahl(f.skeins, 1)}×</span>
