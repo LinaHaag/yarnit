@@ -11,8 +11,8 @@ Stand: 11.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   (hochgeladene/erfasste) plus gemerkte.
 - **Ordner** wählt man nicht beim Erfassen, sondern danach (Ordner-Icon im Detail, «Patterns hinzufügen» im Ordner).
 - **Filter** wie im Lo-Fi: Herkunft, Technik, Objekt, Garndicke, Nadelgrösse, «Nur Alles da», Sortieren. Seit 16.12.2026
-  sind pro Kategorie mehrere Werte wählbar, standardmässig sind alle aktiv (abwählen schränkt ein, «Alle wählen» setzt
-  zurück; in der Adresse mit Komma, z. B. `?technik=stricken&dicke=3,4`). Alles steht in
+  hat jede Kategorie einen Chip «Alle» (Standard, aktiv); wer einen oder mehrere Werte wählt, schaltet «Alle» automatisch
+  ab. Ist nichts mehr gewählt, gilt wieder «Alle». In der Adresse mit Komma, z. B. `?technik=stricken&dicke=3,4`. Alles steht in
   der Adresse (`/patterns?tab=meine&technik=haekeln…`), Logik in `lib/pattern-filter.ts` (getestet).
 - **«Alles da»:** für jedes Garn des Patterns ein eigenes Garn gleicher Dicke, das reicht (oder Menge unbekannt), und
   eine eigene Nadel im Bereich. «Reicht / fehlen ~x g» nur, wenn das Pattern Meter nennt, immer als Schätzung.

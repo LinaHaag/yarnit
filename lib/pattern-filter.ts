@@ -43,11 +43,13 @@ function auswahl<T>(werte: T[], alle: readonly T[]): T[] | undefined {
   return gueltig.length === 0 || gueltig.length === alle.length ? undefined : gueltig;
 }
 
-/** Wählt in einer Kategorie einen Wert an oder ab; Ergebnis normalisiert (alle → undefined). */
+/**
+ * Wählt in einer Kategorie einen Wert an oder ab. Standard ist «Alle» (undefined); wer einen Wert wählt, schaltet
+ * «Alle» ab. Ist nichts mehr gewählt (oder alles), gilt wieder «Alle».
+ */
 export function umschalten<T>(aktuell: T[] | undefined, wert: T, alle: readonly T[]): T[] | undefined {
-  const an = aktuell ?? [...alle];
+  const an = aktuell ?? [];
   const neu = an.includes(wert) ? an.filter((x) => x !== wert) : [...an, wert];
-  if (neu.length === 0) return [];
   return auswahl(neu, alle);
 }
 

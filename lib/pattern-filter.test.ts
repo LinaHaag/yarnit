@@ -23,12 +23,13 @@ describe("Pattern-Filter", () => {
   it("mehrere Werte pro Kategorie", () => {
     expect(filtere(liste, { objekt: ["Schal", "Mütze"] }).map((x) => x.id)).toEqual(["ccc", "bb", "a"]);
     expect(filtere(liste, { nadel: ["2-3", "5-6"] }).map((x) => x.id)).toEqual(["a"]);
-    expect(filtere(liste, { herkunft: [] })).toEqual([]);
   });
-  it("Standard: alle aktiv; Abwählen und wieder alle", () => {
-    expect(umschalten(undefined, "stricken", ["haekeln", "stricken"])).toEqual(["haekeln"]);
-    expect(umschalten(["haekeln"], "stricken", ["haekeln", "stricken"])).toBeUndefined();
-    expect(umschalten(["haekeln"], "haekeln", ["haekeln", "stricken"])).toEqual([]);
+  it("Standard «Alle»; ein Wert schaltet «Alle» ab, keiner (oder alle) wieder an", () => {
+    const o = ["Mütze", "Schal", "Pulli"];
+    expect(umschalten(undefined, "Schal", o)).toEqual(["Schal"]);
+    expect(umschalten(["Schal"], "Mütze", o)).toEqual(["Mütze", "Schal"]);
+    expect(umschalten(["Schal"], "Schal", o)).toBeUndefined();
+    expect(umschalten(["Mütze", "Schal"], "Pulli", o)).toBeUndefined();
   });
   it("sortiert neueste zuerst oder nach Name", () => {
     expect(filtere(liste, {}).map((x) => x.id)).toEqual(["ccc", "bb", "a"]);

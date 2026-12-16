@@ -43,39 +43,27 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
   const n = filtere(liste, f).length;
   const aktiv = anzahlFilter(filter);
   type Liste = "herkunft" | "technik" | "objekt" | "dicke" | "nadel";
-  const leer = (["herkunft", "technik", "objekt", "dicke", "nadel"] as Liste[]).some((k) => f[k]?.length === 0);
+  const chipKlasse = (an: boolean) =>
+    `flex min-h-11 cursor-pointer items-center rounded-full px-4 text-[13px] text-ink ${an ? "bg-gelb-300 font-semibold" : "bg-creme-50 font-medium hover:bg-sand-100"}`;
   const gruppe = <T extends string | number>(titel: string, key: Liste, optionen: { wert: T; label: string }[], alle: readonly T[]) => {
     const wahl = f[key] as T[] | undefined;
-    const alleAn = wahl == null;
     return (
-      <fieldset className="flex flex-col gap-2">
-        <legend className="flex w-full items-baseline justify-between pb-2 text-[13px] font-medium text-ink">
-          {titel}
-          {!alleAn && (
-            <button type="button" className="cursor-pointer text-xs text-sand-800 underline underline-offset-2" onClick={() => setF({ ...f, [key]: undefined })}>
-              Alle wählen
-            </button>
-          )}
-        </legend>
+      <div className="flex flex-col gap-2">
+        <p className="text-[13px] font-medium text-ink">{titel}</p>
         <div role="group" aria-label={titel} className="flex flex-wrap gap-2">
+          <button type="button" aria-pressed={wahl == null} onClick={() => setF({ ...f, [key]: undefined })} className={chipKlasse(wahl == null)}>
+            Alle
+          </button>
           {optionen.map((o) => {
-            const an = alleAn || wahl.includes(o.wert);
+            const an = wahl?.includes(o.wert) ?? false;
             return (
-              <button
-                key={String(o.wert)}
-                type="button"
-                aria-pressed={an}
-                onClick={() => setF({ ...f, [key]: umschalten(wahl, o.wert, alle) })}
-                className={`flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] text-ink ${an ? "bg-gelb-300 font-semibold" : "bg-creme-50 font-medium hover:bg-sand-100"}`}
-              >
-                {an && <Icon name="check" size={14} />}
+              <button key={String(o.wert)} type="button" aria-pressed={an} onClick={() => setF({ ...f, [key]: umschalten(wahl, o.wert, alle) })} className={chipKlasse(an)}>
                 {o.label}
               </button>
             );
           })}
         </div>
-        {wahl?.length === 0 && <p className="text-xs text-ziegel-700">Wähle mindestens eins.</p>}
-      </fieldset>
+      </div>
     );
   };
   return (
@@ -98,13 +86,12 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
         fuss={
           <Button
             className="w-full"
-            disabled={leer}
             onClick={() => {
               setOffen(false);
               router.push(filterAdresse(basis, { ...f, tab }));
             }}
           >
-            {leer ? "Bitte in jeder Kategorie etwas wählen" : `${n} ${n === 1 ? "Pattern" : "Patterns"} anzeigen`}
+            {n} {n === 1 ? "Pattern" : "Patterns"} anzeigen
           </Button>
         }
       >
