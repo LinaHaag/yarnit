@@ -18,6 +18,8 @@ Den Kurzüberblick (was schon gebaut ist, was offen ist, Einrichten) gibt es in 
 | [projekte.md](projekte.md) | Projekte: Übersicht, Projekt eröffnen (3 Schritte), Detail mit Abhaken, Rundenzähler und Notizen, Arbeitsmodus, Abschliessen mit Garn-Abzug |
 | [veroeffentlichen.md](veroeffentlichen.md) | Test-Link auf Vercel: Adresse, Schlüssel, neu veröffentlichen, nötige Supabase-Einstellungen |
 | [test-befunde.md](test-befunde.md) | Sammelliste aus dem Durchtesten: Fehler, Wünsche und Designpunkte, nach Bereich, noch nicht umgesetzt (u. a. Test «Pattern aus PDF erfassen» vom 16.12.2026) |
+| [usability-test-prompt.md](usability-test-prompt.md) | Fertiger Prompt für einen Usability- und Accessibility-Test durch Claude mit 5 Personas im Browser; Ergebnis landet in `usability-test-JJJJ-MM-TT.md` |
+| [usability-test-2026-12-16.md](usability-test-2026-12-16.md) | Ergebnis des Usability-Tests vom 16.12.2026 (P1–P4, P5 ausgelassen): Probleme nach Schweregrad, Accessibility, Empfehlung, angelegte Testdaten |
 | [scanner.md](scanner.md) | Wolle scannen: Recherche zu Wolldatenbanken (Ravelry, Open Products Facts, Wollshops u. a.), Startbestand mit 667 echten Strichcodes, Speicher in Supabase, Ablauf, Umsetzung, Design (Hell & Klar) |
 
 Neue Kontext-Datei? Lege sie hier im Ordner an (z. B. `ziele.md`, `features.md`, `architektur.md`) und trage sie in die Tabelle oben ein.
