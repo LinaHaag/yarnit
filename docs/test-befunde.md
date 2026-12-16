@@ -47,6 +47,17 @@ Art: **Fehler** (funktioniert nicht wie gedacht), **Wunsch** (soll anders oder n
   - Beim Garn im Pattern ist «Knäuel» heute ein normales Eingabefeld (`app/patterns/editor.tsx`, Mengenfelder).
   - Soll wie sonst in der App mit **+/-** dargestellt werden (Baustein `Stepper` in `app/ui/interaktiv.tsx`).
 
+- [ ] **«Pattern bearbeiten»: Felder direkt bearbeitbar, ohne Stift** (Wunsch, 16.12.2026)
+  - Heute: Jede Zeile ist zugeklappt mit Wert und Stift, erst nach Antippen öffnet sie sich mit «Fertig»
+    (`EditZeile` in `app/patterns/editor.tsx`).
+  - Neu: Wie beim Erfassen eines Patterns sollen die Felder (Name, Technik, Objekt, Kurzbeschreibung, Garne, Nadeln,
+    Material, Gut zu wissen, Anleitung) **direkt offen und bearbeitbar** sein.
+
+- [ ] **«Pattern bearbeiten»: Bild hinzufügen lässt sich nicht antippen** (Fehler, 16.12.2026)
+  - Zeile «Bild (optional) – Kein Bild, antippen zum Hinzufügen» mit «+»: Antippen tut nichts, kein Foto-Auswahlfenster.
+  - Gefunden am Pattern «Nynne – Stirnband». Code: `BildZeile` in `app/patterns/editor.tsx` (Datei-Feld in einem
+    `<label>`); Ursache noch nicht untersucht.
+
 ### Pattern aus PDF erfassen: Test mit «Nynne – Stirnband» (16.12.2026)
 
 Getestet von Claude mit Linas Account, lokal (`localhost:3000`, Stand `main` nach PR #12). PDF: Hobbii-Anleitung von
