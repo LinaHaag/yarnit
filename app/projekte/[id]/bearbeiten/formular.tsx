@@ -11,7 +11,7 @@ import { PatternEditor } from "@/app/patterns/editor";
 export default function ProjektBearbeiten({ projekt, bildUrl }: { projekt: Projekt; bildUrl: string | null }) {
   const router = useRouter();
   const [kommentar, setKommentar] = useState(projekt.comment ?? "");
-  const [nadel, setNadel] = useState(projekt.needles?.chosenMm ? String(projekt.needles.chosenMm).replace(".", ",") : "");
+  const [nadel, setNadel] = useState(projekt.needles?.chosenMm ? String(projekt.needles.chosenMm) : "");
   const stash = Object.fromEntries(projekt.yarns.map((g) => [g.id, g.stashYarnId]));
   const zurueck = () => router.push(`/projekte/${projekt.id}`);
   return (

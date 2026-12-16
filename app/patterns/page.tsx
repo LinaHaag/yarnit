@@ -20,12 +20,13 @@ const CHIPS = [
 ] as const;
 
 /**
- * 05 Patterns: «Entdecken» (Beispiel-Patterns, Quellen sind Platzhalter) und «Meine Patterns» (hochgeladene und gemerkte)
- * mit Ordnern. Filter über Chips und das Filter-Sheet, alles in der Adresse.
+ * 05 Patterns: «Meine Patterns» (hochgeladene und gemerkte, mit Ordnern; Standard) und «Entdecken» (Beispiel-Patterns,
+ * Quellen sind Platzhalter, `?tab=entdecken`). Filter über Chips und das Filter-Sheet, alles in der Adresse.
  */
 export default async function PatternsSeite({ searchParams }: PageProps<"/patterns">) {
   const sp = await searchParams;
-  const meine = sp.tab === "meine";
+  // «Meine Patterns» ist Standard (Entscheid 16.12.2026), «Entdecken» über ?tab=entdecken.
+  const meine = sp.tab !== "entdecken";
   const filter = filterAus(sp);
   const { db, person } = await sitzung();
   const [patterns, likes, ordner, garne, zubehoer] = await Promise.all([allePatterns(db), meineLikes(db), meineOrdner(db), meineGarne(db), meinZubehoer(db)]);
@@ -34,7 +35,7 @@ export default async function PatternsSeite({ searchParams }: PageProps<"/patter
   const infos = basis.map((p) => ({ ...p, gemerkt: likes.has(p.id), allesDa: verfuegbarkeit(p, garne, zubehoer).allesDa })) satisfies PatternInfo[];
   const liste = filtere(infos, filter);
   const bilder = await bildLinks(db, liste.map((p) => p.imagePath));
-  const tab = meine ? "meine" : undefined;
+  const tab = meine ? undefined : "entdecken";
   const nurGemerkt = filter.herkunft?.length === 1 && filter.herkunft[0] === "gemerkt";
   const chip = nurGemerkt ? "gemerkt" : filter.technik?.length === 1 ? filter.technik[0] : "alle";
   const chipAdresse = (id: string) =>
@@ -50,15 +51,15 @@ export default async function PatternsSeite({ searchParams }: PageProps<"/patter
       <SeitenTitel titel="Patterns" rechts={<ProfilKnopf name={vorname(person)} />} />
       <Umschalter
         teile={[
-          { label: "Entdecken", href: "/patterns", aktiv: !meine },
-          { label: "Meine Patterns", href: "/patterns?tab=meine", aktiv: meine },
+          { label: "Meine Patterns", href: "/patterns", aktiv: meine },
+          { label: "Entdecken", href: "/patterns?tab=entdecken", aktiv: !meine },
         ]}
       />
 
       {meine && basis.length === 0 && ordner.length === 0 ? (
         <Leer icon="more" titel="Noch keine eigenen Patterns" text="Lade ein Pattern hoch oder merk dir eins in «Entdecken».">
           <Link href="/patterns/neu" className={buttonClass("primaer")}>Pattern hochladen</Link>
-          <Link href="/patterns" className={buttonClass("sekundaer")}>Patterns entdecken</Link>
+          <Link href="/patterns?tab=entdecken" className={buttonClass("sekundaer")}>Patterns entdecken</Link>
         </Leer>
       ) : (
         <div className="flex flex-col gap-4 px-5 pt-4 pb-8">
@@ -102,7 +103,7 @@ export default async function PatternsSeite({ searchParams }: PageProps<"/patter
 
           <div className="flex gap-2">
             <form action="/patterns" role="search" className="relative flex-1">
-              {meine && <input type="hidden" name="tab" value="meine" />}
+              {!meine && <input type="hidden" name="tab" value="entdecken" />}
               <label htmlFor="pattern-suche" className="sr-only">{meine ? "Meine Patterns suchen" : "Patterns suchen"}</label>
               <input id="pattern-suche" name="q" defaultValue={filter.q ?? ""} placeholder={meine ? "Meine Patterns suchen" : "Gratis-Patterns suchen"} className="min-h-12 w-full rounded-full bg-white pr-4 pl-11 text-[15px] outline-none placeholder:text-sand-700 focus:ring-2 focus:ring-ink" />
               <Icon name="search" size={20} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2" />

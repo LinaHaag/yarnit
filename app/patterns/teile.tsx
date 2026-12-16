@@ -212,7 +212,7 @@ export function PatternMenue({ id, titel }: { id: string; titel: string }) {
       {() => (
         <>
           <MenueEintrag icon="edit" href={`/patterns/${id}/bearbeiten`}>Bearbeiten</MenueEintrag>
-          <LoeschenBestaetigen titel="Pattern löschen?" text={`«${titel}» wird gelöscht, auch aus allen Ordnern. Projekte, die damit gestartet wurden, behalten ihre Anleitung.`} aktion={() => patternLoeschen(id)} ziel="/patterns?tab=meine" />
+          <LoeschenBestaetigen titel="Pattern löschen?" text={`«${titel}» wird gelöscht, auch aus allen Ordnern. Projekte, die damit gestartet wurden, behalten ihre Anleitung.`} aktion={() => patternLoeschen(id)} ziel="/patterns" />
         </>
       )}
     </Menue>
@@ -230,7 +230,7 @@ export function OrdnerMenue({ id, name }: { id: string; name: string }) {
       <IconKnopf icon="edit" label="Ordner umbenennen" onClick={() => setUmbenennen(true)} />
       <Menue>
         {() => (
-          <LoeschenBestaetigen titel="Ordner löschen?" text={`«${name}» wird gelöscht. Die Patterns bleiben in «Meine Patterns».`} aktion={() => ordnerLoeschen(id)} ziel="/patterns?tab=meine" />
+          <LoeschenBestaetigen titel="Ordner löschen?" text={`«${name}» wird gelöscht. Die Patterns bleiben in «Meine Patterns».`} aktion={() => ordnerLoeschen(id)} ziel="/patterns" />
         )}
       </Menue>
       <Sheet offen={umbenennen} onClose={() => setUmbenennen(false)} titel="Ordner umbenennen">
@@ -265,7 +265,7 @@ export function PatternsHinzufuegen({ ordnerId, drin, alle }: { ordnerId: string
       >
         {alle.length === 0 ? (
           <p className="py-4 text-sm text-sand-800">
-            Noch keine eigenen oder gemerkten Patterns. <Link href="/patterns" className="underline">Patterns entdecken</Link>
+            Noch keine eigenen oder gemerkten Patterns. <Link href="/patterns?tab=entdecken" className="underline">Patterns entdecken</Link>
           </p>
         ) : (
           <ul className="flex flex-col gap-2">

@@ -39,7 +39,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
         </div>
       )}
       <Kopfzeile
-        zurueck={p.katalog ? "/patterns" : "/patterns?tab=meine"}
+        zurueck={p.katalog ? "/patterns?tab=entdecken" : "/patterns"}
         rechts={
           <>
             <OrdnerWahl patternId={p.id} titel={p.title} ordner={ordner} />

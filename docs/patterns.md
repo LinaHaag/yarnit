@@ -4,6 +4,8 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 
 ## Entscheide (11.12.2026)
 
+- **Reihenfolge** (Entscheid 16.12.2026): «Meine Patterns» steht im Umschalter links und ist Standard (`/patterns`),
+  «Entdecken» rechts (`/patterns?tab=entdecken`).
 - **Entdecken** zeigt Beispiel-Patterns (Tabelle `patterns` mit `user_id = null`, 6 Stück aus der Migration
   `0002_lofi_mvp.sql`). Die Quellen sind **Platzhalter** («Beispielquelle (Platzhalter)», example.com) und werden später
   durch echte Gratis-Patterns mit Erlaubnis ersetzt.
@@ -13,7 +15,7 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 - **Filter** wie im Lo-Fi: Herkunft, Technik, Objekt, Garndicke, Nadelgrösse, «Nur Alles da», Sortieren. Seit 16.12.2026
   hat jede Kategorie einen Chip «Alle» (Standard, aktiv); wer einen oder mehrere Werte wählt, schaltet «Alle» automatisch
   ab. Ist nichts mehr gewählt, gilt wieder «Alle». In der Adresse mit Komma, z. B. `?technik=stricken&dicke=3,4`. Alles steht in
-  der Adresse (`/patterns?tab=meine&technik=haekeln…`), Logik in `lib/pattern-filter.ts` (getestet).
+  der Adresse (`/patterns?tab=entdecken&technik=haekeln…`), Logik in `lib/pattern-filter.ts` (getestet).
 - **«Alles da»:** für jedes Garn des Patterns ein eigenes Garn gleicher Dicke, das reicht (oder Menge unbekannt), und
   eine eigene Nadel im Bereich. «Reicht / fehlen ~x g» nur, wenn das Pattern Meter nennt, immer als Schätzung.
 - **Erfassen ohne KI** (beim Testen gibt es keinen Schlüssel):
@@ -38,10 +40,24 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
     Kurzbeschreibung. Shop-Kennungen am Zeilenende (`hobbii-pattern-sku:…`) werden abgeschnitten, die Zeile bleibt.
     Titel aus der ersten kurzen Zeile, wenn der Dateiname nichts sagt (`nichtssagend`).
   - Ohne Garndicke im Pattern zeigt das Detail «Garndicke fehlt» statt «Fehlt» (`verfuegbarkeit`, Art `dicke-fehlt`). Getestet mit einem Beispiel im Aufbau eines Shop-PDFs; alles prüft man im Schritt «Ergebnis».
+  - **Bild aus dem PDF** (Entscheid 16.12.2026): Das Foto mit der grössten Fläche auf den ersten zwei Seiten wird gleich
+    als Pattern-Bild abgelegt (`pdfTitelbild` in `lib/pattern-import.ts`, JPEG über `sharp`, max. 1600 px; Logos, Banner
+    und kleine Bilder fallen weg). Im Editor ersetzbar oder entfernbar. Speichert man das Pattern nicht, bleibt das Bild
+    wie das PDF im Bucket liegen.
+  - **Lauflänge aus der Wolldatenbank** (Entscheid 16.12.2026): Hat ein Garn keine Meter, aber die Wolldatenbank kennt
+    den Namen genau (mit oder ohne Marke, Farbe wie «Fb. 22» wird ignoriert), zeigt der Editor «In der Wolldatenbank: …
+    Übernehmen?». Erst beim Antippen kommen Knäuelgrösse, Lauflänge und Dicke dazu, die Meter werden aus den Gramm
+    gerechnet (`lib/garn-vorschlag.ts`, getestet). Nur teilweise gleiche Namen («Alpaca» ≠ «Alpaca Silk») gelten nicht.
   - Lange Texte lassen sich mit «An Leerzeilen in Abschnitte teilen» zerlegen.
 - **Garnmenge mit Knäueln** (16.12.2026): Pro Garn «Name/Rolle», Anzahl Knäuel, g und m pro Knäuel sowie Gesamtmenge.
   Die App rechnet gegenseitig aus (`garnMengeRechnen` in `lib/garndicke.ts`): Knäuel × Knäuelgrösse = Gesamt; Gesamt und
-  Knäuel → Knäuelgrösse; Gesamt und Knäuelgrösse → Knäuel (auf halbe aufgerundet).
+  Knäuel → Knäuelgrösse; Gesamt und Knäuelgrösse → Knäuel (auf halbe aufgerundet). Die Anzahl Knäuel hat +/- in halben
+  Schritten und lässt sich auch eintippen (z. B. 1.5 oder 3.25), `Stepper` mit `eintippen`. Eine Knäuelgrösse, die die App
+  selbst ausgerechnet hat, wird beim Hochzählen neu gerechnet (die Gesamtmenge bleibt); selbst eingegebene bleibt.
+- **Bearbeiten** (16.12.2026): «Pattern bearbeiten» zeigt alle Felder direkt offen, ohne Stift und «Fertig»
+  (`allesOffen` am `PatternEditor`). Beim Erfassen bleiben die zugeklappten Zeilen.
+- **Abschnitt löschen** (16.12.2026): Nach dem Löschen erscheint «… gelöscht» mit «Rückgängig», der Abschnitt kommt an
+  dieselbe Stelle zurück.
 - **Garndicke geschätzt** (16.12.2026): Lässt man die Dicke offen, schätzt die App sie aus den Metern pro 100 g
   (`garndickeAusLauflaenge`, z. B. 160 m/100 g → Aran) und markiert sie als «geschätzt» (`weightEstimated`). Wählt man
   selbst eine Dicke, gilt diese. Unter den Chips steht pro Dicke die typische Lauflänge und Nadel.
@@ -50,13 +66,14 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   ohne Icons. Ohne passendes Garn steht «Fehlt – Du hast kein passendes Garn registriert», «~x g fehlen» nur, wenn ein
   passendes Garn da ist, aber nicht reicht.
 - **Anleitung = Abschnitte** mit Titel, Text und optional Wiederholungen und Runden je Wiederholung (für den
-  Rundenzähler im Projekt). Keine Grössen-Varianten (zu gross fürs MVP).
+  Rundenzähler im Projekt). Keine Grössen-Varianten (zu gross fürs MVP). Entscheid 16.12.2026: Beim Erfassen
+  wählt man keine Grösse; später soll man die Grösse beim **Projekt starten** wählen (für wen es ist), noch offen.
 
 ## Screens und Code
 
 | Screen | Route | Datei |
 | --- | --- | --- |
-| Bibliothek (Entdecken / Meine Patterns, Ordner, Chips, Suche, Filter-Sheet, leerer Zustand) | `/patterns` | `app/patterns/page.tsx`, `teile.tsx`, `karte.tsx` |
+| Bibliothek (Meine Patterns / Entdecken, Ordner, Chips, Suche, Filter-Sheet, leerer Zustand) | `/patterns` | `app/patterns/page.tsx`, `teile.tsx`, `karte.tsx` |
 | Pattern-Detail (Garn mit passenden eigenen Garnen, Nadeln mit «Hast du», Material, Original, Abkürzungen und Hinweise, Anleitung, Herz, «Als Projekt starten», In Ordner speichern) | `/patterns/[id]` (`?neu=1` zeigt «Pattern gespeichert») | `app/patterns/[id]/page.tsx` |
 | Bearbeiten (nur eigene) | `/patterns/[id]/bearbeiten` | `…/bearbeiten/formular.tsx` |
 | Ordner | `/patterns/ordner/[id]` | `app/patterns/ordner/[id]/page.tsx` |

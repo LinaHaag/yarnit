@@ -26,7 +26,7 @@ export type Herkunft = (typeof HERKUENFTE)[number];
 
 export const NADEL_STUFEN = [
   { id: "2-3", label: "2–3 mm", min: 0, max: 3.25 },
-  { id: "3.5-4.5", label: "3,5–4,5 mm", min: 3.25, max: 4.75 },
+  { id: "3.5-4.5", label: "3.5–4.5 mm", min: 3.25, max: 4.75 },
   { id: "5-6", label: "5–6 mm", min: 4.75, max: 6.75 },
   { id: "7+", label: "ab 7 mm", min: 6.75, max: 99 },
 ] as const;

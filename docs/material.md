@@ -18,10 +18,15 @@ Stand: 11.12.2026. Lo-Fi: Abschnitt «04 Material» (Version 7) und «Zubehör»
   - **Erfassen in zwei Schritten** (16.12.2026): zuerst Kategorie und Grössen (mehrere auf einmal; eine eigene Grösse
     kommt mit «Hinzufügen» oben als Chip dazu, das Fenster bleibt offen), dann «Weiter» zur Anzahl pro Grösse, dann
     «Speichern». Gleiche Nadeln, die man schon hat, zählen hoch.
-  - **Rundstricknadeln** weiterhin einzeln (wegen Kombinationen): Seillänge als Chip oder eigene Länge; Schalter
-    **«Modular»** = Seil abnehmbar, dann werden nur die Spitzen erfasst, die **Seile** separat (Kategorie «Seil»).
-  - **Als Stricknadel gezählt:** Verlangt ein Pattern Stricknadeln, zählen auch Nadelspiele und modulare
-    Rundstricknadeln («Hast du: 4 mm als Nadelspiel», auch für «Alles da»). Siehe `zaehltAls` in `lib/rechnen.ts`.
+  - **Rundstricknadeln** (seit 16.12.2026 mehrere auf einmal): Schalter **«Modular»** an = Seil abnehmbar, nur die
+    Spitzen werden erfasst (mehrere Grössen wie bei Stricknadeln), die **Seile** separat (Kategorie «Seil»).
+    «Modular» aus = fixe Rundstricknadel: **mehrere Grössen + eine Seillänge** oder **mehrere Seillängen + eine Grösse**
+    (was man zuerst mehrfach wählt, schränkt das andere auf eins ein). Seillänge offen = trotzdem fixe Rundstricknadel.
+    Andere Kombinationen erfasst man ein zweites Mal.
+  - **Vorgabe für die Anzahl** (16.12.2026): Stricknadeln und modulare Rundstricknadeln 2 (gezählt werden einzelne
+    Nadeln, 2 = ein Paar), Nadelspiel 5, alles andere 1 (`vorgabeAnzahl` in `app/material/zubehoer/teile.tsx`).
+  - **Als Stricknadel gezählt:** Verlangt ein Pattern Stricknadeln, zählen auch Nadelspiele und nur **modulare**
+    Rundstricknadeln (fixe nicht) («Hast du: 4 mm als Nadelspiel», auch für «Alles da»). Siehe `zaehltAls` in `lib/rechnen.ts`.
   - Datenbank: Spalte `tools.modular` und Kategorie `seil` aus `supabase/migrations/0003_zubehoer_modular_seile.sql`
     (im Supabase-SQL-Editor ausführen, ändert keine bestehenden Zeilen).
   «Sonstiges» ist zugleich «Eigenes»: freier Name, Foto, Anzahl, optional Varianten (Farben oder Grössen) mit eigener Anzahl.

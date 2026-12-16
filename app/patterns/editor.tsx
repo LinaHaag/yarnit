@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button, Feld, Icon, IconKnopf, Schritte, Tag, eingabeClass } from "@/app/ui/bausteine";
 import { ChipWahl, Stepper } from "@/app/ui/interaktiv";
 import { FehlerText } from "@/app/material/teile";
 import { hochladen } from "@/lib/hochladen";
 import { DICKE_KURZ, zahl } from "@/lib/rechnen";
 import { DICKE_HILFE, GARNDICKE, garndickeAusLauflaenge, garnMengeRechnen, type GarnMenge } from "@/lib/garndicke";
+import { ausDatenbankUebernehmen, garnAusDatenbank } from "@/lib/garn-vorschlag";
+import type { YarnLine } from "@/lib/yarn-schema";
 import { OBJEKTE, TECHNIK_NAME, type Abschnitt, type NadelTyp, type PatternEingabe, type PatternGarn } from "@/lib/typen";
 
 const NADEL_TYP: Record<NadelTyp, string> = { haekelnadel: "Häkelnadel", stricknadel: "Stricknadel", rundstricknadel: "Rundstricknadel", nadelspiel: "Nadelspiel" };
@@ -35,6 +37,7 @@ export function PatternEditor({
   bildUrl = null,
   extra,
   ohneBeschreibung = false,
+  allesOffen = false,
 }: {
   start: PatternEingabe;
   titel?: string;
@@ -50,6 +53,8 @@ export function PatternEditor({
   extra?: ReactNode;
   /** Projekte haben keine Kurzbeschreibung (dafür einen Kommentar). */
   ohneBeschreibung?: boolean;
+  /** Alle Felder direkt offen und bearbeitbar, ohne Stift und «Fertig» («Pattern bearbeiten», Entscheid 16.12.2026). */
+  allesOffen?: boolean;
 }) {
   const [p, setP] = useState<PatternEingabe>(start);
   const [offen, setOffen] = useState<Set<Zeile>>(new Set(start.title ? [] : ["name"]));
@@ -58,8 +63,10 @@ export function PatternEditor({
   const [bild, setBild] = useState<string | null>(bildUrl);
   const set = (teil: Partial<PatternEingabe>) => setP((x) => ({ ...x, ...teil }));
   const umschalten = (z: Zeile) => setOffen((o) => (o.has(z) ? new Set([...o].filter((x) => x !== z)) : new Set([...o, z])));
-  const zeile = (z: Zeile) => ({ offen: offen.has(z), onToggle: () => umschalten(z) });
+  const zeile = (z: Zeile) => (allesOffen ? { offen: true, onToggle: () => {}, fest: true } : { offen: offen.has(z), onToggle: () => umschalten(z) });
 
+  // Nach «Übernehmen» aus der Wolldatenbank die Mengenfelder neu aufbauen, damit sie die neuen Werte zeigen.
+  const [neuAufbau, setNeuAufbau] = useState(0);
   const setGarn = (i: number, g: Partial<PatternGarn>) => set({ yarns: p.yarns.map((y, j) => (j === i ? { ...y, ...g } : y)) });
   const zeilen = p.sections.reduce((n, a) => n + (a.rounds ?? 0) * Math.max(1, a.repeats ?? 1), 0);
 
@@ -119,7 +126,8 @@ export function PatternEditor({
                     <Feld label="Name/Rolle (optional)">
                       <input className={eingabeClass(false, true)} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Bouclé oder Hauptfarbe" />
                     </Feld>
-                    <GarnMengeFelder g={g} onChange={(teil) => setGarn(i, teil)} />
+                    <DatenbankVorschlag g={g} onUebernehmen={(teil) => { setGarn(i, teil); setNeuAufbau((n) => n + 1); }} />
+                    <GarnMengeFelder key={neuAufbau} g={g} onChange={(teil) => setGarn(i, teil)} />
                     <div>
                       <p className="pb-2 text-xs text-sand-800">Garndicke</p>
                       <ChipWahl label="Garndicke" leer optionen={DICKE_KURZ.map((d, w) => ({ wert: w, label: d }))} wert={g.weightClass} onChange={(w) => setGarn(i, { weightClass: w, weightEstimated: false })} />
@@ -216,19 +224,71 @@ const MENGE_FELDER: { feld: keyof GarnMenge; label: string }[] = [
   { feld: "grams", label: "Gesamt (g)" },
   { feld: "meters", label: "Gesamt (m)" },
 ];
-const alsText = (n: number | null | undefined) => (n ? String(n).replace(".", ",") : "");
+const alsText = (n: number | null | undefined) => (n ? String(n) : "");
 
 /**
  * Menge eines Garns: Knäuel wie in der Anleitung («2 Knäuel, 50 g = 80 m») oder direkt die Gesamtmenge.
  * Die App rechnet das jeweils andere aus und schätzt die Dicke aus der Lauflänge, solange man sie nicht selbst wählt.
  */
+// Wolldatenbank einmal pro Seitenaufruf laden (nur Marke, Name, Gramm, Meter, Dicke).
+let linienLaden: Promise<YarnLine[]> | null = null;
+function useWolldatenbank(aktiv: boolean): YarnLine[] {
+  const [linien, setLinien] = useState<YarnLine[]>([]);
+  useEffect(() => {
+    if (!aktiv) return;
+    linienLaden ??= fetch("/api/yarns")
+      .then((r) => (r.ok ? r.json() : { lines: [] }))
+      .then((d: { lines?: YarnLine[] }) => d.lines ?? [])
+      .catch(() => {
+        linienLaden = null;
+        return [];
+      });
+    let weg = false;
+    linienLaden.then((l) => !weg && setLinien(l));
+    return () => {
+      weg = true;
+    };
+  }, [aktiv]);
+  return linien;
+}
+
+/**
+ * Hat das Garn keine Lauflänge, aber die Wolldatenbank kennt den Namen: Vorschlag zum Antippen (Entscheid 16.12.2026).
+ * Übernimmt Knäuelgrösse, Lauflänge und Dicke und rechnet die Meter aus.
+ */
+function DatenbankVorschlag({ g, onUebernehmen }: { g: PatternGarn; onUebernehmen: (teil: Partial<PatternGarn>) => void }) {
+  const ohneLauflaenge = !g.meters && !g.skeinMeters && Boolean(g.role?.trim());
+  const linien = useWolldatenbank(ohneLauflaenge);
+  const treffer = ohneLauflaenge ? garnAusDatenbank(g.role, linien) : null;
+  if (!treffer) return null;
+  return (
+    <div className="flex flex-col gap-2 rounded-lg bg-gelb-100 p-3 text-sm">
+      <p>
+        In der Wolldatenbank: <strong>{treffer.brand} {treffer.name}</strong>, {zahl(treffer.grams!)} g = {zahl(treffer.meters!, 0)} m pro Knäuel. Übernehmen?
+      </p>
+      <Button stil="sekundaer" className="self-start" onClick={() => onUebernehmen(ausDatenbankUebernehmen(g, treffer))}>
+        Lauflänge übernehmen
+      </Button>
+    </div>
+  );
+}
+
 function GarnMengeFelder({ g, onChange }: { g: PatternGarn; onChange: (teil: Partial<PatternGarn>) => void }) {
   const [texte, setTexte] = useState<Record<keyof GarnMenge, string>>(() => Object.fromEntries(MENGE_FELDER.map(({ feld }) => [feld, alsText(g[feld])])) as Record<keyof GarnMenge, string>);
+  // Felder, die die App ausgerechnet hat (nicht selbst eingegeben); siehe garnMengeRechnen.
+  const [abgeleitet, setAbgeleitet] = useState<Set<keyof GarnMenge>>(() => new Set());
   const aendern = (feld: keyof GarnMenge, wert: string) => {
-    const neu = garnMengeRechnen({ ...g, [feld]: zahlAus(wert) }, feld);
+    const neu = garnMengeRechnen({ ...g, [feld]: zahlAus(wert) }, feld, abgeleitet);
     const naechste = { ...texte, [feld]: wert };
-    for (const { feld: f } of MENGE_FELDER) if (f !== feld && neu[f] !== g[f]) naechste[f] = alsText(neu[f]);
+    const naechsteAbgeleitet = new Set(abgeleitet);
+    naechsteAbgeleitet.delete(feld);
+    for (const { feld: f } of MENGE_FELDER)
+      if (f !== feld && neu[f] !== g[f]) {
+        naechste[f] = alsText(neu[f]);
+        naechsteAbgeleitet.add(f);
+      }
     setTexte(naechste);
+    setAbgeleitet(naechsteAbgeleitet);
     const teil: Partial<PatternGarn> = { skeins: neu.skeins ?? null, skeinGrams: neu.skeinGrams ?? null, skeinMeters: neu.skeinMeters ?? null, grams: neu.grams, meters: neu.meters };
     if (g.weightClass == null || g.weightEstimated) {
       const dicke = garndickeAusLauflaenge(neu.skeinGrams, neu.skeinMeters) ?? garndickeAusLauflaenge(neu.grams, neu.meters);
@@ -243,7 +303,12 @@ function GarnMengeFelder({ g, onChange }: { g: PatternGarn; onChange: (teil: Par
   );
   return (
     <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-3 gap-2">{MENGE_FELDER.slice(0, 3).map(({ feld: f, label }) => feld(f, label))}</div>
+      {/* Knäuel mit +/- (halbe Knäuel), Zahl auch eintippbar (Entscheid 16.12.2026). */}
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[13px] leading-[17px] font-medium text-ink">Knäuel</span>
+        <Stepper label="Knäuel" wert={g.skeins ?? 0} min={0} max={500} schritt={0.5} eintippen onChange={(n) => aendern("skeins", n > 0 ? String(n) : "")} />
+      </div>
+      <div className="grid grid-cols-2 gap-2">{MENGE_FELDER.slice(1, 3).map(({ feld: f, label }) => feld(f, label))}</div>
       <div className="grid grid-cols-2 gap-2">{MENGE_FELDER.slice(3).map(({ feld: f, label }) => feld(f, label))}</div>
       <p className="text-xs text-sand-800">
         Gib ein, was in der Anleitung steht (z. B. 2 Knäuel, 50 g = 80 m), den Rest rechnet die App aus. Ohne Meter zeigt die App nicht an, ob dein Garn reicht.
@@ -252,8 +317,15 @@ function GarnMengeFelder({ g, onChange }: { g: PatternGarn; onChange: (teil: Par
   );
 }
 
-/** Zugeklappte Zeile mit Wert und Stift; offen mit «Fertig». */
-export function EditZeile({ label, wert, offen, onToggle, children }: { label: string; wert: ReactNode; offen: boolean; onToggle: () => void; children: ReactNode }) {
+/** Zugeklappte Zeile mit Wert und Stift; offen mit «Fertig». `fest`: immer offen, ohne Stift (Bearbeiten). */
+export function EditZeile({ label, wert, offen, onToggle, fest = false, children }: { label: string; wert: ReactNode; offen: boolean; onToggle: () => void; fest?: boolean; children: ReactNode }) {
+  if (fest)
+    return (
+      <div className="flex flex-col gap-2 py-3">
+        <span className="text-xs text-sand-800">{label}</span>
+        {children}
+      </div>
+    );
   return (
     <div className="py-1">
       <button type="button" aria-expanded={offen} onClick={onToggle} className="flex min-h-12 w-full cursor-pointer items-center gap-3 text-left">
@@ -311,8 +383,8 @@ function BildZeile({ url, pfad, onChange, onFehler }: { url: string | null; pfad
 
 function NadelEditor({ wert, technik, onChange }: { wert: PatternEingabe["needles"]; technik: PatternEingabe["technique"]; onChange: (n: PatternEingabe["needles"]) => void }) {
   const typ = wert?.type ?? (technik === "stricken" ? "stricknadel" : "haekelnadel");
-  const [von, setVon] = useState(wert ? String(wert.min).replace(".", ",") : "");
-  const [bis, setBis] = useState(wert && wert.max !== wert.min ? String(wert.max).replace(".", ",") : "");
+  const [von, setVon] = useState(wert ? String(wert.min) : "");
+  const [bis, setBis] = useState(wert && wert.max !== wert.min ? String(wert.max) : "");
   const setzen = (t: NadelTyp, v: string, b: string) => {
     const min = zahlAus(v);
     const max = zahlAus(b) ?? min;
@@ -336,6 +408,17 @@ function NadelEditor({ wert, technik, onChange }: { wert: PatternEingabe["needle
 
 /** Anleitung als Abschnitte: Titel, Text, optional Wiederholungen und Runden pro Wiederholung (für den Rundenzähler). */
 export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnitt[]; onChange: (a: Abschnitt[]) => void }) {
+  // Zuletzt gelöschter Abschnitt, damit man das Löschen rückgängig machen kann.
+  const [geloescht, setGeloescht] = useState<{ abschnitt: Abschnitt; index: number } | null>(null);
+  const loeschen = (i: number) => {
+    setGeloescht({ abschnitt: abschnitte[i], index: i });
+    onChange(abschnitte.filter((_, j) => j !== i));
+  };
+  const wiederherstellen = () => {
+    if (!geloescht) return;
+    onChange([...abschnitte.slice(0, geloescht.index), geloescht.abschnitt, ...abschnitte.slice(geloescht.index)]);
+    setGeloescht(null);
+  };
   const setA = (i: number, teil: Partial<Abschnitt>) => onChange(abschnitte.map((a, j) => (j === i ? { ...a, ...teil } : a)));
   const verschieben = (i: number, d: -1 | 1) => {
     const n = [...abschnitte];
@@ -356,6 +439,15 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
       <p className="text-xs text-sand-800">
         Jeder Abschnitt lässt sich im Projekt abhaken. Mit «Wiederholungen» und «Runden» zählt der Rundenzähler mit (z. B. 6 Squares à 3 Runden).
       </p>
+      {geloescht && (
+        <div role="status" className="flex min-h-12 items-center gap-3 rounded-lg bg-ink py-2 pr-2 pl-4 text-sm text-white">
+          <span className="min-w-0 flex-1 truncate">«{geloescht.abschnitt.title || "Abschnitt"}» gelöscht</span>
+          <button type="button" onClick={wiederherstellen} className="min-h-10 shrink-0 cursor-pointer rounded-full bg-gelb-300 px-4 font-semibold text-ink">
+            Rückgängig
+          </button>
+          <IconKnopf icon="x" label="Hinweis schliessen" onClick={() => setGeloescht(null)} />
+        </div>
+      )}
       {abschnitte.map((a, i) => (
         <fieldset key={a.id} className="flex flex-col gap-2 rounded-lg bg-creme-50 p-3">
           <legend className="sr-only">Abschnitt {i + 1}</legend>
@@ -364,7 +456,7 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
             <span className="flex-1" />
             <IconKnopf icon="auf" label="Nach oben" onClick={() => i > 0 && verschieben(i, -1)} />
             <IconKnopf icon="ab" label="Nach unten" onClick={() => i < abschnitte.length - 1 && verschieben(i, 1)} />
-            <IconKnopf icon="loeschen" label={`Abschnitt ${i + 1} löschen`} onClick={() => onChange(abschnitte.filter((_, j) => j !== i))} />
+            <IconKnopf icon="loeschen" label={`Abschnitt ${i + 1} löschen`} onClick={() => loeschen(i)} />
           </div>
           <input className={eingabeClass()} aria-label="Titel" value={a.title} placeholder="z. B. Passe" onChange={(e) => setA(i, { title: e.target.value })} />
           <textarea className={`${eingabeClass()} min-h-28 py-2`} aria-label="Text" value={a.text} placeholder="R1: 96 ch, zur Runde schliessen …" onChange={(e) => setA(i, { text: e.target.value })} />

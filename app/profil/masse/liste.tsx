@@ -36,7 +36,7 @@ export default function MasseListe({ zeilen, standard }: { zeilen: Zeile[]; stan
               <input
                 id={`mass-${z.name}`}
                 inputMode="decimal"
-                defaultValue={z.valueCm != null ? String(z.valueCm).replace(".", ",") : ""}
+                defaultValue={z.valueCm != null ? String(z.valueCm) : ""}
                 placeholder="–"
                 onBlur={(e) => speichern(z, e.target.value)}
                 className="min-h-10 w-14 bg-transparent text-right text-[15px] font-medium outline-none"

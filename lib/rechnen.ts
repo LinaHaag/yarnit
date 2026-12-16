@@ -26,9 +26,9 @@ export const gramm = (g: number) => (g >= 1000 ? `${zahl(g / 1000, 1)} kg` : `${
 // ── Material: Gruppen nach Nadelstärke (Lo-Fi «Meine Garne») ───────────────────────────────────────
 
 export const NADEL_GRUPPEN = [
-  { id: "duenn", name: "Dünn", nadel: "Nadel bis 3,5 mm", bis: 3.75 },
-  { id: "mittel", name: "Mittel", nadel: "Nadel 3,75–4,5 mm", bis: 4.75 },
-  { id: "eher-dick", name: "Eher dick", nadel: "Nadel 4,75–5,5 mm", bis: 5.75 },
+  { id: "duenn", name: "Dünn", nadel: "Nadel bis 3.5 mm", bis: 3.75 },
+  { id: "mittel", name: "Mittel", nadel: "Nadel 3.75–4.5 mm", bis: 4.75 },
+  { id: "eher-dick", name: "Eher dick", nadel: "Nadel 4.75–5.5 mm", bis: 5.75 },
   { id: "dick", name: "Dick", nadel: "Nadel 6 mm und mehr", bis: Infinity },
 ] as const;
 export const OHNE_NADEL = { id: "ohne", name: "Ohne Nadelangabe", nadel: "Nadelstärke fehlt", bis: NaN } as const;

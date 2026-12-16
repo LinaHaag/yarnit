@@ -4,7 +4,7 @@ import { GARNDICKE } from "@/lib/garndicke";
 import { Icon } from "@/app/ui/bausteine";
 
 type Fiber = { material: string; percent: number };
-const zahl = (n: number) => String(n).replace(".", ",");
+const zahl = (n: number) => String(n);
 
 export const formatFarbe = (code: string | null, name: string | null) => [code, name].filter(Boolean).join(" · ") || null;
 export const formatGarndicke = (klasse: number | null) => (klasse == null ? null : (GARNDICKE[klasse] ?? null));

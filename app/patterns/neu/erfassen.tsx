@@ -15,7 +15,7 @@ type Schritt =
   | { art: "fotos" }
   | { art: "lesen"; quelle: string }
   | { art: "nicht-lesbar"; text: string; entwurf: Entwurf }
-  | { art: "ergebnis"; entwurf: Entwurf; hinweis?: string };
+  | { art: "ergebnis"; entwurf: Entwurf; hinweis?: string; bildUrl?: string | null };
 
 const istLink = (t: string) => /^https?:\/\/\S+\.\S+/i.test(t.trim());
 
@@ -32,7 +32,7 @@ export default function PatternErfassen() {
   const [ablage, setAblage] = useState<string | null>(null);
   const lauf = useRef(0);
 
-  const zuEditor = (entwurf: Entwurf, hinweis?: string) => setSchritt({ art: "ergebnis", entwurf, hinweis });
+  const zuEditor = (entwurf: Entwurf, hinweis?: string, bildUrl?: string | null) => setSchritt({ art: "ergebnis", entwurf, hinweis, bildUrl });
 
   async function lesen(body: object, quelle: string) {
     const id = ++lauf.current;
@@ -47,7 +47,7 @@ export default function PatternErfassen() {
     }
     const e = data.entwurf as Entwurf;
     if (e.nichtLesbar) setSchritt({ art: "nicht-lesbar", text: e.nichtLesbar, entwurf: e });
-    else zuEditor(e, hinweisZumEntwurf(e));
+    else zuEditor(e, hinweisZumEntwurf(e), typeof data.bildUrl === "string" ? data.bildUrl : null);
   }
 
   async function pdfGewaehlt(f: File) {
@@ -276,6 +276,7 @@ export default function PatternErfassen() {
           mitSchritten
           start={{ ...LEERES_PATTERN, ...schritt.entwurf, sourceMeta: schritt.entwurf.sourceMeta ?? {} } as PatternEingabe}
           hinweis={schritt.hinweis}
+          bildUrl={schritt.bildUrl ?? null}
           onZurueck={() => setSchritt({ art: "start" })}
           onSpeichern={async (p) => {
             const r = await patternSpeichern(null, p);
@@ -297,6 +298,7 @@ function hinweisZumEntwurf(e: Entwurf): string {
     e.needles ? "Nadel" : null,
     e.materials?.length ? "weiteres Material" : null,
     e.info ? "Abkürzungen und Hinweise" : null,
+    e.imagePath ? "Bild" : null,
   ].filter(Boolean);
   if (erkannt.length === 0) return `Der Text ist jetzt die Anleitung. Prüfe ihn, teile ihn in Abschnitte und ergänze Garn und Nadeln.`;
   const liste = erkannt.length > 1 ? `${erkannt.slice(0, -1).join(", ")} und ${erkannt[erkannt.length - 1]}` : erkannt[0];

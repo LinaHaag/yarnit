@@ -75,7 +75,7 @@ export function SorteKarte({ name, brand, farben, fotos = {} }: { name: string; 
 /** Linie vor dem Gruppentitel: je dicker das Garn, desto dicker der Strich (Hi-Fi «Gruppentitel»). */
 const STRICH: Record<string, string> = { duenn: "h-0.5", mittel: "h-1", "eher-dick": "h-1.5", dick: "h-2", ohne: "h-0.5" };
 
-/** Gruppentitel im Material, z. B. «— Dünn 2 … Nadel bis 3,5 mm». */
+/** Gruppentitel im Material, z. B. «— Dünn 2 … Nadel bis 3.5 mm». */
 export function Gruppentitel({ id, name, anzahl, nadel }: { id: string; name: string; anzahl: number; nadel: string }) {
   return (
     <div className="flex items-center gap-2 pt-1 text-[13px]">

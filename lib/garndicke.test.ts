@@ -47,3 +47,17 @@ describe("garnMengeRechnen", () => {
     expect(garnMengeRechnen({ ...leer, skeinGrams: 50, skeinMeters: 80, grams: 120 }, "grams")).toMatchObject({ skeins: 2.5, meters: 200 });
   });
 });
+
+describe("garnMengeRechnen mit abgeleiteten Feldern", () => {
+  it("rechnet eine abgeleitete Knäuelgrösse beim Hochzählen neu, die Gesamtmenge bleibt", () => {
+    const leer = { skeins: null, skeinGrams: null, skeinMeters: null, grams: 25, meters: null };
+    const halb = garnMengeRechnen({ ...leer, skeins: 0.5 }, "skeins");
+    expect(halb.skeinGrams).toBe(50);
+    const eins = garnMengeRechnen({ ...halb, skeins: 1 }, "skeins", new Set(["skeinGrams"]));
+    expect(eins).toMatchObject({ skeins: 1, skeinGrams: 25, grams: 25 });
+  });
+  it("eine selbst eingegebene Knäuelgrösse bleibt", () => {
+    const g = garnMengeRechnen({ skeins: 3, skeinGrams: 50, skeinMeters: null, grams: 100, meters: null }, "skeins");
+    expect(g).toMatchObject({ skeinGrams: 50, grams: 150 });
+  });
+});
