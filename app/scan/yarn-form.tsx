@@ -226,7 +226,7 @@ export default function YarnForm({
 
         {photoUrl && (
           // eslint-disable-next-line @next/next/no-img-element -- lokales Foto (blob:), kein Next-Image nötig
-          <img src={photoUrl} alt="Foto der Banderole" className="h-24 w-full rounded-m border border-rahmen-standard object-cover" />
+          <img src={photoUrl} alt="Foto der Banderole" className="h-24 w-full rounded-md border border-rahmen-standard object-cover" />
         )}
         {badge && (
           <div className="flex flex-wrap gap-2">
@@ -236,7 +236,7 @@ export default function YarnForm({
           </div>
         )}
         {error && (
-          <p role="alert" className="rounded-m bg-status-fehler-weich p-3 text-sm leading-5 text-status-fehler">
+          <p role="alert" className="rounded-md bg-status-fehler-weich p-3 text-sm leading-5 text-status-fehler">
             ⚠ {error}
           </p>
         )}
@@ -270,7 +270,7 @@ export default function YarnForm({
           </KlappZeile>
 
           {knownLine && (
-            <div className="my-2 flex flex-col gap-2 rounded-m bg-hintergrund-zart p-3">
+            <div className="my-2 flex flex-col gap-2 rounded-md bg-hintergrund-zart p-3">
               <p className="text-sm leading-5 text-text-primaer">
                 <strong className="font-semibold">«{knownLine.name}» kennen wir schon</strong> (andere Farbe). Nadel, Lauflänge und Zusammensetzung übernehmen?
               </p>
@@ -348,7 +348,7 @@ export default function YarnForm({
 
           <KlappZeile label="Nadelstärke" wert={formatNadel(nadel)} offen={offen.has("nadel")} onToggle={() => umschalten("nadel")}>
             <div className="flex flex-col gap-2 pb-3">
-              <div className="flex gap-3 rounded-l bg-grau-100 p-2">
+              <div className="flex gap-3 rounded-lg bg-grau-100 p-2">
                 <Zahlenrad
                   label="von"
                   werte={NADEL_VON}
@@ -398,7 +398,7 @@ export default function YarnForm({
           <KlappZeile label="Zusammensetzung" wert={formatFaser(faser)} offen={offen.has("faser")} onToggle={() => umschalten("faser")}>
             <div className="flex flex-col gap-2 pb-3">
               {fibers.map((f, i) => (
-                <div key={i} className="flex items-center gap-2 rounded-l bg-grau-100 p-2">
+                <div key={i} className="flex items-center gap-2 rounded-lg bg-grau-100 p-2">
                   <div className="w-20 shrink-0">
                     <Zahlenrad
                       label={`Anteil ${f.material || `Material ${i + 1}`}`}

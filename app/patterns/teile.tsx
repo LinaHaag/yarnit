@@ -57,7 +57,7 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
           setOffen(true);
         }}
         aria-label={aktiv ? `Filter (${aktiv} aktiv)` : "Filter & Sortieren"}
-        className={`relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-m ${aktiv ? "bg-ink text-white" : "bg-grau-100"}`}
+        className={`relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md ${aktiv ? "bg-ink text-white" : "bg-grau-100"}`}
       >
         <Icon name="filter" size={18} />
       </button>
@@ -95,7 +95,7 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
           </label>
           <label className="flex min-h-12 items-center gap-3">
             <span className="flex-1 text-sm font-medium">Sortieren</span>
-            <select className="min-h-11 rounded-m bg-grau-100 px-3 text-sm" value={f.sort ?? "neu"} onChange={(e) => setF({ ...f, sort: e.target.value === "name" ? "name" : undefined })}>
+            <select className="min-h-11 rounded-md bg-grau-100 px-3 text-sm" value={f.sort ?? "neu"} onChange={(e) => setF({ ...f, sort: e.target.value === "name" ? "name" : undefined })}>
               <option value="neu">Zuletzt hinzugefügt</option>
               <option value="name">Name A–Z</option>
             </select>
@@ -114,7 +114,7 @@ export function NeuerOrdner() {
   const { laeuft, fehler, ausfuehren } = useAktion();
   return (
     <>
-      <button type="button" onClick={() => setOffen(true)} className="bg-white flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-l text-sm">
+      <button type="button" onClick={() => setOffen(true)} className="bg-white flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg text-sm">
         <Icon name="plus" size={18} /> Neuer Ordner
       </button>
       <Sheet offen={offen} onClose={() => setOffen(false)} titel="Neuer Ordner">

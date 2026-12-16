@@ -78,7 +78,7 @@ export function PasswortEingabe({
 export function Meldung({ typ = "fehler", children }: { typ?: "fehler" | "erfolg"; children: ReactNode }) {
   const farbe = typ === "fehler" ? "bg-ziegel-100 text-ziegel-600" : "bg-salbei-100 text-ink";
   return (
-    <p role={typ === "fehler" ? "alert" : "status"} className={`flex items-start gap-3 rounded-l px-4 py-3 text-[13px] leading-[18px] font-medium ${farbe}`}>
+    <p role={typ === "fehler" ? "alert" : "status"} className={`flex items-start gap-3 rounded-lg px-4 py-3 text-[13px] leading-[18px] font-medium ${farbe}`}>
       <Icon name={typ === "fehler" ? "warn" : "check"} size={20} />
       <span>{children}</span>
     </p>

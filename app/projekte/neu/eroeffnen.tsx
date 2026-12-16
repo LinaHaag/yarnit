@@ -106,8 +106,8 @@ export default function ProjektEroeffnen({
   );
 
   const patternKarte = pattern && (
-    <div className="flex items-center gap-3 rounded-l bg-grau-100 p-2.5">
-      <Bild src={pattern.imagePath ? bilder[pattern.imagePath] : null} alt="" className="size-12 shrink-0 rounded-s" />
+    <div className="flex items-center gap-3 rounded-lg bg-grau-100 p-2.5">
+      <Bild src={pattern.imagePath ? bilder[pattern.imagePath] : null} alt="" className="size-12 shrink-0 rounded-sm" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold">{pattern.title}</span>
         <span className="flex flex-wrap gap-1 pt-0.5">
@@ -127,7 +127,7 @@ export default function ProjektEroeffnen({
           <h1 className="flex-1 pr-11 text-center text-base font-semibold">Neues Projekt</h1>
         </div>
         <div className="flex flex-col gap-3 px-4 pt-3 pb-8">
-          <button type="button" onClick={() => waehlePattern(null)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-l border border-grau-300 p-3 text-left">
+          <button type="button" onClick={() => waehlePattern(null)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg border border-grau-300 p-3 text-left">
             <span className="flex size-10 items-center justify-center rounded-full bg-grau-100"><Icon name="plus" size={18} /></span>
             <span className="flex-1">
               <span className="block font-semibold">Von Null an</span>
@@ -145,7 +145,7 @@ export default function ProjektEroeffnen({
               {patterns.map((p) => (
                 <li key={p.id}>
                   <button type="button" onClick={() => waehlePattern(p)} className="bg-white flex min-h-16 w-full cursor-pointer items-center gap-3 border-b border-grau-200 py-2 text-left">
-                    <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="size-12 shrink-0 rounded-s" />
+                    <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="size-12 shrink-0 rounded-sm" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{p.title}</span>
                       <span className="flex gap-1 pt-0.5">{p.technique && <Tag>{TECHNIK_NAME[p.technique]}</Tag>}{p.katalog && <Tag umrandet>Gemerkt</Tag>}</span>

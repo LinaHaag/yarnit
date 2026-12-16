@@ -141,7 +141,7 @@ export function Feld({ label, hinweis, fehler, children }: { label: string; hinw
 }
 
 export const eingabeClass = (fehler?: boolean) =>
-  `min-h-12 w-full rounded-m bg-white px-4 py-3 text-[15px] leading-5 text-ink outline-none placeholder:text-sand-700 focus:ring-2 focus:ring-ink ${
+  `min-h-12 w-full rounded-md bg-white px-4 py-3 text-[15px] leading-5 text-ink outline-none placeholder:text-sand-700 focus:ring-2 focus:ring-ink ${
     fehler ? "ring-2 ring-ziegel-600" : "ring-1 ring-sand-100 ring-inset"
   }`;
 
@@ -156,7 +156,7 @@ export function Tag({ children, dunkel = false, icon, umrandet = false }: { chil
           ? "gap-2 rounded-full bg-salbei-100 px-3 font-semibold text-ink"
           : umrandet
             ? "gap-2 rounded-full bg-sand-100 px-3 font-semibold text-ink"
-            : "rounded-s bg-sand-100 font-medium text-sand-800"
+            : "rounded-sm bg-sand-100 font-medium text-sand-800"
       }`}
     >
       {dunkel && <span aria-hidden className="size-2 rounded-full bg-salbei-300" />}
@@ -292,7 +292,7 @@ export function Abschnittstitel({ children, rechts, id }: { children: ReactNode;
 
 /** Weisse Karte auf Creme (Radius 20, ohne Rand). `grau`: Sandfläche, z. B. für Hinweise. */
 export function Karte({ children, className = "", grau = false }: { children: ReactNode; className?: string; grau?: boolean }) {
-  return <div className={`rounded-l ${grau ? "bg-sand-100" : "bg-white"} ${className}`}>{children}</div>;
+  return <div className={`rounded-lg ${grau ? "bg-sand-100" : "bg-white"} ${className}`}>{children}</div>;
 }
 
 /** Zeile in einer Liste: Label links, Wert rechts, optional Link mit Pfeil. */
@@ -340,7 +340,7 @@ export function Leer({ icon = "more", titel, text, children }: { icon?: IconName
 /** Hinweis in grauer Box mit Info-Icon. */
 export function Hinweis({ children, icon = "info" }: { children: ReactNode; icon?: IconName }) {
   return (
-    <p className={`flex items-start gap-3 rounded-l p-4 text-[13px] leading-[18px] text-sand-800 ${icon === "ai" ? "bg-blau-100" : "bg-sand-100"}`}>
+    <p className={`flex items-start gap-3 rounded-lg p-4 text-[13px] leading-[18px] text-sand-800 ${icon === "ai" ? "bg-blau-100" : "bg-sand-100"}`}>
       <Icon name={icon} size={20} className="text-ink" />
       <span>{children}</span>
     </p>
@@ -350,7 +350,7 @@ export function Hinweis({ children, icon = "info" }: { children: ReactNode; icon
 /** Statuszeile oben (z. B. «Pattern gespeichert»). */
 export function Bestaetigung({ children }: { children: ReactNode }) {
   return (
-    <p role="status" className="mx-4 flex items-center gap-3 rounded-l bg-ink px-4 py-3 text-[13px] leading-[18px] font-medium text-white">
+    <p role="status" className="mx-4 flex items-center gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] leading-[18px] font-medium text-white">
       <Icon name="check" size={20} />
       {children}
     </p>

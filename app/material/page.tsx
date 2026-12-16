@@ -53,7 +53,7 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
         </Leer>
       ) : (
         <div className="flex flex-col gap-5 px-4 pt-4 pb-24">
-          <dl className="bg-white grid grid-cols-4 divide-x divide-grau-200 rounded-l py-3 text-center">
+          <dl className="bg-white grid grid-cols-4 divide-x divide-grau-200 rounded-lg py-3 text-center">
             <Kennzahl wert={zahl(knaeuel, 1)} label="Knäuel" />
             <Kennzahl wert={gramm(gewicht)} label="Garn" />
             <Kennzahl wert={String(alle.length)} label="Farben" />
@@ -78,14 +78,14 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
             <div>
               <h2 id="garne-titel" className="text-lg font-semibold">{suchtext ? `Treffer für «${q}»` : "Meine Garne"}</h2>
               <p className="flex gap-1.5 pt-1 text-xs text-text-sekundaer">
-                <span className="rounded-s bg-grau-100 px-2 py-0.5">{sorten} Sorten</span>
-                <span className="rounded-s bg-grau-100 px-2 py-0.5">{alle.length} Farben – {zahl(knaeuel, 1)} Knäuel</span>
+                <span className="rounded-sm bg-grau-100 px-2 py-0.5">{sorten} Sorten</span>
+                <span className="rounded-sm bg-grau-100 px-2 py-0.5">{alle.length} Farben – {zahl(knaeuel, 1)} Knäuel</span>
               </p>
             </div>
             {gruppen.length === 0 && <p className="text-sm text-text-sekundaer">Kein Garn gefunden.</p>}
             {gruppen.map(({ gruppe, sorten }) => (
               <div key={gruppe.id} className="flex flex-col gap-2">
-                <div className="flex items-center gap-2 rounded-m bg-grau-100 px-3 py-2 text-sm">
+                <div className="flex items-center gap-2 rounded-md bg-grau-100 px-3 py-2 text-sm">
                   <span className="h-0.5 w-5 rounded-full bg-ink" aria-hidden />
                   <span className="font-medium">{gruppe.name}</span>
                   <span className="text-text-hinweis">{sorten.length}</span>
@@ -122,15 +122,15 @@ function Kennzahl({ wert, label }: { wert: string; label: string }) {
 
 function SammlungKachel({ href, name, anzahl, unter, farben, herz }: { href: string; name: string; anzahl: number; unter: string; farben: (string | null)[]; herz?: boolean }) {
   return (
-    <Link href={href} className="bg-white flex min-h-28 flex-col gap-1.5 rounded-l p-3">
+    <Link href={href} className="bg-white flex min-h-28 flex-col gap-1.5 rounded-lg p-3">
       <span className="flex items-center justify-between">
         <Farbpunkte farben={farben.length ? farben : [null, null, null]} size={18} />
         {herz && <Icon name="herz" size={16} gefuellt />}
       </span>
       <span className="text-sm font-semibold">{name}</span>
       <span className="flex flex-wrap gap-1 text-xs text-text-sekundaer">
-        <span className="rounded-s bg-grau-100 px-1.5 py-0.5">{anzahl} {anzahl === 1 ? "Farbe" : "Farben"}</span>
-        <span className="rounded-s bg-grau-100 px-1.5 py-0.5">{unter}</span>
+        <span className="rounded-sm bg-grau-100 px-1.5 py-0.5">{anzahl} {anzahl === 1 ? "Farbe" : "Farben"}</span>
+        <span className="rounded-sm bg-grau-100 px-1.5 py-0.5">{unter}</span>
       </span>
     </Link>
   );

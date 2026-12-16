@@ -71,11 +71,11 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
             <section aria-labelledby="z-sonstiges" className="flex flex-col gap-2">
               <h2 id="z-sonstiges" className="font-semibold">Sonstiges</h2>
               {sonstiges.length > 0 && (
-                <ul className="bg-white rounded-l ">
+                <ul className="bg-white rounded-lg ">
                   {sonstiges.map((w) => (
                     <li key={w.id}>
                       <Link href={`/material/zubehoer/sonstiges/${w.id}`} className="bg-white flex min-h-14 items-center gap-3 border-b border-grau-200 px-3 last-of-type:border-b-0">
-                        <span className="flex size-8 items-center justify-center rounded-s bg-grau-100"><Icon name="datei" size={16} /></span>
+                        <span className="flex size-8 items-center justify-center rounded-sm bg-grau-100"><Icon name="datei" size={16} /></span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium">{w.name}</span>
                           <span className="block text-xs text-text-hinweis">{unterzeile(w)}</span>
@@ -109,7 +109,7 @@ function unterzeile(w: Werkzeug) {
 function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; nadeln: Werkzeug[] }) {
   const groessen = [...new Set(nadeln.filter((n) => n.count > 0).map((n) => n.sizeMm as number))].sort((a, b) => a - b);
   return (
-    <Link href={`/material/zubehoer/${kategorie}`} className="bg-white flex flex-col gap-2 rounded-l p-3">
+    <Link href={`/material/zubehoer/${kategorie}`} className="bg-white flex flex-col gap-2 rounded-lg p-3">
       <span className="flex items-center gap-2 text-sm font-semibold">
         <Icon name="nadel" size={16} /> {KATEGORIE_NAME[kategorie]}
         <Icon name="weiter" size={18} className="ml-auto" />
@@ -117,7 +117,7 @@ function KategorieKarte({ kategorie, nadeln }: { kategorie: ZubehoerKategorie; n
       {groessen.length ? (
         <span className="flex flex-wrap items-center gap-1.5 text-xs">
           {groessen.map((g) => (
-            <span key={g} className="rounded-s bg-grau-100 px-2 py-1 font-medium">{zahl(g)}</span>
+            <span key={g} className="rounded-sm bg-grau-100 px-2 py-1 font-medium">{zahl(g)}</span>
           ))}
           <span className="text-text-hinweis">mm</span>
         </span>

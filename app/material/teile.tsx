@@ -35,7 +35,7 @@ export function useAktion() {
 export function FehlerText({ fehler }: { fehler: string | null }) {
   if (!fehler) return null;
   return (
-    <p role="alert" className="flex items-start gap-2 rounded-m bg-grau-100 px-3 py-2.5 text-sm">
+    <p role="alert" className="flex items-start gap-2 rounded-md bg-grau-100 px-3 py-2.5 text-sm">
       <Icon name="warn" size={16} className="mt-0.5" /> {fehler}
     </p>
   );
@@ -132,7 +132,7 @@ export function NeueSammlung() {
       <button
         type="button"
         onClick={() => setOffen(true)}
-        className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-l border border-dashed border-grau-400 text-sm"
+        className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-grau-400 text-sm"
       >
         <Icon name="plus" size={20} />
         Neue Sammlung

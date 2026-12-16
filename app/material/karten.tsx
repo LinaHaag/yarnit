@@ -32,12 +32,12 @@ export function SorteKarte({ name, brand, farben }: { name: string; brand: strin
   );
   if (farben.length === 1)
     return (
-      <Link href={`/material/garn/${farben[0].id}`} className="bg-white block rounded-l p-3">
+      <Link href={`/material/garn/${farben[0].id}`} className="bg-white block rounded-lg p-3">
         {kopf}
       </Link>
     );
   return (
-    <div className="bg-white rounded-l ">
+    <div className="bg-white rounded-lg ">
       <Link href={`/material/garn/${farben[0].id}`} className="block p-3">
         {kopf}
       </Link>
@@ -47,7 +47,7 @@ export function SorteKarte({ name, brand, farben }: { name: string; brand: strin
             <Link href={`/material/garn/${f.id}`} className="bg-white flex min-h-12 items-center gap-2.5 border-t border-grau-200 px-3">
               <Farbpunkt farbe={f.colorHex} size={18} />
               <span className="flex-1 text-sm">{[f.colorCode, f.colorName].filter(Boolean).join(" ") || "Ohne Farbname"}</span>
-              <span className="rounded-s bg-grau-100 px-1.5 py-0.5 text-xs">{zahl(f.skeins, 1)}×</span>
+              <span className="rounded-sm bg-grau-100 px-1.5 py-0.5 text-xs">{zahl(f.skeins, 1)}×</span>
               <Icon name="weiter" size={18} className="text-grau-500" />
             </Link>
           </li>

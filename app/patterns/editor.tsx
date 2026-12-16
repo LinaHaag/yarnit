@@ -87,9 +87,9 @@ export function PatternEditor({
       </div>
       <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-28">
         {mitSchritten && <Schritte aktiv={1} namen={["Quelle", "Ergebnis", "Speichern"]} />}
-        {hinweis && <div className="rounded-m bg-grau-100 px-3 py-2.5 text-sm">{hinweis}</div>}
+        {hinweis && <div className="rounded-md bg-grau-100 px-3 py-2.5 text-sm">{hinweis}</div>}
 
-        <div className="bg-white divide-y divide-grau-200 rounded-l px-3">
+        <div className="bg-white divide-y divide-grau-200 rounded-lg px-3">
           <EditZeile label="Name" wert={p.title || null} {...zeile("name")}>
             <input className={eingabeClass()} value={p.title} onChange={(e) => set({ title: e.target.value })} placeholder="z. B. Raglan-Pulli «Herbstlaub»" aria-label="Name" />
           </EditZeile>
@@ -241,7 +241,7 @@ function BildZeile({ url, pfad, onChange, onFehler }: { url: string | null; pfad
       </span>
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element -- signierter Link
-        <img src={url} alt="" className="size-11 rounded-s object-cover" />
+        <img src={url} alt="" className="size-11 rounded-sm object-cover" />
       ) : (
         <Icon name="plus" size={18} />
       )}
@@ -316,7 +316,7 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
         Jeder Abschnitt lässt sich im Projekt abhaken. Mit «Wiederholungen» und «Runden» zählt der Rundenzähler mit (z. B. 6 Squares à 3 Runden).
       </p>
       {abschnitte.map((a, i) => (
-        <fieldset key={a.id} className="flex flex-col gap-2 rounded-l bg-grau-100 p-3">
+        <fieldset key={a.id} className="flex flex-col gap-2 rounded-lg bg-grau-100 p-3">
           <legend className="sr-only">Abschnitt {i + 1}</legend>
           <div className="flex items-center gap-1">
             <span className="text-xs text-text-hinweis">Abschnitt {i + 1}</span>

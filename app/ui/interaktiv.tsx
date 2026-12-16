@@ -82,7 +82,7 @@ function HinzufuegenListe({ onWahl }: { onWahl: () => void }) {
       {eintraege.map((e) => (
         <li key={e.href} className="flex flex-col gap-2">
           <p className="text-[11px] leading-[14px] font-semibold tracking-[0.07em] text-sand-800 uppercase">{e.gruppe}</p>
-          <Link href={e.href} onClick={onWahl} className="flex items-center gap-3 rounded-l bg-creme-50 px-4 py-3 hover:bg-sand-100">
+          <Link href={e.href} onClick={onWahl} className="flex items-center gap-3 rounded-lg bg-creme-50 px-4 py-3 hover:bg-sand-100">
             <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-ink ${e.farbe}`}>
               <Icon name={e.icon} size={20} />
             </span>

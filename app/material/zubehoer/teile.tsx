@@ -93,7 +93,7 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
 
         {sonstiges ? (
           <>
-            <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-l border border-dashed border-grau-400 text-sm has-[:focus-visible]:outline-2">
+            <label className="flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border border-dashed border-grau-400 text-sm has-[:focus-visible]:outline-2">
               {foto.url ? (
                 // eslint-disable-next-line @next/next/no-img-element -- signierter Link
                 <img src={foto.url} alt="Foto des Materials" className="h-32 w-full object-cover" />
@@ -143,7 +143,7 @@ export function ZubehoerSheet({ offen, onClose, start }: { offen: boolean; onClo
                 onChange={(a) => a && setArt(a)}
               />
               {art !== "keine" && (
-                <div className="bg-white mt-2 rounded-l ">
+                <div className="bg-white mt-2 rounded-lg ">
                   {varianten.map((v, i) => (
                     <div key={i} className="bg-white flex items-center gap-2 border-b border-grau-200 px-3 py-1.5 last:border-b-0">
                       <input
@@ -220,7 +220,7 @@ export function ErfassenKnopf({ start, label = "Erfassen", stil = "schwebend" }:
       ? buttonClass("primaer", "rounded-full shadow-lg")
       : stil === "breit"
         ? buttonClass("primaer", "w-full")
-        : "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-l border border-dashed border-grau-400 text-sm";
+        : "flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-grau-400 text-sm";
   return (
     <>
       <button type="button" className={klasse} onClick={() => setOffen(true)}>
@@ -273,13 +273,13 @@ export function NadelListe({ nadeln, kategorie }: { nadeln: Werkzeug[]; kategori
       <div className="flex flex-col gap-3 px-4">
         <h1 className="text-2xl leading-8 font-bold">{KATEGORIE_NAME[kategorie]}</h1>
         <p className="flex gap-1.5 text-xs">
-          <span className="rounded-s bg-grau-100 px-2 py-0.5">{sichtbar.reduce((s, n) => s + (anzahl[n.id] ?? n.count), 0)} Nadeln</span>
-          <span className="rounded-s bg-grau-100 px-2 py-0.5">{new Set(sichtbar.map((n) => n.sizeMm)).size} Grössen</span>
+          <span className="rounded-sm bg-grau-100 px-2 py-0.5">{sichtbar.reduce((s, n) => s + (anzahl[n.id] ?? n.count), 0)} Nadeln</span>
+          <span className="rounded-sm bg-grau-100 px-2 py-0.5">{new Set(sichtbar.map((n) => n.sizeMm)).size} Grössen</span>
         </p>
         {sichtbar.length === 0 ? (
           <p className="py-6 text-center text-sm text-text-sekundaer">Noch keine Nadeln in dieser Kategorie.</p>
         ) : (
-          <ul className="bg-white rounded-l ">
+          <ul className="bg-white rounded-lg ">
             {sichtbar.map((n) => (
               <li key={n.id} className="bg-white flex min-h-14 items-center gap-2 border-b border-grau-200 px-3 last:border-b-0">
                 <button
@@ -290,7 +290,7 @@ export function NadelListe({ nadeln, kategorie }: { nadeln: Werkzeug[]; kategori
                   aria-label={bearbeiten ? undefined : `${zahl(n.sizeMm ?? 0)} mm bearbeiten`}
                 >
                   <span className="font-semibold">{zahl(n.sizeMm ?? 0)} mm</span>
-                  {n.cableCm && <span className="rounded-s bg-grau-100 px-1.5 py-0.5 text-xs text-text-sekundaer">{n.cableCm} cm</span>}
+                  {n.cableCm && <span className="rounded-sm bg-grau-100 px-1.5 py-0.5 text-xs text-text-sekundaer">{n.cableCm} cm</span>}
                   {!bearbeiten && <span className="ml-auto text-sm text-text-hinweis">{n.count} Stück</span>}
                 </button>
                 {bearbeiten && (

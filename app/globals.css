@@ -88,9 +88,11 @@
   --color-status-fehler-weich: #fbece8;
   --color-status-warnung-weich: #fdf5d6;
 
-  --radius-s: 8px;
-  --radius-m: 14px;
-  --radius-l: 20px;
+  /* Radien der Library: sm 8, md 14, lg 20, xl 30. Nicht «rounded-s/-l» nennen: das sind in Tailwind Seiten-Klassen
+     (nur Anfang bzw. nur links), dann wären die linken Ecken kleiner. */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --radius-xl: 30px;
 
   --shadow-tabbar: 0 4px 16px rgb(27 26 23 / 0.1);

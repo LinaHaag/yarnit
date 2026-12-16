@@ -20,14 +20,14 @@ export default async function SonstigesSeite({ params }: PageProps<"/material/zu
     <Seite>
       <Kopfzeile zurueck="/material/zubehoer?f=sonstiges" rechts={<SonstigesAktionen werkzeug={w} />} />
       <div className="flex flex-col gap-4 px-4 pb-8">
-        <Bild src={w.photoPath ? links[w.photoPath] : null} alt={`Foto: ${w.name}`} icon="datei" className="aspect-[4/3] w-full rounded-l" />
+        <Bild src={w.photoPath ? links[w.photoPath] : null} alt={`Foto: ${w.name}`} icon="datei" className="aspect-[4/3] w-full rounded-lg" />
         <h1 className="text-2xl leading-8 font-bold">{w.name}</h1>
         <p className="flex gap-1.5 text-xs">
-          <span className="rounded-s bg-grau-100 px-2 py-0.5">Sonstiges</span>
-          <span className="rounded-s bg-grau-100 px-2 py-0.5">{w.count} Stück</span>
+          <span className="rounded-sm bg-grau-100 px-2 py-0.5">Sonstiges</span>
+          <span className="rounded-sm bg-grau-100 px-2 py-0.5">{w.count} Stück</span>
         </p>
         {w.variants.length > 0 && (
-          <section aria-labelledby="varianten" className="bg-white rounded-l px-3 py-2">
+          <section aria-labelledby="varianten" className="bg-white rounded-lg px-3 py-2">
             <h2 id="varianten" className="pb-1 text-xs text-text-hinweis">{w.variantKind === "groessen" ? "Grössen" : "Farben"}</h2>
             <ul>
               {w.variants.map((v, i) => (

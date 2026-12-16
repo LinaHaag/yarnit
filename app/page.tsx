@@ -58,7 +58,7 @@ export default async function Home() {
         ) : (
           <section
             aria-label="Weiter mit"
-            className="rounded-l bg-grau-100 p-4"
+            className="rounded-lg bg-grau-100 p-4"
           >
             <p className="text-xs font-semibold tracking-wide text-text-hinweis">
               WEITER MIT
@@ -79,15 +79,15 @@ export default async function Home() {
         <div className="grid grid-cols-2 gap-3">
           <Link
             href="/material"
-            className="bg-white row-span-2 flex flex-col gap-2 rounded-l p-4"
+            className="bg-white row-span-2 flex flex-col gap-2 rounded-lg p-4"
           >
             <Icon name="garn" size={22} />
             <span className="font-semibold">Material</span>
             <span className="flex flex-wrap gap-1.5 text-xs text-text-sekundaer">
-              <span className="rounded-s bg-grau-100 px-2 py-0.5">
+              <span className="rounded-sm bg-grau-100 px-2 py-0.5">
                 {zahl(knaeuel, 1)} Knäuel
               </span>
-              <span className="rounded-s bg-grau-100 px-2 py-0.5">
+              <span className="rounded-sm bg-grau-100 px-2 py-0.5">
                 {nadeln} Nadeln
               </span>
             </span>
@@ -100,14 +100,14 @@ export default async function Home() {
           </Link>
           <Link
             href="/scan"
-            className="bg-white flex flex-col gap-2 rounded-l p-4"
+            className="bg-white flex flex-col gap-2 rounded-lg p-4"
           >
             <Icon name="scan" size={22} />
             <span className="font-medium">Scannen</span>
           </Link>
           <Link
             href="/patterns/neu"
-            className="bg-white flex flex-col gap-2 rounded-l p-4"
+            className="bg-white flex flex-col gap-2 rounded-lg p-4"
           >
             <Icon name="plus" size={22} />
             <span className="font-medium">Pattern hinzufügen</span>

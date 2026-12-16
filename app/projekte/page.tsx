@@ -37,8 +37,8 @@ export default async function ProjekteSeite({ searchParams }: PageProps<"/projek
                   const f = fortschritt(p.sections, p.state);
                   return (
                     <li key={p.id} className="w-[78%] shrink-0 snap-start">
-                      <Link href={`/projekte/${p.id}`} className="bg-white flex h-full flex-col gap-2 rounded-l p-3">
-                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="aspect-[16/10] w-full rounded-m" />
+                      <Link href={`/projekte/${p.id}`} className="bg-white flex h-full flex-col gap-2 rounded-lg p-3">
+                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="aspect-[16/10] w-full rounded-md" />
                         <span className="line-clamp-1 font-semibold">{p.name}</span>
                         <span className="line-clamp-1 text-sm text-text-sekundaer">{standText(p) ?? "Ohne Anleitung"}</span>
                         {p.sections.length > 0 && (
@@ -79,7 +79,7 @@ export default async function ProjekteSeite({ searchParams }: PageProps<"/projek
                   return (
                     <li key={p.id}>
                       <Link href={`/projekte/${p.id}`} className="bg-white flex min-h-16 items-center gap-3 border-b border-grau-200 py-2">
-                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="size-12 shrink-0 rounded-s" />
+                        <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" className="size-12 shrink-0 rounded-sm" />
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold">{p.name}</span>
                           <span className="flex flex-wrap gap-1 pt-0.5">

@@ -8,7 +8,7 @@ export function PatternKachel({ p, bild, gemerkt, allesDa }: { p: Pattern; bild:
   return (
     <li className="relative flex flex-col gap-1.5">
       <Link href={`/patterns/${p.id}`} className="flex flex-col gap-1.5">
-        <Bild src={bild} alt="" icon={bild || p.katalog ? undefined : "nadel"} className="aspect-[4/3] w-full rounded-l" />
+        <Bild src={bild} alt="" icon={bild || p.katalog ? undefined : "nadel"} className="aspect-[4/3] w-full rounded-lg" />
         <span className="line-clamp-2 text-sm font-semibold">{p.title}</span>
         <span className="flex flex-wrap gap-1">
           {p.technique && <Tag icon="nadel">{TECHNIK_NAME[p.technique]}</Tag>}
@@ -32,7 +32,7 @@ export function PatternZeile({ p, bild, allesDa }: { p: Pattern; bild: string | 
   return (
     <li>
       <Link href={`/patterns/${p.id}`} className="bg-white flex min-h-16 items-center gap-3 border-b border-grau-200 py-2">
-        <Bild src={bild} alt="" icon={bild || p.katalog ? undefined : "nadel"} className="size-12 shrink-0 rounded-s" />
+        <Bild src={bild} alt="" icon={bild || p.katalog ? undefined : "nadel"} className="size-12 shrink-0 rounded-sm" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold">{p.title}</span>
           <span className="flex flex-wrap gap-1 pt-0.5">

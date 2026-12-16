@@ -336,7 +336,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
               : "Mehr Licht oder näher ran – oder fotografier die Banderole."}
           </p>
           {error && (
-            <p role="alert" className="w-full rounded-m bg-grau-100 p-3 text-sm leading-5">
+            <p role="alert" className="w-full rounded-md bg-grau-100 p-3 text-sm leading-5">
               ⚠ {error}
             </p>
           )}
@@ -486,7 +486,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
               {step.kind === "saved" && <Tag icon="check" umrandet>Gespeichert</Tag>}
               {step.kind === "updated" && <Tag icon="check" umrandet>Änderungen gespeichert</Tag>}
             </div>
-            <dl className="bg-white divide-y divide-grau-200 rounded-l px-3">
+            <dl className="bg-white divide-y divide-grau-200 rounded-lg px-3">
               <Fakt label="Farbe" wert={farbe} />
               {step.kind === "saved" && <Fakt label="Anzahl" wert={`${String(step.info.knaeuel).replace(".", ",")} Knäuel${step.info.zusammengelegt ? " (dazugezählt)" : ""}`} />}
               <Fakt label="Zusammensetzung" wert={formatFaser(y.fiber)} />
@@ -516,7 +516,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
                   <span className="text-sm text-text-sekundaer">Anzahl Knäuel</span>
                   <Stepper label="Anzahl Knäuel" wert={knaeuel} min={0.5} schritt={0.5} max={999} onChange={setKnaeuel} />
                 </div>
-                {error && <p role="alert" className="rounded-m bg-grau-100 p-3 text-sm">⚠ {error}</p>}
+                {error && <p role="alert" className="rounded-md bg-grau-100 p-3 text-sm">⚠ {error}</p>}
                 <Button
                   className="w-full"
                   laedt={speichert}
@@ -607,7 +607,7 @@ function FotoButton({ stil, onPhoto, children }: { stil: "primaer" | "sekundaer"
 function LeseSchritt({ text, fertig, laeuft, prozent }: { text: string; fertig?: boolean; laeuft?: boolean; prozent?: number | null }) {
   const aktiv = fertig || laeuft;
   return (
-    <li className="flex flex-col gap-2 rounded-l bg-grau-100 px-4 py-3">
+    <li className="flex flex-col gap-2 rounded-lg bg-grau-100 px-4 py-3">
       <div className="flex items-center gap-3">
         <span className={`size-1.5 rounded-full ${aktiv ? "bg-ink" : "bg-grau-400"}`} />
         <span className={`flex-1 text-sm leading-5 font-medium ${aktiv ? "" : "text-text-hinweis"}`}>{text}</span>

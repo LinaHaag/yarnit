@@ -32,7 +32,7 @@ export default async function KategorieSeite({ params }: PageProps<"/material/zu
       {inVerwendung.length > 0 && (
         <div className="flex flex-col gap-2 px-4 pt-4 pb-6">
           {inVerwendung.map((p) => (
-            <Link key={p.id} href={`/projekte/${p.id}`} className="flex items-center gap-3 rounded-l bg-grau-100 px-4 py-3">
+            <Link key={p.id} href={`/projekte/${p.id}`} className="flex items-center gap-3 rounded-lg bg-grau-100 px-4 py-3">
               <Icon name="more" size={18} />
               <span className="min-w-0 flex-1">
                 <span className="block text-xs text-text-hinweis">{zahl(p.needles!.chosenMm!)} mm in Projekt verwendet</span>
