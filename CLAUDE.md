@@ -57,7 +57,7 @@ Nicht zu zweit auf demselben Branch committen.
 
 - **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Design Library und alle 79 Screens (12.12.2026), noch nicht im Code.
 
-**Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. Redirect-URL des Test-Links in Supabase eintragen (braucht Owner-Rechte), alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
+**Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten, rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
 [docs/funktionen-machbarkeit.md](docs/funktionen-machbarkeit.md) und [docs/anforderungen.md](docs/anforderungen.md).
 
 **Einrichten auf einem neuen Rechner:** `npm install`, `.env.example` nach `.env.local` kopieren und ausfüllen

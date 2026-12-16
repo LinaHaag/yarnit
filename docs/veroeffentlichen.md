@@ -21,5 +21,5 @@ Unter Authentication → URL Configuration muss bei **Redirect URLs** `https://y
 Apple/Google ihre eigene Adresse als Rücksprung mit (`appUrl()` in `lib/supabase-auth.ts`); fehlt sie in der Liste,
 landen die Links aus den Mails auf der Site URL (`http://localhost:3000`). E-Mail-Bestätigung ist eingeschaltet.
 
-**Offen (11.12.2026):** Lina hat im Supabase-Projekt keine Rechte für diese Einstellung; Lara (Owner) muss die zwei
-URLs eintragen oder Lina zur Admin machen.
+**Erledigt (16.12.2026):** Site URL ist `https://yarnit-eight.vercel.app`, Redirect URLs sind
+`https://yarnit-eight.vercel.app/**` und `http://localhost:3000/**`. Lina ist jetzt Administrator im Supabase-Team.
