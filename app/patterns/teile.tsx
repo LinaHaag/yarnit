@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Feld, Icon, IconKnopf, eingabeClass, schalterClass } from "@/app/ui/bausteine";
-import { ChipWahl, Sheet } from "@/app/ui/interaktiv";
+import { Sheet } from "@/app/ui/interaktiv";
 import { FehlerText, LoeschenBestaetigen, Menue, MenueEintrag, useAktion } from "@/app/material/teile";
 import { likeSetzen, ordnerAnlegen, ordnerFuerPattern, ordnerLoeschen, ordnerUmbenennen, patternLoeschen, patternsInOrdner } from "@/app/aktionen/patterns";
-import { NADEL_STUFEN, anzahlFilter, filterAdresse, filtere, type PatternFilter, type PatternInfo } from "@/lib/pattern-filter";
+import { HERKUENFTE, NADEL_STUFEN, TECHNIKEN, anzahlFilter, filterAdresse, filtere, umschalten, type NadelStufe, type PatternFilter, type PatternInfo } from "@/lib/pattern-filter";
 import { DICKE_KURZ } from "@/lib/rechnen";
-import { OBJEKTE, type Ordner } from "@/lib/typen";
+import { OBJEKTE, TECHNIK_NAME, type Ordner } from "@/lib/typen";
 
 /** Herz zum Merken (in Karten klein und weiss hinterlegt, im Detail als Icon-Knopf). */
 export function HerzKnopf({ id, gemerkt, klein = false }: { id: string; gemerkt: boolean; klein?: boolean }) {
@@ -42,12 +42,42 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
   const router = useRouter();
   const n = filtere(liste, f).length;
   const aktiv = anzahlFilter(filter);
-  const gruppe = (titel: string, inhalt: React.ReactNode) => (
-    <div className="flex flex-col gap-2">
-      <p className="text-[13px] font-medium text-ink">{titel}</p>
-      {inhalt}
-    </div>
-  );
+  type Liste = "herkunft" | "technik" | "objekt" | "dicke" | "nadel";
+  const leer = (["herkunft", "technik", "objekt", "dicke", "nadel"] as Liste[]).some((k) => f[k]?.length === 0);
+  const gruppe = <T extends string | number>(titel: string, key: Liste, optionen: { wert: T; label: string }[], alle: readonly T[]) => {
+    const wahl = f[key] as T[] | undefined;
+    const alleAn = wahl == null;
+    return (
+      <fieldset className="flex flex-col gap-2">
+        <legend className="flex w-full items-baseline justify-between pb-2 text-[13px] font-medium text-ink">
+          {titel}
+          {!alleAn && (
+            <button type="button" className="cursor-pointer text-xs text-sand-800 underline underline-offset-2" onClick={() => setF({ ...f, [key]: undefined })}>
+              Alle wählen
+            </button>
+          )}
+        </legend>
+        <div role="group" aria-label={titel} className="flex flex-wrap gap-2">
+          {optionen.map((o) => {
+            const an = alleAn || wahl.includes(o.wert);
+            return (
+              <button
+                key={String(o.wert)}
+                type="button"
+                aria-pressed={an}
+                onClick={() => setF({ ...f, [key]: umschalten(wahl, o.wert, alle) })}
+                className={`flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-4 text-[13px] text-ink ${an ? "bg-gelb-300 font-semibold" : "bg-creme-50 font-medium hover:bg-sand-100"}`}
+              >
+                {an && <Icon name="check" size={14} />}
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+        {wahl?.length === 0 && <p className="text-xs text-ziegel-700">Wähle mindestens eins.</p>}
+      </fieldset>
+    );
+  };
   return (
     <>
       <button
@@ -68,12 +98,13 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
         fuss={
           <Button
             className="w-full"
+            disabled={leer}
             onClick={() => {
               setOffen(false);
               router.push(filterAdresse(basis, { ...f, tab }));
             }}
           >
-            {n} {n === 1 ? "Pattern" : "Patterns"} anzeigen
+            {leer ? "Bitte in jeder Kategorie etwas wählen" : `${n} ${n === 1 ? "Pattern" : "Patterns"} anzeigen`}
           </Button>
         }
       >
@@ -81,11 +112,11 @@ export function FilterSheet({ basis, tab, filter, liste }: { basis: string; tab?
           <Button stil="text" className="min-h-0 self-end px-0 py-1 text-sm font-medium hover:bg-transparent" onClick={() => setF({ q: f.q })}>
             Zurücksetzen
           </Button>
-          {gruppe("Herkunft", <ChipWahl label="Herkunft" leer optionen={[{ wert: "gemerkt", label: "Gemerkt" }, { wert: "hochgeladen", label: "Hochgeladen" }] as const} wert={f.herkunft ?? null} onChange={(v) => setF({ ...f, herkunft: v ?? undefined })} />)}
-          {gruppe("Technik", <ChipWahl label="Technik" leer optionen={[{ wert: "haekeln", label: "Häkeln" }, { wert: "stricken", label: "Stricken" }] as const} wert={f.technik ?? null} onChange={(v) => setF({ ...f, technik: v ?? undefined })} />)}
-          {gruppe("Objekt", <ChipWahl label="Objekt" leer optionen={OBJEKTE.map((o) => ({ wert: o as string, label: o }))} wert={f.objekt ?? null} onChange={(v) => setF({ ...f, objekt: v ?? undefined })} />)}
-          {gruppe("Garndicke", <ChipWahl label="Garndicke" leer optionen={DICKE_KURZ.map((d, i) => ({ wert: i, label: d }))} wert={f.dicke ?? null} onChange={(v) => setF({ ...f, dicke: v ?? undefined })} />)}
-          {gruppe("Nadelgrösse", <ChipWahl label="Nadelgrösse" leer optionen={NADEL_STUFEN.map((s) => ({ wert: s.id, label: s.label }))} wert={f.nadel ?? null} onChange={(v) => setF({ ...f, nadel: v ?? undefined })} />)}
+          {gruppe("Herkunft", "herkunft", HERKUENFTE.map((w) => ({ wert: w, label: w === "gemerkt" ? "Gemerkt" : "Hochgeladen" })), HERKUENFTE)}
+          {gruppe("Technik", "technik", TECHNIKEN.map((w) => ({ wert: w, label: TECHNIK_NAME[w] })), TECHNIKEN)}
+          {gruppe("Objekt", "objekt", OBJEKTE.map((o) => ({ wert: o as string, label: o })), OBJEKTE as readonly string[])}
+          {gruppe("Garndicke", "dicke", DICKE_KURZ.map((d, i) => ({ wert: i, label: d })), DICKE_KURZ.map((_, i) => i))}
+          {gruppe("Nadelgrösse", "nadel", NADEL_STUFEN.map((x) => ({ wert: x.id as NadelStufe, label: x.label })), NADEL_STUFEN.map((x) => x.id as NadelStufe))}
           <label className="flex min-h-12 cursor-pointer items-center gap-3">
             <span className="flex-1">
               <span className="block text-sm font-semibold">Nur «Alles da»</span>

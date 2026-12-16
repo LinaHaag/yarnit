@@ -14,11 +14,11 @@ export function AbmeldenKnopf() {
         Abmelden
       </Button>
       {offen && (
-        <div className="fixed inset-0 z-10 flex items-end justify-center bg-ink/40" onClick={() => setOffen(false)}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50" onClick={() => setOffen(false)}>
           <div className="w-full max-w-[430px]" role="dialog" aria-modal aria-labelledby="abmelden-titel" onClick={(e) => e.stopPropagation()}>
             <BottomSheet>
-              <h2 id="abmelden-titel" className="text-xl font-semibold text-text-primaer">Abmelden?</h2>
-              <p className="text-center text-base text-text-sekundaer">
+              <h2 id="abmelden-titel" className="font-display text-2xl font-semibold">Abmelden?</h2>
+              <p className="text-center text-sm text-sand-800">
                 Dein Garn, deine Projekte und Patterns bleiben gespeichert. Du kannst dich jederzeit wieder anmelden.
               </p>
               <form action={abmelden} className="flex w-full flex-col gap-2 pt-1">

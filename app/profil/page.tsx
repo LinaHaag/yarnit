@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon, Kopfzeile, Tag, buttonClass } from "@/app/ui/bausteine";
+import { Icon, SeitenTitel, Tag } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
 import { meineGarne, meineMasse, meineProjekte, sitzung, vorname } from "@/lib/daten";
 import { gramm, zahl } from "@/lib/rechnen";
@@ -22,67 +22,62 @@ export default async function ProfilSeite() {
 
   return (
     <Seite>
-      <Kopfzeile titel="Profil" zurueck="/" />
-      <div className="flex flex-col gap-4 px-4 pb-8">
-        <div className="flex items-center gap-3">
-          <span className="flex size-14 items-center justify-center rounded-full bg-grau-100 text-lg font-semibold">{initialen}</span>
+      <SeitenTitel titel="Profil" />
+      <div className="flex flex-col gap-6 px-5 pb-8">
+        <div className="flex items-center gap-4 rounded-lg bg-white p-4">
+          <span className="flex size-[72px] shrink-0 items-center justify-center rounded-full bg-sand-100 text-xl font-semibold">{initialen}</span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-lg font-semibold">{name}</p>
-            <p className="truncate text-sm text-text-sekundaer">{person.email}</p>
+            <p className="truncate text-[19px] font-semibold">{name}</p>
+            <p className="truncate text-[13px] text-sand-800">{person.email}</p>
           </div>
-          <Link href="/konto" className={buttonClass("sekundaer", "min-h-9 rounded-full px-3 text-sm")}>
-            <Icon name="edit" size={14} /> Bearbeiten
-          </Link>
+          <Link href="/konto" className="flex min-h-11 items-center text-sm font-medium hover:underline">Bearbeiten</Link>
         </div>
 
         <section aria-labelledby="geschichte" className="flex flex-col gap-3">
-          <h2 id="geschichte" className="text-lg font-semibold">Deine Garn-Geschichte</h2>
+          <h2 id="geschichte" className={H2}>Deine Garn-Geschichte</h2>
           {leer ? (
-            <p className="rounded-lg bg-grau-100 p-4 text-sm text-text-sekundaer">
-              Hier wächst deine Statistik, sobald du Garn erfasst und Projekte abschliesst. <Link href="/scan" className="font-medium text-ink underline">Erstes Garn scannen</Link>
+            <p className="rounded-lg bg-gelb-100 p-5 text-sm">
+              Hier wächst deine Statistik, sobald du Garn erfasst und Projekte abschliesst. <Link href="/scan" className="font-semibold underline underline-offset-4">Erstes Garn scannen</Link>
             </p>
           ) : (
             <>
-              <div className="rounded-lg bg-grau-100 p-4">
-                <p className="flex items-baseline gap-2">
-                  <Icon name="garn" size={20} />
-                  <span className="text-3xl font-bold">{gramm(s.verarbeitetG)}</span>
-                </p>
-                <p className="text-sm text-text-sekundaer">Garn verarbeitet – aus {s.abgeschlossen} {s.abgeschlossen === 1 ? "fertigen Projekt" : "fertigen Projekten"}</p>
+              <div className="flex flex-col gap-2 rounded-lg bg-gelb-100 p-5">
+                <p className="font-display text-[60px] leading-[64px] font-bold tracking-tight">{gramm(s.verarbeitetG)}</p>
+                <p className="text-[15px] font-semibold">Garn verarbeitet, aus {s.abgeschlossen} {s.abgeschlossen === 1 ? "fertigen Projekt" : "fertigen Projekten"}</p>
                 {s.verarbeitetM > 0 && (
-                  <p className="pt-1 text-sm">
+                  <p className="text-[13px] leading-[18px]">
                     Aneinandergereiht rund {s.verarbeitetM >= 1000 ? `${zahl(s.verarbeitetM / 1000, 1)} km` : `${zahl(s.verarbeitetM, 0)} m`}
-                    {s.fussballfelder >= 1 ? ` – so lang wie ${s.fussballfelder} ${s.fussballfelder === 1 ? "Fussballfeld" : "Fussballfelder"}.` : "."}
+                    {s.fussballfelder >= 1 ? `, so lang wie ${s.fussballfelder} ${s.fussballfelder === 1 ? "Fussballfeld" : "Fussballfelder"}` : ""}
                   </p>
                 )}
               </div>
-              <dl className="grid grid-cols-2 gap-2">
-                <Kachel icon="garn" label="Knäuel im Vorrat" wert={zahl(s.vorratKnaeuel, 1)} unter={`${gramm(s.vorratG)} in ${s.farben} Farben`} />
-                <Kachel icon="projekte" label="Projekte gestartet" wert={String(s.gestartet)} unter={seit ? `seit ${seit}` : "noch keins"} />
-                <Kachel icon="check" label="Abgeschlossen" wert={String(s.abgeschlossen)} unter={`${Math.round(s.quote * 100)} % fertig gemacht`} />
-                <Kachel icon="nadel" label="Gerade offen" wert={String(s.offen)} unter={s.offen === 1 ? "Projekt in Arbeit" : "Projekte in Arbeit"} />
+              <dl className="grid grid-cols-2 gap-3">
+                <Kachel icon="garn" farbe="bg-pink-300" label="Knäuel im Vorrat" wert={zahl(s.vorratKnaeuel, 1)} unter={`${gramm(s.vorratG)} in ${s.farben} Farben`} />
+                <Kachel icon="projekte" farbe="bg-blau-300" label="Projekte gestartet" wert={String(s.gestartet)} unter={seit ? `seit ${seit}` : "noch keins"} />
+                <Kachel icon="check" farbe="bg-salbei-300" label="Abgeschlossen" wert={String(s.abgeschlossen)} unter={`${Math.round(s.quote * 100)} % fertig gemacht`} />
+                <Kachel icon="nadel" farbe="bg-gelb-300" label="Gerade offen" wert={String(s.offen)} unter={s.offen === 1 ? "Projekt in Arbeit" : "Projekte in Arbeit"} />
               </dl>
               {s.gestartet > 0 && (
-                <div className="bg-white rounded-lg p-3">
-                  <p className="flex justify-between pb-2 text-sm font-medium"><span>Deine Projekte</span><span>{s.gestartet}</span></p>
-                  <div className="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden>
-                    <span className="bg-ink" style={{ flex: s.abgeschlossen }} />
-                    <span className="bg-grau-400" style={{ flex: s.offen }} />
+                <div className="flex flex-col gap-3 rounded-lg bg-white p-4">
+                  <p className="flex justify-between text-[15px] font-semibold"><span>Deine Projekte</span><span>{s.gestartet}</span></p>
+                  <div className="flex h-3 gap-1 overflow-hidden" aria-hidden>
+                    {s.abgeschlossen > 0 && <span className="rounded-full bg-gelb-300" style={{ flex: s.abgeschlossen }} />}
+                    {s.offen > 0 && <span className="rounded-full bg-salbei-300" style={{ flex: s.offen }} />}
                   </div>
-                  <p className="flex gap-3 pt-2 text-xs text-text-sekundaer">
-                    <span>● Abgeschlossen {s.abgeschlossen}</span>
-                    <span className="text-grau-500">●</span><span className="-ml-2">In Arbeit {s.offen}</span>
+                  <p className="flex flex-wrap gap-2">
+                    <span className="flex items-center gap-2 rounded-sm bg-creme-50 px-3 py-1.5 text-xs font-semibold"><span className="size-2 rounded-full bg-gelb-300" />Abgeschlossen {s.abgeschlossen}</span>
+                    <span className="flex items-center gap-2 rounded-sm bg-creme-50 px-3 py-1.5 text-xs font-semibold"><span className="size-2 rounded-full bg-salbei-300" />In Arbeit {s.offen}</span>
                   </p>
                 </div>
               )}
               {(s.lieblings.dicke || s.lieblings.technik || s.lieblings.farbe || s.lieblings.faser) && (
-                <div className="rounded-lg bg-grau-100 p-3">
-                  <p className="pb-2 text-sm font-medium">Am liebsten</p>
-                  <p className="flex flex-wrap gap-1.5">
-                    {s.lieblings.dicke && <Tag umrandet>Garndicke {s.lieblings.dicke}</Tag>}
-                    {s.lieblings.technik && <Tag umrandet>{s.lieblings.technik.name} {Math.round(s.lieblings.technik.anteil * 100)} %</Tag>}
-                    {s.lieblings.farbe && <Tag umrandet>Lieblingsfarbe {s.lieblings.farbe}</Tag>}
-                    {s.lieblings.faser && <Tag umrandet>{s.lieblings.faser}</Tag>}
+                <div className="flex flex-col gap-3 rounded-lg bg-white p-4">
+                  <p className="text-[15px] font-semibold">Am liebsten</p>
+                  <p className="flex flex-wrap gap-2">
+                    {s.lieblings.dicke && <Tag>Garndicke {s.lieblings.dicke}</Tag>}
+                    {s.lieblings.technik && <Tag>{s.lieblings.technik.name} {Math.round(s.lieblings.technik.anteil * 100)} %</Tag>}
+                    {s.lieblings.farbe && <Tag>Lieblingsfarbe {s.lieblings.farbe}</Tag>}
+                    {s.lieblings.faser && <Tag>{s.lieblings.faser}</Tag>}
                   </p>
                 </div>
               )}
@@ -90,19 +85,20 @@ export default async function ProfilSeite() {
           )}
         </section>
 
-        <section aria-labelledby="fuer-projekte" className="flex flex-col gap-2">
-          <h2 id="fuer-projekte" className="text-lg font-semibold">Für deine Projekte</h2>
-          <Link href="/profil/masse" className="bg-white flex items-center gap-3 rounded-lg p-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-grau-100"><Icon name="mass" size={18} /></span>
+        <section aria-labelledby="fuer-projekte" className="flex flex-col gap-3">
+          <h2 id="fuer-projekte" className={H2}>Für deine Projekte</h2>
+          <Link href="/profil/masse" className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blau-300" aria-hidden><Icon name="mass" size={20} /></span>
             <span className="flex-1">
-              <span className="block font-medium">Grössentabelle</span>
-              <span className="block text-xs text-text-hinweis">{erfasst} {erfasst === 1 ? "Mass" : "Masse"} erfasst</span>
+              <span className="block text-[15px] font-semibold">Grössentabelle</span>
+              <span className="block text-xs text-sand-800">{erfasst} {erfasst === 1 ? "Mass" : "Masse"} erfasst</span>
             </span>
-            <Icon name="weiter" size={18} />
+            <Icon name="weiter" size={20} />
           </Link>
-          <Link href="/konto" className="bg-white flex min-h-12 items-center rounded-lg px-3 text-sm">
-            <span className="flex-1">Konto & Einstellungen</span>
-            <Icon name="weiter" size={18} />
+          <Link href="/konto" className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-creme-50" aria-hidden><Icon name="person" size={20} /></span>
+            <span className="flex-1 text-[15px] font-semibold">Konto & Einstellungen</span>
+            <Icon name="weiter" size={20} />
           </Link>
         </section>
       </div>
@@ -110,12 +106,15 @@ export default async function ProfilSeite() {
   );
 }
 
-function Kachel({ icon, label, wert, unter }: { icon: Parameters<typeof Icon>[0]["name"]; label: string; wert: string; unter: string }) {
+const H2 = "font-display text-[19px] leading-6 font-semibold";
+
+function Kachel({ icon, farbe, label, wert, unter }: { icon: Parameters<typeof Icon>[0]["name"]; farbe: string; label: string; wert: string; unter: string }) {
   return (
-    <div className="bg-white flex flex-col rounded-lg p-3">
-      <dt className="flex items-center gap-1.5 text-xs text-text-sekundaer"><Icon name={icon} size={14} /> {label}</dt>
-      <dd className="text-2xl font-bold">{wert}</dd>
-      <dd className="text-xs text-text-hinweis">{unter}</dd>
+    <div className="flex flex-col gap-1 rounded-lg bg-white p-4">
+      <span className={`mb-2 flex size-8 items-center justify-center rounded-full ${farbe}`} aria-hidden><Icon name={icon} size={16} /></span>
+      <dd className="font-display order-1 text-[30px] leading-9 font-bold">{wert}</dd>
+      <dt className="order-2 text-[13px] font-semibold">{label}</dt>
+      <dd className="order-3 text-xs text-sand-800">{unter}</dd>
     </div>
   );
 }

@@ -122,6 +122,7 @@ export async function meineSammlungen(db: Db): Promise<Sammlung[]> {
 type ToolRow = {
   id: string; category: ZubehoerKategorie; name: string | null; size_mm: number | null; cable_cm: number | null;
   count: number; variants: Werkzeug["variants"]; variant_kind: Werkzeug["variantKind"]; photo_path: string | null;
+  modular?: boolean | null;
 };
 const werkzeugAusZeile = (r: ToolRow): Werkzeug => ({
   id: r.id,
@@ -129,6 +130,7 @@ const werkzeugAusZeile = (r: ToolRow): Werkzeug => ({
   name: r.name,
   sizeMm: num(r.size_mm),
   cableCm: r.cable_cm,
+  modular: r.modular ?? false,
   count: r.count,
   variants: r.variants ?? [],
   variantKind: r.variant_kind ?? null,

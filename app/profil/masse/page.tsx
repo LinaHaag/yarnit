@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hinweis, Kopfzeile } from "@/app/ui/bausteine";
+import { Kopfzeile } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
 import { meineMasse, sitzung } from "@/lib/daten";
 import { STANDARD_MASSE } from "@/lib/typen";
@@ -19,9 +19,9 @@ export default async function MasseSeite() {
   return (
     <Seite>
       <Kopfzeile titel="Grössentabelle" zurueck="/profil" />
-      <div className="flex flex-col gap-4 px-4 pb-8">
+      <div className="flex flex-col gap-4 px-5 pb-8">
+        <p className="text-[13px] text-sand-800">Nur für dich. Hilft dir bei der Grössenwahl.</p>
         <MasseListe zeilen={zeilen} standard={[...STANDARD_MASSE]} />
-        <Hinweis>Deine Masse in cm, als Richtwert für Grössen. Nur du siehst sie.</Hinweis>
       </div>
     </Seite>
   );

@@ -5,7 +5,7 @@ import { Bestaetigung, Bild, Garnkreis, Icon, KnopfPfeil, Kopfzeile, Tag, button
 import { Aufklappen } from "@/app/ui/interaktiv";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einPattern, meineGarne, meineLikes, meineOrdner, meinZubehoer, sitzung } from "@/lib/daten";
-import { DICKE_KURZ, eigeneNadelnImBereich, gramm, passendeGarne, verfuegbarkeit, zahl } from "@/lib/rechnen";
+import { DICKE_KURZ, eigeneNadelnText, gramm, passendeGarne, verfuegbarkeit, zahl } from "@/lib/rechnen";
 import { TECHNIK_NAME, type Pattern, type PatternGarn, type StashYarn } from "@/lib/typen";
 import { HerzKnopf, OrdnerWahl, PatternMenue } from "../teile";
 import { AnleitungText } from "../karte";
@@ -28,7 +28,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
   const [likes, ordner, garne, zubehoer] = await Promise.all([meineLikes(db), meineOrdner(db), meineGarne(db), meinZubehoer(db)]);
   const links = await bildLinks(db, [p.imagePath, p.sourceFile, ...p.sourcePhotos, ...garne.map((g) => g.photoPath)]);
   const v = verfuegbarkeit(p, garne, zubehoer);
-  const hast = eigeneNadelnImBereich(p.needles, p.technique, zubehoer);
+  const hast = eigeneNadelnText(p.needles, p.technique, zubehoer);
   const inOrdnern = ordner.filter((o) => o.patternIds.includes(p.id));
 
   return (
@@ -105,7 +105,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
               </span>
              </div>
              <span>
-              {hast.length > 0 ? <Tag dunkel>Hast du: {hast.map((h) => zahl(h)).join(" und ")} mm</Tag> : <Tag umrandet>Nicht im Zubehör</Tag>}
+              {hast ? <Tag dunkel>Hast du: {hast}</Tag> : <Tag umrandet>Nicht im Zubehör</Tag>}
              </span>
             </div>
           </section>

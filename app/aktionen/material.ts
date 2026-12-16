@@ -168,21 +168,25 @@ const werkzeugSchema = z
     name: optText(80),
     sizeMm: z.number().positive().max(30).nullable(),
     cableCm: z.number().int().positive().max(300).nullable(),
+    modular: z.boolean().optional(),
     count: z.number().int().min(0).max(999),
     variants: z.array(z.object({ name: text(40).min(1), count: z.number().int().min(0).max(9999) })).max(20),
     variantKind: z.enum(["farben", "groessen"]).nullable(),
     photoPath: z.string().max(300).nullable(),
   })
-  .refine((w) => (w.category === "sonstiges" ? Boolean(w.name) : w.sizeMm != null), {
-    message: "Bitte wähle eine Grösse (bei Sonstigem: einen Namen).",
+  .refine((w) => (w.category === "sonstiges" ? Boolean(w.name) : w.category === "seil" ? w.cableCm != null : w.sizeMm != null), {
+    message: "Bitte wähle eine Grösse (bei Seilen: eine Länge, bei Sonstigem: einen Namen).",
   });
 export type WerkzeugEingabe = z.input<typeof werkzeugSchema>;
 
 const werkzeugZeile = (w: z.output<typeof werkzeugSchema>) => ({
   category: w.category,
   name: w.category === "sonstiges" ? w.name : null,
-  size_mm: w.category === "sonstiges" ? null : w.sizeMm,
-  cable_cm: w.category === "rundstricknadel" ? w.cableCm : null,
+  size_mm: w.category === "sonstiges" || w.category === "seil" ? null : w.sizeMm,
+  // Modulare Rundstricknadel: nur Spitzen, das Seil wird separat erfasst.
+  cable_cm: w.category === "seil" || (w.category === "rundstricknadel" && !w.modular) ? w.cableCm : null,
+  // Nur bei Rundstricknadeln mitschicken (Spalte aus Migration 0003).
+  ...(w.category === "rundstricknadel" ? { modular: Boolean(w.modular) } : {}),
   // Mit Varianten ergibt sich die Anzahl aus der Summe.
   count: w.category === "sonstiges" && w.variantKind && w.variants.length ? w.variants.reduce((n, v) => n + v.count, 0) : w.count,
   variants: w.category === "sonstiges" && w.variantKind ? w.variants : [],
@@ -206,8 +210,10 @@ export async function zubehoerSpeichern(id: string | null, eingabe: WerkzeugEing
     return { ok: true, daten: { id } };
   }
   if (zeile.category !== "sonstiges") {
-    let q = db.from("tools").select("id, count").eq("category", zeile.category).eq("size_mm", zeile.size_mm!);
+    let q = db.from("tools").select("id, count").eq("category", zeile.category);
+    q = zeile.size_mm == null ? q.is("size_mm", null) : q.eq("size_mm", zeile.size_mm);
     q = zeile.cable_cm == null ? q.is("cable_cm", null) : q.eq("cable_cm", zeile.cable_cm);
+    if ("modular" in zeile) q = q.eq("modular", zeile.modular);
     const { data: gleich } = await q.maybeSingle();
     if (gleich) {
       const { error } = await db.from("tools").update({ count: gleich.count + zeile.count, updated_at: zeile.updated_at }).eq("id", gleich.id);
@@ -220,6 +226,18 @@ export async function zubehoerSpeichern(id: string | null, eingabe: WerkzeugEing
   if (error || !data) return fehler("Speichern hat nicht geklappt. Sind die Tabellen in Supabase eingerichtet?");
   neuLaden();
   return { ok: true, daten: { id: data.id } };
+}
+
+/** Mehrere Nadeln oder Seile auf einmal erfassen (z. B. 3, 3,5 und 4 mm). Bricht beim ersten Fehler ab. */
+export async function zubehoerMehrereSpeichern(liste: WerkzeugEingabe[]): Promise<Ergebnis<{ anzahl: number }>> {
+  if (!Array.isArray(liste) || liste.length === 0 || liste.length > 40) return fehler("Bitte wähle mindestens eine Grösse.");
+  let n = 0;
+  for (const e of liste) {
+    const r = await zubehoerSpeichern(null, e);
+    if (!r.ok) return r;
+    n++;
+  }
+  return { ok: true, daten: { anzahl: n } };
 }
 
 export async function zubehoerAnzahl(id: string, anzahl: number): Promise<Ergebnis> {
