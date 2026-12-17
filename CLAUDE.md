@@ -75,6 +75,10 @@ Nicht zu zweit auf demselben Branch committen.
 - **UX-Verbesserungen Etappe 3** (`feature/ux-3-zoom`, 17.12.2026): kleinste Schrift 13 px, Leisten unten scrollen bei
   wenig Höhe mit (Variante `niedrig:` in `globals.css`). Kein eigenes Layout für 200 % Seiten-Zoom (Entscheid Lina,
   siehe [docs/design-hifi.md](docs/design-hifi.md)).
+- **UX-Verbesserungen Etappe 4** (`feature/ux-4-auslesen-notiz`, 17.12.2026): mehrere Nadeln pro Pattern (mit Seillänge
+  und «Wofür»), «Material:» in einer Zeile wird ausgelesen, Notizfeld am Garn, deutsche Abkürzungen in den
+  Beispiel-Patterns. Migration `0005_garn_notiz_beispiele.sql` muss in Supabase laufen (bis dahin geht alles, nur
+  ohne Notiz).
 
 **Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten (Usability-Test vom 16.12.2026 mit Befunden in
 [docs/test-befunde.md](docs/test-befunde.md), Abschnitt «Usability-Test mit Personas»; Screenreader-Test P5 offen), rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe

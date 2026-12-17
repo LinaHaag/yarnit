@@ -4,7 +4,7 @@ import type { Projekt, StashYarn } from "./typen";
 
 const garn = (t: Partial<StashYarn>): StashYarn => ({
   id: "g", barcode: null, brand: "B", name: "N", colorName: "Grau meliert", colorCode: null, colorHex: null, weightClass: 3, grams: 50, meters: 125,
-  fiber: [{ material: "Merino", percent: 100 }], needleMm: null, skeins: 2, dyeLot: null, photoPath: null, favorite: false, createdAt: "", updatedAt: "", ...t,
+  fiber: [{ material: "Merino", percent: 100 }], needleMm: null, skeins: 2, dyeLot: null, note: null, photoPath: null, favorite: false, createdAt: "", updatedAt: "", ...t,
 });
 const projekt = (t: Partial<Projekt>): Projekt => ({
   id: "p", patternId: null, name: "P", status: "laufend", technique: "haekeln", object: null, comment: null, imagePath: null, sourceKind: null,

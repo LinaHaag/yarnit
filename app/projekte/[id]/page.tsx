@@ -4,14 +4,13 @@ import { notFound } from "next/navigation";
 import { Bestaetigung, Bild, Garnkreis, Icon, Kopfzeile, Tag, ZUBEHOER_ICON } from "@/app/ui/bausteine";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einProjekt, meineGarne, meinZubehoer, notizenZu, sitzung } from "@/lib/daten";
-import { eigeneNadelnText, garnBezeichnung, gramm, zahl } from "@/lib/rechnen";
+import { NADEL_NAME, eigeneNadelnText, garnBezeichnung, gramm, nadelBezeichnung, zahl } from "@/lib/rechnen";
 import { TECHNIK_NAME } from "@/lib/typen";
 import { GarnTauschen, ProjektAblauf, ProjektMenue } from "../teile";
 
 export const metadata: Metadata = { title: "Projekt – Yarnit" };
 export const instant = false;
 
-const NADEL_NAME = { haekelnadel: "Häkelnadel", stricknadel: "Stricknadeln", rundstricknadel: "Rundstricknadel", nadelspiel: "Nadelspiel" } as const;
 
 /** Projekt-Detail (Lo-Fi «Projekt – wie ein Pattern»): Aufbau wie das Pattern, dazu Fortschritt, «Du bist hier», dein Garn, Notizen. */
 export default async function ProjektSeite({ params, searchParams }: PageProps<"/projekte/[id]">) {
@@ -76,10 +75,26 @@ export default async function ProjektSeite({ params, searchParams }: PageProps<"
               ) : p.needles.max !== p.needles.min ? (
                 <span className="block text-xs text-sand-800">Nimm eine Grösse im Bereich</span>
               ) : null}
+              {p.needles.cableCm && <span className="block text-xs text-sand-800">Seil {p.needles.cableCm} cm</span>}
             </span>
            </div>
             {hast && <span><Tag dunkel>Hast du: {hast}</Tag></span>}
           </div>
+          {(p.needles.weitere ?? []).map((n, i) => {
+            const auch = eigeneNadelnText(n, p.technique, zubehoer);
+            return (
+              <div key={i} className="flex flex-col gap-3 rounded-lg bg-white p-4">
+                <div className="flex items-center gap-3">
+                  <Icon name={ZUBEHOER_ICON[n.type]} size={20} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold">{nadelBezeichnung(n)}</span>
+                    {n.note && <span className="block text-xs text-sand-800">{n.note}</span>}
+                  </span>
+                </div>
+                <span>{auch ? <Tag dunkel>Hast du: {auch}</Tag> : <Tag umrandet>Nicht im Zubehör</Tag>}</span>
+              </div>
+            );
+          })}
         </section>
       )}
 

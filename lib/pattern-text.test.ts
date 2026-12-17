@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entwurfAusText, istInterneAdresse, istUeberschrift, lauflaengeAus, nadelnAus, nichtssagend, verbrauchAus, seitenBild, seitenText, seitenTitel, technikAus, youtubeAus, youtubeId } from "./pattern-text";
+import { entwurfAusText, kompaktZerlegen, istInterneAdresse, istUeberschrift, lauflaengeAus, nadelnAus, nichtssagend, verbrauchAus, seitenBild, seitenText, seitenTitel, technikAus, youtubeAus, youtubeId } from "./pattern-text";
 
 describe("youtubeId", () => {
   it("erkennt die üblichen Link-Formen", () => {
@@ -283,7 +283,8 @@ describe("entwurfAusText mit Farben", () => {
       ["Flausch", "Rosa 09", 80],
     ]);
     expect(e.needles).toMatchObject({ min: 3, max: 3 });
-    expect(e.materials![0]).toEqual({ name: "Häkelnadel 2.5 mm (nur für die Blume)", count: null });
+    expect(e.needles!.weitere).toEqual([{ type: "haekelnadel", min: 2.5, max: 2.5, note: "nur für die Blume" }]);
+    expect(e.materials!.map((m) => m.name).join(" ")).not.toMatch(/nadel 2/i);
     expect(e.materials!.map((m) => m.name)).not.toContain("Hafer 03");
     expect(e.sections![0]).toMatchObject({ title: "Ohren", repeats: 2, rounds: 2 });
     expect(e.object).toBe("Amigurumi");
@@ -342,7 +343,11 @@ describe("Usability-Test P3 (Ringel-Mütze)", () => {
       ["Merino Soft DK", "Petrol (31)", 50, 120],
     ]);
   });
-  it("Nadelspiel gleicher Grösse geht nicht verloren", () => expect(e.materials!.map((m) => m.name)).toContain("Nadelspiel 4 mm"));
+  it("Nadelspiel gleicher Grösse ist eine weitere Nadel, Seillänge bleibt", () => {
+    expect(e.needles).toMatchObject({ type: "rundstricknadel", min: 4, max: 4, cableCm: 40 });
+    expect(e.needles!.weitere).toEqual([{ type: "nadelspiel", min: 4, max: 4 }]);
+    expect(e.materials!.map((m) => m.name)).toEqual(["Stopfnadel"]);
+  });
   it("«3 x stricken» sind 3 Wiederholungen", () => expect(e.sections!.find((s) => s.title === "Ringel")?.repeats).toBe(3));
 });
 
@@ -399,5 +404,32 @@ describe("Runden pro Abschnitt", () => {
   it("zählt von der ersten bis zur letzten Runde, auch wenn die Nummern weiterlaufen", () => {
     const e = entwurfAusText("MATERIAL\nNadelspiel 3.5 mm\n\nBÜNDCHEN\nRunde 1–3: 2 re, 2 li.\n\nSCHAFT\nRunde 4: rechts.\nRunde 5: rechts.\nRunde 6: rechts.\n\nABSCHLUSS\nRunde 7–8: 2 re, 2 li.", { title: "x" });
     expect(e.sections!.map((a) => [a.title, a.rounds])).toEqual([["Bündchen", 3], ["Schaft", 3], ["Abschluss", 2]]);
+  });
+});
+
+describe("Material in einer Zeile (Usability-Test P3)", () => {
+  it("zerlegt Garn, Farbe, Lauflänge, Nadel und Zubehör", () => {
+    const e = entwurfAusText(
+      ["Kleine Mütze", "Material: 2 Knäuel Cool Wool, Farbe Rot, 50 g = 160 m; Häkelnadel 4 mm, Schere und Maschenmarkierer", "", "ANLEITUNG", "Runde 1: 6 fM in den Fadenring.", "Runde 2: 6 Zun."].join("\n"),
+      { title: "x" },
+    );
+    expect(e.yarns!.map((y) => [y.role, y.color, y.skeins, y.skeinGrams, y.skeinMeters, y.meters])).toEqual([["Cool Wool", "Rot", 2, 50, 160, 320]]);
+    expect(e.needles).toMatchObject({ type: "haekelnadel", min: 4, max: 4 });
+    expect(e.materials!.map((m) => m.name)).toEqual(["Schere", "Maschenmarkierer"]);
+    expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([["Anleitung", 2]]);
+  });
+  it("Zeilen nach der Material-Zeile bleiben im laufenden Abschnitt", () => {
+    const e = entwurfAusText(["SOCKEN", "Material: 1 Knäuel Sockenwolle; Nadelspiel 2.5 mm", "Runde 1–10: 2 re, 2 li.", "Runde 11: rechts."].join("\n"), { title: "x" });
+    expect(e.yarns!.map((y) => y.role)).toEqual(["Sockenwolle"]);
+    expect(e.needles).toMatchObject({ type: "nadelspiel", min: 2.5 });
+    expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([["Socken", 11]]);
+  });
+});
+
+describe("kompaktZerlegen", () => {
+  it("trennt nur vor neuen Einträgen", () => {
+    expect(kompaktZerlegen("2 Knäuel Merino, Farbe Grau, 50 g = 125 m + 1 Knäuel Mohair; Rundstricknadel 4 mm, 60 cm und Stopfnadel")).toEqual([
+      "2 Knäuel Merino, Farbe Grau, 50 g = 125 m", "1 Knäuel Mohair", "Rundstricknadel 4 mm, 60 cm", "Stopfnadel",
+    ]);
   });
 });

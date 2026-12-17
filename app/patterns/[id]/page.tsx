@@ -7,7 +7,7 @@ import { BegriffErklaert } from "@/app/ui/begriff";
 import { GARNDICKE } from "@/lib/garndicke";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einPattern, istExternesBild, meineGarne, meineLikes, meineOrdner, meinZubehoer, sitzung } from "@/lib/daten";
-import { DICKE_KURZ, eigeneNadelnText, gramm, passendeGarne, verfuegbarkeit, zahl } from "@/lib/rechnen";
+import { DICKE_KURZ, alleNadeln, eigeneNadelnText, nadelBezeichnung, gramm, passendeGarne, verfuegbarkeit, zahl } from "@/lib/rechnen";
 import { TECHNIK_NAME, type Pattern, type PatternGarn, type StashYarn } from "@/lib/typen";
 import { HerzKnopf, OrdnerWahl, PatternMenue } from "../teile";
 import { AnleitungText } from "../karte";
@@ -15,7 +15,6 @@ import { AnleitungText } from "../karte";
 export const metadata: Metadata = { title: "Pattern – Yarnit" };
 export const instant = false;
 
-const NADEL_NAME = { haekelnadel: "Häkelnadel", stricknadel: "Stricknadeln", rundstricknadel: "Rundstricknadel", nadelspiel: "Nadelspiel" } as const;
 
 /**
  * Pattern-Detail (Lo-Fi «05 Patterns – 3 Pattern-Detail»): Bild, Name, Technik, Objekt, Kurzbeschreibung, Garn mit
@@ -30,7 +29,6 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
   const [likes, ordner, garne, zubehoer] = await Promise.all([meineLikes(db), meineOrdner(db), meineGarne(db), meinZubehoer(db)]);
   const links = await bildLinks(db, [p.imagePath, p.sourceFile, ...p.sourcePhotos, ...garne.map((g) => g.photoPath)]);
   const v = verfuegbarkeit(p, garne, zubehoer);
-  const hast = eigeneNadelnText(p.needles, p.technique, zubehoer);
   const inOrdnern = ordner.filter((o) => o.patternIds.includes(p.id));
 
   return (
@@ -115,20 +113,22 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
         {p.needles && (
           <section aria-labelledby="nadeln" className="flex flex-col gap-3">
             <h2 id="nadeln" className="font-display text-[19px] leading-6 font-semibold">Nadeln</h2>
-            <div className="flex flex-col gap-3 rounded-lg bg-white p-4">
-             <div className="flex items-center gap-3">
-              <Icon name={ZUBEHOER_ICON[p.needles.type]} size={20} />
-              <span className="flex-1">
-                <span className="block text-[15px] font-semibold">
-                  {NADEL_NAME[p.needles.type]} {zahl(p.needles.min)}{p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm
-                </span>
-                {p.needles.max !== p.needles.min && <span className="block text-xs text-sand-800">Nimm eine Grösse im Bereich</span>}
-              </span>
-             </div>
-             <span>
-              {hast ? <Tag dunkel>Hast du: {hast}</Tag> : <Tag umrandet>Nicht im Zubehör</Tag>}
-             </span>
-            </div>
+            {alleNadeln(p.needles).map((n, i) => {
+              const hast = eigeneNadelnText(n, p.technique, zubehoer);
+              return (
+                <div key={i} className="flex flex-col gap-3 rounded-lg bg-white p-4">
+                  <div className="flex items-center gap-3">
+                    <Icon name={ZUBEHOER_ICON[n.type]} size={20} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-semibold">{nadelBezeichnung(n)}</span>
+                      {n.note && <span className="block text-xs text-sand-800">{n.note}</span>}
+                      {n.max !== n.min && <span className="block text-xs text-sand-800">Nimm eine Grösse im Bereich</span>}
+                    </span>
+                  </div>
+                  <span>{hast ? <Tag dunkel>Hast du: {hast}</Tag> : <Tag umrandet>Nicht im Zubehör</Tag>}</span>
+                </div>
+              );
+            })}
           </section>
         )}
 

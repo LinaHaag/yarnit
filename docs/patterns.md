@@ -93,8 +93,8 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   `lib/pattern-text.ts`). Einheitliche «Runde 1, 2, 3 …» bleiben ein Abschnitt. «PATTERN INFORMATION» ist die
   Kurzbeschreibung, der Gruss am Schluss («Ta-da!», «Viel Spass!») fällt weg.
 - **Weitere Erkennung** (16.12.2026, Test Scallops und Mini Lamb): Blöcke nach «INFO UND TIPPS» ohne Runden sind Tipps
-  (Hinweise), die Anleitung beginnt bei «Los geht’s» oder «Runde 1». Weitere Nadeln mit anderer Grösse ins weitere
-  Material. Sätze im Material («wird mit doppeltem Faden verarbeitet») als «Hinweis:». «(2 STÜCK)» = 2 Wiederholungen.
+  (Hinweise), die Anleitung beginnt bei «Los geht’s» oder «Runde 1». Weitere Nadeln mit anderer Grösse sind eigene
+  Nadeln (siehe «Mehrere Nadeln»). Sätze im Material («wird mit doppeltem Faden verarbeitet») als «Hinweis:». «(2 STÜCK)» = 2 Wiederholungen.
   Lange Beschreibung: erste Sätze als Kurzbeschreibung. Überschriften mit ß («MAßE») werden erkannt.
 - **Garnmenge mit Knäueln** (16.12.2026): Pro Garn «Name/Rolle», Anzahl Knäuel, g und m pro Knäuel sowie Gesamtmenge.
   Die App rechnet gegenseitig aus (`garnMengeRechnen` in `lib/garndicke.ts`): Knäuel × Knäuelgrösse = Gesamt; Gesamt und
@@ -115,8 +115,16 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 - **Fachbegriffe** (17.12.2026): «?» bei Garndicke und Lauflänge erklärt sie (`app/ui/begriff.tsx`, Texte in
   `lib/begriffe.ts`); die Dicke steht mit deutschem Wort («Sport · fein»).
 - **Auslesen** (17.12.2026, Usability-Test): «1 Knäuel Farbe Petrol» ohne Garnnamen unter einem Garn ist dasselbe Garn
-  (mit Lauflänge); weitere Nadeln anderer Art (Nadelspiel neben Rundstricknadel) kommen ins weitere Material; «Diese 12
+  (mit Lauflänge); weitere Nadeln anderer Art (Nadelspiel neben Rundstricknadel) sind eigene Nadeln; «Diese 12
   Runden insgesamt 3 x stricken» = 3 Wiederholungen. Die Summe heisst «Runden», wenn die Anleitung in Runden geht.
+- **Mehrere Nadeln** (17.12.2026, UX-Etappe 4, P3-03): Ein Pattern hat eine Haupt-Nadel und bis zu 6 weitere
+  (`needles.weitere` im selben jsonb-Feld, keine Migration), jede mit Art, Grösse, Seillänge (nur Rundstricknadel,
+  `cableCm`) und «Wofür» (`note`, aus Klammern wie «(nur für die Blume)»). Editor: «Weitere Nadel hinzufügen»; Detail und
+  Projekt zeigen jede Nadel mit «Hast du»; «Alles da» braucht alle Nadeln (`alleNadeln` in `lib/rechnen.ts`).
+- **Material in einer Zeile** (17.12.2026): «Material: 2 Knäuel Cool Wool, Farbe Rot, 50 g = 160 m; Häkelnadel 4 mm,
+  Schere» wird wie ein MATERIAL-Block gelesen (`kompaktZerlegen`); die Zeilen danach bleiben im laufenden Abschnitt.
+- **Beispiel-Patterns** (17.12.2026): Abkürzungen deutsch (fM, Zun, Abn, Lm, Km, Stb), Migration
+  `0005_garn_notiz_beispiele.sql`.
 - **Herz** (17.12.2026): heisst für den Screenreader «‹Pattern› merken»; nach dem Merken Hinweis «Gemerkt – du findest es
   unter Meine Patterns». **«Alles da»** zeigt «Teilweise da», wenn das Garn reicht, aber die Nadel fehlt; bei gleichem
   Garn rechnet die Fehlmenge in Gramm.

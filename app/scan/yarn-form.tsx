@@ -31,6 +31,8 @@ type Props = {
   mitKnaeuel?: boolean;
   startKnaeuel?: number;
   startPartie?: string | null;
+  /** Eigene Notiz zum Garn (nur mit `mitKnaeuel`, also im eigenen Material). */
+  startNotiz?: string | null;
   /** Eigenes Speichern statt der Wolldatenbank (z. B. Garnprofil bearbeiten). Gibt einen Fehlertext oder null zurück. */
   speichern?: (daten: GarnDaten) => Promise<string | null>;
   titel?: string;
@@ -38,7 +40,7 @@ type Props = {
 };
 
 /** Was das Formular beim Speichern weitergibt. */
-export type GarnDaten = YarnFields & { barcode: string | null; colorHex: string | null; knaeuel: number; partie: string | null };
+export type GarnDaten = YarnFields & { barcode: string | null; colorHex: string | null; knaeuel: number; partie: string | null; notiz: string | null };
 
 /** Gespeichertes Garn als Startwerte fürs Formular. */
 export const readingFromYarn = (y: Yarn): LabelReading => ({
@@ -53,7 +55,7 @@ const zuZeilen = (fiber: { material: string; percent: number }[]): FiberRow[] =>
   fiber.length
     ? fiber.map((f) => ({ material: f.material, percent: Math.round(f.percent) || null, eigen: !istBekanntesMaterial(f.material) }))
     : [{ material: "", percent: 100, eigen: false }];
-type Zeile = "code" | "name" | "farbe" | "nadel" | "lauflaenge" | "faser" | "partie";
+type Zeile = "code" | "name" | "farbe" | "nadel" | "lauflaenge" | "faser" | "partie" | "notiz";
 
 const num = (v: string) => (v.trim() === "" ? null : Number(v.replace(",", ".")));
 const str = (v: string) => (v.trim() === "" ? null : v.trim());
@@ -92,12 +94,14 @@ export default function YarnForm({
   mitKnaeuel = false,
   startKnaeuel = 1,
   startPartie = null,
+  startNotiz = null,
   speichern,
   titel,
   hinweis,
 }: Props) {
   const [knaeuel, setKnaeuel] = useState(startKnaeuel);
   const [partie, setPartie] = useState(startPartie ?? reading.dyeLot ?? "");
+  const [notiz, setNotiz] = useState(startNotiz ?? "");
   const [code, setCode] = useState(barcode ?? reading.barcode ?? "");
   const [brand, setBrand] = useState(reading.brand ?? "");
   const [name, setName] = useState(reading.name ?? "");
@@ -203,7 +207,7 @@ export default function YarnForm({
       fiber: faser,
     };
 
-    const daten: GarnDaten = { ...body, barcode: ohneStrichcode ? null : code, knaeuel, partie: str(partie) };
+    const daten: GarnDaten = { ...body, barcode: ohneStrichcode ? null : code, knaeuel, partie: str(partie), notiz: str(notiz) };
     setSaving(true);
     setError(null);
     if (speichern || ohneStrichcode) {
@@ -496,6 +500,16 @@ export default function YarnForm({
             </KlappZeile>
           ) : (
             reading.dyeLot && <KartenZeile label="Färbepartie (nur dein Knäuel)" begriff="Färbepartie" wert={reading.dyeLot} />
+          )}
+
+          {mitKnaeuel && (
+            <KlappZeile label="Notiz" wert={str(notiz)} offen={offen.has("notiz")} onToggle={() => umschalten("notiz")}>
+              <div className="pb-3">
+                <Feld label="Deine Notiz zu diesem Garn">
+                  <textarea className={`${input} min-h-24 py-3`} maxLength={500} value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder="z. B. Rest von der Mütze, für Opas Socken" />
+                </Feld>
+              </div>
+            </KlappZeile>
           )}
 
           {ohneStrichcode ? null : barcode && !offen.has("code") ? (

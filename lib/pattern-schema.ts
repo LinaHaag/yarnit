@@ -18,8 +18,24 @@ export const garnSchema = z.object({
   skeinGrams: zahlOderNull(5000).optional(),
   skeinMeters: zahlOderNull(20000).optional(),
 });
+const nadelAngabe = z
+  .object({
+    type: z.enum(["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel"]),
+    min: z.number().positive().max(30),
+    max: z.number().positive().max(30),
+    cableCm: z.number().int().min(10).max(300).nullable().optional(),
+    note: text(60).nullable().optional(),
+  })
+  .refine((n) => n.min <= n.max, { message: "Bei den Nadeln ist «von» grösser als «bis»." });
 export const nadelSchema = z
-  .object({ type: z.enum(["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel"]), min: z.number().positive().max(30), max: z.number().positive().max(30) })
+  .object({
+    type: z.enum(["haekelnadel", "stricknadel", "rundstricknadel", "nadelspiel"]),
+    min: z.number().positive().max(30),
+    max: z.number().positive().max(30),
+    cableCm: z.number().int().min(10).max(300).nullable().optional(),
+    note: text(60).nullable().optional(),
+    weitere: z.array(nadelAngabe).max(6).optional(),
+  })
   .refine((n) => n.min <= n.max, { message: "Bei den Nadeln ist «von» grösser als «bis»." })
   .nullable();
 export const materialSchema = z.array(z.object({ name: text(60).min(1), count: z.number().int().min(0).max(9999).nullable() })).max(30);

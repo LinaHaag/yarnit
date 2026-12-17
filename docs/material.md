@@ -53,7 +53,8 @@ Server-Aktionen: `app/aktionen/material.ts` (prüfen Login und Eingaben mit zod)
 
 ## Daten (Supabase, Migration `supabase/migrations/0002_lofi_mvp.sql`)
 
-`stash_yarns` (eigenes Garn: Angaben wie in der Wolldatenbank plus Knäuel, Färbepartie, Foto, Favorit), `collections`,
+`stash_yarns` (eigenes Garn: Angaben wie in der Wolldatenbank plus Knäuel, Färbepartie, Foto, Favorit, seit 17.12.2026
+eigene **Notiz** `note`, Migration `0005_garn_notiz_beispiele.sql`), `collections`,
 `collection_yarns`, `tools` (Zubehör). Jede Zeile gehört einer Person (`user_id`), Row Level Security lässt nur eigene
 Zeilen zu. Fotos liegen im privaten Storage-Bucket `yarnit` im Ordner der Person (`<user_id>/garn/…`), angezeigt über
 signierte Links (1 Stunde). Hochladen: `POST /api/upload` (Fotos im Browser auf 1600 px verkleinert, PDF bis 20 MB).

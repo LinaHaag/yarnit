@@ -34,7 +34,11 @@ const garnSchema = z.object({
   needleMm: z.object({ min: z.number().positive().max(30), max: z.number().positive().max(30) }).nullable(),
   skeins: z.number().min(0).max(1000),
   dyeLot: optText(40),
+  note: optText(500),
 });
+
+// Die Spalte «note» kommt aus Migration 0005; fehlt sie in Supabase, sagen wir das, statt nur «hat nicht geklappt».
+const NOTIZ_FEHLT = "Die Notiz kann noch nicht gespeichert werden (Datenbank noch nicht eingerichtet). Lösche die Notiz und speichere nochmals.";
 
 /** Fotopfad muss im eigenen Ordner liegen (Bucket «yarnit/<user_id>/…»). */
 const eigenerPfad = (pfad: string | null, userId: string) => pfad == null || (pfad.startsWith(`${userId}/`) && !pfad.includes(".."));
@@ -63,6 +67,7 @@ export async function garnHinzufuegen(eingabe: StashYarnEingabe): Promise<Ergebn
     }
   }
   const { data, error } = await db.from("stash_yarns").insert(yarnZeile(g)).select("id").single();
+  if (error && g.note && /note/.test(error.message)) return fehler(NOTIZ_FEHLT);
   if (error || !data) return fehler("Speichern hat nicht geklappt. Sind die Tabellen in Supabase eingerichtet?");
   neuLaden();
   return { ok: true, daten: { id: data.id, zusammengelegt: false, vorrat: g.skeins } };
@@ -81,7 +86,10 @@ export async function garnAktualisieren(id: string, eingabe: StashYarnEingabe): 
   const p = garnSchema.safeParse(eingabe);
   if (!uuid.safeParse(id).success || !p.success) return fehler(p.success ? "Unbekanntes Garn." : (p.error.issues[0]?.message ?? "Angaben unvollständig."));
   const { error } = await db.from("stash_yarns").update({ ...yarnZeile(p.data), updated_at: new Date().toISOString() }).eq("id", id);
+  if (error && p.data.note && /note/.test(error.message)) return fehler(NOTIZ_FEHLT);
   if (error) return fehler("Speichern hat nicht geklappt.");
+  // Notiz gelöscht: eigens leeren (ohne Fehler, falls Migration 0005 noch fehlt und es die Spalte nicht gibt).
+  if (!p.data.note) await db.from("stash_yarns").update({ note: null }).eq("id", id);
   neuLaden();
   return { ok: true };
 }
