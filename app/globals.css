@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Wenig Höhe (Querformat, grosse Schrift; Usability-Test P2-05): feste Leisten unten scrollen mit, statt die halbe
+   Höhe zu belegen. */
+@custom-variant niedrig (@media (max-height: 480px));
+
 /*
  * Hi-Fi-Look (Figma «Yarn it!», Seite «Hi-Fi», Library «Yarnit · Farbe»): warmes Creme, Tinte, Pastell-Akzente.
  * Schriften: Bricolage Grotesque (grosse Titel), DM Sans (Text). Docs: docs/design-hifi.md.
@@ -7,6 +11,10 @@
  * sie zeigen jetzt auf die Werte der Library. «grau-*» heisst also nur noch so, ist aber Sand.
  */
 @theme {
+  /* Kleinste Schrift 13 px statt 12 px (Usability-Test P2-06, Ursula mit Lesebrille). Weicht vom Hi-Fi ab. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+
   /* Primitives aus Figma */
   --color-creme-50: #faf6ee;
   --color-sand-100: #efe8db;

@@ -23,6 +23,13 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
   - Bausteine in `app/ui/`: runde Knöpfe (optional mit gelbem Pfeilkreis, `pfeil`), weisse Felder, weisse Karten ohne Rand,
     gelbe Auswahl-Chips und Fortschrittsbalken, schwebende Tab-Bar, Sheets mit Radius 30, Leerzustand mit pinkem Kreis.
   - Login, Registrieren, Passwort vergessen/neu im neuen Look.
+  - **Abweichung seit 17.12.2026 (Usability-Test P2-06):** kleinste Schrift 13 px statt 12 px (`--text-xs` in
+    `globals.css`, auch die Tab-Bar). Variante `niedrig:` (Höhe unter 480 px, vor allem Querformat): Tab-Bar und Leisten
+    unten scrollen mit, statt die halbe Höhe zu belegen.
+  - **Entscheid Lina 17.12.2026:** kein eigenes Layout für sehr schmale Ansichten (200 % Seiten-Zoom ≈ 188 px). Das kommt
+    auf dem Handy praktisch nicht vor (Zoomen mit zwei Fingern vergrössert nur), WCAG 1.4.10 verlangt 320 px, und die
+    Anpassungen (Tab-Bar nur Icons, einspaltige Raster) sahen nicht gut aus. Später mit grosser Systemschrift auf einem
+    echten Handy testen.
   - Radien heissen `rounded-sm/md/lg/xl` (8/14/20/30). Nicht `rounded-s` oder `rounded-l` verwenden: das sind in Tailwind
     Seiten-Klassen (nur Anfang bzw. nur links), dann sind die linken Ecken kleiner.
 - **Etappe 2 – Home und Material** (Branch `feature/hifi-2-home-material`, 16.12.2026):

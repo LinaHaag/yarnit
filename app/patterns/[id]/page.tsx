@@ -59,7 +59,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
             <img src={links[p.imagePath]} alt={`Bild: ${p.title}`} className="relative h-full w-full object-contain" />
             {/* Verlinktes Bild: zeigen, woher es kommt (Seite des Originals). */}
             {istExternesBild(p.imagePath) && (
-              <span className="absolute right-2 bottom-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] text-sand-800">
+              <span className="absolute right-2 bottom-2 rounded-full bg-white/85 px-2 py-0.5 text-xs text-sand-800">
                 Bild: {p.sourceUrl ? new URL(p.sourceUrl).hostname.replace(/^www\./, "") : "extern"}
               </span>
             )}
@@ -178,10 +178,10 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
         )}
       </article>
 
-      <div className="sticky bottom-0 z-10 -mb-[100px] flex items-center gap-3 bg-creme-50 px-5 pt-3 pb-[112px]">
+      <div className="sticky bottom-0 z-10 -mb-[100px] flex items-center gap-3 bg-creme-50 px-5 pt-3 pb-[112px] niedrig:static niedrig:mb-0 niedrig:pb-3">
         <HerzKnopf id={p.id} titel={p.title} gemerkt={likes.has(p.id)} />
-        <Link href={`/projekte/neu?pattern=${p.id}`} className={buttonClass("primaer", "flex-1 pr-2")}>
-          <span className="flex-1 text-center">Als Projekt starten</span>
+        <Link href={`/projekte/neu?pattern=${p.id}`} className={buttonClass("primaer", "min-w-0 flex-1 pr-2")}>
+          <span className="min-w-0 flex-1 text-center">Als Projekt starten</span>
           <KnopfPfeil />
         </Link>
       </div>

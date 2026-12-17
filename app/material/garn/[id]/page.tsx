@@ -76,7 +76,7 @@ export default async function GarnSeite({ params }: PageProps<"/material/garn/[i
         </div>
 
         <section aria-label="Menge" className="flex flex-col gap-2 rounded-lg bg-white p-4">
-          <p className="text-[11px] leading-[14px] font-semibold tracking-[0.07em] text-sand-800 uppercase">Insgesamt</p>
+          <p className="text-xs leading-4 font-semibold tracking-[0.07em] text-sand-800 uppercase">Insgesamt</p>
           <p className="font-display text-[30px] leading-9 font-bold tracking-tight">{zahl(y.skeins, 1)} Knäuel</p>
           <p className="flex gap-2 text-xs font-medium text-sand-800">
             {y.grams != null && <span className="rounded-sm bg-creme-50 px-2 py-1">{gramm(gramsTotal(y))}</span>}

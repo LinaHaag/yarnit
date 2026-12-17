@@ -191,7 +191,7 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
       </p>
       <FehlerText fehler={fehler} />
 
-      <div className="sticky bottom-0 -mx-5 mt-auto flex flex-col gap-2 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-tabbar landscape:max-lg:static landscape:max-lg:mx-0 landscape:max-lg:bg-transparent landscape:max-lg:p-0 landscape:max-lg:shadow-none">
+      <div className="sticky bottom-0 -mx-5 mt-auto flex flex-col gap-2 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-tabbar niedrig:static niedrig:shadow-none landscape:max-lg:static landscape:max-lg:mx-0 landscape:max-lg:bg-transparent landscape:max-lg:p-0 landscape:max-lg:shadow-none">
       <div className="flex items-center justify-between gap-2 rounded-lg bg-white py-3 pr-3 pl-5">
         <RundenZaehler a={a} s={s} onChange={aendern} label={anleitung.runden.length ? "Fertig" : "Runde"} />
       </div>

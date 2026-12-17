@@ -89,7 +89,7 @@ export default async function ProfilSeite() {
           <h2 id="fuer-projekte" className={H2}>Für deine Projekte</h2>
           <Link href="/profil/masse" className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-blau-300" aria-hidden><Icon name="mass" size={20} /></span>
-            <span className="flex-1">
+            <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-semibold">Grössentabelle</span>
               <span className="block text-xs text-sand-800">{erfasst} {erfasst === 1 ? "Mass" : "Masse"} erfasst</span>
             </span>
@@ -97,7 +97,7 @@ export default async function ProfilSeite() {
           </Link>
           <Link href="/konto" className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 hover:bg-sand-100">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-creme-50" aria-hidden><Icon name="person" size={20} /></span>
-            <span className="flex-1 text-[15px] font-semibold">Konto & Einstellungen</span>
+            <span className="min-w-0 flex-1 text-[15px] font-semibold">Konto & Einstellungen</span>
             <Icon name="weiter" size={20} />
           </Link>
         </section>

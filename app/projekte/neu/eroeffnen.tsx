@@ -115,7 +115,7 @@ function Eroeffnen({ patterns, start, garne, zubehoer, bilder }: Props) {
   );
 
   const fuss = (
-    <div className="sticky bottom-0 mt-auto flex flex-col gap-1 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div className="sticky bottom-0 mt-auto flex flex-col gap-1 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] niedrig:static">
       {wiederDa && (
         <p role="status" className="flex items-center gap-2 rounded-md bg-salbei-100 px-3 py-2 text-[13px]">
           <span className="flex-1">Deine Eingaben von vorhin sind wieder da.</span>
@@ -181,7 +181,7 @@ function Eroeffnen({ patterns, start, garne, zubehoer, bilder }: Props) {
                     <Bild src={p.imagePath ? bilder[p.imagePath] : null} alt="" icon={p.imagePath ? undefined : "patterns"} className="size-14 shrink-0 rounded-md" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold">{p.title}</span>
-                      <span className="flex gap-1.5 pt-1">{p.technique && <Tag>{TECHNIK_NAME[p.technique]}</Tag>}{p.katalog && <Tag>Gemerkt</Tag>}</span>
+                      <span className="flex flex-wrap gap-1.5 pt-1">{p.technique && <Tag>{TECHNIK_NAME[p.technique]}</Tag>}{p.katalog && <Tag>Gemerkt</Tag>}</span>
                     </span>
                     <Icon name="weiter" size={20} />
                   </button>

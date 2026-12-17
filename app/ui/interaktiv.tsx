@@ -38,7 +38,7 @@ export function TabBar() {
         key={t.tab}
         href={t.href}
         aria-current={an ? "page" : undefined}
-        className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] leading-[14px] ${an ? "font-semibold text-ink" : "font-medium text-sand-800"}`}
+        className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs leading-4 ${an ? "font-semibold text-ink" : "font-medium text-sand-800"}`}
       >
         <Icon name={t.icon} size={24} />
         {t.label}
@@ -47,7 +47,7 @@ export function TabBar() {
   };
   return (
     <>
-      <nav aria-label="Hauptnavigation" className="sticky bottom-0 z-20 mt-auto px-3 pt-1 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <nav aria-label="Hauptnavigation" className="sticky bottom-0 z-20 mt-auto px-3 pt-1 pb-[max(1.5rem,env(safe-area-inset-bottom))] niedrig:static niedrig:pb-3">
         <div className="flex items-center rounded-full bg-white px-3 py-2 shadow-tabbar">
           {TABS.slice(0, 2).map(eintrag)}
           <span className="flex flex-1 justify-center">
@@ -56,7 +56,7 @@ export function TabBar() {
               onClick={() => setPlus(true)}
               aria-haspopup="dialog"
               aria-label="Hinzufügen"
-              className="flex size-[52px] cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700"
+              className="flex size-[52px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700"
             >
               <Icon name="plus" size={26} />
             </button>
@@ -82,7 +82,7 @@ function HinzufuegenListe({ onWahl }: { onWahl: () => void }) {
     <ul className="flex flex-col gap-4">
       {eintraege.map((e) => (
         <li key={e.href} className="flex flex-col gap-2">
-          <p className="text-[11px] leading-[14px] font-semibold tracking-[0.07em] text-sand-800 uppercase">{e.gruppe}</p>
+          <p className="text-xs leading-4 font-semibold tracking-[0.07em] text-sand-800 uppercase">{e.gruppe}</p>
           <Link href={e.href} onClick={onWahl} className="flex items-center gap-3 rounded-lg bg-creme-50 px-4 py-3 hover:bg-sand-100">
             <span className={`flex size-10 shrink-0 items-center justify-center rounded-full text-ink ${e.farbe}`}>
               <Icon name={e.icon} size={20} />

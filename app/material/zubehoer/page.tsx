@@ -93,7 +93,7 @@ export default async function ZubehoerSeite({ searchParams }: PageProps<"/materi
       )}
 
       {alles.length > 0 && (
-        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-5 [&>*]:pointer-events-auto">
+        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-5 niedrig:static niedrig:mt-0 niedrig:pb-3 [&>*]:pointer-events-auto">
           <ErfassenKnopf />
         </div>
       )}
