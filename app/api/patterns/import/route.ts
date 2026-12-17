@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { apiPerson, authClient } from "@/lib/supabase-auth";
 import { BUCKET } from "@/lib/daten";
 import { holen, pdfText, pdfTitelbild } from "@/lib/pattern-import";
-import { entwurfAusText, meta, seitenText, youtubeAus, youtubeId, type Entwurf } from "@/lib/pattern-text";
+import { entwurfAusText, meta, seitenBild, seitenText, seitenTitel, youtubeAus, youtubeId, type Entwurf } from "@/lib/pattern-text";
 
 /**
  * POST { pdfPfad } oder { link }: liest ein hochgeladenes PDF oder einen Link und gibt einen Entwurf fürs Pattern zurück.
@@ -71,7 +71,7 @@ export async function POST(request: Request) {
         const { text, seiten } = await pdfText(seite.daten);
         return Response.json({ entwurf: entwurfAusText(text, { title: decodeURIComponent(seite.url.pathname.split("/").pop() ?? "Pattern").replace(/\.pdf$/i, ""), sourceKind: "link", sourceUrl: seite.url.toString(), sourceName: seite.url.hostname, sourceMeta: { seiten } }) });
       }
-      const titel = meta(seite.html, "og:title") ?? seite.html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1]?.trim() ?? seite.url.hostname;
+      const titel = seitenTitel(seite.html, seite.url.hostname) ?? seite.url.hostname;
       const entwurf = entwurfAusText(seitenText(seite.html), {
         title: titel,
         description: meta(seite.html, "og:description") ?? meta(seite.html, "description"),
@@ -80,7 +80,10 @@ export async function POST(request: Request) {
         sourceName: seite.url.hostname.replace(/^www\./, ""),
       });
       if (entwurf.nichtLesbar) entwurf.nichtLesbar = "Der Link führt zu keiner lesbaren Anleitung (z. B. nur Bilder oder Login nötig). Lade das PDF hoch oder fotografiere die Seiten.";
-      return Response.json({ entwurf });
+      // Vorschaubild der Seite: nur verlinkt (wie beim Teilen eines Links), nicht in unseren Speicher kopiert.
+      const bild = seitenBild(seite.html, seite.url);
+      if (bild) entwurf.imagePath = bild;
+      return Response.json({ entwurf, bildUrl: bild });
     }
   } catch (err) {
     const text = err instanceof Error && /Link|Seite|Weiterleitung|gross/.test(err.message) ? err.message : "Lesen hat nicht geklappt.";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entwurfAusText, istInterneAdresse, istUeberschrift, lauflaengeAus, nadelnAus, nichtssagend, verbrauchAus, seitenText, technikAus, youtubeAus, youtubeId } from "./pattern-text";
+import { entwurfAusText, istInterneAdresse, istUeberschrift, lauflaengeAus, nadelnAus, nichtssagend, verbrauchAus, seitenBild, seitenText, seitenTitel, technikAus, youtubeAus, youtubeId } from "./pattern-text";
 
 describe("youtubeId", () => {
   it("erkennt die üblichen Link-Formen", () => {
@@ -326,5 +326,46 @@ describe("entwurfAusText: Teile ohne Überschrift", () => {
   it("einheitliche Runden bleiben ein Abschnitt", () => {
     const e = entwurfAusText("HÄKELANLEITUNG\nKreis\nANLEITUNG\nRunde 1: 6 fM\nRunde 2: 12 fM\nRunde 3: 18 fM", { title: "x" });
     expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([["Anleitung", 3]]);
+  });
+});
+
+describe("Blog-Anleitung ohne Rundennummern", () => {
+  // Eigener Beispieltext im typischen Blog-Aufbau (keine echte Anleitung).
+  const BLOG = [
+    "Mar 3", "My little bird", "Supplies", "· Yellow and orange yarn", "· 4mm hook", "Abbreviations",
+    "MR = magic ring", "Sc = single crochet",
+    "Start with yellow:", "6sc into MR", "*inc* x 6 [12]", "*sc, inc* x 6 [18]",
+    "Sc in each stitch around [18]", "Sc in each stitch around [18]", "Sc in each stitch around [18]",
+    "Change to orange", "*sc, dec* x 6 [12]", "Stuff the body", "*dec* x 6 [6]", "Fasten off.",
+    "Feet – MAKE 2", "Using orange", "4sc into MR [4]", "*inc* x 4 [8]", "Sew to the body.",
+    "Happy crocheting!", "Show 12 comments", "Buy me a coffee",
+  ].join("\n");
+
+  it("nummeriert Runden, fasst gleiche zusammen, trennt Teile und lässt den Blog weg", () => {
+    const e = entwurfAusText(BLOG, { title: "Bird", sourceKind: "link", description: "*** Get the PDF HERE *** A tiny bird." });
+    expect(e.description).toBe("A tiny bird.");
+    expect(e.sections?.map((a) => [a.title, a.repeats, a.rounds])).toEqual([["Hauptteil", null, 8], ["Feet", 2, 2]]);
+    expect(e.sections?.[0].text).toBe(
+      "Start with yellow:\nRd 1: 6sc into MR\nRd 2: *inc* x 6 [12]\nRd 3: *sc, inc* x 6 [18]\nRd 4–6: Sc in each stitch around [18]\n" +
+        "Change to orange\nRd 7: *sc, dec* x 6 [12]\nStuff the body\nRd 8: *dec* x 6 [6]\nFasten off.",
+    );
+    expect(e.sections?.[1].text).toBe("Using orange\nRd 1: 4sc into MR [4]\nRd 2: *inc* x 4 [8]\nSew to the body.");
+    expect(e.info).toContain("Vor dem Start\nYellow and orange yarn\n4mm hook");
+  });
+});
+
+describe("seitenTitel", () => {
+  it("ohne Seitenname, Vorsatz und Entity", () => {
+    expect(seitenTitel('<title>Crochet the Amigurumi Bee &mdash; Hooked by Robin</title>', "www.hookedbyrobin.com")).toBe("Amigurumi Bee");
+    expect(seitenTitel('<meta property="og:title" content="Easy Granny Square | Free Crochet Pattern - Lisa Knits">', "lisaknits.com")).toBe("Easy Granny Square");
+  });
+});
+
+describe("seitenBild", () => {
+  it("nimmt og:image als https, relative Adressen inklusive", () => {
+    const seite = new URL("https://blog.example.com/bee.html");
+    expect(seitenBild('<meta property="og:image" content="http://cdn.example.com/bee.jpg?format=1500w"/>', seite)).toBe("https://cdn.example.com/bee.jpg?format=1500w");
+    expect(seitenBild('<meta property="og:image" content="/img/bee.jpg">', seite)).toBe("https://blog.example.com/img/bee.jpg");
+    expect(seitenBild("<p>kein Bild</p>", seite)).toBeNull();
   });
 });

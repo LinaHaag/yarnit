@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Balken, Button, Farbpunkt, Icon, IconKnopf } from "@/app/ui/bausteine";
 import { FehlerText } from "@/app/material/teile";
 import { abhaken, fortschritt, wiederholungFertig } from "@/lib/rechnen";
+import { eintragFuer, rundenAnleitung, rundenName } from "@/lib/runden-anleitung";
 import type { Notiz, Projekt, StashYarn } from "@/lib/typen";
 import { NotizKarte, NotizSheet, RundenZaehler, hauptAktion, useStand } from "../../teile";
 
@@ -21,6 +22,21 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
   const s = a ? stand[a.id] : undefined;
   const w = a ? Math.max(1, a.repeats ?? 1) : 1;
   const anteil = fortschritt(abschnitte, stand);
+  const [ganzerText, setGanzerText] = useState(false);
+  const [abschnittVorher, setAbschnittVorher] = useState(index);
+  if (abschnittVorher !== index) {
+    setAbschnittVorher(index);
+    setGanzerText(false);
+  }
+  // Anleitung der aktuellen Runde: der Zähler zählt fertige Runden, gearbeitet wird an der nächsten.
+  const anleitung = useMemo(() => rundenAnleitung(a?.text ?? ""), [a?.text]);
+  const name = rundenName(a?.text ?? "");
+  // Abschnitte zählen oft weiter («Mitte: Rd 8–19»): Zähler 0 = erste Runde im Text.
+  const nr = (anleitung.runden[0]?.von ?? 1) + (s?.round ?? 0);
+  const zeile = s?.done ? null : eintragFuer(anleitung.runden, nr);
+  // Hinweis vor der Runde nur in ihrer ersten Runde («Rd 10–11» → nur in Runde 10).
+  const zuerst = zeile && nr === zeile.von ? zeile.vorher : null;
+  const naechste = zeile && (!a?.rounds || (s?.round ?? 0) + 1 < a.rounds) ? eintragFuer(anleitung.runden, nr + 1) : null;
 
   useEffect(() => {
     let lock: WakeLockSentinel | null = null;
@@ -72,7 +88,36 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
 
       <section aria-live="polite" className="flex flex-1 flex-col gap-4 rounded-lg bg-white p-5">
         <p className="text-sm font-medium text-sand-800">{a.title}{s?.done ? ", erledigt" : ""}</p>
-        <p className="font-display text-[30px] leading-9 font-bold tracking-tight whitespace-pre-line">{a.text || a.title}</p>
+        {zeile && !ganzerText ? (
+          <>
+            {anleitung.einleitung && nr === anleitung.runden[0]?.von && <p className="text-[13px] text-sand-800 whitespace-pre-line">{anleitung.einleitung}</p>}
+            <p className="text-[15px] font-semibold">
+              {name} {nr}
+              {zeile.bis > zeile.von && <span className="font-normal text-sand-800"> ({zeile.von}–{zeile.bis})</span>}
+            </p>
+            {zuerst && (
+              <p className="rounded-md bg-gelb-100 px-3 py-2 text-[15px] whitespace-pre-line">
+                <span className="font-semibold">Zuerst:</span> {zuerst}
+              </p>
+            )}
+            <p className="font-display text-[30px] leading-9 font-bold tracking-tight whitespace-pre-line">{zeile.text}</p>
+            {naechste && (
+              <p className="text-[13px] text-sand-800 whitespace-pre-line">
+                <span className="font-semibold">Danach, {name} {nr + 1}:</span>{" "}
+                {naechste === zeile ? "gleich wie jetzt" : `${naechste.vorher ? `${naechste.vorher.replace(/\n/g, ", ")} → ` : ""}${naechste.text}`}
+              </p>
+            )}
+          </>
+        ) : ganzerText ? (
+          <p className="text-[17px] leading-7 whitespace-pre-line">{a.text}</p>
+        ) : (
+          <p className="font-display text-[30px] leading-9 font-bold tracking-tight whitespace-pre-line">{a.text || a.title}</p>
+        )}
+        {anleitung.runden.length > 0 && (
+          <button type="button" onClick={() => setGanzerText(!ganzerText)} className="w-fit cursor-pointer text-[13px] font-medium underline">
+            {ganzerText ? `Nur ${name} ${nr} zeigen` : "Ganzen Abschnitt zeigen"}
+          </button>
+        )}
         {garnHinweis.map(({ g, y }) => (
           <span key={g.id} className="flex w-fit items-center gap-2 rounded-full bg-creme-50 py-1.5 pr-4 pl-1.5 text-[13px]">
             <Farbpunkt farbe={y?.colorHex ?? null} size={24} />
@@ -96,7 +141,7 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
       </section>
 
       <div className="flex items-center justify-between gap-2 rounded-lg bg-white py-3 pr-3 pl-5">
-        <RundenZaehler a={a} s={s} onChange={(n) => setze(a, n)} />
+        <RundenZaehler a={a} s={s} onChange={(n) => setze(a, n)} label={anleitung.runden.length ? "Fertig" : "Runde"} />
       </div>
       <button type="button" onClick={() => setNotizenOffen(true)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg bg-white px-4 py-3 text-left hover:bg-sand-100">
         <span className="flex size-10 items-center justify-center rounded-full bg-salbei-300" aria-hidden><Icon name="notiz" size={20} /></span>

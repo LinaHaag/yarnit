@@ -31,6 +31,17 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
     «nicht lesbar», das PDF bleibt als Original.
   - **Link:** YouTube → Beschreibung des Videos (aus der Watch-Seite) wird zur Anleitung, Link und Länge werden
     gespeichert. Andere Webseiten → sichtbarer Text der Seite. Verlinkte PDFs werden wie PDFs gelesen.
+    Seit 17.12.2026 (`feature/runden-anleitung`): Titel ohne Seitenname, Vorsatz («Crochet the») und «Free Pattern»,
+    Sonderzeichen wie «&mdash;» richtig (`seitenTitel`). **Vorschaubild der Seite** (og:image) wird als Bild
+    **verlinkt, nicht kopiert** (`seitenBild`; `image_path` ist dann eine https-Adresse, `istExternesBild` in
+    `lib/daten.ts`). Verschwindet das Bild beim Original, ist es auch bei uns weg.
+  - **Blog-Anleitungen ohne Rundennummern** (seit 17.12.2026, `anleitungOhneNummern`): Findet das Auslesen keine
+    «Rd 1»-Angaben, erkennt es Rundenzeilen an Maschen-Kürzeln plus Maschenzahl («*inc* x 6 [12]», «6sc into MR»),
+    nummeriert sie («Rd 2: …»), fasst gleiche Runden hintereinander zusammen («Rd 7–9»), trennt Teile bei einem neuen
+    Magic Ring («Wings – MAKE 2» → Abschnitt mit 2 Wiederholungen) und lässt Zeilen wie «Change to black» als Hinweis
+    stehen. Text davor (Blog-Einleitung) fällt weg, Aufzählungen daraus kommen als «Vor dem Start» in die Hinweise;
+    nach dem Schlussgruss («Happy crocheting», Kommentare, Werbung) ist Schluss. Werbung in «*** … ***» fällt aus der
+    Kurzbeschreibung. Wer das Pattern vorher importiert hat, muss den Link neu einfügen.
   - **Fotos** («Anleitung scannen»): Seiten werden nur angehängt, alles andere von Hand.
   - **Manuell erfassen:** leerer Editor.
   - **Auslesen ohne KI** (seit 16.12.2026, `entwurfAusText` in `lib/pattern-text.ts`): Überschriften in GROSSBUCHSTABEN

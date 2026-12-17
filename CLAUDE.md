@@ -12,7 +12,7 @@ Im Ordner [`docs/`](docs/) sammeln wir den Kontext zum Projekt (z. B. Ziele, Fea
 
 <!-- Weitere Abschnitte folgen. -->
 
-## Stand des Projekts (zuletzt aktualisiert: 16.12.2026)
+## Stand des Projekts (zuletzt aktualisiert: 17.12.2026)
 
 Kurzüberblick, damit niemand doppelt baut. Details stehen in den verlinkten Dateien in `docs/`.
 **Halte diesen Abschnitt aktuell:** Wenn du eine Funktion fertig baust, etwas Grosses umbaust oder eine Entscheidung
@@ -50,7 +50,7 @@ Nicht zu zweit auf demselben Branch committen.
   Projekt starten (später). Seit 16.12.2026 (`feature/pattern-farben`): optionale **Farbe pro Garn** (ein Eintrag pro
   Farbe, «Gleiche Farbe» im Detail), besseres Auslesen (Tipps, GARNQUALITÄT, zweite Nadel, Objekte, Teile wie «Umrandung Runde 1» als eigene Abschnitte).
 - **Projekte** (Etappe 3, [docs/projekte.md](docs/projekte.md)): Übersicht (Karussell), Projekt eröffnen aus Pattern oder
-  von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus, Abschliessen mit
+  von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus (seit 17.12.2026 auf `feature/runden-anleitung`: zeigt bei Rundenangaben nur die aktuelle Runde, «+» bringt die nächste, Hinweise wie «Change to black» als «Zuerst»; Link-Import liest auch Blog-Anleitungen ohne Rundennummern und verlinkt das Vorschaubild; Migration `0004_beispiel_runden.sql` muss in Supabase laufen), Abschliessen mit
   Garn-Abzug; Home zeigt «Weiter mit» und einen eigenen Rundenzähler ohne Projekt (`app/rundenzaehler.tsx`, pro Gerät).
 - **Profil** (Etappe 4, [docs/profil.md](docs/profil.md)): Garn-Geschichte aus echten Daten (verarbeitet, Vorrat, Projekte,
   «Am liebsten»), Grössentabelle mit eigenen Massen, Weg zum Konto. Maschenproben und Laden-Modus sind gestrichen.

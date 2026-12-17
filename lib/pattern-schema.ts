@@ -39,13 +39,16 @@ export const abschnittSchema = z
 /** Pfade im Storage müssen im Ordner der Person liegen. */
 const pfad = (userId: string) => z.string().max(300).refine((p) => p.startsWith(`${userId}/`) && !p.includes(".."), "Ungültige Datei.");
 
+/** Verlinktes Bild (Vorschaubild beim Link-Import): nur https, nicht in unseren Speicher kopiert. */
+const bildLink = z.string().max(1000).url().refine((u) => /^https:\/\//i.test(u), "Ungültiges Bild.");
+
 export const patternSchema = (userId: string) =>
   z.object({
     title: text(160).min(1, "Bitte gib dem Pattern einen Namen."),
     technique: z.enum(["haekeln", "stricken"]).nullable(),
     object: optText(40),
     description: optText(2000),
-    imagePath: pfad(userId).nullable(),
+    imagePath: z.union([pfad(userId), bildLink]).nullable(),
     sourceKind: z.enum(["manuell", "pdf", "fotos", "link", "video"]),
     sourceUrl: z.string().url().max(2000).refine((u) => /^https?:\/\//i.test(u), "Nur http(s)-Links.").nullable(),
     sourceName: optText(200),
