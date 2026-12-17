@@ -11,6 +11,8 @@ import {
   nadelGruppe,
   passendeGarne,
   verfuegbarkeit,
+  alleNadeln,
+  nadelBezeichnung,
   zaehlen,
 } from "./rechnen";
 import type { Abschnitt, StashYarn, Werkzeug } from "./typen";
@@ -19,7 +21,7 @@ const garn = (x: Partial<StashYarn>): StashYarn => ({
   id: Math.random().toString(36),
   barcode: null, brand: "Drops", name: "Alpaca", colorName: "Grau", colorCode: null, colorHex: null,
   weightClass: 3, grams: 50, meters: 100, fiber: [], needleMm: { min: 4, max: 4 }, skeins: 3,
-  dyeLot: null, photoPath: null, favorite: false, createdAt: "", updatedAt: "", ...x,
+  dyeLot: null, note: null, photoPath: null, favorite: false, createdAt: "", updatedAt: "", ...x,
 });
 const nadel = (category: Werkzeug["category"], sizeMm: number, modular = false): Werkzeug => ({
   id: String(sizeMm), category, name: null, sizeMm, cableCm: null, modular, count: 1, variants: [], variantKind: null, photoPath: null,
@@ -72,6 +74,13 @@ describe("verfuegbarkeit", () => {
   it("nicht alles da ohne passende Nadel", () => {
     expect(verfuegbarkeit(p, [garn({})], [nadel("stricknadel", 4)]).allesDa).toBe(false);
     expect(eigeneNadelnImBereich(p.needles, p.technique, [nadel("haekelnadel", 4), nadel("haekelnadel", 6)])).toEqual([4]);
+  });
+  it("weitere Nadeln zählen für «Alles da»", () => {
+    const mit = { ...p, technique: "stricken" as const, needles: { type: "rundstricknadel" as const, min: 4, max: 4, cableCm: 40, weitere: [{ type: "nadelspiel" as const, min: 4, max: 4 }] } };
+    expect(verfuegbarkeit(mit, [garn({})], [nadel("rundstricknadel", 4)]).nadelFehlt).toBe(true);
+    expect(verfuegbarkeit(mit, [garn({})], [nadel("rundstricknadel", 4), nadel("nadelspiel", 4)]).nadelFehlt).toBe(false);
+    expect(nadelBezeichnung(mit.needles)).toBe("Rundstricknadel 4 mm, 40 cm");
+    expect(alleNadeln(mit.needles).map(nadelBezeichnung)).toEqual(["Rundstricknadel 4 mm, 40 cm", "Nadelspiel 4 mm"]);
   });
   it("sagt, wie viel fehlt", () => {
     const v = verfuegbarkeit(p, [garn({ skeins: 1 })], [nadel("haekelnadel", 4)]);

@@ -6,11 +6,11 @@ import { Button, Feld, Icon, IconKnopf, Schritte, Tag, eingabeClass } from "@/ap
 import { ChipWahl, Sheet, Stepper } from "@/app/ui/interaktiv";
 import { FehlerText } from "@/app/material/teile";
 import { hochladen } from "@/lib/hochladen";
-import { DICKE_KURZ, zahl } from "@/lib/rechnen";
+import { DICKE_KURZ, alleNadeln, nadelBezeichnung, zahl } from "@/lib/rechnen";
 import { DICKE_HILFE, GARNDICKE, garndickeAusLauflaenge, garnMengeRechnen, type GarnMenge } from "@/lib/garndicke";
 import { ausDatenbankUebernehmen, garnAusDatenbank } from "@/lib/garn-vorschlag";
 import type { YarnLine } from "@/lib/yarn-schema";
-import { OBJEKTE, TECHNIK_NAME, type Abschnitt, type NadelTyp, type PatternEingabe, type PatternGarn } from "@/lib/typen";
+import { OBJEKTE, TECHNIK_NAME, type Abschnitt, type NadelAngabe, type NadelTyp, type PatternEingabe, type PatternGarn } from "@/lib/typen";
 
 const NADEL_TYP: Record<NadelTyp, string> = { haekelnadel: "Häkelnadel", stricknadel: "Stricknadel", rundstricknadel: "Rundstricknadel", nadelspiel: "Nadelspiel" };
 const BUCHSTABEN = "ABCDEFGHIJKL";
@@ -207,7 +207,7 @@ export function PatternEditor({
                 <Icon name="plus" size={16} /> Garn hinzufügen
               </button>
 
-              <EditZeile label="Nadeln" wert={p.needles ? <Tag>{NADEL_TYP[p.needles.type]} {zahl(p.needles.min)}{p.needles.max !== p.needles.min ? `–${zahl(p.needles.max)}` : ""} mm</Tag> : null} {...zeile("nadeln")}>
+              <EditZeile label="Nadeln" wert={p.needles ? <span className="flex flex-wrap gap-2">{alleNadeln(p.needles).map((n, i) => <Tag key={i}>{nadelBezeichnung(n)}</Tag>)}</span> : null} {...zeile("nadeln")}>
                 <NadelEditor wert={p.needles} technik={p.technique} onChange={(n) => set({ needles: n })} />
               </EditZeile>
 
@@ -433,26 +433,86 @@ function BildZeile({ url, pfad, onChange, onFehler }: { url: string | null; pfad
   );
 }
 
+/** Nadeln: eine Haupt-Nadel und beliebig viele weitere (z. B. Rundstricknadel 4 mm + Nadelspiel 4 mm). */
 function NadelEditor({ wert, technik, onChange }: { wert: PatternEingabe["needles"]; technik: PatternEingabe["technique"]; onChange: (n: PatternEingabe["needles"]) => void }) {
-  const typ = wert?.type ?? (technik === "stricken" ? "stricknadel" : "haekelnadel");
+  const standardTyp: NadelTyp = technik === "stricken" ? "stricknadel" : "haekelnadel";
+  // Weitere Nadeln behalten eine feste id, damit die Felder beim Löschen nicht durcheinandergeraten.
+  const [ids, setIds] = useState(() => (wert?.weitere ?? []).map(() => neueId()));
+  const weitere = wert?.weitere ?? [];
+  const haupt: NadelAngabe | null = wert ? { type: wert.type, min: wert.min, max: wert.max, cableCm: wert.cableCm ?? null, note: wert.note ?? null } : null;
+  const setzen = (h: NadelAngabe | null, w: (NadelAngabe | null)[]) => {
+    const rest = w.filter((x): x is NadelAngabe => x !== null);
+    // Ohne Haupt-Nadel rückt die erste weitere nach.
+    const kopf = h ?? rest.shift() ?? null;
+    onChange(kopf ? { ...kopf, ...(rest.length ? { weitere: rest } : {}) } : null);
+  };
+  return (
+    <div className="flex flex-col gap-5">
+      <EineNadel wert={haupt} standardTyp={standardTyp} onChange={(h) => setzen(h, weitere)} />
+      {weitere.map((n, i) => (
+        <div key={ids[i] ?? i} className="flex flex-col gap-3 border-t border-sand-100 pt-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[15px] font-semibold">Weitere Nadel {i + 1}</span>
+            <IconKnopf
+              icon="loeschen"
+              label={`Weitere Nadel ${i + 1} entfernen`}
+              onClick={() => {
+                setIds(ids.filter((_, j) => j !== i));
+                setzen(haupt, weitere.filter((_, j) => j !== i));
+              }}
+            />
+          </div>
+          <EineNadel wert={n} standardTyp={n.type} onChange={(neu) => setzen(haupt, weitere.map((x, j) => (j === i ? neu : x)))} />
+        </div>
+      ))}
+      {haupt && weitere.length < 6 && (
+        <button
+          type="button"
+          onClick={() => {
+            setIds([...ids, neueId()]);
+            setzen(haupt, [...weitere, { type: standardTyp === "haekelnadel" ? "haekelnadel" : "nadelspiel", min: haupt.min, max: haupt.min }]);
+          }}
+          className="flex min-h-12 w-full cursor-pointer items-center gap-2 text-sm"
+        >
+          <Icon name="plus" size={16} /> Weitere Nadel hinzufügen
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Eine Nadel: Art, Grösse von–bis, Seillänge (nur Rundstricknadel) und wofür. */
+function EineNadel({ wert, standardTyp, onChange }: { wert: NadelAngabe | null; standardTyp: NadelTyp; onChange: (n: NadelAngabe | null) => void }) {
+  const typ = wert?.type ?? standardTyp;
   const [von, setVon] = useState(wert ? String(wert.min) : "");
   const [bis, setBis] = useState(wert && wert.max !== wert.min ? String(wert.max) : "");
-  const setzen = (t: NadelTyp, v: string, b: string) => {
+  const [seil, setSeil] = useState(wert?.cableCm ? String(wert.cableCm) : "");
+  const [notiz, setNotiz] = useState(wert?.note ?? "");
+  const setzen = (t: NadelTyp, v: string, b: string, s: string, no: string) => {
     const min = zahlAus(v);
     const max = zahlAus(b) ?? min;
-    onChange(min && max ? { type: t, min: Math.min(min, max), max: Math.max(min, max) } : null);
+    const cm = t === "rundstricknadel" ? zahlAus(s) : null;
+    onChange(min && max ? { type: t, min: Math.min(min, max), max: Math.max(min, max), cableCm: cm ? Math.round(cm) : null, note: no.trim() || null } : null);
   };
   return (
     <div className="flex flex-col gap-3">
-      <ChipWahl label="Nadeltyp" optionen={(Object.keys(NADEL_TYP) as NadelTyp[]).map((t) => ({ wert: t, label: NADEL_TYP[t] }))} wert={typ} onChange={(t) => t && setzen(t, von, bis)} />
+      <ChipWahl label="Nadeltyp" optionen={(Object.keys(NADEL_TYP) as NadelTyp[]).map((t) => ({ wert: t, label: NADEL_TYP[t] }))} wert={typ} onChange={(t) => t && setzen(t, von, bis, seil, notiz)} />
       <div className="grid grid-cols-2 gap-2">
         <Feld label="von (mm)">
-          <input className={eingabeClass(false, true)} inputMode="decimal" value={von} onChange={(e) => { setVon(e.target.value); setzen(typ, e.target.value, bis); }} />
+          <input className={eingabeClass(false, true)} inputMode="decimal" value={von} onChange={(e) => { setVon(e.target.value); setzen(typ, e.target.value, bis, seil, notiz); }} />
         </Feld>
         <Feld label="bis (mm)">
-          <input className={eingabeClass(false, true)} inputMode="decimal" value={bis} onChange={(e) => { setBis(e.target.value); setzen(typ, von, e.target.value); }} />
+          <input className={eingabeClass(false, true)} inputMode="decimal" value={bis} onChange={(e) => { setBis(e.target.value); setzen(typ, von, e.target.value, seil, notiz); }} />
         </Feld>
       </div>
+      {typ === "rundstricknadel" && (
+        <Feld label="Seillänge (cm, optional)">
+          <input className={eingabeClass(false, true)} inputMode="numeric" value={seil} onChange={(e) => { setSeil(e.target.value); setzen(typ, von, bis, e.target.value, notiz); }} />
+        </Feld>
+      )}
+      <Feld label="Wofür (optional)">
+        <input className={eingabeClass(false, true)} maxLength={60} placeholder="z. B. nur für das Bündchen" value={notiz} onChange={(e) => { setNotiz(e.target.value); setzen(typ, von, bis, seil, e.target.value); }} />
+      </Feld>
       <p className="text-xs text-sand-800">Steht nur eine Grösse im Pattern, bleibt «bis» leer.</p>
     </div>
   );

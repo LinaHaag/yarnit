@@ -22,6 +22,8 @@ export type StashYarn = {
   needleMm: NadelBereich | null;
   skeins: number;
   dyeLot: string | null;
+  /** Eigene Notiz, z. B. «Rest von der Mütze» (Spalte aus Migration 0005_garn_notiz_beispiele). */
+  note: string | null;
   photoPath: string | null;
   favorite: boolean;
   createdAt: string;
@@ -98,7 +100,10 @@ export type PatternGarn = {
 };
 
 export type NadelTyp = "haekelnadel" | "stricknadel" | "rundstricknadel" | "nadelspiel";
-export type PatternNadeln = { type: NadelTyp; min: number; max: number };
+/** Eine Nadel aus dem Pattern; `cableCm`: Seillänge bei Rundstricknadeln, `note`: wofür («nur für die Blume»). */
+export type NadelAngabe = { type: NadelTyp; min: number; max: number; cableCm?: number | null; note?: string | null };
+/** Haupt-Nadel und weitere Nadeln (z. B. Rundstricknadel 4 mm + Nadelspiel 4 mm, Usability-Test P3-03). */
+export type PatternNadeln = NadelAngabe & { weitere?: NadelAngabe[] };
 
 export type WeiteresMaterial = { name: string; count: number | null };
 

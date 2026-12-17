@@ -1,6 +1,6 @@
 import { isIP } from "node:net";
 import { garndickeAusLauflaenge, garndickeAusNadel, parseNadel } from "./garndicke";
-import type { Abschnitt, NadelTyp, PatternEingabe, PatternGarn, Technik, WeiteresMaterial } from "./typen";
+import type { Abschnitt, NadelAngabe, NadelTyp, PatternEingabe, PatternGarn, Technik, WeiteresMaterial } from "./typen";
 import { RUNDE } from "./runden-anleitung";
 
 /**
@@ -76,11 +76,30 @@ export function zeilenVerbinden(zeilen: string[]): string {
   return aus.join("\n");
 }
 
+/** «Material: 2 Knäuel Cool Wool, Farbe Rot, 50 g = 160 m; Häkelnadel 4 mm» in einer Zeile (Usability-Test P3). */
+const MATERIAL_KOMPAKT = /^(?:material(?:ien)?|benötigtes material|du brauchst|was du brauchst|materials?|you will need|supplies)\s*:\s*(\S.{2,})$/i;
+// Neuer Eintrag nach Komma oder «und»: Anzahl mit Einheit, eine Nadel oder typisches Zubehör.
+const KOMPAKT_TRENNER = /(?:,|\s+und|\s+and)\s+(?=\d+(?:[.,]\d+)?\s*(?:x|×|stk\.?|stück|knäuel|knaeuel|strang|stränge|skeins?|balls?)(?:\s|$)|\p{L}*(?:nadel|hook|needle)|(?:schere|maschenmarkierer|füllwatte|sicherheitsaugen|scissors|stitch markers?)\b)/iu;
+
+export function kompaktZerlegen(rest: string): string[] {
+  return rest
+    .split(/\s*[;•|]\s*|\s+\+\s+/)
+    .flatMap((t) => t.split(KOMPAKT_TRENNER))
+    .map((t) => t.replace(/\.$/, "").trim())
+    .filter((t) => t.length >= 2);
+}
+
 function inBloecke(text: string): Block[] {
   const bloecke: Block[] = [{ titel: null, mal: null, art: "anleitung", zeilen: [] }];
   for (const roh of text.split("\n")) {
     const z = roh.replace(KENNUNG, "").trim();
     if (!/[\p{L}\d]/u.test(z) || FUSSZEILE.test(z)) continue;
+    const kompakt = bloecke[bloecke.length - 1].art !== "material" ? z.match(MATERIAL_KOMPAKT) : null;
+    if (kompakt) {
+      // Eigener Material-Block vor dem laufenden Block: die Zeilen danach gehören weiter zum laufenden Block.
+      bloecke.splice(bloecke.length - 1, 0, { titel: "Material", mal: null, art: "material", zeilen: kompaktZerlegen(kompakt[1]) });
+      continue;
+    }
     if (istUeberschrift(z)) {
       const { titel, mal } = titelUndMal(z);
       bloecke.push({ titel, mal, art: blockArt(titel), zeilen: [] });
@@ -170,13 +189,15 @@ function materialAus(roh: string[]): { garne: GarnRoh[]; material: WeiteresMater
       continue;
     }
     if (k) {
-      const rest = k[2].replace(/^(?:von|of|à|a)\s+/i, "");
+      // «2 Knäuel Cool Wool, Farbe Rot, 50 g = 160 m»: Lauflänge herausnehmen, sonst steht sie in der Farbe.
+      const l = lauflaengeAus(z);
+      const rest = k[2].replace(/^(?:von|of|à|a)\s+/i, "").replace(LAUFLAENGE, "").replace(LAUFLAENGE_UMGEKEHRT, "").replace(/[\s,;(–-]+$/, "").replace(/\(\s*\)/, "").trim();
       const f = rest.match(IN_FARBE);
       // «1 Knäuel Farbe Petrol» ohne Garnnamen unter einem Garn: gleiches Garn, andere Farbe (Usability-Test P3-02).
       const name = (f ? rest.slice(0, f.index) : rest).replace(/\s*\(.*$/, "").trim() || (f ? garne.at(-1)?.name : null) || `Garn ${garne.length + 1}`;
       const farbe = f?.[1]?.trim() || null;
       if (f && !farbe) basis = { name, skeins: zahl(k[1]), offen: true }; // Farben folgen auf den nächsten Zeilen.
-      else garne.push({ name, farbe, skeins: zahl(k[1]), grams: null, g: null, m: null });
+      else garne.push({ name, farbe, skeins: zahl(k[1]), grams: null, g: l?.g ?? null, m: l?.m ?? null });
       continue;
     }
     const gramm = z.match(/^(\d+(?:[.,]\d+)?)\s*g(?:r|ramm)?\b\s+(?:von\s+|of\s+)?(.{3,})$/i);
@@ -576,13 +597,27 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
     });
   }
 
-  const needles = nadelnAus(materialText, technique) ?? nadelnAus(text, technique);
-  // Weitere Nadeln mit anderer Grösse («Häkelnadel 2,5 mm (nur für die Tulpe)»): ins weitere Material, nichts geht verloren.
-  for (const z of nadelZeilen) {
-    const n = nadelnAus(z, technique);
-    // Auch gleiche Grösse, aber andere Nadelart (Rundstricknadel 4 mm + Nadelspiel 4 mm, Usability-Test P3-03).
-    const andereArt = needles && nadelArt(z) !== null && nadelArt(z) !== needles.type;
-    if (n && needles && (n.min < needles.min || n.max > needles.max || andereArt)) materials.unshift({ name: kurz(z.replace(/(\d),(\d)/g, "$1.$2"), 60), count: null });
+  const haupt = nadelnAus(materialText, technique) ?? nadelnAus(text, technique);
+  let needles: PatternEingabe["needles"] = haupt;
+  if (haupt) {
+    // Weitere Nadeln mit anderer Grösse («Häkelnadel 2,5 mm (nur für die Tulpe)») oder anderer Art (Rundstricknadel
+    // 4 mm + Nadelspiel 4 mm): eigene Nadeln am Pattern, mit Seillänge und Notiz (Usability-Test P3-03).
+    const weitere: NadelAngabe[] = [];
+    let hauptZusatz: Pick<NadelAngabe, "cableCm" | "note"> = {};
+    for (const z of nadelZeilen) {
+      const n = nadelnAus(z, technique);
+      if (!n) continue;
+      const andereArt = nadelArt(z) !== null && nadelArt(z) !== haupt.type;
+      const zusatz = nadelZusatz(z, n.type);
+      if (n.min < haupt.min || n.max > haupt.max || andereArt) {
+        if (!weitere.some((w) => w.type === n.type && w.min === n.min && w.max === n.max)) weitere.push({ type: n.type, min: n.min, max: n.max, ...zusatz });
+      } else if (n.min === haupt.min && n.max === haupt.max && !hauptZusatz.cableCm && !hauptZusatz.note) hauptZusatz = zusatz;
+    }
+    if (!hauptZusatz.cableCm) {
+      const seil = nadelZusatz(materialText, haupt.type).cableCm;
+      if (seil) hauptZusatz = { ...hauptZusatz, cableCm: seil };
+    }
+    needles = { ...haupt, ...hauptZusatz, ...(weitere.length ? { weitere: weitere.slice(0, 6) } : {}) };
   }
   const yarns: PatternGarn[] = garne.slice(0, 12).map((g, i) => {
     const grams = g.grams ?? (g.skeins && g.g ? g.skeins * g.g : null);
@@ -681,6 +716,15 @@ export function nadelnAus(t: string, technik: Technik | null): PatternEingabe["n
   const zeile = t.slice(t.lastIndexOf("\n", m!.index ?? 0) + 1).split("\n")[0];
   const typ: NadelTyp = technik === "haekeln" || /häkel|hook|crochet/i.test(m![0]) ? "haekelnadel" : (nadelArt(zeile) ?? (/rundstrick|circular/i.test(t) ? "rundstricknadel" : "stricknadel"));
   return { type: typ, min: n.min, max: n.max };
+}
+
+/** Seillänge («40 cm», nur bei Rundstricknadeln) und Notiz in Klammern («(nur für die Blume)») aus einer Nadel-Zeile. */
+function nadelZusatz(z: string, typ: NadelTyp): Pick<NadelAngabe, "cableCm" | "note"> {
+  const seil = typ === "rundstricknadel" ? z.match(/(\d{2,3})\s*cm\b/i) : null;
+  const cm = seil ? Number(seil[1]) : null;
+  const klammer = z.match(/\(([^)]*\p{L}[^)]*)\)/u)?.[1].trim();
+  const note = klammer && !/^\d+\s*cm$/i.test(klammer) ? kurz(klammer, 60) : null;
+  return { ...(cm && cm >= 10 && cm <= 300 ? { cableCm: cm } : {}), ...(note ? { note } : {}) };
 }
 
 /** Nadelart aus einer Zeile, oder null, wenn sie nichts dazu sagt. */

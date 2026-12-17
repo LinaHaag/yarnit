@@ -197,7 +197,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
   };
 
   /** Ins eigene Material: Knäuel und Partie gehören der Person, die Angaben kommen aus dem Formular bzw. der Datenbank. */
-  async function insMaterial(yarn: Yarn, anzahl: number, partie: string | null, ohneStrichcode = false): Promise<string | null> {
+  async function insMaterial(yarn: Yarn, anzahl: number, partie: string | null, ohneStrichcode = false, notiz: string | null = null): Promise<string | null> {
     const r = await garnHinzufuegen({
       barcode: ohneStrichcode ? null : yarn.barcode || null,
       brand: yarn.brand,
@@ -212,6 +212,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
       needleMm: yarn.needleMm,
       skeins: anzahl,
       dyeLot: partie,
+      note: notiz,
     });
     if (!r.ok) return r.fehler;
     setStep({ kind: "saved", info: { yarn, stashId: r.daten!.id, zusammengelegt: r.daten!.zusammengelegt, knaeuel: anzahl, vorrat: r.daten!.vorrat } });
@@ -463,7 +464,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
             }
             onSaved={async (yarn, daten: GarnDaten) => {
               setError(null);
-              const problem = await insMaterial(yarn, daten.knaeuel, daten.partie, step.ohneStrichcode);
+              const problem = await insMaterial(yarn, daten.knaeuel, daten.partie, step.ohneStrichcode, daten.notiz);
               if (problem) setError(`Im Material speichern hat nicht geklappt: ${problem}`);
             }}
             onCancel={() => (step.ohneStrichcode && startOhneStrichcode ? history.back() : reset(weitere))}

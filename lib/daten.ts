@@ -53,7 +53,7 @@ type YarnRow = {
   id: string; barcode: string | null; brand: string; name: string; color_name: string | null; color_code: string | null;
   color_hex: string | null; weight_class: number | null; grams: number | null; meters: number | null;
   fiber: StashYarn["fiber"]; needle_min: number | null; needle_max: number | null; skeins: number; dye_lot: string | null;
-  photo_path: string | null; favorite: boolean; created_at: string; updated_at: string;
+  note?: string | null; photo_path: string | null; favorite: boolean; created_at: string; updated_at: string;
 };
 
 export const yarnAusZeile = (r: YarnRow): StashYarn => ({
@@ -71,6 +71,7 @@ export const yarnAusZeile = (r: YarnRow): StashYarn => ({
   needleMm: r.needle_min == null ? null : { min: Number(r.needle_min), max: Number(r.needle_max ?? r.needle_min) },
   skeins: Number(r.skeins),
   dyeLot: r.dye_lot,
+  note: r.note ?? null,
   photoPath: r.photo_path,
   favorite: r.favorite,
   createdAt: r.created_at,
@@ -92,6 +93,8 @@ export const yarnZeile = (y: Omit<StashYarn, "id" | "photoPath" | "favorite" | "
   needle_max: y.needleMm?.max ?? null,
   skeins: y.skeins,
   dye_lot: y.dyeLot,
+  // Nur mitschicken, wenn es eine Notiz gibt: so geht Speichern auch, bevor Migration 0005 gelaufen ist.
+  ...(y.note ? { note: y.note } : {}),
 });
 
 export async function meineGarne(db: Db): Promise<StashYarn[]> {

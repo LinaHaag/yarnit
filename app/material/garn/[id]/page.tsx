@@ -124,6 +124,13 @@ export default async function GarnSeite({ params }: PageProps<"/material/garn/[i
           {y.barcode && <Fakt label="Strichcode" wert={<span className="tabular-nums">{y.barcode}</span>} />}
         </dl>
 
+        {y.note && (
+          <section aria-labelledby="notiz-titel" className="flex flex-col gap-1 rounded-lg bg-white p-4">
+            <h2 id="notiz-titel" className="text-xs text-sand-800">Deine Notiz</h2>
+            <p className="text-[15px] whitespace-pre-line">{y.note}</p>
+          </section>
+        )}
+
         <SammlungenWahl yarnId={y.id} sammlungen={sammlungen} drin={sammlungen.filter((s) => s.yarnIds.includes(y.id)).map((s) => s.id)} />
 
         <section aria-labelledby="passt-titel" className="flex flex-col gap-2">

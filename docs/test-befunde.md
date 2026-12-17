@@ -249,7 +249,7 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
 - [x] **Farbtöne heissen «Farbton #f3a9c0»; gewählter Farbton zählt nicht als Farbe** (Fehler, 2, P1-04). *Erledigt 17.12.2026: 32 Farbtöne mit Namen nur für den Screenreader, in der Oberfläche ohne Namen (Entscheid Lina: die genaue Farbe zeigt das Foto).*
 - [x] **Doppelt gescannt ohne Hinweis und ohne neue Summe** (Wunsch, 2, P2-02). *Erledigt 17.12.2026: Hinweis «Schon in deinem Material …» und neue Summe.*
 - [x] **Suche «blau» findet «Light Blue» nicht** (Wunsch, 2, P2-04): Farbnamen aus der Wolldatenbank sind englisch. *Erledigt 17.12.2026: Suche auch über die Farbfamilie des Farbtons, Zahlen gelten für die Treffer.*
-- [ ] **Kein Notizfeld beim eigenen Garn** (Wunsch, 2, P2-03).
+- [x] **Kein Notizfeld beim eigenen Garn** (Wunsch, 2, P2-03). *Erledigt 17.12.2026 (`feature/ux-4-auslesen-notiz`): Zeile «Notiz» beim Erfassen und Bearbeiten, «Deine Notiz» im Garnprofil. Braucht Migration `0005_garn_notiz_beispiele.sql`.*
 - [ ] **Grössen-Chips im Zubehör springen beim Antippen** (Design, 2, P2-07).
 - [ ] Kleinkram (1): «Weiter» wird am gleichen Ort zu «Speichern» (P2-08); Anzahl «2» bei Stricknadeln ohne «Paar»,
   fixe Rundstricknadel ohne «fix» (P2-09); Gesamtmenge hinkt dem Stepper nach (P2-10); «In 1 Sammlung» ohne Namen
@@ -259,13 +259,13 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
 
 - [x] **Zweite Farbe ohne Angaben ausgelesen** (Fehler, 3, P3-02): «2 Knäuel Senfgelb; 1 Knäuel Petrol» desselben
   Garns → Garn B ohne Name, Dicke, g, m. Widerspricht patterns.md («Lauflänge gilt für jede Farbe»). *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
-- [ ] **Nadelspiel und Seillänge gehen verloren; zweite Nadel landet unter «Weiteres Material»** (Fehler, 2, P3-03, P4-09). *Teilweise erledigt 17.12.2026: Nadelspiel gleicher Grösse geht nicht mehr verloren (unter «Weiteres Material»); mehrere Nadeln als eigene Chips noch offen.*
+- [ ] **Nadelspiel und Seillänge gehen verloren; zweite Nadel landet unter «Weiteres Material»** (Fehler, 2, P3-03, P4-09). *Erledigt 17.12.2026 (`feature/ux-4-auslesen-notiz`): weitere Nadeln sind eigene Nadeln am Pattern (`needles.weitere`) mit Seillänge und «Wofür», im Editor «Weitere Nadel hinzufügen», im Detail je mit «Hast du», «Alles da» prüft alle.*
 - [x] **«Diese 12 Runden insgesamt 3 x stricken» nicht als Wiederholung; Summe «38 Reihen» statt 62 Runden** (Fehler, 2, P3-04). *Erledigt 17.12.2026: 3 Wiederholungen, «Runden» bei Rundstricken.*
 - [x] **«Text einfügen» als Quelle fehlt** (Wunsch, 2, P3-05): z. B. kopierte YouTube-Beschreibung, mit dem PDF-Auslesen. *Erledigt 17.12.2026 (`feature/ux-2-etappe`).*
 - [x] **«Alles da»: kein Kopf-Status, wenn Garn reicht, Nadel aber fehlt; «Fehlen ~115 g» bei 100 g Bedarf** (Fehler, 2, P3-11). *Erledigt 17.12.2026: «Teilweise da», Fehlmenge bei gleichem Garn in Gramm.*
 - [x] **«Rückgängig» nach Abschnitt-Löschen ausser Sicht** (Design, 2, P3-08): als Toast unten zeigen. *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
 - [x] **Fokussiertes Feld unter der Speichern-Leiste** (Fehler, 2, P3-07, WCAG 2.4.11). *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
-- [x] **Fachbegriffe ohne Erklärung** (Wunsch, 2, P1-05): DK, Lauflänge, Färbepartie; sc/inc/dec in deutschen Beispielen. *Erledigt 17.12.2026: «?» bei Garndicke, Lauflänge, Färbepartie (`app/ui/begriff.tsx`), Dicke mit deutschem Wort; deutsche Abkürzungen in den Beispiel-Patterns noch offen.*
+- [x] **Fachbegriffe ohne Erklärung** (Wunsch, 2, P1-05): DK, Lauflänge, Färbepartie; sc/inc/dec in deutschen Beispielen. *Erledigt 17.12.2026: «?» bei Garndicke, Lauflänge, Färbepartie (`app/ui/begriff.tsx`), Dicke mit deutschem Wort; deutsche Abkürzungen in den Beispiel-Patterns seit `feature/ux-4-auslesen-notiz` (Migration 0005).*
 - [ ] Kleinkram (1): ungültiger YouTube-Link meldet «keine Beschreibung» (P3-06); Original-PDF «0 MB» (P3-10); leeres
   Pattern ohne Hinweis «bearbeiten» (P3-12); «Zurück» im Detail immer zu Entdecken (P1-08); keine Rückmeldung beim Herz
   (P1-09, *erledigt 17.12.2026: Hinweis «Gemerkt …»*); zwei Patterns heissen «Scallops» (P1-11).
@@ -304,5 +304,7 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
   *Erledigt 17.12.2026.*
 - [x] **«Nadelspiel 3.5 mm» wurde zur Rundstricknadel, sobald im Text «Runde» stand** (Fehler, 2, gefunden 17.12.2026).
   *Erledigt 17.12.2026: Art aus der Zeile der Nadel.*
-- [ ] **Kompakter Text: Garn auf der Zeile «Material: 2 Knäuel Cool Wool, Farbe Rot, 50 g = 160 m» wird nicht erkannt**
+- [x] **Kompakter Text: Garn auf der Zeile «Material: 2 Knäuel Cool Wool, Farbe Rot, 50 g = 160 m» wird nicht erkannt**
   (Wunsch, 2, gefunden 17.12.2026 beim Test von «Text einfügen»). Mit Überschrift «MATERIAL» und eigener Zeile geht es.
+  *Erledigt 17.12.2026 (`feature/ux-4-auslesen-notiz`): die Zeile wird an «;», «+» und vor neuen Einträgen (Anzahl,
+  Nadel, Zubehör) zerlegt, Lauflänge und Farbe gehören zum Garn (`kompaktZerlegen` in `lib/pattern-text.ts`).*

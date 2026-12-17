@@ -37,7 +37,8 @@ export default function ProjektBearbeiten({ projekt, bildUrl, deinGarn }: { proj
         sourceMeta: projekt.sourceMeta,
         info: projekt.info,
         yarns: projekt.yarns.map(({ stashYarnId, ...g }) => (void stashYarnId, g)),
-        needles: projekt.needles ? { type: projekt.needles.type, min: projekt.needles.min, max: projekt.needles.max } : null,
+        // Ohne chosenMm (das kommt separat); Seil, Notiz und weitere Nadeln bleiben.
+        needles: projekt.needles ? (({ chosenMm: _gewaehlt, ...rest }) => rest)(projekt.needles) : null,
         materials: projekt.materials,
         sections: projekt.sections,
       }}

@@ -7,6 +7,7 @@ import type {
   AbschnittStand,
   NadelBereich,
   PatternGarn,
+  NadelAngabe,
   PatternNadeln,
   Projekt,
   StashYarn,
@@ -133,6 +134,21 @@ export function garnBezeichnung(g: Pick<PatternGarn, "role" | "color">): string 
 const rang = (t: Treffer) => (t.menge === "reicht" ? 0 : t.menge === "unbekannt" ? 1 : 2);
 
 /** Welche Zubehör-Kategorien zu einer Technik passen (für «Hast du: 4 mm»). */
+export const NADEL_NAME = { haekelnadel: "Häkelnadel", stricknadel: "Stricknadeln", rundstricknadel: "Rundstricknadel", nadelspiel: "Nadelspiel" } as const;
+
+/** Haupt-Nadel und weitere Nadeln des Patterns als eine Liste. */
+export function alleNadeln(n: PatternNadeln | null): NadelAngabe[] {
+  if (!n) return [];
+  const { weitere, ...haupt } = n;
+  return [haupt, ...(weitere ?? [])];
+}
+
+/** «Rundstricknadel 4 mm, 40 cm», «Häkelnadel 3–3.5 mm». */
+export function nadelBezeichnung(n: NadelAngabe): string {
+  const mm = `${zahl(n.min)}${n.max !== n.min ? `–${zahl(n.max)}` : ""} mm`;
+  return `${NADEL_NAME[n.type]} ${mm}${n.cableCm ? `, ${n.cableCm} cm` : ""}`;
+}
+
 export function nadelKategorien(typ: PatternNadeln["type"] | null, technik: Technik | null): ZubehoerKategorie[] {
   if (typ) return typ === "haekelnadel" ? ["haekelnadel"] : [typ];
   return technik === "haekeln" ? ["haekelnadel"] : ["stricknadel", "rundstricknadel", "nadelspiel"];
@@ -216,7 +232,8 @@ export function verfuegbarkeit(
       fehlt = best ? { label: g.label, gramm: best.fehltGramm ?? (g.grams ?? null), art: "zu-wenig" } : { label: g.label, gramm: g.grams ?? null, art: "kein-garn" };
     }
   }
-  const nadelOk = !p.needles || eigeneNadelnImBereich(p.needles, p.technique, zubehoer).length > 0;
+  // Alle Nadeln zählen, auch die weiteren (Rundstricknadel und Nadelspiel, Usability-Test P3-03).
+  const nadelOk = alleNadeln(p.needles).every((n) => eigeneNadelnImBereich(n, p.technique, zubehoer).length > 0);
   return { allesDa: garnOk && nadelOk, fehlt, nadelFehlt: !nadelOk };
 }
 

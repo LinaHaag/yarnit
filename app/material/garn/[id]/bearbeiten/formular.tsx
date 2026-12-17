@@ -16,6 +16,7 @@ export default function GarnBearbeiten({ garn }: { garn: StashYarn }) {
       mitKnaeuel
       startKnaeuel={garn.skeins}
       startPartie={garn.dyeLot}
+      startNotiz={garn.note}
       farbtonStart={garn.colorHex}
       barcode={garn.barcode}
       reading={{
@@ -51,6 +52,7 @@ export default function GarnBearbeiten({ garn }: { garn: StashYarn }) {
           needleMm: d.needleMm,
           skeins: d.knaeuel,
           dyeLot: d.partie,
+          note: d.notiz,
         });
         return r.ok ? null : r.fehler;
       }}
