@@ -83,7 +83,10 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
           ) : v.fehlt?.art === "kein-garn" ? (
             <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>Fehlt</Tag> Du hast kein passendes Garn registriert</p>
           ) : v.fehlt?.gramm ? (
-            <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>~{zahl(v.fehlt.gramm, 0)} g fehlen</Tag> {v.fehlt.label} reicht noch nicht (geschätzt)</p>
+            <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>~{zahl(v.fehlt.gramm, 0)} g fehlen</Tag> {v.fehlt.label} reicht noch nicht (geschätzt){v.nadelFehlt ? ", Nadel fehlt" : ""}</p>
+          ) : v.nadelFehlt ? (
+            // Garn reicht, nur die Nadel fehlt: trotzdem ein Status (Usability-Test P3-11).
+            <p className="flex items-center gap-2 text-xs text-sand-800"><Tag umrandet weiss>Teilweise da</Tag> Garn reicht, die Nadel fehlt</p>
           ) : null}
         </header>
 
@@ -168,7 +171,7 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
       </article>
 
       <div className="sticky bottom-0 z-10 -mb-[100px] flex items-center gap-3 bg-creme-50 px-5 pt-3 pb-[112px]">
-        <HerzKnopf id={p.id} gemerkt={likes.has(p.id)} />
+        <HerzKnopf id={p.id} titel={p.title} gemerkt={likes.has(p.id)} />
         <Link href={`/projekte/neu?pattern=${p.id}`} className={buttonClass("primaer", "flex-1 pr-2")}>
           <span className="flex-1 text-center">Als Projekt starten</span>
           <KnopfPfeil />

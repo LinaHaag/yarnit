@@ -22,7 +22,7 @@ export function PatternKachel({ p, bild, gemerkt, allesDa }: { p: Pattern; bild:
           </span>
         )}
       </Link>
-      <HerzKnopf id={p.id} gemerkt={gemerkt} klein />
+      <HerzKnopf id={p.id} titel={p.title} gemerkt={gemerkt} klein />
     </li>
   );
 }

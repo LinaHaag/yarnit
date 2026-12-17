@@ -328,3 +328,20 @@ describe("entwurfAusText: Teile ohne Überschrift", () => {
     expect(e.sections!.map((s) => [s.title, s.rounds])).toEqual([["Anleitung", 3]]);
   });
 });
+
+describe("Usability-Test P3 (Ringel-Mütze)", () => {
+  const text = [
+    "STRICKANLEITUNG", "Ringel-Mütze", "", "MATERIAL", "Merino Soft DK", "2 Knäuel Farbe Senfgelb (12)", "1 Knäuel Farbe Petrol (31)",
+    "Rundstricknadel 4 mm, 40 cm", "Nadelspiel 4 mm", "Stopfnadel", "", "GARN", "Merino Soft DK: 100 % Merino, 50 g = 120 m", "",
+    "RINGEL", "Runde 1–6: in Petrol rechts stricken.", "Runde 7–12: in Senfgelb rechts stricken.", "Diese 12 Runden insgesamt 3 x stricken.",
+  ].join("\n");
+  const e = entwurfAusText(text, { title: "x" });
+  it("zweite Farbe ohne Namen ist dasselbe Garn, mit Lauflänge", () => {
+    expect(e.yarns!.map((y) => [y.role, y.color, y.skeinGrams, y.skeinMeters])).toEqual([
+      ["Merino Soft DK", "Senfgelb (12)", 50, 120],
+      ["Merino Soft DK", "Petrol (31)", 50, 120],
+    ]);
+  });
+  it("Nadelspiel gleicher Grösse geht nicht verloren", () => expect(e.materials!.map((m) => m.name)).toContain("Nadelspiel 4 mm"));
+  it("«3 x stricken» sind 3 Wiederholungen", () => expect(e.sections!.find((s) => s.title === "Ringel")?.repeats).toBe(3));
+});

@@ -118,16 +118,32 @@ export function Sheet({
   fuss?: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Schliessen beim Aufräumen soll onClose nicht auslösen (das «close»-Ereignis kommt erst später an).
+  const intern = useRef(false);
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
     if (offen && !d.open) d.showModal();
     if (!offen && d.open) d.close();
+    // Wird die Seite verlassen (Next hält die alte Seite versteckt am Leben), das Sheet schliessen. Sonst bleibt ein
+    // unsichtbarer modaler Dialog offen und sperrt die neue Seite (Usability-Test P4-01).
+    return () => {
+      if (d.open) {
+        intern.current = true;
+        d.close();
+      }
+    };
   }, [offen]);
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      onClose={() => {
+        if (intern.current) {
+          intern.current = false;
+          return;
+        }
+        onClose();
+      }}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={titel}
       className="m-0 mx-auto mt-auto max-h-[90dvh] w-full max-w-[430px] overflow-hidden rounded-t-xl bg-white p-0 text-ink backdrop:bg-ink-900/50 open:flex open:flex-col"

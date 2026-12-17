@@ -462,7 +462,7 @@ export function ProjektMenue({ projekt, garne }: { projekt: Projekt; garne: Stas
       <Menue>
         {(zu) => (
           <>
-            <MenueEintrag icon="edit" href={`/projekte/${projekt.id}/bearbeiten`}>Projekt und Anleitung bearbeiten</MenueEintrag>
+            <MenueEintrag icon="edit" href={`/projekte/${projekt.id}/bearbeiten`} onClick={zu}>Projekt und Anleitung bearbeiten</MenueEintrag>
             {projekt.status === "laufend" ? (
               <MenueEintrag icon="flagge" onClick={() => { zu(); setAbschliessen(true); }}>Projekt abschliessen</MenueEintrag>
             ) : (

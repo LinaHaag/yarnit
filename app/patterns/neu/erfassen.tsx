@@ -274,6 +274,7 @@ export default function PatternErfassen() {
       return (
         <PatternEditor
           mitSchritten
+          ungespeichert
           start={{ ...LEERES_PATTERN, ...schritt.entwurf, sourceMeta: schritt.entwurf.sourceMeta ?? {} } as PatternEingabe}
           hinweis={schritt.hinweis}
           bildUrl={schritt.bildUrl ?? null}

@@ -256,7 +256,7 @@ export function Menue({ titel = "Mehr", children }: { titel?: string; children: 
 export function MenueEintrag({ icon, children, onClick, href }: { icon: Parameters<typeof Icon>[0]["name"]; children: ReactNode; onClick?: () => void; href?: string }) {
   const klasse = "flex min-h-12 w-full cursor-pointer items-center gap-3 border-b border-grau-200 text-left last:border-b-0";
   return href ? (
-    <Link href={href} className={klasse}>
+    <Link href={href} onClick={onClick} className={klasse}>
       <Icon name={icon} size={20} />
       {children}
     </Link>
@@ -309,9 +309,9 @@ export function LoeschenBestaetigen({
 export function GarnMenue({ id, sorteName }: { id: string; sorteName: string }) {
   return (
     <Menue>
-      {() => (
+      {(zu) => (
         <>
-          <MenueEintrag icon="edit" href={`/material/garn/${id}/bearbeiten`}>
+          <MenueEintrag icon="edit" href={`/material/garn/${id}/bearbeiten`} onClick={zu}>
             Angaben bearbeiten
           </MenueEintrag>
           <LoeschenBestaetigen

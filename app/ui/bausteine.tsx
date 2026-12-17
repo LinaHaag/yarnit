@@ -1,10 +1,10 @@
 /**
  * Bausteine im Hi-Fi-Stil (Figma «Yarn it!», Library-Seite): Creme-Flächen, weisse Karten, Tinte als Hauptaktion,
  * Gelb für Auswahl und Fortschritt. Namen und Props wie im Lo-Fi, damit die Seiten unverändert bleiben.
- * Server-tauglich (keine Hooks). Interaktive Teile (Tab-Bar, Sheet, Zähler) liegen in ./interaktiv.tsx.
+ * Server-tauglich (ausser useId keine Hooks). Interaktive Teile (Tab-Bar, Sheet, Zähler) liegen in ./interaktiv.tsx.
  */
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Children, cloneElement, isValidElement, useId, type ButtonHTMLAttributes, type ReactNode } from "react";
 import {
   Camera, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, CirclePlay, Clipboard, Ellipsis, ExternalLink,
   FileText, Flag, Folder, FolderPlus, Heart, House, Image as ImageIcon, Info, LayoutGrid, Link as LinkIcon, List, Minus,
@@ -171,17 +171,31 @@ export function Spinner({ size = 18 }: { size?: number }) {
 // ── Felder ──────────────────────────────────────────────────────────────────────────────────────────
 
 /** Eingabefeld mit sichtbarem Label und Hinweis. Fehler: roter Rahmen plus Text mit ⚠ (nie nur Farbe). */
-export function Feld({ label, hinweis, fehler, children }: { label: string; hinweis?: ReactNode; fehler?: string | null; children: ReactNode }) {
+export function Feld({ label, hinweis, fehler, pflicht = false, children }: { label: string; hinweis?: ReactNode; fehler?: string | null; pflicht?: boolean; children: ReactNode }) {
+  // Fehler und Hinweis mit dem Feld verbinden, damit der Screenreader sie beim Feld vorliest (WCAG 3.3.1, Usability-Test P1-03).
+  const id = useId();
+  const text = fehler || hinweis ? `${id}-text` : undefined;
+  // Das erste Eingabefeld bekommt die Verbindung (daneben kann z. B. eine <datalist> stehen).
+  const istFeld = (k: ReactNode) => isValidElement(k) && ["input", "textarea", "select"].includes(k.type as string);
+  const erstes = Children.toArray(children).findIndex(istFeld);
+  const feld = Children.toArray(children).map((kind, i) =>
+    i === erstes && isValidElement<Record<string, unknown>>(kind)
+      ? cloneElement(kind, { "aria-describedby": text, "aria-invalid": fehler ? true : undefined, "aria-required": pflicht || undefined })
+      : kind,
+  );
   return (
     <label className="flex w-full flex-col gap-2">
-      <span className="text-[13px] leading-[17px] font-medium text-ink">{label}</span>
-      {children}
+      <span className="text-[13px] leading-[17px] font-medium text-ink">
+        {label}
+        {pflicht && <span aria-hidden> *</span>}
+      </span>
+      {feld}
       {fehler ? (
-        <span className="flex items-start gap-1 text-xs leading-4 text-ziegel-600">
+        <span id={text} className="flex items-start gap-1 text-xs leading-4 text-ziegel-600">
           <Icon name="warn" size={16} /> {fehler}
         </span>
       ) : (
-        hinweis && <span className="text-xs leading-4 text-sand-800">{hinweis}</span>
+        hinweis && <span id={text} className="text-xs leading-4 text-sand-800">{hinweis}</span>
       )}
     </label>
   );

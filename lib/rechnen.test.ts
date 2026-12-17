@@ -53,6 +53,12 @@ describe("passendeGarne", () => {
     expect(zuWenig.fehltMeter).toBe(100);
     expect(zuWenig.fehltGramm).toBe(50);
   });
+  it("gleiches Garn mit Gramm im Pattern: Fehlmenge in Gramm (P3-11)", () => {
+    const y = garn({ name: "Stone Washed", skeins: 1, grams: 50, meters: 130 });
+    const t = passendeGarne({ weightClass: 3, meters: 420, grams: 100, role: "Scheepjes Stone Washed" }, [y])[0];
+    expect(t.menge).toBe("zu-wenig");
+    expect(t.fehltGramm).toBe(50);
+  });
   it("ignoriert andere Garndicken", () => {
     expect(passendeGarne({ weightClass: 5, meters: 100 }, [garn({})])).toEqual([]);
   });
@@ -124,6 +130,11 @@ describe("Fortschritt und Zähler", () => {
   it("Abhaken geht auch ohne Zählen", () => {
     expect(abhaken(abschnitte[1], undefined, true).done).toBe(true);
     expect(aktuellerAbschnitt(abschnitte, { a: { done: true }, b: { done: true } })).toBeNull();
+  });
+  it("Haken weg senkt den Fortschritt wieder", () => {
+    const an = abhaken(abschnitte[1], undefined, true);
+    const weg = abhaken(abschnitte[1], an, false);
+    expect(fortschritt([abschnitte[1]], { [abschnitte[1].id]: weg })).toBeLessThan(1);
   });
 });
 

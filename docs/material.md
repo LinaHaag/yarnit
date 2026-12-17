@@ -39,7 +39,7 @@ Stand: 11.12.2026. Lo-Fi: Abschnitt «04 Material» (Version 7) und «Zubehör»
 
 | Screen | Route | Datei |
 | --- | --- | --- |
-| Material – Garn (Kennzahlen, Sammlungen, Garne nach Nadelstärke, Suche, «+ Scannen», leerer Zustand) | `/material` (`?suche=1`, `?q=`) | `app/material/page.tsx`, `karten.tsx` |
+| Material – Garn (Kennzahlen, Sammlungen, Garne nach Nadelstärke, Suche auch nach Farbfamilie «blau» → «Light Blue» seit 17.12.2026, «+ Scannen», leerer Zustand) | `/material` (`?suche=1`, `?q=`) | `app/material/page.tsx`, `karten.tsx` |
 | Sammlung | `/material/sammlung/[id]` (`favoriten`, `projekte` oder UUID) | `app/material/sammlung/[id]/page.tsx` |
 | Garnprofil (Foto, Farbe wechseln, «+ Farbe», Menge ±, In Projekt verwendet, Fakten, Du hast, Sammlungen, Passt zu, Herz, Menü) | `/material/garn/[id]` | `app/material/garn/[id]/page.tsx` |
 | Garn bearbeiten (gleiches Formular wie der Scanner) | `/material/garn/[id]/bearbeiten` | `…/bearbeiten/formular.tsx` |

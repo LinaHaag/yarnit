@@ -174,7 +174,8 @@ function materialAus(roh: string[]): { garne: GarnRoh[]; material: WeiteresMater
     if (k) {
       const rest = k[2].replace(/^(?:von|of|à|a)\s+/i, "");
       const f = rest.match(IN_FARBE);
-      const name = (f ? rest.slice(0, f.index) : rest).replace(/\s*\(.*$/, "").trim() || `Garn ${garne.length + 1}`;
+      // «1 Knäuel Farbe Petrol» ohne Garnnamen unter einem Garn: gleiches Garn, andere Farbe (Usability-Test P3-02).
+      const name = (f ? rest.slice(0, f.index) : rest).replace(/\s*\(.*$/, "").trim() || (f ? garne.at(-1)?.name : null) || `Garn ${garne.length + 1}`;
       const farbe = f?.[1]?.trim() || null;
       if (f && !farbe) basis = { name, skeins: zahl(k[1]), offen: true }; // Farben folgen auf den nächsten Zeilen.
       else garne.push({ name, farbe, skeins: zahl(k[1]), grams: null, g: null, m: null });
@@ -307,6 +308,14 @@ function rundenAus(zeilen: string[]): number | null {
   return max >= 2 && max < 10000 ? max : null;
 }
 
+/** «Diese 12 Runden insgesamt 3 x stricken», «3-mal wiederholen»: wie oft der ganze Abschnitt gearbeitet wird (P3-04). */
+export function malAus(zeilen: string[]): number | null {
+  const m = zeilen.join(" ").match(/(?:insgesamt|total|noch)?\s*(\d+)\s*(?:x|×|-?mal)\s+(?:stricken|häkeln|wiederholen|arbeiten|knit|crochet|repeat|work)/i)
+    ?? zeilen.join(" ").match(/(?:repeat|wiederhole)[^.\n]{0,40}?\b(\d+)\s*(?:x|×|times|-?mal)\b/i);
+  const n = m ? Number(m[1]) : null;
+  return n && n > 1 && n < 100 ? n : null;
+}
+
 const OBJEKT_WOERTER: [string, RegExp][] = [
   ["Amigurumi", /amigurumi|kuschel(?:tier|freund)|stofftier|plüschtier|figur\b|\blamm\b|\blamb\b|\bschaf\b|sheep|osterhase|hase\b|bunny|teddy|frosch|osterfreund|mini-?freund/i],
   ["Mütze", /mütze|beanie|\bhat\b/i],
@@ -431,7 +440,7 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
           }
         }
         const teile = nachTeilen(b.titel, b.zeilen);
-        if (teile.length === 1) sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: b.mal, rounds: rundenAus(b.zeilen) });
+        if (teile.length === 1) sections.push({ id: `a${sections.length + 1}`, title: kurz(b.titel, 120), text: inhalt, repeats: b.mal ?? malAus(b.zeilen), rounds: rundenAus(b.zeilen) });
         else for (const t of teile) sections.push({ id: `a${sections.length + 1}`, title: kurz(t.titel, 120), text: zeilenVerbinden(t.zeilen), repeats: null, rounds: rundenAus(t.zeilen) });
       }
     }
@@ -462,7 +471,9 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
   // Weitere Nadeln mit anderer Grösse («Häkelnadel 2,5 mm (nur für die Tulpe)»): ins weitere Material, nichts geht verloren.
   for (const z of nadelZeilen) {
     const n = nadelnAus(z, technique);
-    if (n && needles && (n.min < needles.min || n.max > needles.max)) materials.unshift({ name: kurz(z.replace(/(\d),(\d)/g, "$1.$2"), 60), count: null });
+    // Auch gleiche Grösse, aber andere Nadelart (Rundstricknadel 4 mm + Nadelspiel 4 mm, Usability-Test P3-03).
+    const andereArt = needles && nadelArt(z) !== null && nadelArt(z) !== needles.type;
+    if (n && needles && (n.min < needles.min || n.max > needles.max || andereArt)) materials.unshift({ name: kurz(z.replace(/(\d),(\d)/g, "$1.$2"), 60), count: null });
   }
   const yarns: PatternGarn[] = garne.slice(0, 12).map((g, i) => {
     const grams = g.grams ?? (g.skeins && g.g ? g.skeins * g.g : null);
@@ -545,6 +556,15 @@ export function nadelnAus(t: string, technik: Technik | null): PatternEingabe["n
   if (!n || n.max > 25) return null;
   const typ: NadelTyp = technik === "haekeln" || /häkel|hook|crochet/i.test(m![0]) ? "haekelnadel" : /rund|circular/i.test(t) ? "rundstricknadel" : "stricknadel";
   return { type: typ, min: n.min, max: n.max };
+}
+
+/** Nadelart aus einer Zeile, oder null, wenn sie nichts dazu sagt. */
+function nadelArt(z: string): NadelTyp | null {
+  if (/nadelspiel|\bdpns?\b|double.?pointed/i.test(z)) return "nadelspiel";
+  if (/rundstrick|circular/i.test(z)) return "rundstricknadel";
+  if (/häkel|hook/i.test(z)) return "haekelnadel";
+  if (/stricknadel|needle/i.test(z)) return "stricknadel";
+  return null;
 }
 
 /** YouTube-Video-ID aus watch-, youtu.be- oder shorts-Links. */

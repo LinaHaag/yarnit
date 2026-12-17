@@ -12,7 +12,7 @@ Im Ordner [`docs/`](docs/) sammeln wir den Kontext zum Projekt (z. B. Ziele, Fea
 
 <!-- Weitere Abschnitte folgen. -->
 
-## Stand des Projekts (zuletzt aktualisiert: 16.12.2026)
+## Stand des Projekts (zuletzt aktualisiert: 17.12.2026)
 
 Kurzüberblick, damit niemand doppelt baut. Details stehen in den verlinkten Dateien in `docs/`.
 **Halte diesen Abschnitt aktuell:** Wenn du eine Funktion fertig baust, etwas Grosses umbaust oder eine Entscheidung
@@ -62,6 +62,11 @@ Nicht zu zweit auf demselben Branch committen.
   mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
 
 - **Hi-Fi in Figma** ([docs/design-hifi.md](docs/design-hifi.md)): Zahlen überall mit Punkt («4.5 mm»). Design Library und alle 79 Screens (12.12.2026). Im Code in Etappen: Etappe 1 (Farben, Schriften, Bausteine, Tab-Bar, Login) auf `feature/hifi-1-grundlage`, Etappe 2 (Home, Material) auf `feature/hifi-2-home-material`, Etappe 3 (Patterns) auf `feature/hifi-3-patterns`, Etappe 4 (Projekte) auf `feature/hifi-4-projekte`, Etappe 5 (Profil, dazu Zubehör mehrfach erfassen, modulare Rundstricknadeln und Seile, Pattern-Filter mit Mehrfachauswahl) auf `feature/hifi-5-profil` (16.12.2026). Migration `0003_zubehoer_modular_seile.sql` muss in Supabase laufen.
+
+- **UX-Verbesserungen Etappe 1** (`feature/ux-1-quick-wins`, 17.12.2026): Quick Wins aus dem Usability-Test, von Lina in
+  Figma (Seite «UX Testing», B1–B12) freigegeben. Sheets sperren keine Seite mehr, offene Felder in «Projekt bearbeiten»,
+  Rückfrage «Änderungen verwerfen?», Fehler am Feld (`Feld` in `app/ui/bausteine.tsx`), 32 Farbtöne mit Screenreader-Namen,
+  besseres Auslesen, Arbeitsmodus rückt selbst weiter. Abgehakt in [docs/test-befunde.md](docs/test-befunde.md).
 
 **Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten (Usability-Test vom 16.12.2026 mit Befunden in
 [docs/test-befunde.md](docs/test-befunde.md), Abschnitt «Usability-Test mit Personas»; Screenreader-Test P5 offen), rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe

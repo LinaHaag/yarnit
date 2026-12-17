@@ -5,6 +5,9 @@ Konto, 4 von 5 fiktiven Personas (P4 teilweise, P5 auf Wunsch weggelassen). Prom
 
 Ausgangslage im Konto: 0 Knäuel, 7 Nadeln, kein Projekt.
 
+**Bildlich in Figma** (17.12.2026): Seite «UX Testing» in der Yarnit-Datei. Befunde B1–B12 als Vorher/Nachher auf Kopien der
+Hi-Fi-Screens, B13–B18 als Karten ohne Bild, jeweils mit Freigabe-Feld. Umgesetzt wird erst, was dort freigegeben ist.
+
 ## 1 · Kurzfazit
 
 Die Personas kommen mit den Grundaufgaben (Garn erfassen, Pattern merken, Projekt starten, im Projekt zählen) durch,

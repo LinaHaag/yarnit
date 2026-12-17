@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Stepper } from "@/app/ui/interaktiv";
 import { normalizeGtin } from "@/lib/gtin";
 import { type LabelReading, type Yarn, type YarnFields, type YarnLine } from "@/lib/yarn-schema";
@@ -10,7 +10,7 @@ import { Karte, KartenZeile, formatFarbe, formatFaser, formatLauflaenge, formatN
 import { GARNDICKE, NADELGROESSEN, garndickeAusNadel, naechsteNadelgroesse } from "@/lib/garndicke";
 import { Zahlenrad } from "./zahlenrad";
 import { MATERIALIEN, istBekanntesMaterial } from "@/lib/material";
-import { FARBFELDER, farbeAusName } from "@/lib/garnfarbe";
+import { FARBFELDER, FARBTOENE, farbeAusName } from "@/lib/garnfarbe";
 
 type Props = {
   barcode: string | null;
@@ -132,6 +132,10 @@ export default function YarnForm({
 
   const [codeFehler, setCodeFehler] = useState<string | null>(null);
   const [nameFehler, setNameFehler] = useState<string | null>(null);
+  const [brandFehler, setBrandFehler] = useState<string | null>(null);
+  const brandRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const codeRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -163,12 +167,25 @@ export default function YarnForm({
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const cf = ohneStrichcode ? null : barcodeProblem(code);
-    const nf = !brand.trim() || !name.trim() ? "Hersteller und Name fehlen. Bitte von der Banderole abtippen." : null;
+    // Ohne Strichcode reicht ein Name (der Hersteller ist oft unbekannt). Mit Strichcode landet das Garn in der gemeinsamen
+    // Wolldatenbank, dort braucht es auch den Hersteller (Usability-Test P1-01/P1-02).
+    const nf = name.trim()
+      ? null
+      : ohneStrichcode
+        ? "Gib dem Garn einen Namen, z. B. «rosa Restgarn»."
+        : "Name fehlt. Er steht auf der Banderole, z. B. «Merino Extrafine 120».";
+    const bf = ohneStrichcode || brand.trim() ? null : "Hersteller fehlt. Er steht auf der Banderole, z. B. «Schachenmayr».";
     setCodeFehler(cf);
     setNameFehler(nf);
+    setBrandFehler(bf);
     if (cf) oeffne("code");
-    if (nf) oeffne("name");
-    if (cf || nf) return;
+    if (nf || bf) oeffne("name");
+    if (cf || nf || bf) {
+      // Fokus ins erste fehlerhafte Feld, sobald es aufgeklappt ist.
+      const ziel = cf ? codeRef : bf ? brandRef : nameRef;
+      requestAnimationFrame(() => ziel.current?.focus());
+      return;
+    }
 
     const body = {
       barcode: code,
@@ -243,23 +260,23 @@ export default function YarnForm({
 
         <Karte>
           <KlappZeile
-            label="Hersteller · Name"
-            wert={brand && name ? `${brand} · ${name}` : null}
+            label={ohneStrichcode ? "Name · Hersteller" : "Hersteller · Name"}
+            wert={name ? (brand ? `${brand} · ${name}` : name) : null}
             leer="Fehlt noch"
             offen={offen.has("name")}
             onToggle={() => umschalten("name")}
           >
             <div className="flex flex-col gap-3 pb-3">
-              <Feld label="Hersteller" fehler={nameFehler && !brand.trim() ? nameFehler : null}>
-                <input className={eingabeClass(!!nameFehler && !brand.trim())} list="brand-options" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="z. B. Schachenmayr" />
+              <Feld label={ohneStrichcode ? "Hersteller (optional)" : "Hersteller"} pflicht={!ohneStrichcode} fehler={brandFehler && !brand.trim() ? brandFehler : null}>
+                <input ref={brandRef} className={eingabeClass(!!brandFehler && !brand.trim())} list="brand-options" value={brand} onChange={(e) => setBrand(e.target.value)} placeholder={ohneStrichcode ? "Weisst du ihn nicht? Leer lassen." : "z. B. Schachenmayr"} />
                 <datalist id="brand-options">
                   {brands.map((b) => (
                     <option key={b} value={b} />
                   ))}
                 </datalist>
               </Feld>
-              <Feld label="Name" fehler={nameFehler && !name.trim() ? nameFehler : null}>
-                <input className={eingabeClass(!!nameFehler && !name.trim())} list="name-options" value={name} onChange={(e) => setName(e.target.value)} placeholder="z. B. Merino Extrafine 120" />
+              <Feld label="Name" pflicht fehler={nameFehler && !name.trim() ? nameFehler : null}>
+                <input ref={nameRef} className={eingabeClass(!!nameFehler && !name.trim())} list="name-options" value={name} onChange={(e) => setName(e.target.value)} placeholder="z. B. Merino Extrafine 120" />
                 <datalist id="name-options">
                   {namesOfBrand.map((n) => (
                     <option key={n} value={n} />
@@ -304,7 +321,7 @@ export default function YarnForm({
               </div>
               <span className="text-sm leading-5 font-semibold text-text-primaer">Farbton</span>
             <div role="radiogroup" aria-label="Farbton" className="flex flex-wrap gap-2">
-              {FARBFELDER.map((f) => {
+              {FARBTOENE.map(([f, farbName]) => {
                 const aktiv = farbton?.toLowerCase() === f;
                 return (
                   <button
@@ -312,7 +329,7 @@ export default function YarnForm({
                     type="button"
                     role="radio"
                     aria-checked={aktiv}
-                    aria-label={`Farbton ${f}`}
+                    aria-label={farbName}
                     onClick={() => setFarbtonGewaehlt(f)}
                     className={`size-8 cursor-pointer rounded-full border border-black/10 ${aktiv ? "ring-2 ring-text-primaer ring-offset-2" : ""}`}
                     style={{ backgroundColor: f }}
@@ -322,7 +339,7 @@ export default function YarnForm({
               {/* Eigene Farbe, wenn keine passt */}
               <label
                 className={`relative flex size-8 cursor-pointer items-center justify-center rounded-full border border-black/10 text-sm font-semibold ${
-                  farbton && !FARBFELDER.includes(farbton.toLowerCase() as (typeof FARBFELDER)[number]) ? "ring-2 ring-text-primaer ring-offset-2" : ""
+                  farbton && !FARBFELDER.includes(farbton.toLowerCase()) ? "ring-2 ring-text-primaer ring-offset-2" : ""
                 }`}
                 style={{ background: "conic-gradient(#d0343c, #f6d046, #5aa25a, #3cc0c4, #3a6fc4, #7a4ab0, #d0343c)" }}
                 title="Eigene Farbe"
@@ -489,7 +506,7 @@ export default function YarnForm({
             >
               <div className="pb-3">
               <Feld label="Ziffern unter dem Strichcode (meist 13)" fehler={codeFehler}>
-                <input
+                <input ref={codeRef}
                   className={`${eingabeClass(!!codeFehler)} font-mono`}
                   inputMode="numeric"
                   value={code}

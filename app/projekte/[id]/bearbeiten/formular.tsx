@@ -8,7 +8,7 @@ import type { Projekt } from "@/lib/typen";
 import { PatternEditor } from "@/app/patterns/editor";
 
 /** Projekt bearbeiten: gleicher Editor wie beim Pattern, dazu Kommentar und gewählte Nadelgrösse. Ändert nur das Projekt. */
-export default function ProjektBearbeiten({ projekt, bildUrl }: { projekt: Projekt; bildUrl: string | null }) {
+export default function ProjektBearbeiten({ projekt, bildUrl, deinGarn }: { projekt: Projekt; bildUrl: string | null; deinGarn: Record<string, string> }) {
   const router = useRouter();
   const [kommentar, setKommentar] = useState(projekt.comment ?? "");
   const [nadel, setNadel] = useState(projekt.needles?.chosenMm ? String(projekt.needles.chosenMm) : "");
@@ -18,6 +18,8 @@ export default function ProjektBearbeiten({ projekt, bildUrl }: { projekt: Proje
     <PatternEditor
       titel="Projekt bearbeiten"
       ohneBeschreibung
+      allesOffen
+      deinGarn={deinGarn}
       knopf="Änderungen speichern"
       bildUrl={bildUrl}
       hinweis="Änderungen gelten nur für dieses Projekt, nicht für das Pattern."
