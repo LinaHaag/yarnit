@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Balken, Button, Farbpunkt, Icon, IconKnopf } from "@/app/ui/bausteine";
 import { FehlerText } from "@/app/material/teile";
-import { abhaken, fortschritt, wiederholungFertig } from "@/lib/rechnen";
+import { abhaken, fortschritt, wiederholungFertig, zaehlen } from "@/lib/rechnen";
 import { eintragFuer, rundenAnleitung, rundenName } from "@/lib/runden-anleitung";
 import type { Notiz, Projekt, StashYarn } from "@/lib/typen";
 import { NotizKarte, NotizSheet, RundenZaehler, hauptAktion, useStand } from "../../teile";
@@ -65,11 +65,17 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
     .map((g) => ({ g, y: garne.find((x) => x.id === g.stashYarnId) }));
   const eigeneNotizen = notizen.filter((n) => n.sectionId === a.id);
 
-  const fertig = () => {
-    const neu = w > 1 ? wiederholungFertig(a, s) : abhaken(a, s, true);
+  const uebernehmen = (neu: ReturnType<typeof abhaken>) => {
     setze(a, neu);
     if (neu.done && index < abschnitte.length - 1) setIndex(index + 1);
   };
+  const fertig = () => uebernehmen(w > 1 ? wiederholungFertig(a, s) : abhaken(a, s, true));
+  // Schritt für Schritt: Hat der Abschnitt Runden im Text, geht der grosse Knopf eine Runde weiter; nach der letzten
+  // ist die Wiederholung bzw. der Abschnitt fertig (wie «+» beim Zähler). Ganz abhaken bleibt als Option darunter.
+  const schrittweise = !s?.done && !!a.rounds && anleitung.runden.length > 0;
+  const letzteRunde = (s?.round ?? 0) + 1 >= (a.rounds ?? 0);
+  const weiter = () => uebernehmen(zaehlen(a, s, 1));
+  const weiterText = letzteRunde ? (w > 1 ? hauptAktion(a, s) : `${a.title} fertig`) : `${name} ${nr} fertig, weiter`;
 
   return (
     <main className="flex min-h-dvh flex-col gap-3 px-5 pb-6">
@@ -153,11 +159,16 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
 
       <div className="flex items-center gap-3 pt-1">
         <IconKnopf icon="back" label="Vorheriger Abschnitt" onClick={() => setIndex(Math.max(0, index - 1))} />
-        <Button className="flex-1" onClick={fertig} disabled={!!s?.done}>
-          {s?.done ? "Erledigt" : hauptAktion(a, s)}
+        <Button className="flex-1" onClick={schrittweise ? weiter : fertig} disabled={!!s?.done}>
+          {s?.done ? "Erledigt" : schrittweise ? weiterText : hauptAktion(a, s)}
         </Button>
         <IconKnopf icon="weiter" label="Nächster Abschnitt" onClick={() => setIndex(Math.min(abschnitte.length - 1, index + 1))} />
       </div>
+      {schrittweise && (
+        <button type="button" onClick={fertig} className="mx-auto w-fit cursor-pointer text-[13px] font-medium underline">
+          {w > 1 ? `${a.repeatLabel || "Wiederholung"} ganz abhaken` : "Ganzen Abschnitt abhaken"}
+        </button>
+      )}
       <p className="flex justify-between gap-3 text-xs text-sand-800">
         <span>{index > 0 && `Vorher: ${abschnitte[index - 1].title}`}</span>
         <span className="text-right">{index < abschnitte.length - 1 && `Danach: ${abschnitte[index + 1].title}`}</span>
