@@ -30,8 +30,8 @@ eröffnen» (Variante B). Gebaut in Etappe 3 (`feature/lofi-3-projekte`).
 | Übersicht: Karussell «Weitermachen», «Alle Projekte» mit Laufend / Fertig | `/projekte` (`?status=fertig`) | `app/projekte/page.tsx` |
 | Projekt eröffnen: Von Null an oder aus Pattern → 1 Name, 2 Material (Garn-Vorschläge, «Alle Garne anzeigen», Nadel aus dem Zubehör oder eigene), 3 Kommentar; «Überspringen» / «Projekt jetzt erstellen» | `/projekte/neu` (`?pattern=<id>`) | `app/projekte/neu/eroeffnen.tsx` |
 | Projekt-Detail: Fortschritt, Du bist hier, Dein Garn (Garn tauschen), Nadeln, Material, Original, Anleitung zum Abhaken mit Wiederholungen, Zähler und Notizen, «… abhaken» unten, Toast mit «Rückgängig», Menü (bearbeiten, abschliessen, wieder öffnen, löschen) | `/projekte/[id]` | `app/projekte/[id]/page.tsx`, `app/projekte/teile.tsx` |
-| Arbeitsmodus: aktiver Abschnitt gross (bei Rundenangaben nur die aktuelle Runde, siehe unten), Wiederholungen, Rundenzähler, Notizen-Sheet, ‹ ›, «… fertig»; Bildschirm bleibt an (Wake Lock) | `/projekte/[id]/arbeiten` | `…/arbeiten/arbeitsmodus.tsx` |
-| Bearbeiten (gleicher Editor wie Pattern, plus Nadelgrösse und Kommentar) | `/projekte/[id]/bearbeiten` | `…/bearbeiten/formular.tsx` |
+| Arbeitsmodus: aktiver Abschnitt gross (bei Rundenangaben nur die aktuelle Runde, siehe unten), Wiederholungen, Rundenzähler, Notizen-Sheet, ‹ ›, «… fertig»; Bildschirm bleibt an (Wake Lock). Seit 17.12.2026: nach der letzten Runde/Wiederholung automatisch weiter mit Hinweis, am Ende «Geschafft!» mit «Projekt abschliessen» | `/projekte/[id]/arbeiten` | `…/arbeiten/arbeitsmodus.tsx` |
+| Bearbeiten (gleicher Editor wie Pattern, alle Felder offen, plus Nadelgrösse und Kommentar; zeigt «Dein Garn: …» beim Pattern-Garn) | `/projekte/[id]/bearbeiten` | `…/bearbeiten/formular.tsx` |
 | Home «Weiter mit» | `/` | `app/weiter-mit.tsx` |
 | Home Rundenzähler ohne Projekt | `/` | `app/rundenzaehler.tsx`, Logik `lib/home-zaehler.ts` |
 

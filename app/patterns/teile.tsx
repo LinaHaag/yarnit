@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button, Feld, Icon, IconKnopf, eingabeClass, schalterClass } from "@/app/ui/bausteine";
 import { Sheet } from "@/app/ui/interaktiv";
 import { FehlerText, LoeschenBestaetigen, Menue, MenueEintrag, useAktion } from "@/app/material/teile";
@@ -11,27 +11,47 @@ import { HERKUENFTE, NADEL_STUFEN, TECHNIKEN, anzahlFilter, filterAdresse, filte
 import { DICKE_KURZ } from "@/lib/rechnen";
 import { OBJEKTE, TECHNIK_NAME, type Ordner } from "@/lib/typen";
 
-/** Herz zum Merken (in Karten klein und weiss hinterlegt, im Detail als Icon-Knopf). */
-export function HerzKnopf({ id, gemerkt, klein = false }: { id: string; gemerkt: boolean; klein?: boolean }) {
+/**
+ * Herz zum Merken (in Karten klein und weiss hinterlegt, im Detail als Icon-Knopf). Der Name sagt, welches Pattern
+ * (Screenreader), nach dem Merken zeigt ein Hinweis, wo man es findet (Usability-Test P1-09, P1-10).
+ */
+export function HerzKnopf({ id, titel, gemerkt, klein = false }: { id: string; titel: string; gemerkt: boolean; klein?: boolean }) {
   const [an, setAn] = useState(gemerkt);
+  const [hinweis, setHinweis] = useState(false);
   const { ausfuehren } = useAktion();
+  useEffect(() => {
+    if (!hinweis) return;
+    const t = setTimeout(() => setHinweis(false), 5000);
+    return () => clearTimeout(t);
+  }, [hinweis]);
   const klick = () => {
     setAn(!an);
+    setHinweis(!an);
     ausfuehren(() => likeSetzen(id, !an), undefined);
   };
-  if (!klein) return <IconKnopf icon="herz" label={an ? "Nicht mehr merken" : "Merken"} aktiv={an} onClick={klick} />;
+  const label = `${titel} merken`;
+  const toast = hinweis && (
+    <p role="status" className="fixed inset-x-0 bottom-28 z-30 mx-auto flex w-[calc(100%-2rem)] max-w-[398px] items-center gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] font-medium text-white shadow-tabbar">
+      <span className="flex-1">Gemerkt – du findest es unter Meine Patterns.</span>
+      <Link href="/patterns" className="font-semibold text-gelb-300 underline">Ansehen</Link>
+    </p>
+  );
+  if (!klein)
+    return (
+      <>
+        <IconKnopf icon="herz" label={label} aktiv={an} onClick={klick} />
+        {toast}
+      </>
+    );
   return (
-    <button
-      type="button"
-      aria-label={an ? "Nicht mehr merken" : "Merken"}
-      aria-pressed={an}
-      onClick={klick}
-      className="absolute top-3 right-3 flex size-11 cursor-pointer items-center justify-center"
-    >
-      <span className={`flex size-11 items-center justify-center rounded-full ${an ? "bg-pink-300" : "bg-white"}`}>
-        <Icon name="herz" size={20} gefuellt={an} />
-      </span>
-    </button>
+    <>
+      <button type="button" aria-label={label} aria-pressed={an} onClick={klick} className="absolute top-3 right-3 flex size-11 cursor-pointer items-center justify-center">
+        <span className={`flex size-11 items-center justify-center rounded-full ${an ? "bg-pink-300" : "bg-white"}`}>
+          <Icon name="herz" size={20} gefuellt={an} />
+        </span>
+      </button>
+      {toast}
+    </>
   );
 }
 
@@ -209,9 +229,9 @@ export function OrdnerWahl({ patternId, titel, ordner }: { patternId: string; ti
 export function PatternMenue({ id, titel }: { id: string; titel: string }) {
   return (
     <Menue>
-      {() => (
+      {(zu) => (
         <>
-          <MenueEintrag icon="edit" href={`/patterns/${id}/bearbeiten`}>Bearbeiten</MenueEintrag>
+          <MenueEintrag icon="edit" href={`/patterns/${id}/bearbeiten`} onClick={zu}>Bearbeiten</MenueEintrag>
           <LoeschenBestaetigen titel="Pattern löschen?" text={`«${titel}» wird gelöscht, auch aus allen Ordnern. Projekte, die damit gestartet wurden, behalten ihre Anleitung.`} aktion={() => patternLoeschen(id)} ziel="/patterns" />
         </>
       )}

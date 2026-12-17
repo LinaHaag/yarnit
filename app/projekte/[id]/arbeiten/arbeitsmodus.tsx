@@ -6,8 +6,9 @@ import { Balken, Button, Farbpunkt, Icon, IconKnopf } from "@/app/ui/bausteine";
 import { FehlerText } from "@/app/material/teile";
 import { abhaken, fortschritt, wiederholungFertig, zaehlen } from "@/lib/rechnen";
 import { eintragFuer, rundenAnleitung, rundenName } from "@/lib/runden-anleitung";
-import type { Notiz, Projekt, StashYarn } from "@/lib/typen";
-import { NotizKarte, NotizSheet, RundenZaehler, hauptAktion, useStand } from "../../teile";
+import type { AbschnittStand, Notiz, Projekt, StashYarn } from "@/lib/typen";
+import { Abschliessen, NotizKarte, NotizSheet, RundenZaehler, hauptAktion, useStand } from "../../teile";
+import { Sheet } from "@/app/ui/interaktiv";
 
 /**
  * Arbeitsmodus (Lo-Fi «4 Arbeitsmodus»): nur der aktive Abschnitt gross, Wiederholungen und Rundenzähler, mit ‹ › zwischen
@@ -18,6 +19,15 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
   const abschnitte = projekt.sections;
   const [index, setIndex] = useState(aktuell?.index ?? Math.max(0, abschnitte.length - 1));
   const [notizenOffen, setNotizenOffen] = useState(false);
+  // Hinweis nach einer fertigen Wiederholung oder einem fertigen Abschnitt; am Ende Glückwunsch (Usability-Test P4-05).
+  const [hinweis, setHinweis] = useState<string | null>(null);
+  const [geschafft, setGeschafft] = useState(false);
+  const [abschliessen, setAbschliessen] = useState(false);
+  useEffect(() => {
+    if (!hinweis) return;
+    const t = setTimeout(() => setHinweis(null), 5000);
+    return () => clearTimeout(t);
+  }, [hinweis]);
   const a = abschnitte[index];
   const s = a ? stand[a.id] : undefined;
   const w = a ? Math.max(1, a.repeats ?? 1) : 1;
@@ -65,16 +75,27 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
     .map((g) => ({ g, y: garne.find((x) => x.id === g.stashYarnId) }));
   const eigeneNotizen = notizen.filter((n) => n.sectionId === a.id);
 
-  const uebernehmen = (neu: ReturnType<typeof abhaken>) => {
+  /** Stand setzen. Ist damit ein Abschnitt fertig, geht es automatisch zum nächsten offenen weiter. */
+  const aendern = (neu: AbschnittStand) => {
     setze(a, neu);
-    if (neu.done && index < abschnitte.length - 1) setIndex(index + 1);
+    if (neu.done && !s?.done) {
+      // Der nächste offene Abschnitt danach, sonst ein offener davor.
+      const naechster = abschnitte.findIndex((x, i) => i > index && !stand[x.id]?.done);
+      const offen = naechster >= 0 ? naechster : abschnitte.findIndex((x, i) => i < index && !stand[x.id]?.done);
+      if (offen >= 0) {
+        setIndex(offen);
+        setHinweis(`${a.title} fertig – weiter mit ${abschnitte[offen].title}.`);
+      } else setGeschafft(true);
+    } else if ((neu.repeatsDone ?? 0) > (s?.repeatsDone ?? 0)) {
+      setHinweis(`${a.repeatLabel || "Wiederholung"} ${neu.repeatsDone} fertig – weiter mit ${neu.repeatsDone! + 1} von ${w}.`);
+    }
   };
-  const fertig = () => uebernehmen(w > 1 ? wiederholungFertig(a, s) : abhaken(a, s, true));
+  const fertig = () => aendern(w > 1 ? wiederholungFertig(a, s) : abhaken(a, s, true));
   // Schritt für Schritt: Hat der Abschnitt Runden im Text, geht der grosse Knopf eine Runde weiter; nach der letzten
   // ist die Wiederholung bzw. der Abschnitt fertig (wie «+» beim Zähler). Ganz abhaken bleibt als Option darunter.
   const schrittweise = !s?.done && !!a.rounds && anleitung.runden.length > 0;
   const letzteRunde = (s?.round ?? 0) + 1 >= (a.rounds ?? 0);
-  const weiter = () => uebernehmen(zaehlen(a, s, 1));
+  const weiter = () => aendern(zaehlen(a, s, 1));
   const weiterText = letzteRunde ? (w > 1 ? hauptAktion(a, s) : `${a.title} fertig`) : `${name} ${nr} fertig, weiter`;
 
   return (
@@ -83,6 +104,11 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
         <IconKnopf icon="x" label="Arbeitsmodus beenden" href={`/projekte/${projekt.id}`} />
         <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Arbeitsmodus</h1>
       </div>
+      {hinweis && (
+        <p role="status" className="sticky top-2 z-30 flex items-center gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] font-medium text-white shadow-tabbar">
+          <Icon name="check" size={18} /> <span className="flex-1">{hinweis}</span>
+        </p>
+      )}
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-2">
           <p className="truncate text-[15px] font-semibold">{projekt.name}</p>
@@ -147,7 +173,7 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
       </section>
 
       <div className="flex items-center justify-between gap-2 rounded-lg bg-white py-3 pr-3 pl-5">
-        <RundenZaehler a={a} s={s} onChange={(n) => setze(a, n)} label={anleitung.runden.length ? "Fertig" : "Runde"} />
+        <RundenZaehler a={a} s={s} onChange={aendern} label={anleitung.runden.length ? "Fertig" : "Runde"} />
       </div>
       <button type="button" onClick={() => setNotizenOffen(true)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg bg-white px-4 py-3 text-left hover:bg-sand-100">
         <span className="flex size-10 items-center justify-center rounded-full bg-salbei-300" aria-hidden><Icon name="notiz" size={20} /></span>
@@ -173,6 +199,17 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
         <span>{index > 0 && `Vorher: ${abschnitte[index - 1].title}`}</span>
         <span className="text-right">{index < abschnitte.length - 1 && `Danach: ${abschnitte[index + 1].title}`}</span>
       </p>
+
+      <Sheet offen={geschafft} onClose={() => setGeschafft(false)} titel="Geschafft!">
+        <p className="pb-4 text-sm text-sand-800">
+          Herzlichen Glückwunsch, alle Abschnitte von «{projekt.name}» sind fertig. Schliesst du das Projekt ab, ziehst du das verbrauchte Garn von deinem Material ab.
+        </p>
+        <div className="flex flex-col gap-2">
+          <Button onClick={() => { setGeschafft(false); setAbschliessen(true); }}>Projekt abschliessen</Button>
+          <Button stil="text" onClick={() => setGeschafft(false)}>Später</Button>
+        </div>
+      </Sheet>
+      {abschliessen && <Abschliessen projekt={projekt} garne={garne} offen onClose={() => setAbschliessen(false)} />}
 
       {notizenOffen && (
         <NotizSheet projektId={projekt.id} abschnitt={a} unter={null} onClose={() => setNotizenOffen(false)}>

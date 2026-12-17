@@ -12,7 +12,8 @@ import { normalizeGtin } from "@/lib/gtin";
 import { recognizeLabelText } from "@/lib/ocr-label";
 import { parseLabelText } from "@/lib/parse-label-text";
 import { verkleinern } from "@/lib/hochladen";
-import { garnHinzufuegen } from "@/app/aktionen/material";
+import { garnHinzufuegen, vorratZuStrichcode } from "@/app/aktionen/material";
+import { zahl } from "@/lib/rechnen";
 import type { LabelReading, Yarn, YarnLine } from "@/lib/yarn-schema";
 
 /** Woher die Werte im Formular kommen: bestimmt den Hinweis über dem Formular. */
@@ -26,7 +27,7 @@ const EMPTY_READING: LabelReading = {
 /** «Weitere Farbe»: alles vom Garn übernehmen, nur Farbe und Strichcode sind neu. */
 const readingAusLinie = (l: YarnLine): LabelReading => ({ ...EMPTY_READING, ...l });
 
-type Gespeichert = { yarn: Yarn; stashId: string; zusammengelegt: boolean; knaeuel: number };
+type Gespeichert = { yarn: Yarn; stashId: string; zusammengelegt: boolean; knaeuel: number; vorrat: number };
 
 type Step =
   | { kind: "scan" }
@@ -191,7 +192,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
       dyeLot: partie,
     });
     if (!r.ok) return r.fehler;
-    setStep({ kind: "saved", info: { yarn, stashId: r.daten!.id, zusammengelegt: r.daten!.zusammengelegt, knaeuel: anzahl } });
+    setStep({ kind: "saved", info: { yarn, stashId: r.daten!.id, zusammengelegt: r.daten!.zusammengelegt, knaeuel: anzahl, vorrat: r.daten!.vorrat } });
     fetchLines().then(setLines);
     return null;
   }
@@ -488,7 +489,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
             </div>
             <dl className="bg-white divide-y divide-grau-200 rounded-lg px-3">
               <Fakt label="Farbe" wert={farbe} />
-              {step.kind === "saved" && <Fakt label="Anzahl" wert={`${String(step.info.knaeuel)} Knäuel${step.info.zusammengelegt ? " (dazugezählt)" : ""}`} />}
+              {step.kind === "saved" && <Fakt label="Anzahl" wert={step.info.zusammengelegt ? `${zahl(step.info.knaeuel)} dazugezählt, jetzt ${zahl(step.info.vorrat)} Knäuel` : `${zahl(step.info.knaeuel)} Knäuel`} />}
               <Fakt label="Zusammensetzung" wert={formatFaser(y.fiber)} />
               <Fakt label="Garndicke" wert={formatGarndicke(y.weightClass)} />
               <Fakt label="Gewicht" wert={y.grams != null ? `${String(y.grams)} g / Knäuel` : null} />
@@ -512,9 +513,10 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
               </div>
             ) : (
               <div className="mt-auto flex flex-col gap-3 pt-2">
+                {y.barcode && <SchonImMaterial barcode={y.barcode} dazu={knaeuel} />}
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-text-sekundaer">Anzahl Knäuel</span>
-                  <Stepper label="Anzahl Knäuel" wert={knaeuel} min={0.5} schritt={0.5} max={999} onChange={setKnaeuel} />
+                  <Stepper label="Anzahl Knäuel" wert={knaeuel} min={1} schritt={1} max={999} eintippen onChange={setKnaeuel} />
                 </div>
                 {error && <p role="alert" className="rounded-md bg-grau-100 p-3 text-sm">⚠ {error}</p>}
                 <Button
@@ -628,3 +630,21 @@ function LeseSchritt({ text, fertig, laeuft, prozent }: { text: string; fertig?:
   );
 }
 
+
+/** Hinweis vor dem Hinzufügen, wenn das Garn (gleicher Strichcode) schon im Material ist (Usability-Test P2-02). */
+function SchonImMaterial({ barcode, dazu }: { barcode: string; dazu: number }) {
+  const [vorrat, setVorrat] = useState<number | null>(null);
+  useEffect(() => {
+    let aktiv = true;
+    vorratZuStrichcode(barcode).then((v) => aktiv && setVorrat(v), () => {});
+    return () => {
+      aktiv = false;
+    };
+  }, [barcode]);
+  if (vorrat == null) return null;
+  return (
+    <p role="status" className="rounded-md bg-salbei-100 p-3 text-sm leading-5 text-ink">
+      Schon in deinem Material: {zahl(vorrat)} Knäuel. Nach dem Hinzufügen: {zahl(vorrat + dazu)}.
+    </p>
+  );
+}

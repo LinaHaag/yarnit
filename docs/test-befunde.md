@@ -34,7 +34,7 @@ Gesehen an «Baby Merino, DROPS, 014 Lilac» (16.12.2026).
   - Hat das Garn nur eine Farbe, wird der Abschnitt «Farbe wechseln» (Chip mit Farbe + «+ Farbe») nicht gezeigt.
   - Der Knopf **«+ Farbe»** kommt dann in die Karte «Insgesamt» (Knäuel-Zähler), **oben rechts** (geklärt
     16.12.2026).
-  - *Offen:* Bei mehreren Farben bleibt «+ Farbe» wie heute im Abschnitt «Farbe wechseln»?
+  - Bei mehreren Farben bleibt «+ Farbe» wie heute im Abschnitt «Farbe wechseln» (geklärt 16.12.2026).
 - [ ] **Farbkreis in den Angaben** (Design, 16.12.2026)
   - Zeile «Farbe» in der Angabenliste: Falls eine Farbe hinterlegt ist, kleiner Farbkreis **nach** dem Farbnamen
     («014 Lilac ●»).
@@ -234,21 +234,21 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
 
 ### Blocker und Datenverlust
 
-- [ ] **Bearbeiten-Seite gesperrt nach «Mehr»-Menü** (Fehler, 4, P4-01): Nach «Mehr → Projekt und Anleitung
+- [x] **Bearbeiten-Seite gesperrt nach «Mehr»-Menü** (Fehler, 4, P4-01): Nach «Mehr → Projekt und Anleitung
   bearbeiten» bleibt das Sheet als unsichtbarer modaler `<dialog>` auf der versteckten Detailseite offen, die neue Seite
   reagiert auf nichts, bis man neu lädt. Sheet beim Navigieren schliessen, `close()` beim Ausblenden
-  (`app/projekte/teile.tsx`, `app/ui/interaktiv.tsx`). Vermutlich bei allen Sheets mit Links prüfen.
-- [ ] **«Zurück» im Pattern-Erfassen verwirft alles ohne Rückfrage** (Fehler, 4, P3-01): auch das ausgelesene PDF.
-- [ ] **Neuladen im «Projekt starten» setzt auf Schritt 1 zurück, Eingaben weg** (Wunsch, 2, P4-02).
+  (`app/projekte/teile.tsx`, `app/ui/interaktiv.tsx`). Vermutlich bei allen Sheets mit Links prüfen. *Erledigt 17.12.2026: Sheet schliesst sich beim Verlassen der Seite, Menü-Links schliessen das Menü; «Projekt bearbeiten» hat jetzt offene Felder (Wunsch Lina).*
+- [x] **«Zurück» im Pattern-Erfassen verwirft alles ohne Rückfrage** (Fehler, 4, P3-01): auch das ausgelesene PDF. *Erledigt 17.12.2026: Rückfrage «Änderungen verwerfen?» im Editor, Browser warnt beim Neuladen.*
+- [ ] **Neuladen im «Projekt starten» setzt auf Schritt 1 zurück, Eingaben weg** (Wunsch, 2, P4-02). *Teilweise 17.12.2026: Der Browser warnt jetzt vor dem Neuladen; Entwurf behalten ist noch offen.*
 
 ### Scanner und Material
 
-- [ ] **«+» beim Erfassen zählt halbe Knäuel** (Fehler, 3, P2-01): 3 × «+» = 2.5. Beim Erfassen Schritt 1.
-- [ ] **Ohne Strichcode: Hersteller ist Pflicht, Meldung nennt falsches Feld** (Fehler, 2, P1-01/02): «Hersteller und
-  Name fehlen … Banderole», obwohl nur der Hersteller fehlt. Ohne Strichcode nur den Namen verlangen.
-- [ ] **Farbtöne heissen «Farbton #f3a9c0»; gewählter Farbton zählt nicht als Farbe** (Fehler, 2, P1-04).
-- [ ] **Doppelt gescannt ohne Hinweis und ohne neue Summe** (Wunsch, 2, P2-02).
-- [ ] **Suche «blau» findet «Light Blue» nicht** (Wunsch, 2, P2-04): Farbnamen aus der Wolldatenbank sind englisch.
+- [x] **«+» beim Erfassen zählt halbe Knäuel** (Fehler, 3, P2-01): 3 × «+» = 2.5. Beim Erfassen Schritt 1. *Erledigt 17.12.2026: ganze Knäuel, halbe per Eintippen.*
+- [x] **Ohne Strichcode: Hersteller ist Pflicht, Meldung nennt falsches Feld** (Fehler, 2, P1-01/02): «Hersteller und
+  Name fehlen … Banderole», obwohl nur der Hersteller fehlt. Ohne Strichcode nur den Namen verlangen. *Erledigt 17.12.2026: ohne Strichcode nur Name Pflicht, Meldung pro Feld.*
+- [x] **Farbtöne heissen «Farbton #f3a9c0»; gewählter Farbton zählt nicht als Farbe** (Fehler, 2, P1-04). *Erledigt 17.12.2026: 32 Farbtöne mit Namen nur für den Screenreader, in der Oberfläche ohne Namen (Entscheid Lina: die genaue Farbe zeigt das Foto).*
+- [x] **Doppelt gescannt ohne Hinweis und ohne neue Summe** (Wunsch, 2, P2-02). *Erledigt 17.12.2026: Hinweis «Schon in deinem Material …» und neue Summe.*
+- [x] **Suche «blau» findet «Light Blue» nicht** (Wunsch, 2, P2-04): Farbnamen aus der Wolldatenbank sind englisch. *Erledigt 17.12.2026: Suche auch über die Farbfamilie des Farbtons, Zahlen gelten für die Treffer.*
 - [ ] **Kein Notizfeld beim eigenen Garn** (Wunsch, 2, P2-03).
 - [ ] **Grössen-Chips im Zubehör springen beim Antippen** (Design, 2, P2-07).
 - [ ] Kleinkram (1): «Weiter» wird am gleichen Ort zu «Speichern» (P2-08); Anzahl «2» bei Stricknadeln ohne «Paar»,
@@ -257,37 +257,42 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
 
 ### Patterns
 
-- [ ] **Zweite Farbe ohne Angaben ausgelesen** (Fehler, 3, P3-02): «2 Knäuel Senfgelb; 1 Knäuel Petrol» desselben
-  Garns → Garn B ohne Name, Dicke, g, m. Widerspricht patterns.md («Lauflänge gilt für jede Farbe»).
-- [ ] **Nadelspiel und Seillänge gehen verloren; zweite Nadel landet unter «Weiteres Material»** (Fehler, 2, P3-03, P4-09).
-- [ ] **«Diese 12 Runden insgesamt 3 x stricken» nicht als Wiederholung; Summe «38 Reihen» statt 62 Runden** (Fehler, 2, P3-04).
+- [x] **Zweite Farbe ohne Angaben ausgelesen** (Fehler, 3, P3-02): «2 Knäuel Senfgelb; 1 Knäuel Petrol» desselben
+  Garns → Garn B ohne Name, Dicke, g, m. Widerspricht patterns.md («Lauflänge gilt für jede Farbe»). *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
+- [ ] **Nadelspiel und Seillänge gehen verloren; zweite Nadel landet unter «Weiteres Material»** (Fehler, 2, P3-03, P4-09). *Teilweise erledigt 17.12.2026: Nadelspiel gleicher Grösse geht nicht mehr verloren (unter «Weiteres Material»); mehrere Nadeln als eigene Chips noch offen.*
+- [x] **«Diese 12 Runden insgesamt 3 x stricken» nicht als Wiederholung; Summe «38 Reihen» statt 62 Runden** (Fehler, 2, P3-04). *Erledigt 17.12.2026: 3 Wiederholungen, «Runden» bei Rundstricken.*
 - [ ] **«Text einfügen» als Quelle fehlt** (Wunsch, 2, P3-05): z. B. kopierte YouTube-Beschreibung, mit dem PDF-Auslesen.
-- [ ] **«Alles da»: kein Kopf-Status, wenn Garn reicht, Nadel aber fehlt; «Fehlen ~115 g» bei 100 g Bedarf** (Fehler, 2, P3-11).
-- [ ] **«Rückgängig» nach Abschnitt-Löschen ausser Sicht** (Design, 2, P3-08): als Toast unten zeigen.
-- [ ] **Fokussiertes Feld unter der Speichern-Leiste** (Fehler, 2, P3-07, WCAG 2.4.11).
+- [x] **«Alles da»: kein Kopf-Status, wenn Garn reicht, Nadel aber fehlt; «Fehlen ~115 g» bei 100 g Bedarf** (Fehler, 2, P3-11). *Erledigt 17.12.2026: «Teilweise da», Fehlmenge bei gleichem Garn in Gramm.*
+- [x] **«Rückgängig» nach Abschnitt-Löschen ausser Sicht** (Design, 2, P3-08): als Toast unten zeigen. *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
+- [x] **Fokussiertes Feld unter der Speichern-Leiste** (Fehler, 2, P3-07, WCAG 2.4.11). *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
 - [ ] **Fachbegriffe ohne Erklärung** (Wunsch, 2, P1-05): DK, Lauflänge, Färbepartie; sc/inc/dec in deutschen Beispielen.
 - [ ] Kleinkram (1): ungültiger YouTube-Link meldet «keine Beschreibung» (P3-06); Original-PDF «0 MB» (P3-10); leeres
   Pattern ohne Hinweis «bearbeiten» (P3-12); «Zurück» im Detail immer zu Entdecken (P1-08); keine Rückmeldung beim Herz
-  (P1-09); zwei Patterns heissen «Scallops» (P1-11).
+  (P1-09, *erledigt 17.12.2026: Hinweis «Gemerkt …»*); zwei Patterns heissen «Scallops» (P1-11).
 
 ### Projekte und Arbeitsmodus
 
 - [ ] **Querformat und lange Abschnitte: Zähler und Abhaken ausserhalb des Bildschirms** (Design, 3, P4-03): feste
   Bedienleiste unten, quer zweispaltig.
-- [ ] **Rundenzähler-Knöpfe im Arbeitsmodus nur 40 × 40 px** (Design, 2, P4-04).
-- [ ] **Nach der letzten Runde: «erledigt», Zähler 0 / 12, kein Wechsel zum nächsten Abschnitt** (Wunsch, 2, P4-05);
-  Knopf «Wiederholung 2 fertig» missverständlich.
-- [ ] **«Projekt bearbeiten» zeigt die Pattern-Garne statt des gewählten eigenen Garns** (Fehler, 2, P4-08).
+- [x] **Rundenzähler-Knöpfe im Arbeitsmodus nur 40 × 40 px** (Design, 2, P4-04). *Entscheid Lina 17.12.2026: 40 px reicht, bleibt so.*
+- [x] **Nach der letzten Runde: «erledigt», Zähler 0 / 12, kein Wechsel zum nächsten Abschnitt** (Wunsch, 2, P4-05);
+  Knopf «Wiederholung 2 fertig» missverständlich. *Erledigt 17.12.2026: automatisch weiter mit Hinweis, am Ende «Geschafft!» mit «Projekt abschliessen».*
+- [x] **«Projekt bearbeiten» zeigt die Pattern-Garne statt des gewählten eigenen Garns** (Fehler, 2, P4-08). *Erledigt 17.12.2026: «Dein Garn: …» beim Pattern-Garn.*
 - [ ] Kleinkram (1): 33 % neben «1 von 4 Abschnitten» (P4-07); neues leeres Projekt übernimmt «Weiter mit» (P4-10);
   Projektnamen in der Übersicht abgeschnitten.
 
 ### Allgemein und Barrierefreiheit
 
-- [ ] **Formularfehler nicht mit dem Feld verbunden** (Fehler, 3, P1-03): kein `aria-invalid`/`aria-describedby`/
-  `role="alert"`, Fokus bleibt, Pflichtfelder nicht markiert. Im gemeinsamen `Feld`-Baustein lösen.
+- [x] **Formularfehler nicht mit dem Feld verbunden** (Fehler, 3, P1-03): kein `aria-invalid`/`aria-describedby`/
+  `role="alert"`, Fokus bleibt, Pflichtfelder nicht markiert. Im gemeinsamen `Feld`-Baustein lösen. *Erledigt 17.12.2026: `Feld` verbindet Fehler/Hinweis (`aria-describedby`, `aria-invalid`), Pflicht mit «*», Fokus ins Feld (Garn-Formular).*
 - [ ] **200 % Zoom bricht das Layout** (Fehler, 3, P2-05): Querscrollen, Überlappungen, Tab-Bar abgeschnitten.
 - [ ] **Wartezeiten ohne Anzeige** (Wunsch, 2, P1-07): «+» → Scanner ~2 s, Projekt erstellen bis 7 s.
 - [ ] **Kleine Schrift 12–13 px** (Design, 2, P2-06).
-- [ ] **Knopf-Namen ohne Bezug** (Fehler, 2, P1-10, P3-09): alle Herzen «Merken», «Abschnitt 4 löschen».
+- [x] **Knopf-Namen ohne Bezug** (Fehler, 2, P1-10, P3-09): alle Herzen «Merken», «Abschnitt 4 löschen». *Erledigt 17.12.2026: «Granny-Mütze merken», ««Bündchen» löschen».*
 - [ ] **Arbeitsmodus: ganzer Abschnitt als `aria-live`, Zähler doppelt live** (Fehler, 2, P4-06).
 - [ ] **Screenreader- und Tastatur-Test (P5) nachholen**: Kontrast, Fokus, Fokusfalle in Sheets, Überschriften, reduzierte Bewegung.
+- [x] **Abhaken aufheben lässt 100 % stehen** (Fehler, 2, gefunden 17.12.2026): Haken bei einem Abschnitt ohne
+  Wiederholungen weg, «3 von 4 Abschnitten», aber Fortschritt 100 %. `abhaken(…, false)` behielt `repeatsDone`
+  (`lib/rechnen.ts`). *Erledigt 17.12.2026.*
+- [ ] **Pattern löschen lässt das Original-PDF im Speicher** (Fehler, 1, gefunden 17.12.2026): `patternLoeschen` räumt
+  `source_file` und Fotos im Bucket `yarnit` nicht weg.

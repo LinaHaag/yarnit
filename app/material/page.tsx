@@ -5,6 +5,7 @@ import { Umschalter } from "@/app/ui/interaktiv";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, meineGarne, meineProjekte, meineSammlungen, meinZubehoer, sitzung } from "@/lib/daten";
 import { gramm, gramsTotal, gruppiereGarne, zahl } from "@/lib/rechnen";
+import { farbeAusName, farbfamilie, farbfamilieAusWort } from "@/lib/garnfarbe";
 import { NeueSammlung } from "./teile";
 import { Gruppentitel, SorteKarte } from "./karten";
 
@@ -17,13 +18,20 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
   const { q, suche } = await searchParams;
   const suchtext = typeof q === "string" ? q.trim().toLowerCase() : "";
   const [alle, zubehoer, sammlungen, projekte] = await Promise.all([meineGarne(db), meinZubehoer(db), meineSammlungen(db), meineProjekte(db)]);
+  // Suche über Marke, Name, Farbe und auch über den Farbton: «blau» findet «Light Blue» (Usability-Test P2-04).
+  const familie = suchtext ? farbfamilieAusWort(suchtext) : null;
   const garne = suchtext
-    ? alle.filter((g) => [g.brand, g.name, g.colorName, g.colorCode].some((t) => t?.toLowerCase().includes(suchtext)))
+    ? alle.filter(
+        (g) =>
+          [g.brand, g.name, g.colorName, g.colorCode].some((t) => t?.toLowerCase().includes(suchtext)) ||
+          (familie != null && farbfamilie(g.colorHex ?? farbeAusName(g.colorName)) === familie),
+      )
     : alle;
+  // Die Zahlen über der Liste gelten für die Treffer, nicht für alles.
+  const gezeigt = garne;
   const gruppen = gruppiereGarne(garne);
   const knaeuel = alle.reduce((n, g) => n + g.skeins, 0);
   const gewicht = alle.reduce((n, g) => n + gramsTotal(g), 0);
-  const sorten = new Set(alle.map((g) => `${g.brand}|${g.name}`.toLowerCase())).size;
   const zubehoerAnzahl = zubehoer.reduce((n, w) => n + w.count, 0);
   const verwendet = new Set(projekte.filter((p) => p.status === "laufend").flatMap((p) => p.yarns.map((y) => y.stashYarnId).filter(Boolean)));
   const farbenVon = (ids: (string | null)[]) => alle.filter((g) => ids.includes(g.id)).map((g) => g.colorHex);
@@ -79,12 +87,12 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
             <div>
               <h2 id="garne-titel" className="font-display text-[19px] leading-6 font-semibold">{suchtext ? `Treffer für «${q}»` : "Meine Garne"}</h2>
               <p className="flex flex-wrap gap-2 pt-2 text-xs font-medium text-sand-800">
-                <span className="rounded-sm bg-white px-2 py-1">{sorten} Sorten</span>
-                <span className="rounded-sm bg-white px-2 py-1">{alle.length} Farben</span>
-                <span className="rounded-sm bg-white px-2 py-1">{zahl(knaeuel, 1)} Knäuel</span>
+                <span className="rounded-sm bg-white px-2 py-1">{new Set(gezeigt.map((g) => `${g.brand}|${g.name}`.toLowerCase())).size} Sorten</span>
+                <span className="rounded-sm bg-white px-2 py-1">{gezeigt.length} Farben</span>
+                <span className="rounded-sm bg-white px-2 py-1">{zahl(gezeigt.reduce((n, g) => n + g.skeins, 0), 1)} Knäuel</span>
               </p>
             </div>
-            {gruppen.length === 0 && <p className="text-sm text-sand-800">Kein Garn gefunden.</p>}
+            {gruppen.length === 0 && <p className="text-sm text-sand-800">Kein Garn gefunden für «{q}». Versuche Marke, Name oder eine Farbe wie «blau».</p>}
             {gruppen.map(({ gruppe, sorten }) => (
               <div key={gruppe.id} className="flex flex-col gap-2">
                 <Gruppentitel id={gruppe.id} name={gruppe.name} anzahl={sorten.length} nadel={gruppe.nadel} />

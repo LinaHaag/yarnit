@@ -104,7 +104,15 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 - **Bearbeiten** (16.12.2026): «Pattern bearbeiten» zeigt alle Felder direkt offen, ohne Stift und «Fertig»
   (`allesOffen` am `PatternEditor`). Beim Erfassen bleiben die zugeklappten Zeilen.
 - **Abschnitt löschen** (16.12.2026): Nach dem Löschen erscheint «… gelöscht» mit «Rückgängig», der Abschnitt kommt an
-  dieselbe Stelle zurück.
+  dieselbe Stelle zurück. Seit 17.12.2026 unten über der Speichern-Leiste, verschwindet nach 8 Sekunden.
+- **Verlassen ohne Speichern** (17.12.2026): «Zurück» fragt «Änderungen verwerfen?», wenn etwas geändert oder (beim
+  Erfassen) noch nichts gespeichert ist; beim Neuladen warnt der Browser.
+- **Auslesen** (17.12.2026, Usability-Test): «1 Knäuel Farbe Petrol» ohne Garnnamen unter einem Garn ist dasselbe Garn
+  (mit Lauflänge); weitere Nadeln anderer Art (Nadelspiel neben Rundstricknadel) kommen ins weitere Material; «Diese 12
+  Runden insgesamt 3 x stricken» = 3 Wiederholungen. Die Summe heisst «Runden», wenn die Anleitung in Runden geht.
+- **Herz** (17.12.2026): heisst für den Screenreader «‹Pattern› merken»; nach dem Merken Hinweis «Gemerkt – du findest es
+  unter Meine Patterns». **«Alles da»** zeigt «Teilweise da», wenn das Garn reicht, aber die Nadel fehlt; bei gleichem
+  Garn rechnet die Fehlmenge in Gramm.
 - **Garndicke geschätzt** (16.12.2026): Lässt man die Dicke offen, schätzt die App sie aus den Metern pro 100 g
   (`garndickeAusLauflaenge`, z. B. 160 m/100 g → Aran) und markiert sie als «geschätzt» (`weightEstimated`). Wählt man
   selbst eine Dicke, gilt diese. Unter den Chips steht pro Dicke die typische Lauflänge und Nadel.

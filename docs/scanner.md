@@ -139,6 +139,11 @@ ungefähren Farbwert zugeordnet; «hell»/«dunkel» machen ihn heller/dunkler. 
 Im Formular gibt es darunter die Zeile **«Farbton»** mit Farbfeldern (und «eigene Farbe»): vorbelegt aus dem Farbnamen,
 antippen, wenn er nicht passt. Der Farbton wird als `colorHex` (#rrggbb) mit dem Garn gespeichert und hat Vorrang vor dem
 Farbnamen. Ist gar keine Farbe bekannt, bleibt das Knäuel grau auf beigem Grund, mit dem Knopf «Farbe wählen».
+Seit 17.12.2026 (Usability-Test): 32 Farbtöne (`FARBTOENE` in `lib/garnfarbe.ts`), jeder mit Namen nur für den
+Screenreader («Rot»), in der Oberfläche ohne Namen (Entscheid Lina: die genaue Farbe zeigt das Foto). Ohne Strichcode ist
+nur der Name Pflicht («Hersteller (optional)»), mit Strichcode auch der Hersteller; die Meldung steht beim fehlenden Feld
+und der Fokus springt hinein. «+»/«−» bei «Anzahl Knäuel» zählen ganze Knäuel, halbe per Eintippen. Ist das Garn
+(gleicher Strichcode) schon im Material, steht vor dem Hinzufügen «Schon in deinem Material: … Nach dem Hinzufügen: …».
 Auf «Gefunden» gibt es keinen Hinweis «Kennen wir schon» mehr, nur nach dem Speichern eine Bestätigung.
 
 ## Offen

@@ -44,7 +44,7 @@ const eigenerPfad = (pfad: string | null, userId: string) => pfad == null || (pf
 /**
  * Garn ins eigene Material. Gibt es dasselbe Garn (gleicher Strichcode) schon, kommen die Knäuel dazu.
  */
-export async function garnHinzufuegen(eingabe: StashYarnEingabe): Promise<Ergebnis<{ id: string; zusammengelegt: boolean }>> {
+export async function garnHinzufuegen(eingabe: StashYarnEingabe): Promise<Ergebnis<{ id: string; zusammengelegt: boolean; vorrat: number }>> {
   const { db } = await sitzung();
   const p = garnSchema.safeParse(eingabe);
   if (!p.success) return fehler(p.error.issues[0]?.message ?? "Angaben unvollständig.");
@@ -52,19 +52,28 @@ export async function garnHinzufuegen(eingabe: StashYarnEingabe): Promise<Ergebn
   if (g.barcode) {
     const { data: vorhanden } = await db.from("stash_yarns").select("id, skeins").eq("barcode", g.barcode).maybeSingle();
     if (vorhanden) {
+      const vorrat = Number(vorhanden.skeins) + g.skeins;
       const { error } = await db
         .from("stash_yarns")
-        .update({ skeins: Number(vorhanden.skeins) + g.skeins, updated_at: new Date().toISOString() })
+        .update({ skeins: vorrat, updated_at: new Date().toISOString() })
         .eq("id", vorhanden.id);
       if (error) return fehler("Speichern hat nicht geklappt.");
       neuLaden();
-      return { ok: true, daten: { id: vorhanden.id, zusammengelegt: true } };
+      return { ok: true, daten: { id: vorhanden.id, zusammengelegt: true, vorrat } };
     }
   }
   const { data, error } = await db.from("stash_yarns").insert(yarnZeile(g)).select("id").single();
   if (error || !data) return fehler("Speichern hat nicht geklappt. Sind die Tabellen in Supabase eingerichtet?");
   neuLaden();
-  return { ok: true, daten: { id: data.id, zusammengelegt: false } };
+  return { ok: true, daten: { id: data.id, zusammengelegt: false, vorrat: g.skeins } };
+}
+
+/** Wie viele Knäuel mit diesem Strichcode schon im eigenen Material sind (null: noch keins). */
+export async function vorratZuStrichcode(barcode: string): Promise<number | null> {
+  const { db } = await sitzung();
+  if (!barcode) return null;
+  const { data } = await db.from("stash_yarns").select("skeins").eq("barcode", barcode).maybeSingle();
+  return data ? Number(data.skeins) : null;
 }
 
 export async function garnAktualisieren(id: string, eingabe: StashYarnEingabe): Promise<Ergebnis> {

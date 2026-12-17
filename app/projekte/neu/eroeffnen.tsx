@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bild, Button, Farbpunkt, Feld, Icon, IconKnopf, Tag, eingabeClass } from "@/app/ui/bausteine";
 import { ChipWahl, Sheet } from "@/app/ui/interaktiv";
 import { FehlerText } from "@/app/material/teile";
@@ -43,6 +43,14 @@ export default function ProjektEroeffnen({
   const [sheet, setSheet] = useState<number | "neu" | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
+  // Neuladen mitten im Eröffnen löscht die Eingaben: der Browser fragt vorher nach (Usability-Test P4-02).
+  const angefangen = schritt >= 2 || !!name.trim() || !!kommentar.trim();
+  useEffect(() => {
+    if (!angefangen || laeuft) return;
+    const warnen = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warnen);
+    return () => window.removeEventListener("beforeunload", warnen);
+  }, [angefangen, laeuft]);
 
   const waehlePattern = (p: Pattern | null) => {
     setPattern(p);

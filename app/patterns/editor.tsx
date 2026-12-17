@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Button, Feld, Icon, IconKnopf, Schritte, Tag, eingabeClass } from "@/app/ui/bausteine";
-import { ChipWahl, Stepper } from "@/app/ui/interaktiv";
+import { ChipWahl, Sheet, Stepper } from "@/app/ui/interaktiv";
 import { FehlerText } from "@/app/material/teile";
 import { hochladen } from "@/lib/hochladen";
 import { DICKE_KURZ, zahl } from "@/lib/rechnen";
@@ -38,6 +38,8 @@ export function PatternEditor({
   extra,
   ohneBeschreibung = false,
   allesOffen = false,
+  ungespeichert = false,
+  deinGarn,
 }: {
   start: PatternEingabe;
   titel?: string;
@@ -55,12 +57,26 @@ export function PatternEditor({
   ohneBeschreibung?: boolean;
   /** Alle Felder direkt offen und bearbeitbar, ohne Stift und «Fertig» («Pattern bearbeiten», Entscheid 16.12.2026). */
   allesOffen?: boolean;
+  /** Inhalt ist noch nirgends gespeichert (frisch ausgelesen): beim Zurückgehen immer nachfragen. */
+  ungespeichert?: boolean;
+  /** Im Projekt: gewähltes eigenes Garn pro Pattern-Garn (id → «Cool Wool · Light Blue · 2 Knäuel»). */
+  deinGarn?: Record<string, string>;
 }) {
   const [p, setP] = useState<PatternEingabe>(start);
   const [offen, setOffen] = useState<Set<Zeile>>(new Set(start.title ? [] : ["name"]));
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [bild, setBild] = useState<string | null>(bildUrl);
+  // Vor dem Verlassen fragen, wenn sonst Eingaben verloren gehen (Usability-Test P3-01).
+  const [verwerfenFragen, setVerwerfenFragen] = useState(false);
+  const geaendert = ungespeichert || JSON.stringify(p) !== JSON.stringify(start);
+  const zurueck = () => (geaendert ? setVerwerfenFragen(true) : onZurueck());
+  useEffect(() => {
+    if (!geaendert || laeuft) return;
+    const warnen = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warnen);
+    return () => window.removeEventListener("beforeunload", warnen);
+  }, [geaendert, laeuft]);
   const set = (teil: Partial<PatternEingabe>) => setP((x) => ({ ...x, ...teil }));
   const umschalten = (z: Zeile) => setOffen((o) => (o.has(z) ? new Set([...o].filter((x) => x !== z)) : new Set([...o, z])));
   const zeile = (z: Zeile) => (allesOffen ? { offen: true, onToggle: () => {}, fest: true } : { offen: offen.has(z), onToggle: () => umschalten(z) });
@@ -69,6 +85,9 @@ export function PatternEditor({
   const [neuAufbau, setNeuAufbau] = useState(0);
   const setGarn = (i: number, g: Partial<PatternGarn>) => set({ yarns: p.yarns.map((y, j) => (j === i ? { ...y, ...g } : y)) });
   const zeilen = p.sections.reduce((n, a) => n + (a.rounds ?? 0) * Math.max(1, a.repeats ?? 1), 0);
+  // Rund gestrickt/gehäkelt («Runde 1–6») heisst es Runden, sonst Reihen (Usability-Test P3-04).
+  const anleitung = p.sections.map((a) => `${a.title} ${a.text}`).join(" ");
+  const inRunden = (anleitung.match(/\brunden?\b|\brd\.?\s*\d|\brounds?\b/gi)?.length ?? 0) > (anleitung.match(/\breihen?\b|\brows?\b/gi)?.length ?? 0);
 
   async function speichern() {
     if (!p.title.trim()) {
@@ -88,11 +107,21 @@ export function PatternEditor({
   }
 
   return (
-    <main className="flex min-h-dvh flex-col bg-creme-50">
+    // scroll-mb: ein Feld mit Fokus liegt nie hinter der Speichern-Leiste (WCAG 2.4.11, Usability-Test P3-07).
+    <main className="flex min-h-dvh flex-col bg-creme-50 [&_input]:scroll-mb-32 [&_textarea]:scroll-mb-32">
       <div className="flex items-center gap-2 px-5 py-2">
-        <IconKnopf icon="back" label="Zurück" onClick={onZurueck} />
+        <IconKnopf icon="back" label="Zurück" onClick={zurueck} />
         <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">{titel}</h1>
       </div>
+      <Sheet offen={verwerfenFragen} onClose={() => setVerwerfenFragen(false)} titel="Änderungen verwerfen?">
+        <p className="pb-4 text-sm text-sand-800">
+          {ungespeichert ? "Das Pattern ist noch nicht gespeichert. Wenn du zurückgehst, ist alles weg, was ausgelesen und geändert wurde." : "Deine Änderungen sind noch nicht gespeichert. Wenn du zurückgehst, sind sie weg."}
+        </p>
+        <div className="flex flex-col gap-2">
+          <Button onClick={() => setVerwerfenFragen(false)}>Weiter bearbeiten</Button>
+          <Button stil="text" onClick={() => { setVerwerfenFragen(false); onZurueck(); }}>Verwerfen</Button>
+        </div>
+      </Sheet>
       <div className="flex flex-1 flex-col gap-3 px-5 pt-2 pb-28">
         {mitSchritten && <Schritte aktiv={1} namen={["Quelle", "Ergebnis", "Speichern"]} />}
         {hinweis && <div className="rounded-lg bg-blau-100 p-4 text-[13px] leading-[18px] text-sand-800">{hinweis}</div>}
@@ -123,6 +152,13 @@ export function PatternEditor({
                   {...zeile(`garn-${g.id}`)}
                 >
                   <div className="flex flex-col gap-3">
+                    {deinGarn && (
+                      // Welches eigene Garn im Projekt gewählt ist, wird beim Abschliessen abgezogen (Usability-Test P4-08).
+                      <p className="rounded-md bg-salbei-100 px-3 py-2 text-[13px] text-ink">
+                        {deinGarn[g.id] ? <>Dein Garn: <strong className="font-semibold">{deinGarn[g.id]}</strong></> : "Noch kein eigenes Garn gewählt."}{" "}
+                        <span className="text-sand-800">Wählen und wechseln im Projekt unter «Dein Garn».</span>
+                      </p>
+                    )}
                     <Feld label="Name/Rolle (optional)">
                       <input className={eingabeClass(false, true)} value={g.role ?? ""} onChange={(e) => setGarn(i, { role: e.target.value || null })} placeholder="z. B. Bouclé oder Hauptfarbe" />
                     </Feld>
@@ -185,7 +221,7 @@ export function PatternEditor({
 
           <EditZeile
             label="Anleitung"
-            wert={p.sections.length ? <span className="flex flex-wrap gap-2"><Tag>{p.sections.length} {p.sections.length === 1 ? "Abschnitt" : "Abschnitte"}</Tag>{zeilen > 0 && <Tag>{zeilen} Reihen</Tag>}</span> : null}
+            wert={p.sections.length ? <span className="flex flex-wrap gap-2"><Tag>{p.sections.length} {p.sections.length === 1 ? "Abschnitt" : "Abschnitte"}</Tag>{zeilen > 0 && <Tag>{zeilen} {inRunden ? "Runden" : "Reihen"}</Tag>}</span> : null}
             {...zeile("anleitung")}
           >
             <AnleitungEditor abschnitte={p.sections} onChange={(s) => set({ sections: s })} />
@@ -417,6 +453,12 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
     setGeloescht({ abschnitt: abschnitte[i], index: i });
     onChange(abschnitte.filter((_, j) => j !== i));
   };
+  // Der Hinweis verschwindet nach 8 Sekunden von selbst.
+  useEffect(() => {
+    if (!geloescht) return;
+    const t = setTimeout(() => setGeloescht(null), 8000);
+    return () => clearTimeout(t);
+  }, [geloescht]);
   const wiederherstellen = () => {
     if (!geloescht) return;
     onChange([...abschnitte.slice(0, geloescht.index), geloescht.abschnitt, ...abschnitte.slice(geloescht.index)]);
@@ -443,7 +485,8 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
         Jeder Abschnitt lässt sich im Projekt abhaken. Mit «Wiederholungen» und «Runden» zählt der Rundenzähler mit (z. B. 6 Squares à 3 Runden).
       </p>
       {geloescht && (
-        <div role="status" className="flex min-h-12 items-center gap-3 rounded-lg bg-ink py-2 pr-2 pl-4 text-sm text-white">
+        // Unten über der Speichern-Leiste, damit man ihn auch nach dem Scrollen sieht (Usability-Test P3-08).
+        <div role="status" className="fixed inset-x-0 bottom-24 z-30 mx-auto flex min-h-12 w-[calc(100%-2rem)] max-w-[398px] items-center gap-3 rounded-lg bg-ink py-2 pr-2 pl-4 text-sm text-white shadow-tabbar">
           <span className="min-w-0 flex-1 truncate">«{geloescht.abschnitt.title || "Abschnitt"}» gelöscht</span>
           <button type="button" onClick={wiederherstellen} className="min-h-10 shrink-0 cursor-pointer rounded-full bg-gelb-300 px-4 font-semibold text-ink">
             Rückgängig
@@ -459,7 +502,7 @@ export function AnleitungEditor({ abschnitte, onChange }: { abschnitte: Abschnit
             <span className="flex-1" />
             <IconKnopf icon="auf" label="Nach oben" onClick={() => i > 0 && verschieben(i, -1)} />
             <IconKnopf icon="ab" label="Nach unten" onClick={() => i < abschnitte.length - 1 && verschieben(i, 1)} />
-            <IconKnopf icon="loeschen" label={`Abschnitt ${i + 1} löschen`} onClick={() => loeschen(i)} />
+            <IconKnopf icon="loeschen" label={`«${a.title || `Abschnitt ${i + 1}`}» löschen`} onClick={() => loeschen(i)} />
           </div>
           <input className={eingabeClass()} aria-label="Titel" value={a.title} placeholder="z. B. Passe" onChange={(e) => setA(i, { title: e.target.value })} />
           <textarea className={`${eingabeClass()} min-h-28 py-2`} aria-label="Text" value={a.text} placeholder="R1: 96 ch, zur Runde schliessen …" onChange={(e) => setA(i, { text: e.target.value })} />

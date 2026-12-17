@@ -84,12 +84,19 @@ export type Treffer = {
  * Eigene Garne, die zu einem Garn aus dem Pattern passen: gleiche Garndicke (Stärkeklasse).
  * Menge nur, wenn das Pattern Meter nennt (Schätzung: Lauflänge × Knäuel).
  */
-export function passendeGarne(bedarf: Pick<PatternGarn, "weightClass" | "meters"> & Partial<Pick<PatternGarn, "role" | "color">>, garne: StashYarn[]): Treffer[] {
+export function passendeGarne(bedarf: Pick<PatternGarn, "weightClass" | "meters"> & Partial<Pick<PatternGarn, "role" | "color" | "grams">>, garne: StashYarn[]): Treffer[] {
   if (bedarf.weightClass == null) return [];
   const passend = garne.filter((y) => y.weightClass === bedarf.weightClass && y.skeins > 0);
   return passend
     .map((yarn): Treffer => {
       const gleich = gleichesGarn(bedarf, yarn);
+      // Gleiches Garn und das Pattern nennt Gramm: in Gramm rechnen, damit die Fehlmenge zur Angabe im Pattern passt
+      // («100 g» gebraucht, 50 g da: «Fehlen 50 g», Usability-Test P3-11).
+      if (gleich && bedarf.grams && yarn.grams) {
+        const fehltG = Math.max(0, bedarf.grams - yarn.grams * yarn.skeins);
+        const fehltM = yarn.meters ? Math.ceil((fehltG / yarn.grams) * yarn.meters) : 0;
+        return { yarn, gleich, menge: fehltG > 0 ? "zu-wenig" : "reicht", fehltMeter: fehltM, fehltGramm: fehltG > 0 ? Math.ceil(fehltG) : null };
+      }
       if (!bedarf.meters || !yarn.meters) return { yarn, gleich, menge: "unbekannt", fehltMeter: 0, fehltGramm: null };
       const hat = metersTotal(yarn);
       const fehlt = Math.max(0, bedarf.meters - hat);
@@ -186,6 +193,8 @@ export type Verfuegbarkeit = {
    * oder das Pattern nennt keine Garndicke (dann kann die App nicht suchen).
    */
   fehlt: { label: string; gramm: number | null; art: "kein-garn" | "zu-wenig" | "dicke-fehlt" } | null;
+  /** Das Pattern nennt eine Nadel, aber keine eigene passt. */
+  nadelFehlt: boolean;
 };
 
 export function verfuegbarkeit(
@@ -208,7 +217,7 @@ export function verfuegbarkeit(
     }
   }
   const nadelOk = !p.needles || eigeneNadelnImBereich(p.needles, p.technique, zubehoer).length > 0;
-  return { allesDa: garnOk && nadelOk, fehlt };
+  return { allesDa: garnOk && nadelOk, fehlt, nadelFehlt: !nadelOk };
 }
 
 // ── Projekt: Fortschritt und Zähler ────────────────────────────────────────────────────────────────
@@ -237,7 +246,8 @@ export function aktuellerAbschnitt(abschnitte: Abschnitt[], stand: Record<string
 
 /** Abschnitt abhaken (oder Häkchen wegnehmen). Abhaken setzt Wiederholungen auf voll und den Zähler auf 0. */
 export function abhaken(a: Abschnitt, s: AbschnittStand | undefined, done: boolean): AbschnittStand {
-  return done ? { done: true, repeatsDone: wiederholungen(a), round: 0 } : { done: false, repeatsDone: s?.repeatsDone ?? 0, round: s?.round ?? 0 };
+  // Haken weg: höchstens alle Wiederholungen ausser der letzten bleiben gezählt, sonst stünde der Fortschritt weiter auf 100 %.
+  return done ? { done: true, repeatsDone: wiederholungen(a), round: 0 } : { done: false, repeatsDone: Math.min(s?.repeatsDone ?? 0, wiederholungen(a) - 1), round: s?.round ?? 0 };
 }
 
 /** Eine Wiederholung (z. B. ein Square) fertig: Zähler zurück auf 0, nach der letzten ist der Abschnitt abgehakt. */

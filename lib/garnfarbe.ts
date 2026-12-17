@@ -86,11 +86,51 @@ export function farbeAusName(name: string | null | undefined): string | null {
 /** Sehr heller Ton einer Garnfarbe, für Flächen hinter dem Knäuel. */
 export const hellerTon = (hex: string) => mische(hex, "#ffffff", 0.82);
 
-/** Farbfelder zur Auswahl im Formular: typische Wollfarben, hell bis dunkel. */
-export const FARBFELDER = [
-  "#f7f5f0", "#eee3cc", "#d9c4a0", "#9a9ea6", "#45484f", "#26272b",
-  "#d0343c", "#7a1f30", "#f3a9c0", "#ec6fa0", "#f07a62", "#f08a2c",
-  "#f6d046", "#c9a028", "#7a5236", "#b88a58", "#5aa25a", "#9db39a",
-  "#2f5a45", "#3cc0c4", "#1f6a78", "#8ec3ea", "#3a6fc4", "#243a66",
-  "#c3a6dc", "#7a4ab0", "#4a2a48",
+/**
+ * Farbtöne zur Auswahl im Formular: typische Wollfarben, hell bis dunkel. Der Name ist nur für den Screenreader
+ * (Entscheid 17.12.2026: in der Oberfläche keine Namen, die genaue Farbe zeigt das Foto).
+ */
+export const FARBTOENE = [
+  ["#f7f5f0", "Weiss"], ["#eee3cc", "Natur"], ["#d9c4a0", "Beige"], ["#c3c7cc", "Silbergrau"], ["#9a9ea6", "Grau"],
+  ["#45484f", "Anthrazit"], ["#26272b", "Schwarz"], ["#d0343c", "Rot"], ["#7a1f30", "Bordeaux"], ["#f3a9c0", "Rosa"],
+  ["#ec6fa0", "Pink"], ["#f6b893", "Pfirsich"], ["#f07a62", "Koralle"], ["#f08a2c", "Orange"], ["#a8502c", "Rost"],
+  ["#f6d046", "Gelb"], ["#c9a028", "Senf"], ["#b88a58", "Camel"], ["#7a5236", "Braun"], ["#a8dcc4", "Mint"],
+  ["#9db39a", "Salbei"], ["#5aa25a", "Grün"], ["#7d7d3a", "Oliv"], ["#2f5a45", "Tannengrün"], ["#3cc0c4", "Türkis"],
+  ["#1f6a78", "Petrol"], ["#8ec3ea", "Hellblau"], ["#3a6fc4", "Blau"], ["#243a66", "Marine"], ["#c3a6dc", "Flieder"],
+  ["#7a4ab0", "Violett"], ["#4a2a48", "Aubergine"],
 ] as const;
+
+/** Nur die Farbwerte der Farbtöne. */
+export const FARBFELDER: readonly string[] = FARBTOENE.map(([hex]) => hex);
+
+/** Name eines Farbtons aus der Auswahl, z. B. «Rot» (für Screenreader). */
+export const farbtonName = (hex: string | null | undefined) => FARBTOENE.find(([h]) => h === hex?.toLowerCase())?.[1] ?? null;
+
+/**
+ * Grobe Farbfamilie eines Farbwerts («blau», «rot», «grau» …). Damit findet die Suche «blau» auch Garne, deren Farbname
+ * englisch ist («Light Blue») oder gar kein Farbwort enthält, aber einen blauen Farbton hat (Usability-Test P2-04).
+ */
+export function farbfamilie(hex: string | null | undefined): string | null {
+  const m = hex?.match(/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!m) return null;
+  const [r, g, b] = m.slice(1).map((x) => parseInt(x, 16) / 255);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const d = max - min;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (s < 0.12 || d < 0.06) return l > 0.88 ? "weiss" : l < 0.2 ? "schwarz" : "grau";
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  if (l > 0.8 && h > 25 && h < 65) return "beige";
+  if (h < 15 || h >= 345) return l > 0.7 ? "rosa" : "rot";
+  if (h < 40) return l < 0.45 ? "braun" : "orange";
+  if (h < 70) return l < 0.4 ? "braun" : "gelb";
+  if (h < 170) return "grün";
+  if (h < 255) return "blau";
+  if (h < 300) return "lila";
+  return "rosa";
+}
+
+/** Farbfamilie eines Suchworts («blau», «blue», «Hellblau»), oder null, wenn es kein Farbwort ist. */
+export const farbfamilieAusWort = (wort: string) => farbfamilie(farbeAusName(wort));
