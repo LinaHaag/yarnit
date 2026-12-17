@@ -56,7 +56,7 @@ Nicht zu zweit auf demselben Branch committen.
   «Am liebsten»), Grössentabelle mit eigenen Massen, Weg zum Konto. Maschenproben und Laden-Modus sind gestrichen.
 
 - **Test-Link** ([docs/veroeffentlichen.md](docs/veroeffentlichen.md)): https://yarnit-eight.vercel.app, Vercel-Projekt
-  `yarnit`, neu veröffentlichen mit `npx vercel deploy --prod`. Migration 0002 ist in Supabase ausgeführt.
+  `yarnit`, mit GitHub verbunden (17.12.2026): jeder Merge nach `main` wird automatisch veröffentlicht. Migration 0002 ist in Supabase ausgeführt.
 
 - **Lo-Fi in Figma** (Seite «Lo-Fi - aktiv», [docs/design-lofi.md](docs/design-lofi.md)): am 12.12.2026 mit der App abgeglichen,
   mit Spezifikation pro Screen und farbigen Markierungen (z. B. orange = Ziel, MVP weicht ab). Auslesen mit KI bleibt das Ziel.
