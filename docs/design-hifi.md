@@ -23,6 +23,10 @@ Nur das Aussehen ändert sich. Datenbank, Login und gespeicherte Daten bleiben u
   - Bausteine in `app/ui/`: runde Knöpfe (optional mit gelbem Pfeilkreis, `pfeil`), weisse Felder, weisse Karten ohne Rand,
     gelbe Auswahl-Chips und Fortschrittsbalken, schwebende Tab-Bar, Sheets mit Radius 30, Leerzustand mit pinkem Kreis.
   - Login, Registrieren, Passwort vergessen/neu im neuen Look.
+  - **Abweichung seit 17.12.2026 (Usability-Test P2-05/06):** kleinste Schrift 13 px statt 12 px (`--text-xs` in
+    `globals.css`, auch die Tab-Bar). Für 200 % Zoom und grosse Schrift gibt es zwei Varianten: `schmal:` (Breite unter
+    260 px: Tab-Bar nur Icons, Raster einspaltig, Titel und Schildchen brechen um, Felder dürfen schrumpfen) und `niedrig:`
+    (Höhe unter 480 px, auch Querformat: Tab-Bar und Leisten unten scrollen mit, statt fest zu stehen).
   - Radien heissen `rounded-sm/md/lg/xl` (8/14/20/30). Nicht `rounded-s` oder `rounded-l` verwenden: das sind in Tailwind
     Seiten-Klassen (nur Anfang bzw. nur links), dann sind die linken Ecken kleiner.
 - **Etappe 2 – Home und Material** (Branch `feature/hifi-2-home-material`, 16.12.2026):

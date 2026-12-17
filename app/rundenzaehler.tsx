@@ -47,7 +47,7 @@ export default function HomeRundenzaehler({ personId }: { personId: string }) {
   const knopf = "flex cursor-pointer items-center justify-center rounded-full disabled:cursor-default disabled:opacity-40";
   return (
     <section aria-labelledby="rundenzaehler" className="flex flex-col gap-3 rounded-lg bg-white p-4">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h2 id="rundenzaehler" className="font-display text-[19px] leading-6 font-semibold">
           Rundenzähler
         </h2>
@@ -60,7 +60,7 @@ export default function HomeRundenzaehler({ personId }: { personId: string }) {
           {zurueckholen ? "Rückgängig" : "Zurücksetzen"}
         </button>
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="flex items-baseline gap-2">
           <span className="font-display text-[60px] leading-[64px] font-bold tracking-[-0.03em] tabular-nums">{z.runden}</span>
           <span className="text-[13px] text-sand-800">{z.runden === 1 ? "Runde" : "Runden"}</span>

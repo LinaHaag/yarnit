@@ -12,7 +12,7 @@ function Huelle({ children, id }: { children: React.ReactNode; id: string }) {
   );
 }
 
-const ueberschrift = "text-[11px] leading-[14px] font-semibold tracking-[0.07em] text-sand-800 uppercase";
+const ueberschrift = "text-xs leading-4 font-semibold tracking-[0.07em] text-sand-800 uppercase";
 
 /**
  * Home «Weiter mit»: zuletzt bearbeitetes laufendes Projekt mit aktuellem Abschnitt und Fortschritt.

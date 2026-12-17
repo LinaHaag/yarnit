@@ -285,9 +285,12 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
 
 - [x] **Formularfehler nicht mit dem Feld verbunden** (Fehler, 3, P1-03): kein `aria-invalid`/`aria-describedby`/
   `role="alert"`, Fokus bleibt, Pflichtfelder nicht markiert. Im gemeinsamen `Feld`-Baustein lösen. *Erledigt 17.12.2026: `Feld` verbindet Fehler/Hinweis (`aria-describedby`, `aria-invalid`), Pflicht mit «*», Fokus ins Feld (Garn-Formular).*
-- [ ] **200 % Zoom bricht das Layout** (Fehler, 3, P2-05): Querscrollen, Überlappungen, Tab-Bar abgeschnitten.
+- [x] **200 % Zoom bricht das Layout** (Fehler, 3, P2-05): Querscrollen, Überlappungen, Tab-Bar abgeschnitten.
+  *Erledigt 17.12.2026 (`feature/ux-3-zoom`): bei 188 × 406 px (= Handy mit 200 %) kein Querscrollen mehr auf Home,
+  Material, Zubehör, Patterns (Liste, Detail, Erfassen), Projekte (Liste, Starten), Scanner, Profil, Grössentabelle;
+  Tab-Bar nur Icons, feste Leisten scrollen mit. Nicht geprüft: Seiten mit eigenem Garn (Material war leer), Sheets.*
 - [ ] **Wartezeiten ohne Anzeige** (Wunsch, 2, P1-07): «+» → Scanner ~2 s, Projekt erstellen bis 7 s.
-- [ ] **Kleine Schrift 12–13 px** (Design, 2, P2-06).
+- [x] **Kleine Schrift 12–13 px** (Design, 2, P2-06). *Erledigt 17.12.2026: kleinste Schrift 13 px (Abweichung vom Hi-Fi).*
 - [x] **Knopf-Namen ohne Bezug** (Fehler, 2, P1-10, P3-09): alle Herzen «Merken», «Abschnitt 4 löschen». *Erledigt 17.12.2026: «Granny-Mütze merken», ««Bündchen» löschen».*
 - [x] **Arbeitsmodus: ganzer Abschnitt als `aria-live`, Zähler doppelt live** (Fehler, 2, P4-06). *Erledigt 17.12.2026: nur noch eine kurze Ansage (Abschnitt, Runde, Anleitung), die Zahl sagt der Zähler.*
 - [ ] **Screenreader- und Tastatur-Test (P5) nachholen**: Kontrast, Fokus, Fokusfalle in Sheets, Überschriften, reduzierte Bewegung.

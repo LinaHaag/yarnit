@@ -255,7 +255,7 @@ export function PatternEditor({
         {extra}
         <FehlerText fehler={fehler} />
       </div>
-      <div className="sticky bottom-0 border-t border-sand-100 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 border-t border-sand-100 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] niedrig:static">
         <Button className="w-full" laedt={laeuft} onClick={speichern}>
           {knopf}
         </Button>

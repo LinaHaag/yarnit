@@ -106,7 +106,7 @@ export default async function MaterialSeite({ searchParams }: PageProps<"/materi
       )}
 
       {alle.length > 0 && (
-        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-5">
+        <div className="pointer-events-none sticky bottom-28 z-10 -mt-16 flex justify-end px-5 niedrig:static niedrig:mt-0 niedrig:pb-3">
           <Link href="/scan" className={buttonClass("primaer", "pointer-events-auto gap-3 pl-2 shadow-tabbar")}>
             <span aria-hidden className="flex size-8 items-center justify-center rounded-full bg-gelb-300 text-ink">
               <Icon name="scan" size={18} />
