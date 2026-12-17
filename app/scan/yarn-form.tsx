@@ -1,5 +1,6 @@
 "use client";
 
+import { BEGRIFFE } from "@/lib/begriffe";
 import { useRef, useState, type ReactNode } from "react";
 import { Stepper } from "@/app/ui/interaktiv";
 import { normalizeGtin } from "@/lib/gtin";
@@ -395,7 +396,7 @@ export default function YarnForm({
             </div>
           </KlappZeile>
 
-          <KartenZeile label="Garndicke" wert={dicke != null ? GARNDICKE[dicke] : null} leer="Ergibt sich aus der Nadelstärke" />
+          <KartenZeile label="Garndicke" begriff="Garndicke" wert={dicke != null ? GARNDICKE[dicke] : null} leer="Ergibt sich aus der Nadelstärke" />
 
           <KlappZeile
             label="Lauflänge"
@@ -403,6 +404,7 @@ export default function YarnForm({
             offen={offen.has("lauflaenge")}
             onToggle={() => umschalten("lauflaenge")}
           >
+            <p className="pb-2 text-[13px] text-sand-800">{BEGRIFFE.Lauflänge}</p>
             <div className="grid grid-cols-2 gap-3 pb-3">
               <Feld label="Gewicht (g)">
                 <input className={input} inputMode="decimal" value={grams} onChange={(e) => setGrams(e.target.value)} placeholder="z. B. 50" />
@@ -486,13 +488,14 @@ export default function YarnForm({
           {mitKnaeuel ? (
             <KlappZeile label="Färbepartie (nur dein Knäuel)" wert={str(partie)} offen={offen.has("partie")} onToggle={() => umschalten("partie")}>
               <div className="pb-3">
+                <p className="pb-2 text-[13px] text-sand-800">{BEGRIFFE.Färbepartie}</p>
                 <Feld label="Partie / Dye Lot">
                   <input className={input} value={partie} onChange={(e) => setPartie(e.target.value)} placeholder="z. B. 4711" />
                 </Feld>
               </div>
             </KlappZeile>
           ) : (
-            reading.dyeLot && <KartenZeile label="Färbepartie (nur dein Knäuel)" wert={reading.dyeLot} />
+            reading.dyeLot && <KartenZeile label="Färbepartie (nur dein Knäuel)" begriff="Färbepartie" wert={reading.dyeLot} />
           )}
 
           {ohneStrichcode ? null : barcode && !offen.has("code") ? (

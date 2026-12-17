@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BegriffErklaert } from "@/app/ui/begriff";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Garnkreis, Icon, IconKnopf, Kopfzeile, Tag } from "@/app/ui/bausteine";
@@ -105,9 +106,9 @@ export default async function GarnSeite({ params }: PageProps<"/material/garn/[i
         <dl className="rounded-lg bg-white px-4 py-2">
           <Fakt label="Farbe" wert={farbe || null} />
           <Fakt label="Zusammensetzung" wert={formatFaser(y.fiber)} />
-          <Fakt label="Garndicke" wert={formatGarndicke(y.weightClass)} />
+          <Fakt label={<BegriffErklaert wort="Garndicke" />} wert={formatGarndicke(y.weightClass)} />
           <Fakt label="Gewicht" wert={y.grams != null ? `${zahl(y.grams)} g / Knäuel` : null} />
-          <Fakt label="Lauflänge" wert={y.meters != null ? `${zahl(y.meters)} m / Knäuel` : null} />
+          <Fakt label={<BegriffErklaert wort="Lauflänge" />} wert={y.meters != null ? `${zahl(y.meters)} m / Knäuel` : null} />
           <div className="flex flex-col gap-1.5 py-2.5">
             <div className="flex items-baseline justify-between gap-3">
               <dt className="text-[13px] text-sand-800">Nadelstärke</dt>
@@ -160,7 +161,7 @@ export default async function GarnSeite({ params }: PageProps<"/material/garn/[i
   );
 }
 
-function Fakt({ label, wert }: { label: string; wert: React.ReactNode }) {
+function Fakt({ label, wert }: { label: React.ReactNode; wert: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-3 py-2.5">
       <dt className="text-[13px] text-sand-800">{label}</dt>

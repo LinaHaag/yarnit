@@ -119,7 +119,13 @@ export function ProjektAblauf({
           </div>
           <Balken anteil={anteil} label="Fortschritt" />
           <p className="pt-3 text-xs text-sand-800">
-            {erledigt(abschnitte, stand)} von {abschnitte.length} Abschnitten erledigt, berechnet aus deinen Häkchen
+            {erledigt(abschnitte, stand)} von {abschnitte.length} Abschnitten erledigt
+            {/* Die Prozent zählen auch Wiederholungen: sagen, wo man darin steht (Usability-Test P4-07). */}
+            {(() => {
+              const jetzt = aktuellerAbschnitt(abschnitte, stand);
+              const w = Math.max(1, jetzt?.abschnitt.repeats ?? 1);
+              return jetzt && w > 1 ? `, jetzt ${jetzt.abschnitt.title}: ${jetzt.abschnitt.repeatLabel || "Wiederholung"} ${Math.min(w, (stand[jetzt.abschnitt.id]?.repeatsDone ?? 0) + 1)} von ${w}` : "";
+            })()}
           </p>
         </section>
       )}

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Bestaetigung, Bild, Garnkreis, Icon, KnopfPfeil, Kopfzeile, Tag, ZUBEHOER_ICON, buttonClass } from "@/app/ui/bausteine";
 import { Aufklappen } from "@/app/ui/interaktiv";
+import { BegriffErklaert } from "@/app/ui/begriff";
+import { GARNDICKE } from "@/lib/garndicke";
 import { Seite } from "@/app/ui/seite";
 import { bildLinks, einPattern, istExternesBild, meineGarne, meineLikes, meineOrdner, meinZubehoer, sitzung } from "@/lib/daten";
 import { DICKE_KURZ, eigeneNadelnText, gramm, passendeGarne, verfuegbarkeit, zahl } from "@/lib/rechnen";
@@ -221,10 +223,10 @@ function GarnKarte({ g, garne, fotos }: { g: PatternGarn; garne: StashYarn[]; fo
       </p>
       {/* Farbe nur zeigen, wenn das Pattern eine nennt (sonst ist sie Geschmackssache). */}
       {g.color && <p className="-mt-1 text-[13px] text-sand-800">Farbe: <span className="font-semibold text-ink">{g.color}</span></p>}
-      <dl className="grid grid-cols-3 gap-3 text-xs text-sand-800">
-        <div><dt>Dicke{g.weightEstimated ? " (geschätzt)" : ""}</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.weightClass != null ? DICKE_KURZ[g.weightClass] : "–"}</dd></div>
+      <dl className="grid grid-cols-2 gap-3 text-xs text-sand-800">
+        <div className="col-span-2"><dt><BegriffErklaert wort="Garndicke" text={`Dicke${g.weightEstimated ? " (geschätzt)" : ""}`} /></dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.weightClass != null ? <>{DICKE_KURZ[g.weightClass]} <span className="text-xs font-normal text-sand-800">· {GARNDICKE[g.weightClass].split(" · ")[0].toLowerCase()}</span></> : "–"}</dd></div>
         <div><dt>Menge</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.grams ? `${zahl(g.grams)} g` : "–"}</dd></div>
-        <div><dt>Lauflänge</dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.meters ? `${zahl(g.meters, 0)} m` : "–"}</dd></div>
+        <div><dt><BegriffErklaert wort="Lauflänge" /></dt><dd className="pt-0.5 text-[15px] font-semibold text-ink">{g.meters ? `${zahl(g.meters, 0)} m` : "–"}</dd></div>
       </dl>
       {g.skeins ? (
         <p className="text-xs text-sand-800">

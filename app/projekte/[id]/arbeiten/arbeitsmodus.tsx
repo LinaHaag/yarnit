@@ -99,16 +99,19 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
   const weiterText = letzteRunde ? (w > 1 ? hauptAktion(a, s) : `${a.title} fertig`) : `${name} ${nr} fertig, weiter`;
 
   return (
-    <main className="flex min-h-dvh flex-col gap-3 px-5 pb-6">
-      <div className="flex items-center gap-2 py-2">
+    // Hochformat: Bedienung als feste Leiste unten (Daumenzone). Querformat (Handy): links Anleitung, rechts Bedienung,
+    // damit Zähler und «fertig» ohne Scrollen sichtbar bleiben (Usability-Test P4-03).
+    <main className="flex min-h-dvh flex-col gap-3 px-5 landscape:max-lg:grid landscape:max-lg:grid-cols-[minmax(0,1fr)_300px] landscape:max-lg:content-start landscape:max-lg:gap-x-5 landscape:max-lg:pb-4">
+      <div className="flex items-center gap-2 py-2 landscape:max-lg:col-span-2 landscape:max-lg:py-1">
         <IconKnopf icon="x" label="Arbeitsmodus beenden" href={`/projekte/${projekt.id}`} />
         <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Arbeitsmodus</h1>
       </div>
       {hinweis && (
-        <p role="status" className="sticky top-2 z-30 flex items-center gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] font-medium text-white shadow-tabbar">
+        <p role="status" className="landscape:max-lg:col-span-2 sticky top-2 z-30 flex items-center gap-3 rounded-lg bg-ink px-4 py-3 text-[13px] font-medium text-white shadow-tabbar">
           <Icon name="check" size={18} /> <span className="flex-1">{hinweis}</span>
         </p>
       )}
+      <div className="flex flex-1 flex-col gap-3">
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-2">
           <p className="truncate text-[15px] font-semibold">{projekt.name}</p>
@@ -118,7 +121,9 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
         <p className="text-xs text-sand-800">Abschnitt {index + 1} von {abschnitte.length}</p>
       </div>
 
-      <section aria-live="polite" className="flex flex-1 flex-col gap-4 rounded-lg bg-white p-5">
+      {/* Nur das Nötige ansagen: die Anleitung der aktuellen Runde bzw. den Abschnitt, die Zahl sagt der Zähler (P4-06). */}
+      <p className="sr-only" aria-live="polite">{zeile && !ganzerText ? `${a.title}, ${name} ${nr}: ${zeile.text}` : a.title}</p>
+      <section aria-label={a.title} className="flex flex-1 flex-col gap-4 rounded-lg bg-white p-5">
         <p className="text-sm font-medium text-sand-800">{a.title}{s?.done ? ", erledigt" : ""}</p>
         {zeile && !ganzerText ? (
           <>
@@ -171,19 +176,26 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
           </div>
         )}
       </section>
-
-      <div className="flex items-center justify-between gap-2 rounded-lg bg-white py-3 pr-3 pl-5">
-        <RundenZaehler a={a} s={s} onChange={aendern} label={anleitung.runden.length ? "Fertig" : "Runde"} />
       </div>
+
+      <div className="flex flex-col gap-3 landscape:max-lg:sticky landscape:max-lg:top-2 landscape:max-lg:self-start">
       <button type="button" onClick={() => setNotizenOffen(true)} className="flex min-h-16 cursor-pointer items-center gap-3 rounded-lg bg-white px-4 py-3 text-left hover:bg-sand-100">
         <span className="flex size-10 items-center justify-center rounded-full bg-salbei-300" aria-hidden><Icon name="notiz" size={20} /></span>
         <span className="flex-1 text-sm font-semibold">Notizen</span>
         {eigeneNotizen.length > 0 && <span className="text-[13px] text-sand-800">{eigeneNotizen.length}</span>}
         <Icon name="weiter" size={20} />
       </button>
+      <p className="flex justify-between gap-3 text-xs text-sand-800">
+        <span>{index > 0 && `Vorher: ${abschnitte[index - 1].title}`}</span>
+        <span className="text-right">{index < abschnitte.length - 1 && `Danach: ${abschnitte[index + 1].title}`}</span>
+      </p>
       <FehlerText fehler={fehler} />
 
-      <div className="flex items-center gap-3 pt-1">
+      <div className="sticky bottom-0 -mx-5 mt-auto flex flex-col gap-2 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-tabbar landscape:max-lg:static landscape:max-lg:mx-0 landscape:max-lg:bg-transparent landscape:max-lg:p-0 landscape:max-lg:shadow-none">
+      <div className="flex items-center justify-between gap-2 rounded-lg bg-white py-3 pr-3 pl-5">
+        <RundenZaehler a={a} s={s} onChange={aendern} label={anleitung.runden.length ? "Fertig" : "Runde"} />
+      </div>
+      <div className="flex items-center gap-3">
         <IconKnopf icon="back" label="Vorheriger Abschnitt" onClick={() => setIndex(Math.max(0, index - 1))} />
         <Button className="flex-1" onClick={schrittweise ? weiter : fertig} disabled={!!s?.done}>
           {s?.done ? "Erledigt" : schrittweise ? weiterText : hauptAktion(a, s)}
@@ -195,10 +207,8 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
           {w > 1 ? `${a.repeatLabel || "Wiederholung"} ganz abhaken` : "Ganzen Abschnitt abhaken"}
         </button>
       )}
-      <p className="flex justify-between gap-3 text-xs text-sand-800">
-        <span>{index > 0 && `Vorher: ${abschnitte[index - 1].title}`}</span>
-        <span className="text-right">{index < abschnitte.length - 1 && `Danach: ${abschnitte[index + 1].title}`}</span>
-      </p>
+      </div>
+      </div>
 
       <Sheet offen={geschafft} onClose={() => setGeschafft(false)} titel="Geschafft!">
         <p className="pb-4 text-sm text-sand-800">

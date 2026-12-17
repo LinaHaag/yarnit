@@ -294,12 +294,19 @@ function ohneSchluss(zeilen: string[]): string[] {
 }
 
 function rundenAus(zeilen: string[]): number | null {
+  // Anzahl Runden im Abschnitt: von der ersten bis zur letzten Nummer («Runde 4–6» = 3, nicht 6), weil viele
+  // Anleitungen über die Abschnitte weiterzählen. Der Arbeitsmodus zählt ab der ersten Nummer.
   let max = 0;
+  let min = Infinity;
   for (const roh of zeilen) {
     const z = teilUndRunde(roh)?.rest ?? roh;
     const m = z.match(RUNDE);
-    if (m) max = Math.max(max, Number(m[2] ?? m[1]));
+    if (m) {
+      max = Math.max(max, Number(m[2] ?? m[1]));
+      min = Math.min(min, Number(m[1]));
+    }
   }
+  if (max) max = max - (Number.isFinite(min) && min > 1 && min <= max ? min - 1 : 0);
   // «… bis du insgesamt 16 Reihen gehäkelt hast» (auch über einen Zeilenumbruch).
   const insgesamt = zeilen.join(" ").match(/insgesamt\s+(\d+)\s+(?:reihen|runden)|(?:a )?total of\s+(\d+)\s+(?:rows|rounds)/i);
   if (insgesamt) max = Math.max(max, Number(insgesamt[1] ?? insgesamt[2]));
@@ -670,7 +677,9 @@ export function nadelnAus(t: string, technik: Technik | null): PatternEingabe["n
     ?? t.match(/(?:nadel|hook|needle)n?(?:stärke|grösse|größe)?\s*(?:nr\.?|no\.?|size|grösse|größe|stärke)?\s*:?\s*(\d+(?:[.,]\d+)?(?:\s*(?:–|-|bis)\s*\d+(?:[.,]\d+)?)?)(?![.,]?\d|\s*(?:cm|m\b|g\b|lm|m\.))/i);
   const n = m ? parseNadel(m[1].replace(/bis|to/i, "-")) : null;
   if (!n || n.max > 25) return null;
-  const typ: NadelTyp = technik === "haekeln" || /häkel|hook|crochet/i.test(m![0]) ? "haekelnadel" : /rund|circular/i.test(t) ? "rundstricknadel" : "stricknadel";
+  // Art aus der Zeile der Nadel («Nadelspiel 3.5 mm»); nur sonst aus dem ganzen Text, und dort nicht schon wegen «Runde».
+  const zeile = t.slice(t.lastIndexOf("\n", m!.index ?? 0) + 1).split("\n")[0];
+  const typ: NadelTyp = technik === "haekeln" || /häkel|hook|crochet/i.test(m![0]) ? "haekelnadel" : (nadelArt(zeile) ?? (/rundstrick|circular/i.test(t) ? "rundstricknadel" : "stricknadel"));
   return { type: typ, min: n.min, max: n.max };
 }
 

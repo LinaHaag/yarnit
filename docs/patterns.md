@@ -106,7 +106,14 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 - **Abschnitt löschen** (16.12.2026): Nach dem Löschen erscheint «… gelöscht» mit «Rückgängig», der Abschnitt kommt an
   dieselbe Stelle zurück. Seit 17.12.2026 unten über der Speichern-Leiste, verschwindet nach 8 Sekunden.
 - **Verlassen ohne Speichern** (17.12.2026): «Zurück» fragt «Änderungen verwerfen?», wenn etwas geändert oder (beim
-  Erfassen) noch nichts gespeichert ist; beim Neuladen warnt der Browser.
+  Erfassen) noch nichts gespeichert ist; beim Neuladen warnt der Browser. Beim Erfassen bleibt das Ergebnis als Entwurf
+  im Browser (`lib/entwurf.ts`, localStorage, 7 Tage, pro Gerät) und ist nach dem Neuladen wieder da; Speichern oder
+  «Verwerfen» löscht ihn.
+- **Text einfügen** (17.12.2026): vierte Quelle beim Erfassen. Kopierter Text (Video-Beschreibung, E-Mail, Notiz) wird
+  wie ein PDF ausgelesen (`/api/patterns/import` mit `text`), Quelle «manuell», ohne Original. Name = erste kurze Zeile.
+- **Pattern löschen** (17.12.2026) nimmt Original-PDF, Fotos und Bild aus dem Speicher, ausser ein Projekt braucht sie.
+- **Fachbegriffe** (17.12.2026): «?» bei Garndicke und Lauflänge erklärt sie (`app/ui/begriff.tsx`, Texte in
+  `lib/begriffe.ts`); die Dicke steht mit deutschem Wort («Sport · fein»).
 - **Auslesen** (17.12.2026, Usability-Test): «1 Knäuel Farbe Petrol» ohne Garnnamen unter einem Garn ist dasselbe Garn
   (mit Lauflänge); weitere Nadeln anderer Art (Nadelspiel neben Rundstricknadel) kommen ins weitere Material; «Diese 12
   Runden insgesamt 3 x stricken» = 3 Wiederholungen. Die Summe heisst «Runden», wenn die Anleitung in Runden geht.

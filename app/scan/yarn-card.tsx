@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { BegriffErklaert } from "@/app/ui/begriff";
+import type { Begriff } from "@/lib/begriffe";
 import type { Yarn } from "@/lib/yarn-schema";
 import { GARNDICKE } from "@/lib/garndicke";
 import { Icon } from "@/app/ui/bausteine";
@@ -21,8 +23,11 @@ export function KartenZeile({
   leer = "Nicht erkannt",
   onBearbeiten,
   children,
+  begriff,
 }: {
   label: string;
+  /** Fachbegriff mit «?» zum Erklären. */
+  begriff?: Begriff;
   wert?: ReactNode;
   leer?: string;
   onBearbeiten?: () => void;
@@ -31,7 +36,7 @@ export function KartenZeile({
   return (
     <div className="flex items-center gap-2 py-2">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-xs leading-4 font-medium tracking-[0.2px] text-text-hinweis">{label}</span>
+        <span className="text-xs leading-4 font-medium tracking-[0.2px] text-text-hinweis">{begriff ? <BegriffErklaert wort={begriff} text={label} /> : label}</span>
         {children ??
           (wert ? (
             <span className="text-base leading-6 text-text-primaer">{wert}</span>
@@ -67,9 +72,9 @@ export default function YarnCard({ yarn, ohneKennzahlen = false }: { yarn: Yarn;
     <Karte>
       {!ohneKennzahlen && <KartenZeile label="Hersteller · Name" wert={`${yarn.brand} · ${yarn.name}`} />}
       {!ohneKennzahlen && <KartenZeile label="Farbe" wert={formatFarbe(yarn.colorCode, yarn.colorName)} leer="Keine Angabe" />}
-      <KartenZeile label="Garndicke" wert={formatGarndicke(yarn.weightClass)} leer="Keine Angabe" />
+      <KartenZeile label="Garndicke" begriff="Garndicke" wert={formatGarndicke(yarn.weightClass)} leer="Keine Angabe" />
       {!ohneKennzahlen && <KartenZeile label="Nadelstärke" wert={formatNadel(yarn.needleMm)} leer="Keine Angabe" />}
-      {!ohneKennzahlen && <KartenZeile label="Lauflänge" wert={formatLauflaenge(yarn.grams, yarn.meters)} leer="Keine Angabe" />}
+      {!ohneKennzahlen && <KartenZeile label="Lauflänge" begriff="Lauflänge" wert={formatLauflaenge(yarn.grams, yarn.meters)} leer="Keine Angabe" />}
       <KartenZeile label="Zusammensetzung" wert={formatFaser(yarn.fiber)} leer="Keine Angabe" />
       <KartenZeile label="Strichcode" wert={<span className="font-mono">{yarn.barcode}</span>} />
     </Karte>

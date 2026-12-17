@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { ENTWURF_PATTERN_NEU, entwurfLesen } from "@/lib/entwurf";
 import { Button, Hinweis, Icon, IconKnopf, Spinner, Tag, buttonClass } from "@/app/ui/bausteine";
 import { FehlerText } from "@/app/material/teile";
 import { patternSpeichern } from "@/app/aktionen/patterns";
@@ -13,6 +14,7 @@ type Entwurf = Partial<PatternEingabe> & { nichtLesbar?: string };
 type Schritt =
   | { art: "start" }
   | { art: "fotos" }
+  | { art: "text" }
   | { art: "lesen"; quelle: string }
   | { art: "nicht-lesbar"; text: string; entwurf: Entwurf }
   | { art: "ergebnis"; entwurf: Entwurf; hinweis?: string; bildUrl?: string | null };
@@ -24,8 +26,19 @@ const istLink = (t: string) => /^https?:\/\/\S+\.\S+/i.test(t.trim());
  * Fotos werden nur angehängt. Alles andere ergänzt man im Schritt «Ergebnis».
  */
 export default function PatternErfassen() {
+  // Erst im Browser zeigen: nur dort liegt ein Entwurf von vorhin (sonst passt der Server-HTML nicht).
+  const imBrowser = useSyncExternalStore(nichts, () => true, () => false);
+  return imBrowser ? <Erfassen /> : <main className="min-h-dvh" />;
+}
+const nichts = () => () => {};
+
+function Erfassen() {
   const router = useRouter();
-  const [schritt, setSchritt] = useState<Schritt>({ art: "start" });
+  const [schritt, setSchritt] = useState<Schritt>(() => {
+    const alt = entwurfLesen<{ entwurf: Entwurf; bildUrl: string | null }>(ENTWURF_PATTERN_NEU);
+    return alt ? { art: "ergebnis", entwurf: alt.entwurf, hinweis: "Dein Entwurf von vorhin ist wieder da. Speichere ihn oder verwirf ihn mit «Zurück».", bildUrl: alt.bildUrl } : { art: "start" };
+  });
+  const [text, setText] = useState("");
   const [link, setLink] = useState("");
   const [fehler, setFehler] = useState<string | null>(null);
   const [fotos, setFotos] = useState<{ blob: Blob; url: string }[]>([]);
@@ -176,12 +189,61 @@ export default function PatternErfassen() {
             </div>
             <FehlerText fehler={fehler} />
             <div className="mt-auto flex flex-col gap-2 pb-6">
-              <Hinweis>Füge einen Link oder ein PDF ein, scanne die Anleitung oder erfasse das Pattern manuell.</Hinweis>
+              <Hinweis>Füge einen Link oder ein PDF ein, scanne die Anleitung, füge kopierten Text ein oder erfasse das Pattern manuell.</Hinweis>
+              <Button stil="sekundaer" className="w-full" onClick={() => { setFehler(null); setSchritt({ art: "text" }); }}>
+                <Icon name="ablage" size={18} /> Text einfügen
+              </Button>
               <Button stil="text" className="w-full" onClick={() => zuEditor({})}>
                 Manuell erfassen
               </Button>
             </div>
           </div>
+        </main>
+      );
+
+    case "text":
+      return (
+        <main className="flex min-h-dvh flex-col">
+          <div className="flex items-center gap-2 px-5 py-2">
+            <IconKnopf icon="back" label="Zurück" onClick={() => setSchritt({ art: "start" })} />
+            <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Text einfügen</h1>
+          </div>
+          <form
+            className="flex flex-1 flex-col gap-3 px-5 pt-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (text.trim().length < 20) return setFehler("Füge die Anleitung ein, zum Beispiel aus einer Video-Beschreibung oder einer E-Mail.");
+              lesen({ text }, "Eingefügter Text");
+            }}
+          >
+            <label htmlFor="pattern-text" className="text-[13px] font-medium">Anleitung als Text</label>
+            <textarea
+              id="pattern-text"
+              value={text}
+              onChange={(e) => { setText(e.target.value); setFehler(null); }}
+              rows={14}
+              aria-describedby="pattern-text-hilfe"
+              aria-invalid={fehler ? true : undefined}
+              placeholder={"Zum Beispiel:\nMaterial: 2 Knäuel Merino, Nadel 4 mm\nRunde 1: …"}
+              className="min-h-64 w-full rounded-lg bg-white p-4 text-[15px] outline-none placeholder:text-sand-700 focus:ring-2 focus:ring-ink"
+            />
+            <p id="pattern-text-hilfe" className="text-xs text-sand-800">Kopiere die Anleitung aus einer Video-Beschreibung, einer E-Mail oder einer Notiz. Die App sucht darin Garne, Nadeln und Abschnitte, du prüfst danach alles.</p>
+            <FehlerText fehler={fehler} />
+            <div className="mt-auto flex flex-col gap-2 pb-6">
+              <Button type="submit" className="w-full">Auslesen</Button>
+              <Button
+                stil="text"
+                className="w-full"
+                onClick={async () => {
+                  const t = await navigator.clipboard?.readText?.().catch(() => "");
+                  if (t?.trim()) { setText(t); setFehler(null); }
+                  else setFehler("In der Zwischenablage ist kein Text.");
+                }}
+              >
+                Aus Zwischenablage einfügen
+              </Button>
+            </div>
+          </form>
         </main>
       );
 
@@ -278,6 +340,7 @@ export default function PatternErfassen() {
           start={{ ...LEERES_PATTERN, ...schritt.entwurf, sourceMeta: schritt.entwurf.sourceMeta ?? {} } as PatternEingabe}
           hinweis={schritt.hinweis}
           bildUrl={schritt.bildUrl ?? null}
+          entwurfSchluessel={ENTWURF_PATTERN_NEU}
           onZurueck={() => setSchritt({ art: "start" })}
           onSpeichern={async (p) => {
             const r = await patternSpeichern(null, p);
@@ -292,7 +355,7 @@ export default function PatternErfassen() {
 
 /** Sagt nach dem Auslesen, was erkannt wurde und was man noch prüfen sollte. */
 function hinweisZumEntwurf(e: Entwurf): string {
-  const quelle = e.sourceKind === "video" ? "der Video-Beschreibung" : "dem Text";
+  const quelle = e.sourceKind === "video" ? "der Video-Beschreibung" : e.sourceKind === "pdf" ? "dem PDF" : "dem Text";
   const erkannt = [
     (e.sections?.length ?? 0) > 1 ? `${e.sections!.length} Abschnitte` : null,
     e.yarns?.length ? `${e.yarns.length} ${e.yarns.length === 1 ? "Garn" : "Garne"}` : null,
