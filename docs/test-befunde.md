@@ -7,6 +7,38 @@ Art: **Fehler** (funktioniert nicht wie gedacht), **Wunsch** (soll anders oder n
 
 ## Material
 
+### Übersichten mit Garn-Vorschau
+
+- [ ] **Farb-/Bildvorschau zeigt nur einen Strich statt Kreise** (Fehler + Design, 16.12.2026, neu nach Start der
+  Umsetzungs-Session)
+  - Wo: Home, Kachel «Material» (ein senkrechter Strich unter «1 Knäuel · 7 Nadeln») und Material, «Deine
+    Sammlungen» (Favoriten, In Projekt verwendet, eigene Sammlungen: drei graue Striche).
+  - Soll: **kleine Kreise** als Teaser, je Garn die Farbe bzw. das Foto (`Garnkreis`). Bei mehreren **leicht
+    überlappend wie im Hi-Fi in Figma**.
+  - Vermutete Ursache: `Farbpunkt` in `app/ui/bausteine.tsx` ist ein `<span>` ohne `block`/`inline-block`, daher
+    greifen Breite und Höhe nicht und nur der Rand ist als Strich zu sehen. Ausserdem rufen Home und Sammlungen
+    `Farbpunkte` mit `einzeln` auf, also nebeneinander statt überlappend.
+  - Leere Sammlungen (0 Farben): **gar nichts anzeigen**, keine Platzhalter-Kreise (geklärt 16.12.2026). Heute
+    werden dort drei graue Platzhalter gezeigt (`[null, null, null]` in `SammlungKachel`, `app/material/page.tsx`).
+
+### Garnprofil (`app/material/garn/[id]/page.tsx`)
+
+Gesehen an «Baby Merino, DROPS, 014 Lilac» (16.12.2026).
+
+- [ ] **«Foto hinzufügen» im Bildausschnitt** (Design, 16.12.2026)
+  - Heute: weisse, eckige Karte mit grossem Farbkreis in der Mitte, der Text-Knopf «Foto hinzufügen» steht
+    **unterhalb** der Karte.
+  - Soll: Karte und Farbkreis bleiben wie heute. Nur der Knopf «Foto hinzufügen» wandert **in die Karte, unten
+    rechts** (geklärt 16.12.2026).
+- [ ] **«Farbe wechseln» nur bei mehreren Farben** (Wunsch, 16.12.2026)
+  - Hat das Garn nur eine Farbe, wird der Abschnitt «Farbe wechseln» (Chip mit Farbe + «+ Farbe») nicht gezeigt.
+  - Der Knopf **«+ Farbe»** kommt dann in die Karte «Insgesamt» (Knäuel-Zähler), **oben rechts** (geklärt
+    16.12.2026).
+  - *Offen:* Bei mehreren Farben bleibt «+ Farbe» wie heute im Abschnitt «Farbe wechseln»?
+- [ ] **Farbkreis in den Angaben** (Design, 16.12.2026)
+  - Zeile «Farbe» in der Angabenliste: Falls eine Farbe hinterlegt ist, kleiner Farbkreis **nach** dem Farbnamen
+    («014 Lilac ●»).
+
 ### Zubehör
 
 - [x] **Rundstricknadeln: mehrere Grössen auf einmal erfassen** (Wunsch, 16.12.2026) ✅ Erledigt (16.12.2026, `feature/pattern-auslesen-2`).
@@ -194,3 +226,68 @@ ausliest**, ohne Korrektur von Hand. So sieht man, was das automatische Erfassen
   Mini Lamb hat es nur wegen «GARNQUALITÄT» nicht geklappt; danach gäbe es 8/8 → Aran, 8/6 (105 m) → DK, Bouclé → Aran.
   Aus der Nadel schätzen ist unsicher: Für Amigurumi nimmt man kleinere Nadeln als üblich (3 mm für Aran-Baumwolle).
   Darum Nadel höchstens als letzte Schätzung.
+
+## Usability-Test mit Personas (16.12.2026, Claude)
+
+Aus [usability-test-2026-12-16.md](usability-test-2026-12-16.md) übernommen (Details, Belege und Lösungsvorschläge dort
+unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein). P5 (Screenreader) wurde nicht getestet.
+
+### Blocker und Datenverlust
+
+- [ ] **Bearbeiten-Seite gesperrt nach «Mehr»-Menü** (Fehler, 4, P4-01): Nach «Mehr → Projekt und Anleitung
+  bearbeiten» bleibt das Sheet als unsichtbarer modaler `<dialog>` auf der versteckten Detailseite offen, die neue Seite
+  reagiert auf nichts, bis man neu lädt. Sheet beim Navigieren schliessen, `close()` beim Ausblenden
+  (`app/projekte/teile.tsx`, `app/ui/interaktiv.tsx`). Vermutlich bei allen Sheets mit Links prüfen.
+- [ ] **«Zurück» im Pattern-Erfassen verwirft alles ohne Rückfrage** (Fehler, 4, P3-01): auch das ausgelesene PDF.
+- [ ] **Neuladen im «Projekt starten» setzt auf Schritt 1 zurück, Eingaben weg** (Wunsch, 2, P4-02).
+
+### Scanner und Material
+
+- [ ] **«+» beim Erfassen zählt halbe Knäuel** (Fehler, 3, P2-01): 3 × «+» = 2.5. Beim Erfassen Schritt 1.
+- [ ] **Ohne Strichcode: Hersteller ist Pflicht, Meldung nennt falsches Feld** (Fehler, 2, P1-01/02): «Hersteller und
+  Name fehlen … Banderole», obwohl nur der Hersteller fehlt. Ohne Strichcode nur den Namen verlangen.
+- [ ] **Farbtöne heissen «Farbton #f3a9c0»; gewählter Farbton zählt nicht als Farbe** (Fehler, 2, P1-04).
+- [ ] **Doppelt gescannt ohne Hinweis und ohne neue Summe** (Wunsch, 2, P2-02).
+- [ ] **Suche «blau» findet «Light Blue» nicht** (Wunsch, 2, P2-04): Farbnamen aus der Wolldatenbank sind englisch.
+- [ ] **Kein Notizfeld beim eigenen Garn** (Wunsch, 2, P2-03).
+- [ ] **Grössen-Chips im Zubehör springen beim Antippen** (Design, 2, P2-07).
+- [ ] Kleinkram (1): «Weiter» wird am gleichen Ort zu «Speichern» (P2-08); Anzahl «2» bei Stricknadeln ohne «Paar»,
+  fixe Rundstricknadel ohne «fix» (P2-09); Gesamtmenge hinkt dem Stepper nach (P2-10); «In 1 Sammlung» ohne Namen
+  (P2-11); «andere Dicke» bei Garn ohne Dicke (P1-06).
+
+### Patterns
+
+- [ ] **Zweite Farbe ohne Angaben ausgelesen** (Fehler, 3, P3-02): «2 Knäuel Senfgelb; 1 Knäuel Petrol» desselben
+  Garns → Garn B ohne Name, Dicke, g, m. Widerspricht patterns.md («Lauflänge gilt für jede Farbe»).
+- [ ] **Nadelspiel und Seillänge gehen verloren; zweite Nadel landet unter «Weiteres Material»** (Fehler, 2, P3-03, P4-09).
+- [ ] **«Diese 12 Runden insgesamt 3 x stricken» nicht als Wiederholung; Summe «38 Reihen» statt 62 Runden** (Fehler, 2, P3-04).
+- [ ] **«Text einfügen» als Quelle fehlt** (Wunsch, 2, P3-05): z. B. kopierte YouTube-Beschreibung, mit dem PDF-Auslesen.
+- [ ] **«Alles da»: kein Kopf-Status, wenn Garn reicht, Nadel aber fehlt; «Fehlen ~115 g» bei 100 g Bedarf** (Fehler, 2, P3-11).
+- [ ] **«Rückgängig» nach Abschnitt-Löschen ausser Sicht** (Design, 2, P3-08): als Toast unten zeigen.
+- [ ] **Fokussiertes Feld unter der Speichern-Leiste** (Fehler, 2, P3-07, WCAG 2.4.11).
+- [ ] **Fachbegriffe ohne Erklärung** (Wunsch, 2, P1-05): DK, Lauflänge, Färbepartie; sc/inc/dec in deutschen Beispielen.
+- [ ] Kleinkram (1): ungültiger YouTube-Link meldet «keine Beschreibung» (P3-06); Original-PDF «0 MB» (P3-10); leeres
+  Pattern ohne Hinweis «bearbeiten» (P3-12); «Zurück» im Detail immer zu Entdecken (P1-08); keine Rückmeldung beim Herz
+  (P1-09); zwei Patterns heissen «Scallops» (P1-11).
+
+### Projekte und Arbeitsmodus
+
+- [ ] **Querformat und lange Abschnitte: Zähler und Abhaken ausserhalb des Bildschirms** (Design, 3, P4-03): feste
+  Bedienleiste unten, quer zweispaltig.
+- [ ] **Rundenzähler-Knöpfe im Arbeitsmodus nur 40 × 40 px** (Design, 2, P4-04).
+- [ ] **Nach der letzten Runde: «erledigt», Zähler 0 / 12, kein Wechsel zum nächsten Abschnitt** (Wunsch, 2, P4-05);
+  Knopf «Wiederholung 2 fertig» missverständlich.
+- [ ] **«Projekt bearbeiten» zeigt die Pattern-Garne statt des gewählten eigenen Garns** (Fehler, 2, P4-08).
+- [ ] Kleinkram (1): 33 % neben «1 von 4 Abschnitten» (P4-07); neues leeres Projekt übernimmt «Weiter mit» (P4-10);
+  Projektnamen in der Übersicht abgeschnitten.
+
+### Allgemein und Barrierefreiheit
+
+- [ ] **Formularfehler nicht mit dem Feld verbunden** (Fehler, 3, P1-03): kein `aria-invalid`/`aria-describedby`/
+  `role="alert"`, Fokus bleibt, Pflichtfelder nicht markiert. Im gemeinsamen `Feld`-Baustein lösen.
+- [ ] **200 % Zoom bricht das Layout** (Fehler, 3, P2-05): Querscrollen, Überlappungen, Tab-Bar abgeschnitten.
+- [ ] **Wartezeiten ohne Anzeige** (Wunsch, 2, P1-07): «+» → Scanner ~2 s, Projekt erstellen bis 7 s.
+- [ ] **Kleine Schrift 12–13 px** (Design, 2, P2-06).
+- [ ] **Knopf-Namen ohne Bezug** (Fehler, 2, P1-10, P3-09): alle Herzen «Merken», «Abschnitt 4 löschen».
+- [ ] **Arbeitsmodus: ganzer Abschnitt als `aria-live`, Zähler doppelt live** (Fehler, 2, P4-06).
+- [ ] **Screenreader- und Tastatur-Test (P5) nachholen**: Kontrast, Fokus, Fokusfalle in Sheets, Überschriften, reduzierte Bewegung.

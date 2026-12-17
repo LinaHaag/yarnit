@@ -10,9 +10,14 @@ Stand: 11.12.2026.
 - **Schlüssel** liegen nur in Vercel (Production): `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`
   (sensitiv). Kein `ANTHROPIC_API_KEY`: Banderole mit KI auslesen ist im Test aus, Strichcode und «Ohne Strichcode
   erfassen» gehen.
-- **Neu veröffentlichen** (nach `npx vercel login`, Projekt ist über `.vercel/` verknüpft):
-  `npx vercel deploy --prod` im Projektordner. Lädt den lokalen Stand hoch, nicht GitHub. Das GitHub-Repo ist nicht
-  verbunden (Vercel verlangt dafür eine GitHub-Login-Verbindung im Vercel-Konto).
+- **Neu veröffentlichen: automatisch** (seit 17.12.2026). Das Vercel-Projekt ist mit `LinaHaag/yarnit` verbunden
+  (Vercel-App auf GitHub nur für dieses Repo installiert, Production Branch `main`). Jeder Push oder Merge nach `main`
+  wird nach ca. einer Minute auf https://yarnit-eight.vercel.app veröffentlicht. `npx vercel deploy --prod` braucht es
+  nicht mehr (geht aber weiterhin und lädt dann den lokalen Stand hoch).
+- **Vorschau pro Pull Request:** Vercel baut jeden Branch und schreibt die Vorschau-Adresse in den PR. Die Schlüssel
+  liegen aber nur in Production, darum funktionieren Login und Daten in der Vorschau nicht. Wer das will, muss die
+  Supabase-Schlüssel auch für «Preview» eintragen und die Vorschau-Adressen in Supabase als Redirect URL erlauben
+  (Entscheid offen).
 
 ## Supabase-Einstellungen für den Link
 
