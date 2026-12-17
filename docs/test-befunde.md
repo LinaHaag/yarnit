@@ -239,7 +239,7 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
   reagiert auf nichts, bis man neu lädt. Sheet beim Navigieren schliessen, `close()` beim Ausblenden
   (`app/projekte/teile.tsx`, `app/ui/interaktiv.tsx`). Vermutlich bei allen Sheets mit Links prüfen. *Erledigt 17.12.2026: Sheet schliesst sich beim Verlassen der Seite, Menü-Links schliessen das Menü; «Projekt bearbeiten» hat jetzt offene Felder (Wunsch Lina).*
 - [x] **«Zurück» im Pattern-Erfassen verwirft alles ohne Rückfrage** (Fehler, 4, P3-01): auch das ausgelesene PDF. *Erledigt 17.12.2026: Rückfrage «Änderungen verwerfen?» im Editor, Browser warnt beim Neuladen.*
-- [ ] **Neuladen im «Projekt starten» setzt auf Schritt 1 zurück, Eingaben weg** (Wunsch, 2, P4-02). *Teilweise 17.12.2026: Der Browser warnt jetzt vor dem Neuladen; Entwurf behalten ist noch offen.*
+- [x] **Neuladen im «Projekt starten» setzt auf Schritt 1 zurück, Eingaben weg** (Wunsch, 2, P4-02). *Erledigt 17.12.2026 (`feature/ux-2-etappe`): Eingaben bleiben als Entwurf im Browser (auch «Pattern erfassen»), mit «Neu beginnen».*
 
 ### Scanner und Material
 
@@ -261,24 +261,24 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
   Garns → Garn B ohne Name, Dicke, g, m. Widerspricht patterns.md («Lauflänge gilt für jede Farbe»). *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
 - [ ] **Nadelspiel und Seillänge gehen verloren; zweite Nadel landet unter «Weiteres Material»** (Fehler, 2, P3-03, P4-09). *Teilweise erledigt 17.12.2026: Nadelspiel gleicher Grösse geht nicht mehr verloren (unter «Weiteres Material»); mehrere Nadeln als eigene Chips noch offen.*
 - [x] **«Diese 12 Runden insgesamt 3 x stricken» nicht als Wiederholung; Summe «38 Reihen» statt 62 Runden** (Fehler, 2, P3-04). *Erledigt 17.12.2026: 3 Wiederholungen, «Runden» bei Rundstricken.*
-- [ ] **«Text einfügen» als Quelle fehlt** (Wunsch, 2, P3-05): z. B. kopierte YouTube-Beschreibung, mit dem PDF-Auslesen.
+- [x] **«Text einfügen» als Quelle fehlt** (Wunsch, 2, P3-05): z. B. kopierte YouTube-Beschreibung, mit dem PDF-Auslesen. *Erledigt 17.12.2026 (`feature/ux-2-etappe`).*
 - [x] **«Alles da»: kein Kopf-Status, wenn Garn reicht, Nadel aber fehlt; «Fehlen ~115 g» bei 100 g Bedarf** (Fehler, 2, P3-11). *Erledigt 17.12.2026: «Teilweise da», Fehlmenge bei gleichem Garn in Gramm.*
 - [x] **«Rückgängig» nach Abschnitt-Löschen ausser Sicht** (Design, 2, P3-08): als Toast unten zeigen. *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
 - [x] **Fokussiertes Feld unter der Speichern-Leiste** (Fehler, 2, P3-07, WCAG 2.4.11). *Erledigt 17.12.2026 (`feature/ux-1-quick-wins`).*
-- [ ] **Fachbegriffe ohne Erklärung** (Wunsch, 2, P1-05): DK, Lauflänge, Färbepartie; sc/inc/dec in deutschen Beispielen.
+- [x] **Fachbegriffe ohne Erklärung** (Wunsch, 2, P1-05): DK, Lauflänge, Färbepartie; sc/inc/dec in deutschen Beispielen. *Erledigt 17.12.2026: «?» bei Garndicke, Lauflänge, Färbepartie (`app/ui/begriff.tsx`), Dicke mit deutschem Wort; deutsche Abkürzungen in den Beispiel-Patterns noch offen.*
 - [ ] Kleinkram (1): ungültiger YouTube-Link meldet «keine Beschreibung» (P3-06); Original-PDF «0 MB» (P3-10); leeres
   Pattern ohne Hinweis «bearbeiten» (P3-12); «Zurück» im Detail immer zu Entdecken (P1-08); keine Rückmeldung beim Herz
   (P1-09, *erledigt 17.12.2026: Hinweis «Gemerkt …»*); zwei Patterns heissen «Scallops» (P1-11).
 
 ### Projekte und Arbeitsmodus
 
-- [ ] **Querformat und lange Abschnitte: Zähler und Abhaken ausserhalb des Bildschirms** (Design, 3, P4-03): feste
-  Bedienleiste unten, quer zweispaltig.
+- [x] **Querformat und lange Abschnitte: Zähler und Abhaken ausserhalb des Bildschirms** (Design, 3, P4-03): feste
+  Bedienleiste unten, quer zweispaltig. *Erledigt 17.12.2026: feste Leiste unten, im Querformat zweispaltig über die ganze Breite.*
 - [x] **Rundenzähler-Knöpfe im Arbeitsmodus nur 40 × 40 px** (Design, 2, P4-04). *Entscheid Lina 17.12.2026: 40 px reicht, bleibt so.*
 - [x] **Nach der letzten Runde: «erledigt», Zähler 0 / 12, kein Wechsel zum nächsten Abschnitt** (Wunsch, 2, P4-05);
   Knopf «Wiederholung 2 fertig» missverständlich. *Erledigt 17.12.2026: automatisch weiter mit Hinweis, am Ende «Geschafft!» mit «Projekt abschliessen».*
 - [x] **«Projekt bearbeiten» zeigt die Pattern-Garne statt des gewählten eigenen Garns** (Fehler, 2, P4-08). *Erledigt 17.12.2026: «Dein Garn: …» beim Pattern-Garn.*
-- [ ] Kleinkram (1): 33 % neben «1 von 4 Abschnitten» (P4-07); neues leeres Projekt übernimmt «Weiter mit» (P4-10);
+- [ ] Kleinkram (1): 33 % neben «1 von 4 Abschnitten» (P4-07, *erledigt 17.12.2026: Text nennt die aktuelle Wiederholung*); neues leeres Projekt übernimmt «Weiter mit» (P4-10);
   Projektnamen in der Übersicht abgeschnitten.
 
 ### Allgemein und Barrierefreiheit
@@ -289,10 +289,17 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
 - [ ] **Wartezeiten ohne Anzeige** (Wunsch, 2, P1-07): «+» → Scanner ~2 s, Projekt erstellen bis 7 s.
 - [ ] **Kleine Schrift 12–13 px** (Design, 2, P2-06).
 - [x] **Knopf-Namen ohne Bezug** (Fehler, 2, P1-10, P3-09): alle Herzen «Merken», «Abschnitt 4 löschen». *Erledigt 17.12.2026: «Granny-Mütze merken», ««Bündchen» löschen».*
-- [ ] **Arbeitsmodus: ganzer Abschnitt als `aria-live`, Zähler doppelt live** (Fehler, 2, P4-06).
+- [x] **Arbeitsmodus: ganzer Abschnitt als `aria-live`, Zähler doppelt live** (Fehler, 2, P4-06). *Erledigt 17.12.2026: nur noch eine kurze Ansage (Abschnitt, Runde, Anleitung), die Zahl sagt der Zähler.*
 - [ ] **Screenreader- und Tastatur-Test (P5) nachholen**: Kontrast, Fokus, Fokusfalle in Sheets, Überschriften, reduzierte Bewegung.
 - [x] **Abhaken aufheben lässt 100 % stehen** (Fehler, 2, gefunden 17.12.2026): Haken bei einem Abschnitt ohne
   Wiederholungen weg, «3 von 4 Abschnitten», aber Fortschritt 100 %. `abhaken(…, false)` behielt `repeatsDone`
   (`lib/rechnen.ts`). *Erledigt 17.12.2026.*
-- [ ] **Pattern löschen lässt das Original-PDF im Speicher** (Fehler, 1, gefunden 17.12.2026): `patternLoeschen` räumt
-  `source_file` und Fotos im Bucket `yarnit` nicht weg.
+- [x] **Pattern löschen lässt das Original-PDF im Speicher** (Fehler, 1, gefunden 17.12.2026): `patternLoeschen` räumt
+  `source_file` und Fotos im Bucket `yarnit` nicht weg. *Erledigt 17.12.2026: löscht eigene Dateien, die kein Projekt mehr braucht.*
+- [x] **Abschnitt «Runde 4–6» zählte 6 Runden statt 3** (Fehler, 2, gefunden 17.12.2026): Bei weiterlaufenden
+  Rundennummern kamen im Arbeitsmodus leere Runden. `rundenAus` zählt jetzt von der ersten bis zur letzten Nummer.
+  *Erledigt 17.12.2026.*
+- [x] **«Nadelspiel 3.5 mm» wurde zur Rundstricknadel, sobald im Text «Runde» stand** (Fehler, 2, gefunden 17.12.2026).
+  *Erledigt 17.12.2026: Art aus der Zeile der Nadel.*
+- [ ] **Kompakter Text: Garn auf der Zeile «Material: 2 Knäuel Cool Wool, Farbe Rot, 50 g = 160 m» wird nicht erkannt**
+  (Wunsch, 2, gefunden 17.12.2026 beim Test von «Text einfügen»). Mit Überschrift «MATERIAL» und eigener Zeile geht es.

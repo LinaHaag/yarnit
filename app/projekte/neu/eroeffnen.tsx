@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { entwurfLesen, entwurfLoeschen, entwurfProjektNeu, entwurfSchreiben } from "@/lib/entwurf";
 import { Bild, Button, Farbpunkt, Feld, Icon, IconKnopf, Tag, eingabeClass } from "@/app/ui/bausteine";
 import { ChipWahl, Sheet } from "@/app/ui/interaktiv";
 import { FehlerText } from "@/app/material/teile";
@@ -18,28 +19,35 @@ const BUCHSTABEN = "ABCDEFGHIJKL";
  * Projekt eröffnen (Lo-Fi «05 Patterns – 4 Projekt eröffnen», Variante B): 1 Name, 2 Material, 3 Kommentar.
  * Alles optional, «Projekt jetzt erstellen» geht jederzeit. Ohne Pattern: «Von Null an», nur der Name ist Pflicht.
  */
-export default function ProjektEroeffnen({
-  patterns,
-  start,
-  garne,
-  zubehoer,
-  bilder,
-}: {
+type Props = {
   patterns: Pattern[];
   start: Pattern | null;
   garne: StashYarn[];
   zubehoer: Werkzeug[];
   bilder: Record<string, string>;
-}) {
+};
+type ProjektEntwurf = { patternId: string | null; schritt: 0 | 1 | 2 | 3; name: string; technik: Technik | null; wahl: Wahl[]; nadel: number | null; eigeneNadel: string; kommentar: string };
+const nichts = () => () => {};
+
+export default function ProjektEroeffnen(props: Props) {
+  // Erst im Browser zeigen: nur dort liegt ein Entwurf von vorhin (Neuladen löscht so nichts mehr, Usability-Test P4-02).
+  const imBrowser = useSyncExternalStore(nichts, () => true, () => false);
+  return imBrowser ? <Eroeffnen {...props} /> : <main className="min-h-dvh" />;
+}
+
+function Eroeffnen({ patterns, start, garne, zubehoer, bilder }: Props) {
   const router = useRouter();
-  const [pattern, setPattern] = useState<Pattern | null>(start);
-  const [schritt, setSchritt] = useState<0 | 1 | 2 | 3>(start ? 1 : 0);
-  const [name, setName] = useState("");
-  const [technik, setTechnik] = useState<Technik | null>(null);
-  const [wahl, setWahl] = useState<Wahl[]>(() => vorschlag(start, garne));
-  const [nadel, setNadel] = useState<number | null>(() => (start ? (eigeneNadelnImBereich(start.needles, start.technique, zubehoer)[0] ?? null) : null));
-  const [eigeneNadel, setEigeneNadel] = useState("");
-  const [kommentar, setKommentar] = useState("");
+  const schluessel = entwurfProjektNeu(start?.id ?? null);
+  const [alt] = useState(() => entwurfLesen<ProjektEntwurf>(schluessel));
+  const [pattern, setPattern] = useState<Pattern | null>(() => (alt && alt.patternId !== (start?.id ?? null) ? (patterns.find((p) => p.id === alt.patternId) ?? start) : start));
+  const [schritt, setSchritt] = useState<0 | 1 | 2 | 3>(alt?.schritt ?? (start ? 1 : 0));
+  const [name, setName] = useState(alt?.name ?? "");
+  const [technik, setTechnik] = useState<Technik | null>(alt?.technik ?? null);
+  const [wahl, setWahl] = useState<Wahl[]>(() => alt?.wahl ?? vorschlag(start, garne));
+  const [nadel, setNadel] = useState<number | null>(() => (alt ? alt.nadel : start ? (eigeneNadelnImBereich(start.needles, start.technique, zubehoer)[0] ?? null) : null));
+  const [eigeneNadel, setEigeneNadel] = useState(alt?.eigeneNadel ?? "");
+  const [kommentar, setKommentar] = useState(alt?.kommentar ?? "");
+  const [wiederDa, setWiederDa] = useState(!!alt);
   const [sheet, setSheet] = useState<number | "neu" | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
@@ -51,6 +59,14 @@ export default function ProjektEroeffnen({
     window.addEventListener("beforeunload", warnen);
     return () => window.removeEventListener("beforeunload", warnen);
   }, [angefangen, laeuft]);
+  useEffect(() => {
+    if (laeuft) return;
+    if (angefangen) entwurfSchreiben(schluessel, { patternId: pattern?.id ?? null, schritt, name, technik, wahl, nadel, eigeneNadel, kommentar } satisfies ProjektEntwurf);
+  }, [schluessel, angefangen, laeuft, pattern, schritt, name, technik, wahl, nadel, eigeneNadel, kommentar]);
+  const abbrechen = () => {
+    entwurfLoeschen(schluessel);
+    router.back();
+  };
 
   const waehlePattern = (p: Pattern | null) => {
     setPattern(p);
@@ -80,6 +96,7 @@ export default function ProjektEroeffnen({
       setLaeuft(false);
       return setFehler(r.fehler);
     }
+    entwurfLoeschen(schluessel);
     router.replace(`/projekte/${r.daten!.id}?neu=1`);
   }
 
@@ -99,6 +116,14 @@ export default function ProjektEroeffnen({
 
   const fuss = (
     <div className="sticky bottom-0 mt-auto flex flex-col gap-1 bg-creme-50 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      {wiederDa && (
+        <p role="status" className="flex items-center gap-2 rounded-md bg-salbei-100 px-3 py-2 text-[13px]">
+          <span className="flex-1">Deine Eingaben von vorhin sind wieder da.</span>
+          <Button stil="text" className="min-h-11 px-2 text-[13px]" onClick={() => { entwurfLoeschen(schluessel); setWiederDa(false); setName(""); setKommentar(""); setEigeneNadel(""); setTechnik(null); waehlePattern(start); if (!start) setSchritt(0); }}>
+            Neu beginnen
+          </Button>
+        </p>
+      )}
       <FehlerText fehler={fehler} />
       {schritt < 3 ? (
         <>
@@ -131,7 +156,7 @@ export default function ProjektEroeffnen({
     return (
       <main className="flex min-h-dvh flex-col">
         <div className="flex items-center gap-2 px-5 py-2">
-          <IconKnopf icon="back" label="Abbrechen" onClick={() => router.back()} />
+          <IconKnopf icon="back" label="Abbrechen" onClick={abbrechen} />
           <h1 className="flex-1 pr-11 text-center text-[17px] font-semibold">Neues Projekt</h1>
         </div>
         <div className="flex flex-col gap-3 px-5 pt-3 pb-8">
@@ -171,7 +196,7 @@ export default function ProjektEroeffnen({
   if (schritt === 1)
     return (
       <main className="flex min-h-dvh flex-col">
-        {kopf(() => (start ? router.back() : setSchritt(0)), !!pattern)}
+        {kopf(() => (start ? abbrechen() : setSchritt(0)), !!pattern)}
         <div className="flex flex-col gap-4 px-5 pt-3">
           <h1 className="font-display text-[30px] leading-9 font-bold tracking-tight">Wie soll dein Projekt heissen?</h1>
           <p className="-mt-1 flex gap-2"><Tag weiss>Schritt 1 von 3</Tag><Tag weiss>{pattern ? "alles optional" : "nur der Name ist Pflicht"}</Tag></p>

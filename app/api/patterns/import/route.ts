@@ -11,9 +11,15 @@ import { entwurfAusText, meta, seitenBild, seitenText, seitenTitel, youtubeAus, 
 export async function POST(request: Request) {
   const { person, antwort } = await apiPerson();
   if (antwort) return antwort;
-  const body = (await request.json().catch(() => null)) as { pdfPfad?: unknown; link?: unknown; name?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { pdfPfad?: unknown; link?: unknown; name?: unknown; text?: unknown } | null;
 
   try {
+    // Eingefügter Text (z. B. kopierte Video-Beschreibung): gleich auslesen wie ein PDF, Quelle «manuell» (Usability-Test P3-05).
+    if (typeof body?.text === "string") {
+      const text = body.text.slice(0, 60_000);
+      const erste = text.split("\n").map((z) => z.trim()).find((z) => z.length >= 3 && z.length <= 80 && !/^(?:material|garn|yarn|runde|rd\b|reihe|row)/i.test(z));
+      return Response.json({ entwurf: entwurfAusText(text, { title: erste ?? "Eingefügtes Pattern", sourceKind: "manuell" }) });
+    }
     if (typeof body?.pdfPfad === "string") {
       const pfad = body.pdfPfad;
       if (!pfad.startsWith(`${person.id}/`) || pfad.includes("..") || !pfad.endsWith(".pdf")) return Response.json({ error: "Ungültige Datei." }, { status: 400 });

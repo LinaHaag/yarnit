@@ -144,6 +144,7 @@ Screenreader («Rot»), in der Oberfläche ohne Namen (Entscheid Lina: die genau
 nur der Name Pflicht («Hersteller (optional)»), mit Strichcode auch der Hersteller; die Meldung steht beim fehlenden Feld
 und der Fokus springt hinein. «+»/«−» bei «Anzahl Knäuel» zählen ganze Knäuel, halbe per Eintippen. Ist das Garn
 (gleicher Strichcode) schon im Material, steht vor dem Hinzufügen «Schon in deinem Material: … Nach dem Hinzufügen: …».
+Lauflänge, Garndicke und Färbepartie haben ein «?» bzw. einen Satz zur Erklärung (`lib/begriffe.ts`).
 Auf «Gefunden» gibt es keinen Hinweis «Kennen wir schon» mehr, nur nach dem Speichern eine Bestätigung.
 
 ## Offen

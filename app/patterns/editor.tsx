@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { entwurfLoeschen, entwurfSchreiben } from "@/lib/entwurf";
 import { Button, Feld, Icon, IconKnopf, Schritte, Tag, eingabeClass } from "@/app/ui/bausteine";
 import { ChipWahl, Sheet, Stepper } from "@/app/ui/interaktiv";
 import { FehlerText } from "@/app/material/teile";
@@ -40,6 +41,7 @@ export function PatternEditor({
   allesOffen = false,
   ungespeichert = false,
   deinGarn,
+  entwurfSchluessel,
 }: {
   start: PatternEingabe;
   titel?: string;
@@ -61,6 +63,8 @@ export function PatternEditor({
   ungespeichert?: boolean;
   /** Im Projekt: gewähltes eigenes Garn pro Pattern-Garn (id → «Cool Wool · Light Blue · 2 Knäuel»). */
   deinGarn?: Record<string, string>;
+  /** Eingaben laufend im Browser sichern (Neuladen löscht sonst alles), gelöscht nach Speichern oder Verwerfen. */
+  entwurfSchluessel?: string;
 }) {
   const [p, setP] = useState<PatternEingabe>(start);
   const [offen, setOffen] = useState<Set<Zeile>>(new Set(start.title ? [] : ["name"]));
@@ -77,6 +81,11 @@ export function PatternEditor({
     window.addEventListener("beforeunload", warnen);
     return () => window.removeEventListener("beforeunload", warnen);
   }, [geaendert, laeuft]);
+  // Nach dem Speichern nichts mehr sichern (die Seite wechselt erst danach).
+  const gespeichert = useRef(false);
+  useEffect(() => {
+    if (entwurfSchluessel && geaendert && !laeuft && !gespeichert.current) entwurfSchreiben(entwurfSchluessel, { entwurf: p, bildUrl: bild });
+  }, [entwurfSchluessel, geaendert, laeuft, p, bild]);
   const set = (teil: Partial<PatternEingabe>) => setP((x) => ({ ...x, ...teil }));
   const umschalten = (z: Zeile) => setOffen((o) => (o.has(z) ? new Set([...o].filter((x) => x !== z)) : new Set([...o, z])));
   const zeile = (z: Zeile) => (allesOffen ? { offen: true, onToggle: () => {}, fest: true } : { offen: offen.has(z), onToggle: () => umschalten(z) });
@@ -102,6 +111,10 @@ export function PatternEditor({
       sections: p.sections.map((a) => ({ ...a, title: a.title.trim() || "Abschnitt" })),
       materials: p.materials.filter((m) => m.name.trim()),
     });
+    if (!problem && entwurfSchluessel) {
+      gespeichert.current = true;
+      entwurfLoeschen(entwurfSchluessel);
+    }
     setLaeuft(false);
     if (problem) setFehler(problem);
   }
@@ -119,7 +132,7 @@ export function PatternEditor({
         </p>
         <div className="flex flex-col gap-2">
           <Button onClick={() => setVerwerfenFragen(false)}>Weiter bearbeiten</Button>
-          <Button stil="text" onClick={() => { setVerwerfenFragen(false); onZurueck(); }}>Verwerfen</Button>
+          <Button stil="text" onClick={() => { setVerwerfenFragen(false); if (entwurfSchluessel) entwurfLoeschen(entwurfSchluessel); onZurueck(); }}>Verwerfen</Button>
         </div>
       </Sheet>
       <div className="flex flex-1 flex-col gap-3 px-5 pt-2 pb-28">

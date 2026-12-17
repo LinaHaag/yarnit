@@ -1,5 +1,6 @@
 "use client";
 
+import { BegriffErklaert } from "@/app/ui/begriff";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BarcodeCamera, { VIDEO, cameraProblem as toCameraProblem, type CameraProblem } from "./barcode-camera";
@@ -491,9 +492,9 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
               <Fakt label="Farbe" wert={farbe} />
               {step.kind === "saved" && <Fakt label="Anzahl" wert={step.info.zusammengelegt ? `${zahl(step.info.knaeuel)} dazugezählt, jetzt ${zahl(step.info.vorrat)} Knäuel` : `${zahl(step.info.knaeuel)} Knäuel`} />}
               <Fakt label="Zusammensetzung" wert={formatFaser(y.fiber)} />
-              <Fakt label="Garndicke" wert={formatGarndicke(y.weightClass)} />
+              <Fakt label={<BegriffErklaert wort="Garndicke" />} wert={formatGarndicke(y.weightClass)} />
               <Fakt label="Gewicht" wert={y.grams != null ? `${String(y.grams)} g / Knäuel` : null} />
-              <Fakt label="Lauflänge" wert={y.meters != null ? `${String(y.meters)} m / Knäuel` : null} />
+              <Fakt label={<BegriffErklaert wort="Lauflänge" />} wert={y.meters != null ? `${String(y.meters)} m / Knäuel` : null} />
               <Fakt label="Nadelstärke" wert={formatNadel(y.needleMm)} />
               {y.barcode && <Fakt label="Strichcode" wert={<span className="font-mono text-text-sekundaer">{y.barcode}</span>} />}
             </dl>
@@ -543,7 +544,7 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
   }
 }
 
-function Fakt({ label, wert }: { label: string; wert: React.ReactNode }) {
+function Fakt({ label, wert }: { label: React.ReactNode; wert: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-3 py-2.5">
       <dt className="text-sm text-text-sekundaer">{label}</dt>

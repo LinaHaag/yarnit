@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { patternZeile, sitzung } from "@/lib/daten";
+import { BUCKET, patternZeile, sitzung } from "@/lib/daten";
 import type { PatternEingabe } from "@/lib/typen";
 import { patternSchema } from "@/lib/pattern-schema";
 import type { Ergebnis } from "./material";
@@ -32,12 +32,32 @@ export async function patternSpeichern(id: string | null, eingabe: PatternEingab
 }
 
 export async function patternLoeschen(id: string): Promise<Ergebnis> {
-  const { db } = await sitzung();
+  const { db, person } = await sitzung();
   if (!uuid.safeParse(id).success) return fehler("Unbekanntes Pattern.");
-  const { data, error } = await db.from("patterns").delete().eq("id", id).select("id");
+  const { data, error } = await db.from("patterns").delete().eq("id", id).select("image_path, source_file, source_photos");
   if (error || !data?.length) return fehler("Löschen hat nicht geklappt.");
+  await dateienAufraeumen(db, person.id, data[0]);
   neuLaden();
   return { ok: true };
+}
+
+/**
+ * Original-PDF, Fotos und Bild eines gelöschten Patterns aus dem Speicher nehmen, aber nur eigene Dateien, die kein
+ * Projekt mehr braucht (Projekte aus dem Pattern behalten ihre Anleitung samt Original). Klappt es nicht, bleibt die
+ * Datei liegen: Das Löschen des Patterns gilt trotzdem.
+ */
+async function dateienAufraeumen(
+  db: Awaited<ReturnType<typeof sitzung>>["db"],
+  personId: string,
+  z: { image_path: string | null; source_file: string | null; source_photos: string[] | null },
+) {
+  const pfade = [z.image_path, z.source_file, ...(z.source_photos ?? [])].filter((p): p is string => !!p && p.startsWith(`${personId}/`));
+  if (!pfade.length) return;
+  const { data: projekte } = await db.from("projects").select("image_path, source_file, source_photos");
+  if (!projekte) return;
+  const gebraucht = new Set(projekte.flatMap((p) => [p.image_path, p.source_file, ...(p.source_photos ?? [])]));
+  const weg = pfade.filter((p) => !gebraucht.has(p));
+  if (weg.length) await db.storage.from(BUCKET).remove(weg);
 }
 
 /** Herz: Pattern merken oder nicht mehr merken. */

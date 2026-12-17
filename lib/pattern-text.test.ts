@@ -386,3 +386,18 @@ describe("seitenBild", () => {
     expect(seitenBild("<p>kein Bild</p>", seite)).toBeNull();
   });
 });
+
+describe("Nadelart", () => {
+  it("«Runde» im Text macht kein Nadelspiel zur Rundstricknadel", () => {
+    expect(nadelnAus("Nadelspiel 3.5 mm\nRunde 1–10: 2 re, 2 li.", "stricken")?.type).toBe("nadelspiel");
+    expect(nadelnAus("Nadel 4 mm\nRunde 1: rechts", "stricken")?.type).toBe("stricknadel");
+    expect(nadelnAus("Rundstricknadel 4 mm, 40 cm", "stricken")?.type).toBe("rundstricknadel");
+  });
+});
+
+describe("Runden pro Abschnitt", () => {
+  it("zählt von der ersten bis zur letzten Runde, auch wenn die Nummern weiterlaufen", () => {
+    const e = entwurfAusText("MATERIAL\nNadelspiel 3.5 mm\n\nBÜNDCHEN\nRunde 1–3: 2 re, 2 li.\n\nSCHAFT\nRunde 4: rechts.\nRunde 5: rechts.\nRunde 6: rechts.\n\nABSCHLUSS\nRunde 7–8: 2 re, 2 li.", { title: "x" });
+    expect(e.sections!.map((a) => [a.title, a.rounds])).toEqual([["Bündchen", 3], ["Schaft", 3], ["Abschluss", 2]]);
+  });
+});

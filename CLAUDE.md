@@ -67,6 +67,9 @@ Nicht zu zweit auf demselben Branch committen.
   Figma (Seite «UX Testing», B1–B12) freigegeben. Sheets sperren keine Seite mehr, offene Felder in «Projekt bearbeiten»,
   Rückfrage «Änderungen verwerfen?», Fehler am Feld (`Feld` in `app/ui/bausteine.tsx`), 32 Farbtöne mit Screenreader-Namen,
   besseres Auslesen, Arbeitsmodus rückt selbst weiter. Abgehakt in [docs/test-befunde.md](docs/test-befunde.md).
+- **UX-Verbesserungen Etappe 2** (`feature/ux-2-etappe`, 17.12.2026): «Text einfügen» beim Pattern erfassen, Entwürfe
+  bleiben beim Neuladen (Pattern erfassen, Projekt starten; `lib/entwurf.ts`), Arbeitsmodus mit fester Leiste und
+  Querformat, «?» bei Fachbegriffen, Pattern löschen räumt Dateien weg, Runden pro Abschnitt richtig gezählt.
 
 **Noch offen:** Wer darf gemeinsame Garnangaben ändern (siehe scanner.md)? Datenschutzerklärung. alles im Browser durchtesten (Usability-Test vom 16.12.2026 mit Befunden in
 [docs/test-befunde.md](docs/test-befunde.md), Abschnitt «Usability-Test mit Personas»; Screenreader-Test P5 offen), rechtliche Prüfung der Shop-Daten, offene Login-Fragen (siehe login.md, «Offen»). Siehe
