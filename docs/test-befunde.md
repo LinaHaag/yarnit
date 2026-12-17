@@ -286,9 +286,9 @@ unter der jeweiligen ID). Sortiert nach Schweregrad (4 = Blocker … 1 = klein).
 - [x] **Formularfehler nicht mit dem Feld verbunden** (Fehler, 3, P1-03): kein `aria-invalid`/`aria-describedby`/
   `role="alert"`, Fokus bleibt, Pflichtfelder nicht markiert. Im gemeinsamen `Feld`-Baustein lösen. *Erledigt 17.12.2026: `Feld` verbindet Fehler/Hinweis (`aria-describedby`, `aria-invalid`), Pflicht mit «*», Fokus ins Feld (Garn-Formular).*
 - [x] **200 % Zoom bricht das Layout** (Fehler, 3, P2-05): Querscrollen, Überlappungen, Tab-Bar abgeschnitten.
-  *Erledigt 17.12.2026 (`feature/ux-3-zoom`): bei 188 × 406 px (= Handy mit 200 %) kein Querscrollen mehr auf Home,
-  Material, Zubehör, Patterns (Liste, Detail, Erfassen), Projekte (Liste, Starten), Scanner, Profil, Grössentabelle;
-  Tab-Bar nur Icons, feste Leisten scrollen mit. Nicht geprüft: Seiten mit eigenem Garn (Material war leer), Sheets.*
+  *Bewusst nicht umgesetzt (Entscheid Lina 17.12.2026): Im Test per `zoom: 2` nachgestellt (≈ 188 px breit); auf dem Handy
+  kommt das praktisch nicht vor, WCAG 1.4.10 verlangt 320 px. Umgesetzt nur: Leisten unten scrollen bei wenig Höhe mit
+  (Querformat), kleinste Schrift 13 px. Offen: Test mit grosser Systemschrift auf einem echten Handy.*
 - [ ] **Wartezeiten ohne Anzeige** (Wunsch, 2, P1-07): «+» → Scanner ~2 s, Projekt erstellen bis 7 s.
 - [x] **Kleine Schrift 12–13 px** (Design, 2, P2-06). *Erledigt 17.12.2026: kleinste Schrift 13 px (Abweichung vom Hi-Fi).*
 - [x] **Knopf-Namen ohne Bezug** (Fehler, 2, P1-10, P3-09): alle Herzen «Merken», «Abschnitt 4 löschen». *Erledigt 17.12.2026: «Granny-Mütze merken», ««Bündchen» löschen».*

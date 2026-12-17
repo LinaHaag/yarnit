@@ -24,9 +24,9 @@ export default async function ProfilSeite() {
     <Seite>
       <SeitenTitel titel="Profil" />
       <div className="flex flex-col gap-6 px-5 pb-8">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg bg-white p-4">
+        <div className="flex items-center gap-4 rounded-lg bg-white p-4">
           <span className="flex size-[72px] shrink-0 items-center justify-center rounded-full bg-sand-100 text-xl font-semibold">{initialen}</span>
-          <div className="min-w-0 flex-1 basis-32">
+          <div className="min-w-0 flex-1">
             <p className="truncate text-[19px] font-semibold">{name}</p>
             <p className="truncate text-[13px] text-sand-800">{person.email}</p>
           </div>

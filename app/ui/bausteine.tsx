@@ -229,7 +229,7 @@ export function Tag({
   const flaeche = weiss ? "bg-white" : "bg-creme-50";
   return (
     <span
-      className={`inline-flex max-w-full items-center gap-1 px-2 py-1 text-xs leading-4 whitespace-nowrap schmal:whitespace-normal ${flaeche} ${
+      className={`inline-flex items-center gap-1 px-2 py-1 text-xs leading-4 whitespace-nowrap ${flaeche} ${
         dunkel || umrandet ? "gap-2 rounded-full px-3 font-semibold text-ink" : "rounded-sm font-medium text-sand-800"
       }`}
     >
@@ -324,7 +324,7 @@ export const prozent = (anteil: number) => `${Math.round(anteil * 100)} %`;
 /** Kopfzeile einer Unterseite: Zurück links, Titel in der Mitte, rechts Aktionen. */
 export function Kopfzeile({ titel, zurueck, rechts, onZurueck }: { titel?: string; zurueck?: string; rechts?: ReactNode; onZurueck?: () => void }) {
   return (
-    <header className="flex min-h-[60px] items-center gap-2 px-5 py-2 schmal:flex-wrap">
+    <header className="flex min-h-[60px] items-center gap-2 px-5 py-2">
       {zurueck ? (
         <IconKnopf icon="back" label="Zurück" href={zurueck} />
       ) : onZurueck ? (
@@ -332,8 +332,8 @@ export function Kopfzeile({ titel, zurueck, rechts, onZurueck }: { titel?: strin
       ) : (
         <span className="size-11" />
       )}
-      <h1 className="min-w-0 flex-1 truncate text-center text-[17px] leading-[22px] font-semibold schmal:order-last schmal:basis-full schmal:overflow-visible schmal:text-left schmal:whitespace-normal">{titel}</h1>
-      <div className="flex min-w-11 items-center justify-end gap-2 schmal:ml-auto">{rechts}</div>
+      <h1 className="min-w-0 flex-1 truncate text-center text-[17px] leading-[22px] font-semibold">{titel}</h1>
+      <div className="flex min-w-11 items-center justify-end gap-2">{rechts}</div>
     </header>
   );
 }

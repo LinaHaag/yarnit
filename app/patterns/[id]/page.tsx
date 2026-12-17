@@ -178,9 +178,9 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
         )}
       </article>
 
-      <div className="sticky bottom-0 z-10 -mb-[100px] flex items-center gap-3 bg-creme-50 px-5 pt-3 pb-[112px] niedrig:static niedrig:mb-0 niedrig:pb-3 schmal:flex-wrap">
+      <div className="sticky bottom-0 z-10 -mb-[100px] flex items-center gap-3 bg-creme-50 px-5 pt-3 pb-[112px] niedrig:static niedrig:mb-0 niedrig:pb-3">
         <HerzKnopf id={p.id} titel={p.title} gemerkt={likes.has(p.id)} />
-        <Link href={`/projekte/neu?pattern=${p.id}`} className={buttonClass("primaer", "min-w-0 flex-1 pr-2 schmal:basis-full")}>
+        <Link href={`/projekte/neu?pattern=${p.id}`} className={buttonClass("primaer", "min-w-0 flex-1 pr-2")}>
           <span className="min-w-0 flex-1 text-center">Als Projekt starten</span>
           <KnopfPfeil />
         </Link>

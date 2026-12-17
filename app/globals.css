@@ -1,9 +1,7 @@
 @import "tailwindcss";
 
-/* Grosse Schrift und 200 % Zoom (Usability-Test P2-05, WCAG 1.4.4 / 1.4.10): Auf einem Handy mit 200 % bleiben
-   ~188 × 406 CSS-Pixel. «schmal»: Tab-Bar nur mit Icons. «niedrig»: feste Leisten unten scrollen mit, statt die
-   halbe Höhe zu belegen (auch im Querformat). */
-@custom-variant schmal (@media (max-width: 260px));
+/* Wenig Höhe (Querformat, grosse Schrift; Usability-Test P2-05): feste Leisten unten scrollen mit, statt die halbe
+   Höhe zu belegen. */
 @custom-variant niedrig (@media (max-height: 480px));
 
 /*
@@ -151,25 +149,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-spin {
     animation: none;
-  }
-}
-
-/* 200 % Zoom auf dem Handy (~188 px breit): Raster mit 2–4 Spalten werden einspaltig, damit nichts übersteht. */
-@media (max-width: 260px) {
-  /* Wörter, die nicht in die Zeile passen («Grössentabelle»), umbrechen statt über den Rand zu ragen. */
-  body {
-    overflow-wrap: break-word;
-  }
-  /* Eingabefelder haben eine eigene Mindestbreite und würden die Zeile sprengen. */
-  input,
-  select,
-  textarea {
-    min-width: 0;
-    max-width: 100%;
-  }
-  .grid-cols-2,
-  .grid-cols-3,
-  .grid-cols-4 {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -30,7 +30,7 @@ export default function MasseListe({ zeilen, standard }: { zeilen: Zeile[]; stan
     <>
       <ul className="rounded-lg bg-white py-1">
         {zeilen.map((z) => (
-          <li key={z.id ?? z.name} className="flex min-h-[52px] flex-wrap items-center gap-2 pr-1 pl-4 schmal:py-2 schmal:pr-4">
+          <li key={z.id ?? z.name} className="flex min-h-[52px] items-center gap-2 pr-1 pl-4">
             <label htmlFor={`mass-${z.name}`} className="flex-1 text-[15px] font-semibold">{z.name}</label>
             <span className="flex items-center gap-1 rounded-md bg-creme-50 px-3">
               <input
@@ -46,7 +46,7 @@ export default function MasseListe({ zeilen, standard }: { zeilen: Zeile[]; stan
             {!standard.includes(z.name) && z.id ? (
               <IconKnopf icon="loeschen" label={`${z.name} löschen`} onClick={() => ausfuehren(() => massLoeschen(z.id!), () => router.refresh())} />
             ) : (
-              <span className="size-11 schmal:hidden" />
+              <span className="size-11" />
             )}
           </li>
         ))}

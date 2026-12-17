@@ -38,17 +38,17 @@ export function TabBar() {
         key={t.tab}
         href={t.href}
         aria-current={an ? "page" : undefined}
-        className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs leading-4 schmal:min-h-11 ${an ? "font-semibold text-ink" : "font-medium text-sand-800"}`}
+        className={`flex min-h-14 min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs leading-4 ${an ? "font-semibold text-ink" : "font-medium text-sand-800"}`}
       >
         <Icon name={t.icon} size={24} />
-        <span className="schmal:sr-only">{t.label}</span>
+        {t.label}
       </Link>
     );
   };
   return (
     <>
-      <nav aria-label="Hauptnavigation" className="sticky bottom-0 z-20 mt-auto px-3 pt-1 pb-[max(1.5rem,env(safe-area-inset-bottom))] niedrig:static niedrig:pb-3 schmal:px-1">
-        <div className="flex items-center rounded-full bg-white px-3 py-2 shadow-tabbar schmal:px-1 schmal:py-1">
+      <nav aria-label="Hauptnavigation" className="sticky bottom-0 z-20 mt-auto px-3 pt-1 pb-[max(1.5rem,env(safe-area-inset-bottom))] niedrig:static niedrig:pb-3">
+        <div className="flex items-center rounded-full bg-white px-3 py-2 shadow-tabbar">
           {TABS.slice(0, 2).map(eintrag)}
           <span className="flex flex-1 justify-center">
             <button
@@ -56,7 +56,7 @@ export function TabBar() {
               onClick={() => setPlus(true)}
               aria-haspopup="dialog"
               aria-label="Hinzufügen"
-              className="flex size-[52px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700 schmal:size-11"
+              className="flex size-[52px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-ink text-white hover:bg-ink-700"
             >
               <Icon name="plus" size={26} />
             </button>
