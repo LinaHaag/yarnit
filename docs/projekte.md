@@ -47,6 +47,9 @@ Tabellen: `projects` (Stand als JSON in `state`), `project_notes`.
   Hinweise zwischen zwei Runden («Change to black», «Körper füllen») stehen gelb als «Zuerst:» bei der nächsten Runde
   (und in der Vorschau «Danach»); klein geschriebene Fortsetzungen gehören zur Runde davor, Text nach der letzten
   Runde auch. «Ganzen Abschnitt zeigen» zeigt den ganzen Text.
+- **Schritt für Schritt:** Der grosse Knopf heisst dann «Runde n fertig, weiter» und geht eine Runde weiter (wie «+»);
+  in der letzten Runde «… fertig», danach ist der Abschnitt (bzw. die Wiederholung) abgehakt und der nächste kommt.
+  Darunter klein «Ganzen Abschnitt abhaken» für alles auf einmal.
 - Der Zähler heisst dann «Fertig» (er zählt fertige Runden). Zählt der Text über Abschnitte weiter («Mitte: Rd 8–19»),
   entspricht «Fertig 0» der ersten Runde im Text (Runde 8).
 - Ohne Rundenangaben bleibt alles wie vorher (ganzer Text, Zähler «Runde»). Logik: `lib/runden-anleitung.ts`.

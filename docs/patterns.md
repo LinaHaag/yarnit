@@ -17,7 +17,7 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   `npm run import-katalog` (feste IDs `…0101` bis `…0105`, mehrmals laufen lassen ist gefahrlos). Im Detail Tag
   «Steckbrief» und unter «Anleitung» der Hinweis, die Anleitung beim Original zu holen und selbst zu erfassen. Volle
   Anleitungen erst mit Erlaubnis von Hobbii.
-- **Mehr Steckbriefe mit Bild** (16.12.2026, Entscheid Lara, Branch `feature/katalog-bilder`, noch nicht in `main`):
+- **Mehr Steckbriefe mit Bild** (16.12.2026, Entscheid Lara, seit 17.12.2026 in `main`; Katalog muss mit `npm run import-katalog` geladen werden):
   91 weitere Gratis-Patterns von hobbii.ch (Liste «Gratis», Seiten 1 und 2; IDs `…0106` bis `…0196`), dazu Bilder
   für alle 96. Hobbii hat rund 2'100 Gratis-Anleitungen (45 Seiten); weitere Seiten nach Bedarf. Begründung: Ohne Bild weiss man nicht, was man häkelt. **Bilder werden nicht kopiert**, sondern
   live von Hobbiis CDN angezeigt (`bildUrl` in der Datei → `image_path` mit voller https-Adresse; `istExternesBild` in
@@ -44,7 +44,7 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
     «nicht lesbar», das PDF bleibt als Original.
   - **Link:** YouTube → Beschreibung des Videos (aus der Watch-Seite) wird zur Anleitung, Link und Länge werden
     gespeichert. Andere Webseiten → sichtbarer Text der Seite. Verlinkte PDFs werden wie PDFs gelesen.
-    Seit 17.12.2026 (`feature/runden-anleitung`): Titel ohne Seitenname, Vorsatz («Crochet the») und «Free Pattern»,
+    Seit 17.12.2026: Titel ohne Seitenname, Vorsatz («Crochet the») und «Free Pattern»,
     Sonderzeichen wie «&mdash;» richtig (`seitenTitel`). **Vorschaubild der Seite** (og:image) wird als Bild
     **verlinkt, nicht kopiert** (`seitenBild`; `image_path` ist dann eine https-Adresse, `istExternesBild` in
     `lib/daten.ts`). Verschwindet das Bild beim Original, ist es auch bei uns weg.
