@@ -1,6 +1,7 @@
 import { isIP } from "node:net";
 import { garndickeAusLauflaenge, garndickeAusNadel, parseNadel } from "./garndicke";
 import type { Abschnitt, NadelTyp, PatternEingabe, PatternGarn, Technik, WeiteresMaterial } from "./typen";
+import { RUNDE } from "./runden-anleitung";
 
 /**
  * Pattern erfassen ohne KI: aus Text (PDF, YouTube-Beschreibung, Webseite) einen Entwurf machen.
@@ -22,9 +23,6 @@ type Block = { titel: string | null; mal: number | null; art: BlockArt; zeilen: 
 const FUSSZEILE = /©|powered by|^seite \d+(?: von \d+)?$|^page \d+(?: of \d+)?$|\|\s*\d+\s*$/i;
 /** Kennungen, die manche Shops unsichtbar ans Ende einer Textzeile kleben (z. B. Hobbii). Nur diese abschneiden. */
 const KENNUNG = /(?:hobbii-)?pattern-sku:\S*/gi;
-
-/** Runden-/Reihenangabe am Zeilenanfang: «Rd 1:», «Runde 5-13», «R 3», «Row 12». */
-const RUNDE = /^(?:rd|rde|rnd|runden?|r|reihen?|rows?|rounds?)\.?\s*(\d+)(?:\s*(?:-|–|bis)\s*(\d+))?(?!\d)/i;
 
 const klein = (t: string) => t.toLowerCase().replace(/ß/g, "ss");
 
