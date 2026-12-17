@@ -63,6 +63,7 @@ const SOURCE_BADGE: Record<ReadingSource, { typ: "ki" | "info"; text: string } |
   claude: { typ: "ki", text: "Von der KI gelesen · bitte prüfen" },
   ocr: { typ: "info", text: "Texterkennung · bitte prüfen" },
   manual: null,
+  katalog: { typ: "info", text: "Aus dem Garnkatalog · bitte prüfen" },
 };
 
 /** Sagt, was am Strichcode nicht stimmt, oder null wenn er gültig ist. */

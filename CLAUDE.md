@@ -27,7 +27,9 @@ Nicht zu zweit auf demselben Branch committen.
   fotografieren und mit Claude auslesen (`app/api/label-reading`), Ergebnis-Karte, Angaben bearbeiten, Farbe aus dem
   Farbnamen, Garndicke aus der Nadelstärke.
 - **Wolldatenbank:** 667 echte Garne mit Strichcode als Startbestand (`data/garne-startbestand.json`, Quelle Yarnplaza,
-  nichts erfunden). Gespeichert in **Supabase** (Tabellen `yarns`, `yarn_changes`, Migration in `supabase/migrations/`).
+  nichts erfunden), seit 17.12.2026 dazu 386 Farben aus dem Schweizer Handel (`data/garne-schweiz.json`, Manor) und ein
+  **Garnkatalog ohne Strichcode** (8566 Farben, `data/garnkatalog.json`, yarni.ch): bei unbekanntem Strichcode «Ist es
+  dieses Garn?», beim Speichern lernt die App den Strichcode (`lib/garnkatalog.ts`, [docs/scanner.md](docs/scanner.md)). Gespeichert in **Supabase** (Tabellen `yarns`, `yarn_changes`, Migration in `supabase/migrations/`).
   Zugriff nur über unseren Server (`lib/yarn-store*.ts`, API `app/api/yarns`). Ohne Supabase-Schlüssel fällt die App
   auf `.data/yarns.json` plus Startbestand zurück.
 - **Login** (`app/(auth)/`, [docs/login.md](docs/login.md)): Anmelden, Registrieren, Passwort vergessen/neu, Konto,
