@@ -20,8 +20,8 @@ const CHIPS = [
 ] as const;
 
 /**
- * 05 Patterns: «Meine Patterns» (hochgeladene und gemerkte, mit Ordnern; Standard) und «Entdecken» (Beispiel-Patterns,
- * Quellen sind Platzhalter, `?tab=entdecken`). Filter über Chips und das Filter-Sheet, alles in der Adresse.
+ * 05 Patterns: «Meine Patterns» (hochgeladene und gemerkte, mit Ordnern; Standard) und «Entdecken» (Gratis-Patterns:
+ * Hobbii-Steckbriefe mit Link zum Original und einige Beispiele, `?tab=entdecken`). Filter über Chips und das Filter-Sheet, alles in der Adresse.
  */
 export default async function PatternsSeite({ searchParams }: PageProps<"/patterns">) {
   const sp = await searchParams;
@@ -112,9 +112,8 @@ export default async function PatternsSeite({ searchParams }: PageProps<"/patter
           </div>
           <p className="flex flex-wrap gap-2 text-xs font-medium text-sand-800">
             <span className="rounded-sm bg-white px-2 py-1">
-              {liste.length} {meine ? (liste.length === 1 ? "Pattern" : "Patterns") : liste.length === 1 ? "Beispiel-Pattern" : "Beispiel-Patterns"}
+              {liste.length} {meine ? (liste.length === 1 ? "Pattern" : "Patterns") : liste.length === 1 ? "Gratis-Pattern" : "Gratis-Patterns"}
             </span>
-            {!meine && <span className="rounded-sm bg-white px-2 py-1">Quellen sind Platzhalter</span>}
           </p>
 
           {liste.length === 0 ? (
