@@ -50,7 +50,7 @@ Nicht zu zweit auf demselben Branch committen.
   Projekt starten (später). Seit 16.12.2026 (`feature/pattern-farben`): optionale **Farbe pro Garn** (ein Eintrag pro
   Farbe, «Gleiche Farbe» im Detail), besseres Auslesen (Tipps, GARNQUALITÄT, zweite Nadel, Objekte, Teile wie «Umrandung Runde 1» als eigene Abschnitte).
 - **Projekte** (Etappe 3, [docs/projekte.md](docs/projekte.md)): Übersicht (Karussell), Projekt eröffnen aus Pattern oder
-  von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus (seit 17.12.2026 auf `feature/runden-anleitung`: zeigt bei Rundenangaben nur die aktuelle Runde, «+» bringt die nächste; Migration `0004_beispiel_runden.sql` muss in Supabase laufen), Abschliessen mit
+  von Null an, Detail mit Abhaken, Wiederholungen, Rundenzähler und Notizen mit Foto, Arbeitsmodus (seit 17.12.2026 auf `feature/runden-anleitung`: zeigt bei Rundenangaben nur die aktuelle Runde, «+» bringt die nächste, Hinweise wie «Change to black» als «Zuerst»; Link-Import liest auch Blog-Anleitungen ohne Rundennummern und verlinkt das Vorschaubild; Migration `0004_beispiel_runden.sql` muss in Supabase laufen), Abschliessen mit
   Garn-Abzug; Home zeigt «Weiter mit» und einen eigenen Rundenzähler ohne Projekt (`app/rundenzaehler.tsx`, pro Gerät).
 - **Profil** (Etappe 4, [docs/profil.md](docs/profil.md)): Garn-Geschichte aus echten Daten (verarbeitet, Vorrat, Projekte,
   «Am liebsten»), Grössentabelle mit eigenen Massen, Weg zum Konto. Maschenproben und Laden-Modus sind gestrichen.

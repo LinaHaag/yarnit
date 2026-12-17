@@ -6,11 +6,14 @@ export const RUNDE = /^(?:rd|rde|rnd|runden?|r|reihen?|rows?|rounds?)\.?\s*(\d+)
  * («Rd 1:», «Runde 8–19», «R 3», «Row 12»), startet einen Eintrag; folgende Zeilen ohne Angabe gehören dazu.
  * Text vor der ersten Rundenangabe ist eine Einleitung (gilt für den ganzen Abschnitt).
  */
-export type RundenEintrag = { von: number; bis: number; text: string };
+/** vorher: Hinweis, der vor dieser Runde zu tun ist («Change to black», «Körper füllen»). */
+export type RundenEintrag = { von: number; bis: number; text: string; vorher?: string };
 
 export function rundenAnleitung(text: string): { einleitung: string; runden: RundenEintrag[] } {
   const einleitung: string[] = [];
   const runden: RundenEintrag[] = [];
+  // Hinweise zwischen zwei Runden gelten für die nächste («Change to black»); Fortsetzungen (klein, «[40]») für die vorige.
+  let offen: string[] = [];
   for (const roh of text.split("\n")) {
     const zeile = roh.trim();
     if (!zeile) continue;
@@ -20,13 +23,18 @@ export function rundenAnleitung(text: string): { einleitung: string; runden: Run
       const bis = m[2] ? Math.max(von, Number(m[2])) : von;
       // Angabe und Trennzeichen abschneiden: «Rd 2: 6 inc (12)» → «6 inc (12)».
       const rest = zeile.slice(m[0].length).replace(/^\s*(?:\([^)]*\))?\s*[:.)–-]?\s*/, "");
-      runden.push({ von, bis, text: rest || zeile });
-    } else if (runden.length) {
+      runden.push({ von, bis, text: rest || zeile, ...(offen.length ? { vorher: offen.join("\n") } : {}) });
+      offen = [];
+    } else if (!runden.length) {
+      einleitung.push(zeile);
+    } else if (!offen.length && /^[\p{Ll}[(]/u.test(zeile)) {
       runden[runden.length - 1].text += `\n${zeile}`;
     } else {
-      einleitung.push(zeile);
+      offen.push(zeile);
     }
   }
+  // Was nach der letzten Runde steht (Abschluss), gehört zu ihr.
+  if (offen.length && runden.length) runden[runden.length - 1].text += `\n${offen.join("\n")}`;
   return { einleitung: einleitung.join("\n"), runden };
 }
 

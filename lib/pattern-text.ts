@@ -305,6 +305,110 @@ function rundenAus(zeilen: string[]): number | null {
   return max >= 2 && max < 10000 ? max : null;
 }
 
+// ── Runden ohne Nummer («6sc into MR», «*inc* x 6 [12]», «Sc in each stitch around [36]») ─────────────────
+
+/** Maschen-Kürzel (englisch und deutsch), auch direkt nach einer Zahl («6sc», «2fM»). */
+const MASCHE = /(?:^|[\s*,(\d])(?:sc|inc|dec|hdc|dc|tr|ch|sl ?st|ss|blo|flo|fm|zun|abn|stb|hstb|lm|km)(?=$|[\s*,.)\]\d])/i;
+/** Maschenzahl am Zeilenende: «[12]», «(36)», «[36 sts]». */
+const ZAEHLUNG = /[[(]\s*\d{1,4}\s*(?:m|st|sts|maschen)?\s*[\])]\s*\.?$/i;
+const MAGIC = /\b(?:mr|magic ring|magic circle|fadenring|magischen? ring)\b/i;
+/** Überschriften vor der Anleitung, die nicht zur ersten Runde gehören. */
+const BLOCK_KOPF_NICHT_ANLEITUNG = /^(?:material|yarn|supplies|you will need|abbreviations|stitches|abkürzungen|notes?|hinweise?|grösse|size|gauge|maschenprobe)\b/i;
+/** Ab hier kommt nur noch Blog: Gruss, Kommentare, Werbung. */
+const BLOG_SCHLUSS = /^(?:i[’']?d love|happy (?:crocheting|knitting|hooking|making)|feel free to|show \d+ comments?|\d+ comments?|this post (?:may )?contains?|leave a (?:comment|reply)|share this|pin (?:it|this)|related posts?|you (?:may|might) also like|viel spa(?:ss|ß)|ta-?da)/i;
+/** Überschrift eines Teils: «Wings – MAKE 2», «Ohren (2x)», «ARMS:». */
+const TEIL_KOPF = /\b(?:make|häkle|mache?)\s*\d+\b|[(\s]\d+\s*x\)?$|\(x\s*\d+\)|^\p{Lu}[\p{L} ]{1,30}:$|^[\p{Lu} ]{3,30}$/iu;
+
+function istRundeOhneNummer(z: string): boolean {
+  if (z.length > 110 || RUNDE.test(z) || /^[·•]/.test(z) || !MASCHE.test(z)) return false;
+  return ZAEHLUNG.test(z) || /^\*[^*]+\*\s*[x×]\s*\d+/.test(z) || (/^\d+\s*\p{L}+\s+(?:into|in)\s+(?:(?:a|the|den|einen)\s+)?/iu.test(z) && MAGIC.test(z));
+}
+
+function teilKopf(z: string): { titel: string; mal: number | null } {
+  const mal = z.match(/\b(?:make|häkle|mache?)\s*(\d+)\b|(\d+)\s*x\)?$|\(x\s*(\d+)\)/i);
+  const titel = z.replace(/\s*[–\-:(]?\s*(?:\b(?:make|häkle|mache?)\s*\d+\b|\(?\d+\s*x\)?$|\(x\s*\d+\))\s*\)?/i, "").replace(/[\s–\-:]+$/, "").trim();
+  const n = mal ? Number(mal[1] ?? mal[2] ?? mal[3]) : null;
+  return { titel: titel ? titel.charAt(0).toUpperCase() + titel.slice(1).toLowerCase() : "Teil", mal: n && n > 1 && n < 100 ? n : null };
+}
+
+/**
+ * Anleitung ohne Rundennummern (typisch für Blogs): Rundenzeilen erkennen und nummerieren, gleiche Runden direkt
+ * hintereinander zusammenfassen («Rd 7–9»), Teile an einem neuen Magic Ring trennen («Wings – MAKE 2» → 2 ×),
+ * Hinweise («Change to black») zwischen den Runden stehen lassen, Blog-Text danach weglassen.
+ */
+export function anleitungOhneNummern(zeilen: string[]): { vorher: string[]; teile: { titel: string; mal: number | null; text: string; runden: number }[] } | null {
+  zeilen = zeilen.reduce<string[]>((aus, z) => {
+    if (aus.length && /^\(.*\)$/.test(z) && !istRundeOhneNummer(aus[aus.length - 1])) aus[aus.length - 1] += ` ${z}`;
+    else aus.push(z);
+    return aus;
+  }, []);
+  const ist = zeilen.map(istRundeOhneNummer);
+  if (ist.filter(Boolean).length < 4) return null;
+  const erste = ist.indexOf(true);
+  const letzte = ist.lastIndexOf(true);
+  let ende = letzte + 1;
+  while (ende < zeilen.length && ende <= letzte + 4 && !BLOG_SCHLUSS.test(zeilen[ende])) ende++;
+  // Kurze Zeile direkt davor («Using yellow to start», «Mit Garn A») gehört zur ersten Runde.
+  const davor = zeilen[erste - 1];
+  const start = davor && davor.length <= 60 && !/^[·•*-]|[=]/.test(davor) && !BLOCK_KOPF_NICHT_ANLEITUNG.test(davor) ? erste - 1 : erste;
+
+  // Grenzen zwischen Teilen: jede weitere Runde mit Magic Ring beginnt ein neues Teil.
+  type Teil = { titel: string | null; mal: number | null; zeilen: string[] };
+  const teile: Teil[] = [{ titel: null, mal: null, zeilen: [] }];
+  let letzteRunde = -1;
+  for (let i = start; i < ende; i++) {
+    if (ist[i] && MAGIC.test(zeilen[i]) && letzteRunde >= 0) {
+      const alt = teile[teile.length - 1];
+      // Zeilen seit der letzten Runde: bis zur Überschrift gehören sie zum alten Teil, danach zum neuen.
+      const seit = alt.zeilen.splice(alt.zeilen.length - (i - letzteRunde - 1));
+      const k = seit.findIndex((z) => TEIL_KOPF.test(z) && z.length <= 50);
+      const neu: Teil = { titel: null, mal: null, zeilen: [] };
+      if (k >= 0) {
+        alt.zeilen.push(...seit.slice(0, k));
+        Object.assign(neu, teilKopf(seit[k]));
+        neu.zeilen.push(...seit.slice(k + 1));
+      } else {
+        alt.zeilen.push(...seit.slice(0, -1));
+        neu.zeilen.push(...seit.slice(-1));
+      }
+      teile.push(neu);
+    }
+    teile[teile.length - 1].zeilen.push(zeilen[i]);
+    if (ist[i]) letzteRunde = i;
+  }
+
+  return {
+    vorher: zeilen.slice(0, start),
+    teile: teile.map((t, n) => {
+      const aus: string[] = [];
+      let nr = 0;
+      // Gleiche Runde direkt hintereinander: eine Zeile «Rd 7–9».
+      let gleich: { von: number; text: string } | null = null;
+      const schreiben = () => {
+        if (gleich) aus.push(`Rd ${gleich.von}${nr > gleich.von ? `–${nr}` : ""}: ${gleich.text}`);
+        gleich = null;
+      };
+      for (const z of t.zeilen) {
+        if (istRundeOhneNummer(z)) {
+          nr++;
+          if (gleich && gleich.text.toLowerCase() === z.toLowerCase()) continue;
+          if (gleich) {
+            nr--;
+            schreiben();
+            nr++;
+          }
+          gleich = { von: nr, text: z };
+        } else {
+          schreiben();
+          aus.push(z);
+        }
+      }
+      schreiben();
+      return { titel: t.titel ?? (n === 0 ? "Hauptteil" : `Teil ${n + 1}`), mal: t.mal, text: aus.join("\n"), runden: nr };
+    }),
+  };
+}
+
 const OBJEKT_WOERTER: [string, RegExp][] = [
   ["Amigurumi", /amigurumi|kuschel(?:tier|freund)|stofftier|plüschtier|figur\b|\blamm\b|\blamb\b|\bschaf\b|sheep|osterhase|hase\b|bunny|teddy|frosch|osterfreund|mini-?freund/i],
   ["Mütze", /mütze|beanie|\bhat\b/i],
@@ -482,6 +586,18 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
     };
   });
 
+  // Keine nummerierten Runden gefunden: Runden ohne Nummer suchen (Blogs). Dann ersetzt das die Abschnitte.
+  if (!sections.some((a) => a.rounds)) {
+    const o = anleitungOhneNummern(text.split("\n").map((z) => z.trim()).filter(Boolean));
+    if (o) {
+      sections.splice(0, sections.length, ...o.teile.map((t, i) => ({
+        id: `a${i + 1}`, title: kurz(t.titel, 120), text: t.text, repeats: t.mal, repeatLabel: t.mal ? "Stück" : null, rounds: t.runden,
+      })));
+      const punkte = o.vorher.filter((z) => /^[·•]/.test(z)).map((z) => z.replace(/^[·•]\s*/, ""));
+      if (punkte.length) info.push(`Vor dem Start\n${punkte.join("\n")}`);
+    }
+  }
+
   // Zuerst Titel und Beschreibung, erst dann Hinweise und Text (dort stehen oft Technik-Tipps wie «für Amigurumi»).
   const object = objektAus([grund.title, title, description].filter(Boolean).join(" ")) ?? objektAus(info.join(" ")) ?? objektAus(text.slice(0, 1500));
   const ergebnis: Entwurf = {
@@ -493,6 +609,8 @@ export function entwurfAusText(roh: string, grund: Partial<PatternEingabe>): Ent
   };
   if (object) ergebnis.object = object;
   if (!titelGefunden && title) ergebnis.title = title;
+  // Werbezeilen in Sternchen («*** Buy the ad-free PDF HERE ***») gehören nicht in die Beschreibung.
+  if (description) description = description.replace(/\*{3}[^*]*\*{3}\s*/g, "").trim() || null;
   if (description) ergebnis.description = description;
   if (info.length) ergebnis.info = kurz(info.join("\n\n"), 5000);
   if (yarns.length) ergebnis.yarns = yarns;
@@ -571,10 +689,50 @@ export function istInterneAdresse(ip: string): boolean {
   );
 }
 
+const BENANNT: Record<string, string> = { mdash: "—", ndash: "–", hellip: "…", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", times: "×", deg: "°" };
 const entities = (s: string) =>
   s
-    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)));
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&nbsp;/g, " ").replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&([a-z]+);/gi, (m, n: string) => BENANNT[n.toLowerCase()] ?? m)
+    .replace(/&amp;/g, "&");
+
+/** Vorschaubild einer Webseite (og:image) als https-Adresse, oder null. Wird nur verlinkt, nicht kopiert. */
+export function seitenBild(html: string, seite: URL): string | null {
+  const roh = meta(html, "og:image") ?? meta(html, "og:image:url") ?? meta(html, "twitter:image");
+  if (!roh) return null;
+  try {
+    const url = new URL(roh, seite);
+    if (url.protocol === "http:") url.protocol = "https:";
+    return url.protocol === "https:" && url.toString().length <= 1000 ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Titel einer Webseite fürs Pattern: Seitenname am Ende weg («Bee — Hooked by Robin» bei hookedbyrobin.com),
+ * Vorsätze wie «How to crochet the» und «Free … Pattern» am Ende weg.
+ */
+export function seitenTitel(html: string, host: string): string | null {
+  const roh = meta(html, "og:title") ?? html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1];
+  if (!roh) return null;
+  let t = entities(roh).replace(/\s+/g, " ").trim();
+  const nurBuchstaben = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const teile = t.split(/\s+[—–|·]\s+|\s+-\s+/);
+  if (teile.length > 1 && host.replace(/^www\./, "").split(".")[0].length > 3) {
+    const h = nurBuchstaben(host.replace(/^www\./, "").split(".")[0]);
+    const rest = teile.filter((x) => !(nurBuchstaben(x).includes(h) || h.includes(nurBuchstaben(x))));
+    if (rest.length) t = rest.join(" – ");
+  }
+  t = t
+    .replace(/^(?:how to\s+)?(?:crochet|knit|make)\s+(?:(?:a|an|the|this|your)\s+)?/i, "")
+    .replace(/\s*[:(\[]?\s*(?:free\s+)?(?:(?:crochet|knitting|knit)\s+)?(?:pattern|anleitung)s?\s*(?:[-–]\s*free)?[)\]]?$/i, "")
+    .replace(/[\s–\-|:·]+$/, "")
+    .trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : null;
+}
 
 export function meta(html: string, name: string): string | null {
   const re = new RegExp(`<meta[^>]+(?:property|name)=["']${name}["'][^>]*content=["']([^"']*)["']|<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name)=["']${name}["']`, "i");

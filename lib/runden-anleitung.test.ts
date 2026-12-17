@@ -42,3 +42,12 @@ describe("rundenAnleitung", () => {
     expect(rundenName("R 1: 20 M")).toBe("Reihe");
   });
 });
+
+describe("Hinweise zwischen Runden", () => {
+  it("gehören zur nächsten Runde, Abschluss zur letzten", () => {
+    const { runden } = rundenAnleitung("Rd 1–2: 30 fM\nFarbwechsel zu Schwarz\nRd 3: 30 fM\nKörper füllen\nRd 4: 6 Abn (6)\nFaden durchziehen.");
+    expect(runden[1]).toEqual({ von: 3, bis: 3, text: "30 fM", vorher: "Farbwechsel zu Schwarz" });
+    expect(runden[2].vorher).toBe("Körper füllen");
+    expect(runden[2].text).toBe("6 Abn (6)\nFaden durchziehen.");
+  });
+});

@@ -34,6 +34,8 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
   // Abschnitte zählen oft weiter («Mitte: Rd 8–19»): Zähler 0 = erste Runde im Text.
   const nr = (anleitung.runden[0]?.von ?? 1) + (s?.round ?? 0);
   const zeile = s?.done ? null : eintragFuer(anleitung.runden, nr);
+  // Hinweis vor der Runde nur in ihrer ersten Runde («Rd 10–11» → nur in Runde 10).
+  const zuerst = zeile && nr === zeile.von ? zeile.vorher : null;
   const naechste = zeile && (!a?.rounds || (s?.round ?? 0) + 1 < a.rounds) ? eintragFuer(anleitung.runden, nr + 1) : null;
 
   useEffect(() => {
@@ -88,15 +90,21 @@ export default function Arbeitsmodus({ projekt, notizen, fotos, garne }: { proje
         <p className="text-sm font-medium text-sand-800">{a.title}{s?.done ? ", erledigt" : ""}</p>
         {zeile && !ganzerText ? (
           <>
-            {anleitung.einleitung && <p className="text-[13px] text-sand-800 whitespace-pre-line">{anleitung.einleitung}</p>}
+            {anleitung.einleitung && nr === anleitung.runden[0]?.von && <p className="text-[13px] text-sand-800 whitespace-pre-line">{anleitung.einleitung}</p>}
             <p className="text-[15px] font-semibold">
               {name} {nr}
               {zeile.bis > zeile.von && <span className="font-normal text-sand-800"> ({zeile.von}–{zeile.bis})</span>}
             </p>
+            {zuerst && (
+              <p className="rounded-md bg-gelb-100 px-3 py-2 text-[15px] whitespace-pre-line">
+                <span className="font-semibold">Zuerst:</span> {zuerst}
+              </p>
+            )}
             <p className="font-display text-[30px] leading-9 font-bold tracking-tight whitespace-pre-line">{zeile.text}</p>
             {naechste && (
               <p className="text-[13px] text-sand-800 whitespace-pre-line">
-                <span className="font-semibold">Danach, {name} {nr + 1}:</span> {naechste === zeile ? "gleich wie jetzt" : naechste.text}
+                <span className="font-semibold">Danach, {name} {nr + 1}:</span>{" "}
+                {naechste === zeile ? "gleich wie jetzt" : `${naechste.vorher ? `${naechste.vorher.replace(/\n/g, ", ")} → ` : ""}${naechste.text}`}
               </p>
             )}
           </>

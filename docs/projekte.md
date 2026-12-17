@@ -44,7 +44,9 @@ Tabellen: `projects` (Stand als JSON in `state`), `project_notes`.
 - Steht im Text eines Abschnitts pro Zeile eine Rundenangabe («Rd 1: 6 fM in den Magic Ring (6)», «Rd 8–19: 42 fM»,
   «R 3», «Row 4»), zeigt der Arbeitsmodus **nur die Anweisung der aktuellen Runde** gross, darunter klein «Danach,
   Runde …». Mit «+» kommt die nächste Runde. Text vor der ersten Rundenangabe steht klein darüber (gilt für alle Runden),
-  Zeilen ohne Angabe gehören zur Runde davor. «Ganzen Abschnitt zeigen» zeigt den ganzen Text.
+  Hinweise zwischen zwei Runden («Change to black», «Körper füllen») stehen gelb als «Zuerst:» bei der nächsten Runde
+  (und in der Vorschau «Danach»); klein geschriebene Fortsetzungen gehören zur Runde davor, Text nach der letzten
+  Runde auch. «Ganzen Abschnitt zeigen» zeigt den ganzen Text.
 - Der Zähler heisst dann «Fertig» (er zählt fertige Runden). Zählt der Text über Abschnitte weiter («Mitte: Rd 8–19»),
   entspricht «Fertig 0» der ersten Runde im Text (Runde 8).
 - Ohne Rundenangaben bleibt alles wie vorher (ganzer Text, Zähler «Runde»). Logik: `lib/runden-anleitung.ts`.
