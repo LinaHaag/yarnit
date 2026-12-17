@@ -1,0 +1,8707 @@
+{
+ "beschreibung": "Garne aus dem Schweizer Handel mit echtem Strichcode (EAN) pro Farbe. Farbnamen von Manor (keine Farbnummer des Herstellers). Nicht erfunden: fehlende Werte sind null.",
+ "quelle": "Manor, https://www.manor.ch (Shop-Seite pro Farbe, Strichcode aus den Produktdaten)",
+ "abgerufen": "2026-12-17",
+ "anzahl": 386,
+ "garne": [
+  {
+   "barcode": "4014816307174",
+   "brand": "Austermann",
+   "name": "Cornwall Linen",
+   "colorName": "Brombeere",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 100,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 85
+    },
+    {
+     "material": "Leinen",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#811453",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262094"
+  },
+  {
+   "barcode": "4014816307051",
+   "brand": "Austermann",
+   "name": "Cornwall Linen",
+   "colorName": "Camel",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 100,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 85
+    },
+    {
+     "material": "Leinen",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#b67823",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262092"
+  },
+  {
+   "barcode": "4014816307075",
+   "brand": "Austermann",
+   "name": "Cornwall Linen",
+   "colorName": "Kühles Braun",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 100,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 85
+    },
+    {
+     "material": "Leinen",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#7f6a5d",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262093"
+  },
+  {
+   "barcode": "0077540966417",
+   "brand": "DMC",
+   "name": "Natura Happy Cotton",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 20,
+   "meters": 43,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10004004243"
+  },
+  {
+   "barcode": "0077540248483",
+   "brand": "DMC",
+   "name": "Spécial Dentelles No. 80",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 5,
+   "meters": null,
+   "fiber": [],
+   "needleMm": null,
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11385101"
+  },
+  {
+   "barcode": "3357995007246",
+   "brand": "DMC",
+   "name": "Super Happy Chenille",
+   "colorName": "Dunkelgrau",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 300,
+   "meters": 93,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 10,
+    "max": 10.5
+   },
+   "colorHex": "#424141",
+   "sourceUrl": "https://www.manor.ch/de/p/10001428966"
+  },
+  {
+   "barcode": "3357995007307",
+   "brand": "DMC",
+   "name": "Super Happy Chenille",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 300,
+   "meters": 93,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 10,
+    "max": 10.5
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/10001428969"
+  },
+  {
+   "barcode": "4036014282640",
+   "brand": "Gründl",
+   "name": "Corsica II",
+   "colorName": "Blau 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 100,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": "#264c87",
+   "sourceUrl": "https://www.manor.ch/de/p/10001958293"
+  },
+  {
+   "barcode": "4036014282602",
+   "brand": "Gründl",
+   "name": "Corsica II",
+   "colorName": "Gelb 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 100,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/10001958289"
+  },
+  {
+   "barcode": "4036014282664",
+   "brand": "Gründl",
+   "name": "Corsica II",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 100,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/10001958295"
+  },
+  {
+   "barcode": "4036014282633",
+   "brand": "Gründl",
+   "name": "Corsica II",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 100,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": "#d97c7a",
+   "sourceUrl": "https://www.manor.ch/de/p/10001958292"
+  },
+  {
+   "barcode": "4036014325330",
+   "brand": "Gründl",
+   "name": "Fantasia",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 150,
+   "meters": 270,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 64
+    },
+    {
+     "material": "Polyester",
+     "percent": 15
+    },
+    {
+     "material": "Wolle",
+     "percent": 13
+    },
+    {
+     "material": "Mohair",
+     "percent": 8
+    }
+   ],
+   "needleMm": null,
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262101"
+  },
+  {
+   "barcode": "4036014141619",
+   "brand": "Gründl",
+   "name": "Super Soxx",
+   "colorName": "Aubergine",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 50,
+   "meters": 200,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#370028",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530305"
+  },
+  {
+   "barcode": "4036014116877",
+   "brand": "Gründl",
+   "name": "Super Soxx",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 50,
+   "meters": 200,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530301"
+  },
+  {
+   "barcode": "4036014141572",
+   "brand": "Gründl",
+   "name": "Super Soxx",
+   "colorName": "Bordeaux",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 50,
+   "meters": 200,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#800000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530304"
+  },
+  {
+   "barcode": "4036014116631",
+   "brand": "Gründl",
+   "name": "Super Soxx",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 50,
+   "meters": 200,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530302"
+  },
+  {
+   "barcode": "4036014116693",
+   "brand": "Gründl",
+   "name": "Super Soxx",
+   "colorName": "Petroleumblau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 50,
+   "meters": 200,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#1d4851",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530306"
+  },
+  {
+   "barcode": "4036014141541",
+   "brand": "Gründl",
+   "name": "Super Soxx",
+   "colorName": "Senfgelb",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 50,
+   "meters": 200,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#ffdb58",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530303"
+  },
+  {
+   "barcode": "4033493385350",
+   "brand": "Lana Grossa",
+   "name": "Basics Rinubow",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 110,
+   "meters": 230,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262099"
+  },
+  {
+   "barcode": "4033493385367",
+   "brand": "Lana Grossa",
+   "name": "Basics Rinubow",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 110,
+   "meters": 230,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262100"
+  },
+  {
+   "barcode": "4033493372916",
+   "brand": "Lana Grossa",
+   "name": "Basics Rinubow",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 110,
+   "meters": 230,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262098"
+  },
+  {
+   "barcode": "4033493372893",
+   "brand": "Lana Grossa",
+   "name": "Basics Rinubow",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 110,
+   "meters": 230,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262097"
+  },
+  {
+   "barcode": "4033493372886",
+   "brand": "Lana Grossa",
+   "name": "Basics Rinubow",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 110,
+   "meters": 230,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262096"
+  },
+  {
+   "barcode": "7611862171574",
+   "brand": "Lang Yarns",
+   "name": "Golf",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 125,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550037"
+  },
+  {
+   "barcode": "7611862171598",
+   "brand": "Lang Yarns",
+   "name": "Golf",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 125,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550038"
+  },
+  {
+   "barcode": "7611862055317",
+   "brand": "Lang Yarns",
+   "name": "Golf",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 125,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550017"
+  },
+  {
+   "barcode": "7611862171550",
+   "brand": "Lang Yarns",
+   "name": "Golf",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 125,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#c89297",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550036"
+  },
+  {
+   "barcode": "7611862165160",
+   "brand": "Lang Yarns",
+   "name": "Malou Light",
+   "colorName": null,
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550406"
+  },
+  {
+   "barcode": "7611862165184",
+   "brand": "Lang Yarns",
+   "name": "Malou Light",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550407"
+  },
+  {
+   "barcode": "7611862165047",
+   "brand": "Lang Yarns",
+   "name": "Malou Light",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550401"
+  },
+  {
+   "barcode": "7611862165061",
+   "brand": "Lang Yarns",
+   "name": "Malou Light",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550402"
+  },
+  {
+   "barcode": "7611862179907",
+   "brand": "Lang Yarns",
+   "name": "Malou Light",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550413"
+  },
+  {
+   "barcode": "7611862180026",
+   "brand": "Lang Yarns",
+   "name": "Malou Light",
+   "colorName": "Türkisblau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#3d7c6b",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550416"
+  },
+  {
+   "barcode": "7611862165429",
+   "brand": "Lang Yarns",
+   "name": "Malou Light",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [],
+   "needleMm": {
+    "min": 4.5,
+    "max": 5
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550412"
+  },
+  {
+   "barcode": "7611862026690",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Anthrazit",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#31302f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550103"
+  },
+  {
+   "barcode": "7611862072260",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550141"
+  },
+  {
+   "barcode": "7611862026683",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550102"
+  },
+  {
+   "barcode": "7611862109720",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550133"
+  },
+  {
+   "barcode": "7611862026836",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550108"
+  },
+  {
+   "barcode": "7611862026867",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Blau 1",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#264c87",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550132"
+  },
+  {
+   "barcode": "7611862163647",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Blau 3",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#378396",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550138"
+  },
+  {
+   "barcode": "7611862072147",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Dunkelgrau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#424141",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550134"
+  },
+  {
+   "barcode": "7611862026959",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Dunkelrot",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#730800",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550124"
+  },
+  {
+   "barcode": "7611862133695",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550142"
+  },
+  {
+   "barcode": "7611862140389",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/10001461264"
+  },
+  {
+   "barcode": "7611862289965",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10001461265"
+  },
+  {
+   "barcode": "7611862026782",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550107"
+  },
+  {
+   "barcode": "7611862026874",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Marine",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#000080",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550110"
+  },
+  {
+   "barcode": "7611862163623",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Mint",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#caeee1",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550137"
+  },
+  {
+   "barcode": "7611862163586",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Puderrosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#ffe4e1",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550140"
+  },
+  {
+   "barcode": "7611862163548",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550136"
+  },
+  {
+   "barcode": "7611862133671",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550135"
+  },
+  {
+   "barcode": "7611862026676",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550101"
+  },
+  {
+   "barcode": "7611862027031",
+   "brand": "Lang Yarns",
+   "name": "Merino 150",
+   "colorName": "Weiss 1",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#ffffff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11550114"
+  },
+  {
+   "barcode": "7611862181122",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575035"
+  },
+  {
+   "barcode": "7611862051180",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575015"
+  },
+  {
+   "barcode": "7611862051623",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Dunkelgrau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#424141",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575014"
+  },
+  {
+   "barcode": "7611862161803",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575030"
+  },
+  {
+   "barcode": "7611862181160",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575037"
+  },
+  {
+   "barcode": "7611862125744",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Sand",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#e0cda9",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575029"
+  },
+  {
+   "barcode": "7611862051135",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Schwarz",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#000000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575013"
+  },
+  {
+   "barcode": "7611862051128",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575001"
+  },
+  {
+   "barcode": "7611862071911",
+   "brand": "Lang Yarns",
+   "name": "Merino 70",
+   "colorName": "Weiss 2",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 70,
+   "fiber": [
+    {
+     "material": "Merino",
+     "percent": 98
+    },
+    {
+     "material": "Polyester",
+     "percent": 2
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#ffffff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11575019"
+  },
+  {
+   "barcode": "7611862238260",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/10000011092"
+  },
+  {
+   "barcode": "7611862138577",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Frühlingsgrün",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#00ff7f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11572601"
+  },
+  {
+   "barcode": "7611862178931",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11572615"
+  },
+  {
+   "barcode": "7611862138652",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11572602"
+  },
+  {
+   "barcode": "7611862256158",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001461270"
+  },
+  {
+   "barcode": "7611862138775",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Petroleumblau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#1d4851",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11572607"
+  },
+  {
+   "barcode": "7611862138713",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11572605"
+  },
+  {
+   "barcode": "7611862138690",
+   "brand": "Lang Yarns",
+   "name": "Mille Colori Baby",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 190,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11572604"
+  },
+  {
+   "barcode": "7611862257964",
+   "brand": "Lang Yarns",
+   "name": "Quattro Color",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11543908"
+  },
+  {
+   "barcode": "7611862257940",
+   "brand": "Lang Yarns",
+   "name": "Quattro Color",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11543907"
+  },
+  {
+   "barcode": "7640183948558",
+   "brand": "Manor Home",
+   "name": "Aurora",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Mohair",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10000521653"
+  },
+  {
+   "barcode": "7640183948572",
+   "brand": "Manor Home",
+   "name": "Aurora",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Mohair",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10000521655"
+  },
+  {
+   "barcode": "7640163453553",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Anthrazit",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#31302f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548015"
+  },
+  {
+   "barcode": "7640163453560",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Aubergine",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#370028",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548016"
+  },
+  {
+   "barcode": "7630822204954",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 102,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10001846056"
+  },
+  {
+   "barcode": "7640158820773",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548001"
+  },
+  {
+   "barcode": "7630822208914",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 102,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10003750875"
+  },
+  {
+   "barcode": "7640158820858",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Dunkelgrün",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#434c33",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548009"
+  },
+  {
+   "barcode": "7640158820841",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548008"
+  },
+  {
+   "barcode": "7630822204985",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Hellbraun",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 102,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#8b6c42",
+   "sourceUrl": "https://www.manor.ch/de/p/10001846059"
+  },
+  {
+   "barcode": "7640163453546",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Hellgrau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#cecece",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548014"
+  },
+  {
+   "barcode": "7640158820810",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548005"
+  },
+  {
+   "barcode": "7640158820834",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548007"
+  },
+  {
+   "barcode": "7640158820780",
+   "brand": "Manor Home",
+   "name": "Biba",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": null,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548002"
+  },
+  {
+   "barcode": "7611862371240",
+   "brand": "Manor Home",
+   "name": "Clea",
+   "colorName": "Olivegrün",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 95,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 47
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 42
+    },
+    {
+     "material": "Polyester",
+     "percent": 6
+    },
+    {
+     "material": "Polyamid",
+     "percent": 5
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 6
+   },
+   "colorHex": "#808000",
+   "sourceUrl": "https://www.manor.ch/de/p/10003627671"
+  },
+  {
+   "barcode": "7611862089619",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Anthrazit",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#31302f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546314"
+  },
+  {
+   "barcode": "7611862089596",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546302"
+  },
+  {
+   "barcode": "7611862089534",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546304"
+  },
+  {
+   "barcode": "7611862089459",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Bordeaux",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#800000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546312"
+  },
+  {
+   "barcode": "7611862089718",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Dunkel Olivgrün ",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#556b2f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546317"
+  },
+  {
+   "barcode": "7611862089633",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Ecru",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#dabc94",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546315"
+  },
+  {
+   "barcode": "7611862089398",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546305"
+  },
+  {
+   "barcode": "7611862089558",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546306"
+  },
+  {
+   "barcode": "7611862089695",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Kiwi",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#7fdd4c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546316"
+  },
+  {
+   "barcode": "7611862089497",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546309"
+  },
+  {
+   "barcode": "7611862089510",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Marine",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#000080",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546307"
+  },
+  {
+   "barcode": "7611862089473",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546303"
+  },
+  {
+   "barcode": "7611862089435",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546311"
+  },
+  {
+   "barcode": "7611862173288",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Sand",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#e0cda9",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546318"
+  },
+  {
+   "barcode": "7611862089572",
+   "brand": "Manor Home",
+   "name": "Como",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546301"
+  },
+  {
+   "barcode": "7640126728049",
+   "brand": "Manor Home",
+   "name": "De Luxe",
+   "colorName": "Gold",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": null,
+   "meters": null,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#ffd700",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548302"
+  },
+  {
+   "barcode": "7640126728032",
+   "brand": "Manor Home",
+   "name": "De Luxe",
+   "colorName": "Silber",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": null,
+   "meters": null,
+   "fiber": [],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#d7d7d6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548301"
+  },
+  {
+   "barcode": "7640173279334",
+   "brand": "Manor Home",
+   "name": "Ela",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [],
+   "needleMm": {
+    "min": 7,
+    "max": 7
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11521902"
+  },
+  {
+   "barcode": "7640173279341",
+   "brand": "Manor Home",
+   "name": "Ela",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [],
+   "needleMm": {
+    "min": 7,
+    "max": 7
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11521903"
+  },
+  {
+   "barcode": "7640173279365",
+   "brand": "Manor Home",
+   "name": "Ela",
+   "colorName": "Bordeaux",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [],
+   "needleMm": {
+    "min": 7,
+    "max": 7
+   },
+   "colorHex": "#800000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11521904"
+  },
+  {
+   "barcode": "7640173279327",
+   "brand": "Manor Home",
+   "name": "Ela",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [],
+   "needleMm": {
+    "min": 7,
+    "max": 7
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11521901"
+  },
+  {
+   "barcode": "7640183941481",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Anthrazit",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#31302f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545528"
+  },
+  {
+   "barcode": "7612136036100",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Azurblau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#f0ffff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545510"
+  },
+  {
+   "barcode": "7612136048882",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545522"
+  },
+  {
+   "barcode": "7612136036148",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545521"
+  },
+  {
+   "barcode": "7640183941474",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Bordeaux",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#800000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545527"
+  },
+  {
+   "barcode": "7612136036070",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Ecru",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#dabc94",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545501"
+  },
+  {
+   "barcode": "7640183941467",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545526"
+  },
+  {
+   "barcode": "7640163451900",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Hellbraun",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#8b6c42",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545507"
+  },
+  {
+   "barcode": "7640163451948",
+   "brand": "Manor Home",
+   "name": "Everest",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 200,
+   "meters": 360,
+   "fiber": [],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11545505"
+  },
+  {
+   "barcode": "7611862188992",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Anthrazit",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#31302f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11578903"
+  },
+  {
+   "barcode": "7611862189012",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11578902"
+  },
+  {
+   "barcode": "7611862224119",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Dunkelblau",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#00008b",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11578911"
+  },
+  {
+   "barcode": "7611862189005",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Elfenbein",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11578901"
+  },
+  {
+   "barcode": "7611862244018",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Gold",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#ffd700",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11578913"
+  },
+  {
+   "barcode": "7611862205118",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Hellgrau",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#cecece",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11578907"
+  },
+  {
+   "barcode": "7611862371103",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Hellorange",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#e5593e",
+   "sourceUrl": "https://www.manor.ch/de/p/10003626610"
+  },
+  {
+   "barcode": "7611862313455",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/10001209656"
+  },
+  {
+   "barcode": "7611862188978",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11578904"
+  },
+  {
+   "barcode": "7611862331343",
+   "brand": "Manor Home",
+   "name": "Flavia",
+   "colorName": "Türkisblau",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 50,
+   "meters": 75,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 87
+    },
+    {
+     "material": "Polyamid",
+     "percent": 13
+    }
+   ],
+   "needleMm": {
+    "min": 8,
+    "max": 9
+   },
+   "colorHex": "#3d7c6b",
+   "sourceUrl": "https://www.manor.ch/de/p/10002111504"
+  },
+  {
+   "barcode": "7611862275845",
+   "brand": "Manor Home",
+   "name": "Flavia Dégradé",
+   "colorName": "Dunkelrot",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 260,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 74
+    },
+    {
+     "material": "Polyamid",
+     "percent": 26
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#730800",
+   "sourceUrl": "https://www.manor.ch/de/p/10000416273"
+  },
+  {
+   "barcode": "7640126726557",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548818"
+  },
+  {
+   "barcode": "7640126726489",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Dunkelblau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#00008b",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548811"
+  },
+  {
+   "barcode": "7640183941498",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Elfenbein",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548827"
+  },
+  {
+   "barcode": "7640163451672",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548820"
+  },
+  {
+   "barcode": "7640163451658",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548824"
+  },
+  {
+   "barcode": "7640163451627",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548822"
+  },
+  {
+   "barcode": "7640126726427",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548805"
+  },
+  {
+   "barcode": "7640126726458",
+   "brand": "Manor Home",
+   "name": "Florence",
+   "colorName": "Violett",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 118,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6.5
+   },
+   "colorHex": "#613376",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548808"
+  },
+  {
+   "barcode": "7640163452327",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546117"
+  },
+  {
+   "barcode": "7640137334215",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Bordeaux",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#800000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546106"
+  },
+  {
+   "barcode": "7640137334291",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546114"
+  },
+  {
+   "barcode": "7640137334277",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Grün 1",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#008000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546112"
+  },
+  {
+   "barcode": "7640137334192",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Rost",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#b7410e",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546104"
+  },
+  {
+   "barcode": "7640137334208",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546105"
+  },
+  {
+   "barcode": "7640137334185",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Senfgelb",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#ffdb58",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546103"
+  },
+  {
+   "barcode": "7640137334246",
+   "brand": "Manor Home",
+   "name": "Furbetto",
+   "colorName": "Violett",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": "#613376",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11546109"
+  },
+  {
+   "barcode": "7630822202998",
+   "brand": "Manor Home",
+   "name": "Island Batik",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 100,
+   "meters": 260,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001411563"
+  },
+  {
+   "barcode": "7630822203025",
+   "brand": "Manor Home",
+   "name": "Island Batik",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 100,
+   "meters": 260,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001411564"
+  },
+  {
+   "barcode": "7630822203018",
+   "brand": "Manor Home",
+   "name": "Island Batik",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 100,
+   "meters": 260,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001411565"
+  },
+  {
+   "barcode": "7630822203001",
+   "brand": "Manor Home",
+   "name": "Island Batik",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 100,
+   "meters": 260,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001411566"
+  },
+  {
+   "barcode": "7611862347566",
+   "brand": "Manor Home",
+   "name": "Janine",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 70
+    },
+    {
+     "material": "Alpaka",
+     "percent": 30
+    }
+   ],
+   "needleMm": {
+    "min": 7,
+    "max": 7
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/10002846775"
+  },
+  {
+   "barcode": "7611862347573",
+   "brand": "Manor Home",
+   "name": "Janine",
+   "colorName": "Weinrot",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 70
+    },
+    {
+     "material": "Alpaka",
+     "percent": 30
+    }
+   ],
+   "needleMm": {
+    "min": 7,
+    "max": 7
+   },
+   "colorHex": "#ac1e44",
+   "sourceUrl": "https://www.manor.ch/de/p/10002846776"
+  },
+  {
+   "barcode": "7640183941443",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Anthrazit",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#31302f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548424"
+  },
+  {
+   "barcode": "7640126727950",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548416"
+  },
+  {
+   "barcode": "7640126727882",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548409"
+  },
+  {
+   "barcode": "7640163451788",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Ecru",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#dabc94",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548417"
+  },
+  {
+   "barcode": "7640126727820",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548403"
+  },
+  {
+   "barcode": "7640163451771",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548421"
+  },
+  {
+   "barcode": "7640163451764",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548420"
+  },
+  {
+   "barcode": "7640126727844",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548405"
+  },
+  {
+   "barcode": "7640126727868",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548407"
+  },
+  {
+   "barcode": "7640163451795",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Türkisblau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#3d7c6b",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548422"
+  },
+  {
+   "barcode": "7640126727806",
+   "brand": "Manor Home",
+   "name": "Jasmine",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 135,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11548401"
+  },
+  {
+   "barcode": "7611862366772",
+   "brand": "Manor Home",
+   "name": "Kim",
+   "colorName": "Indigo",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 100,
+   "meters": 260,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 88
+    },
+    {
+     "material": "Polyamid",
+     "percent": 12
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 7
+   },
+   "colorHex": "#4b0082",
+   "sourceUrl": "https://www.manor.ch/de/p/10003623802"
+  },
+  {
+   "barcode": "7611862358104",
+   "brand": "Manor Home",
+   "name": "Nadia",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 150,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/10003385417"
+  },
+  {
+   "barcode": "7612136020345",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Blau 1",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#264c87",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530528"
+  },
+  {
+   "barcode": "7640163452822",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Ecru",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#dabc94",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530502"
+  },
+  {
+   "barcode": "7612136020307",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530509"
+  },
+  {
+   "barcode": "7640163452877",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530508"
+  },
+  {
+   "barcode": "7640163452884",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Grün 1",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#008000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530510"
+  },
+  {
+   "barcode": "7640163452846",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Korall",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#a45f4c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530505"
+  },
+  {
+   "barcode": "7640163452839",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Lachs",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#f88e55",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530504"
+  },
+  {
+   "barcode": "7640163452853",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530506"
+  },
+  {
+   "barcode": "7612136019615",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530519"
+  },
+  {
+   "barcode": "7612136019561",
+   "brand": "Manor Home",
+   "name": "Nr. 10",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 250,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 2,
+    "max": 2
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530501"
+  },
+  {
+   "barcode": "7612136019301",
+   "brand": "Manor Home",
+   "name": "Nr. 20",
+   "colorName": "Ecru",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 415,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 1,
+    "max": 1.5
+   },
+   "colorHex": "#dabc94",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530602"
+  },
+  {
+   "barcode": "7612136019295",
+   "brand": "Manor Home",
+   "name": "Nr. 20",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 0,
+   "grams": 50,
+   "meters": 415,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 1,
+    "max": 1.5
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11530601"
+  },
+  {
+   "barcode": "7611862204913",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581804"
+  },
+  {
+   "barcode": "7611862204883",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581801"
+  },
+  {
+   "barcode": "7611862313417",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10001209659"
+  },
+  {
+   "barcode": "7611862224577",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Dunkelgrün",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#434c33",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581815"
+  },
+  {
+   "barcode": "7611862204906",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581803"
+  },
+  {
+   "barcode": "7611862266621",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Ozeangrün",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#2e8b57",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581820"
+  },
+  {
+   "barcode": "7611862244056",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Petroleumblau",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#1d4851",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581818"
+  },
+  {
+   "barcode": "7611862244032",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581816"
+  },
+  {
+   "barcode": "7611862331602",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/10002111505"
+  },
+  {
+   "barcode": "7611862204890",
+   "brand": "Manor Home",
+   "name": "Pisa",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 80,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 50
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 5.5,
+    "max": 6
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11581802"
+  },
+  {
+   "barcode": "7611862297694",
+   "brand": "Manor Home",
+   "name": "Zoe",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 100,
+   "meters": 60,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 9,
+    "max": 9
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10000814758"
+  },
+  {
+   "barcode": "7611862297670",
+   "brand": "Manor Home",
+   "name": "Zoe",
+   "colorName": "Jeans",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 100,
+   "meters": 60,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 9,
+    "max": 9
+   },
+   "colorHex": "#6f8faf",
+   "sourceUrl": "https://www.manor.ch/de/p/10000814756"
+  },
+  {
+   "barcode": "7611862297663",
+   "brand": "Manor Home",
+   "name": "Zoe",
+   "colorName": "Olivegrün",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 100,
+   "meters": 60,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 9,
+    "max": 9
+   },
+   "colorHex": "#808000",
+   "sourceUrl": "https://www.manor.ch/de/p/10000814755"
+  },
+  {
+   "barcode": "7611862297687",
+   "brand": "Manor Home",
+   "name": "Zoe",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 6,
+   "grams": 100,
+   "meters": 60,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 9,
+    "max": 9
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10000814757"
+  },
+  {
+   "barcode": "4065166054782",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811041"
+  },
+  {
+   "barcode": "4050051531936",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811028"
+  },
+  {
+   "barcode": "4003855374353",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811027"
+  },
+  {
+   "barcode": "4050051566303",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Dunkelblau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#00008b",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811031"
+  },
+  {
+   "barcode": "4051271166748",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Flieder",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811036"
+  },
+  {
+   "barcode": "4065166014960",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811040"
+  },
+  {
+   "barcode": "4050051543786",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811030"
+  },
+  {
+   "barcode": "4065166054805",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Mint",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#caeee1",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811042"
+  },
+  {
+   "barcode": "4050051571222",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Nature",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811032"
+  },
+  {
+   "barcode": "4051271166755",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Pistaziengrün",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#bef574",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811037"
+  },
+  {
+   "barcode": "4065166014953",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811039"
+  },
+  {
+   "barcode": "4050051543762",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811029"
+  },
+  {
+   "barcode": "4051271158170",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Senfgelb",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#ffdb58",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811034"
+  },
+  {
+   "barcode": "4050051571253",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Silber",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#d7d7d6",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811033"
+  },
+  {
+   "barcode": "4065166014939",
+   "brand": "Rico Design",
+   "name": "Baby Classic DK",
+   "colorName": "Vanilla",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 165,
+   "fiber": [
+    {
+     "material": "Polyacryl",
+     "percent": 50
+    },
+    {
+     "material": "Polyamid",
+     "percent": 50
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#e1ce9a",
+   "sourceUrl": "https://www.manor.ch/de/p/10003811038"
+  },
+  {
+   "barcode": "4065166057158",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Aquamarine",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#1a384e",
+   "sourceUrl": "https://www.manor.ch/de/p/10003079957"
+  },
+  {
+   "barcode": "4065166039109",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10002164203"
+  },
+  {
+   "barcode": "4065166039130",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/10002164206"
+  },
+  {
+   "barcode": "4065166039079",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10002162900"
+  },
+  {
+   "barcode": "4065166039116",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/10002164204"
+  },
+  {
+   "barcode": "4065166039000",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Creme",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#fffdd0",
+   "sourceUrl": "https://www.manor.ch/de/p/10002162893"
+  },
+  {
+   "barcode": "4065166058841",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 55,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10003079963"
+  },
+  {
+   "barcode": "4065166039086",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10002164201"
+  },
+  {
+   "barcode": "4065166039093",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/10002164202"
+  },
+  {
+   "barcode": "4065166057172",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Marine",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#000080",
+   "sourceUrl": "https://www.manor.ch/de/p/10003079959"
+  },
+  {
+   "barcode": "4065166039017",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Nature",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/10002162894"
+  },
+  {
+   "barcode": "4065166058834",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 55,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/10003079962"
+  },
+  {
+   "barcode": "4065166058827",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 50,
+   "meters": 55,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/10003079961"
+  },
+  {
+   "barcode": "4065166039031",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10002162896"
+  },
+  {
+   "barcode": "4065166039055",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/10002162898"
+  },
+  {
+   "barcode": "4065166057141",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/10003079956"
+  },
+  {
+   "barcode": "4065166057165",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Türkisblau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#3d7c6b",
+   "sourceUrl": "https://www.manor.ch/de/p/10003079958"
+  },
+  {
+   "barcode": "4065166039024",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Vanilla",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#e1ce9a",
+   "sourceUrl": "https://www.manor.ch/de/p/10002162895"
+  },
+  {
+   "barcode": "4065166039062",
+   "brand": "Rico Design",
+   "name": "Chenillove",
+   "colorName": "Violett",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#613376",
+   "sourceUrl": "https://www.manor.ch/de/p/10002162899"
+  },
+  {
+   "barcode": "4065166088572",
+   "brand": "Rico Design",
+   "name": "Chenillove Sparkle",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/10003717732"
+  },
+  {
+   "barcode": "4065166088534",
+   "brand": "Rico Design",
+   "name": "Chenillove Sparkle",
+   "colorName": "Aquablau",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#60d0dc",
+   "sourceUrl": "https://www.manor.ch/de/p/10003717729"
+  },
+  {
+   "barcode": "4065166088558",
+   "brand": "Rico Design",
+   "name": "Chenillove Sparkle",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/10003717731"
+  },
+  {
+   "barcode": "4065166088527",
+   "brand": "Rico Design",
+   "name": "Chenillove Sparkle",
+   "colorName": "Creme",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#fffdd0",
+   "sourceUrl": "https://www.manor.ch/de/p/10003717728"
+  },
+  {
+   "barcode": "4065166088541",
+   "brand": "Rico Design",
+   "name": "Chenillove Sparkle",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10003717730"
+  },
+  {
+   "barcode": "4065166088589",
+   "brand": "Rico Design",
+   "name": "Chenillove Sparkle",
+   "colorName": "Violett",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 100,
+   "meters": 110,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 5
+   },
+   "colorHex": "#613376",
+   "sourceUrl": "https://www.manor.ch/de/p/10003717733"
+  },
+  {
+   "barcode": "4065166078627",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Aquablau",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#60d0dc",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384055"
+  },
+  {
+   "barcode": "4065166078689",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Aquamarine",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#1a384e",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384061"
+  },
+  {
+   "barcode": "4065166078566",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Creme",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#fffdd0",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384049"
+  },
+  {
+   "barcode": "4065166078597",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Flieder",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384052"
+  },
+  {
+   "barcode": "4065166078610",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384054"
+  },
+  {
+   "barcode": "4065166078696",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384062"
+  },
+  {
+   "barcode": "4065166078641",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Nature",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384057"
+  },
+  {
+   "barcode": "4065166078573",
+   "brand": "Rico Design",
+   "name": "Chenillove Super Big",
+   "colorName": "Nature",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 300,
+   "meters": 36,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/10003384050"
+  },
+  {
+   "barcode": "4050051574575",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540020"
+  },
+  {
+   "barcode": "4050051550166",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540006"
+  },
+  {
+   "barcode": "4050051574438",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540026"
+  },
+  {
+   "barcode": "4050051574414",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540023"
+  },
+  {
+   "barcode": "4050051559022",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Dunkelrot",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#730800",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540014"
+  },
+  {
+   "barcode": "4050051550067",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540001"
+  },
+  {
+   "barcode": "4050051576920",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Gelb 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540031"
+  },
+  {
+   "barcode": "4050051558995",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Gold",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffd700",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540012"
+  },
+  {
+   "barcode": "4050051574421",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540025"
+  },
+  {
+   "barcode": "4050051550135",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540004"
+  },
+  {
+   "barcode": "4050051576937",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Grün 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#008000",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540032"
+  },
+  {
+   "barcode": "4050051550111",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540008"
+  },
+  {
+   "barcode": "4050051574391",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Lavendel",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#e6e6e6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540024"
+  },
+  {
+   "barcode": "4050051559015",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540013"
+  },
+  {
+   "barcode": "4050051550098",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Melone",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#de9816",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540028"
+  },
+  {
+   "barcode": "4050051550128",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Mint",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#caeee1",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540016"
+  },
+  {
+   "barcode": "4050051574599",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540017"
+  },
+  {
+   "barcode": "4050051574582",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540018"
+  },
+  {
+   "barcode": "4050051574407",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540022"
+  },
+  {
+   "barcode": "4050051576906",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Orange 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffa500",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540029"
+  },
+  {
+   "barcode": "4050051574612",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Petroleumblau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#1d4851",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540021"
+  },
+  {
+   "barcode": "4050051574605",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Pink 2",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffc0cb",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540019"
+  },
+  {
+   "barcode": "4050051550142",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Puderrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffe4e1",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540027"
+  },
+  {
+   "barcode": "4050051550074",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540009"
+  },
+  {
+   "barcode": "4050051550104",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540003"
+  },
+  {
+   "barcode": "4050051550159",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Silber",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#d7d7d6",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540005"
+  },
+  {
+   "barcode": "4050051558988",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Silber 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#c0c0c0",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540011"
+  },
+  {
+   "barcode": "4050051559039",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Waldgrün",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#228b22",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540015"
+  },
+  {
+   "barcode": "4050051550050",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540007"
+  },
+  {
+   "barcode": "4050051558971",
+   "brand": "Rico Design",
+   "name": "Creative Bubble",
+   "colorName": "Weiss 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 85,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffffff",
+   "sourceUrl": "https://www.manor.ch/de/p/p0-11540010"
+  },
+  {
+   "barcode": "4065166038690",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450879"
+  },
+  {
+   "barcode": "4065166038720",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450882"
+  },
+  {
+   "barcode": "4065166038706",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450880"
+  },
+  {
+   "barcode": "4065166038676",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Bordeaux",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#800000",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450877"
+  },
+  {
+   "barcode": "4065166038713",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450881"
+  },
+  {
+   "barcode": "4065166038652",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Creme",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#fffdd0",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450875"
+  },
+  {
+   "barcode": "4065166038669",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450876"
+  },
+  {
+   "barcode": "4065166038683",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Sparks Joy",
+   "colorName": "Violett",
+   "colorCode": null,
+   "weightClass": null,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Polyamid",
+     "percent": 32
+    },
+    {
+     "material": "Alpaka",
+     "percent": 28
+    },
+    {
+     "material": "Schurwolle",
+     "percent": 28
+    },
+    {
+     "material": "Baumwolle",
+     "percent": 8
+    },
+    {
+     "material": "Polyester",
+     "percent": 4
+    }
+   ],
+   "needleMm": null,
+   "colorHex": "#613376",
+   "sourceUrl": "https://www.manor.ch/de/p/10002450878"
+  },
+  {
+   "barcode": "4065166038218",
+   "brand": "Rico Design",
+   "name": "Fashion Alpaca Superfine Heavens",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 5,
+   "grams": 50,
+   "meters": 140,
+   "fiber": [
+    {
+     "material": "Alpaka",
+     "percent": 63
+    },
+    {
+     "material": "Polyamid",
+     "percent": 37
+    }
+   ],
+   "needleMm": {
+    "min": 6,
+    "max": 6
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10002450013"
+  },
+  {
+   "barcode": "4065166032049",
+   "brand": "Rico Design",
+   "name": "Luxury Organic Cotton Silk dk",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 77
+    },
+    {
+     "material": "Seide",
+     "percent": 23
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/10002947285"
+  },
+  {
+   "barcode": "4065166032087",
+   "brand": "Rico Design",
+   "name": "Luxury Organic Cotton Silk dk",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 77
+    },
+    {
+     "material": "Seide",
+     "percent": 23
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10002947289"
+  },
+  {
+   "barcode": "4065166032063",
+   "brand": "Rico Design",
+   "name": "Luxury Organic Cotton Silk dk",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 77
+    },
+    {
+     "material": "Seide",
+     "percent": 23
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10002947287"
+  },
+  {
+   "barcode": "4065166032094",
+   "brand": "Rico Design",
+   "name": "Luxury Organic Cotton Silk dk",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 77
+    },
+    {
+     "material": "Seide",
+     "percent": 23
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/10002947290"
+  },
+  {
+   "barcode": "4065166032056",
+   "brand": "Rico Design",
+   "name": "Luxury Organic Cotton Silk dk",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 77
+    },
+    {
+     "material": "Seide",
+     "percent": 23
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/10002947286"
+  },
+  {
+   "barcode": "4065166032032",
+   "brand": "Rico Design",
+   "name": "Luxury Organic Cotton Silk dk",
+   "colorName": "Sand",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 50,
+   "meters": 120,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 77
+    },
+    {
+     "material": "Seide",
+     "percent": 23
+    }
+   ],
+   "needleMm": {
+    "min": 3.5,
+    "max": 4.5
+   },
+   "colorHex": "#e0cda9",
+   "sourceUrl": "https://www.manor.ch/de/p/10002947284"
+  },
+  {
+   "barcode": "4065166089074",
+   "brand": "Rico Design",
+   "name": "Melange Alpaca Wonderball",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 100,
+   "meters": 300,
+   "fiber": [
+    {
+     "material": "Alpaka",
+     "percent": 42
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 40
+    },
+    {
+     "material": "Wolle",
+     "percent": 18
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10003710980"
+  },
+  {
+   "barcode": "4065166084536",
+   "brand": "Rico Design",
+   "name": "Melange aran Wonderball",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 4,
+   "grams": 200,
+   "meters": 640,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 51
+    },
+    {
+     "material": "Polyacryl",
+     "percent": 49
+    }
+   ],
+   "needleMm": {
+    "min": 5,
+    "max": 5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10003710976"
+  },
+  {
+   "barcode": "4065166039437",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Apricot",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#e94b26",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762835"
+  },
+  {
+   "barcode": "4065166039581",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762845"
+  },
+  {
+   "barcode": "4065166039499",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762838"
+  },
+  {
+   "barcode": "4065166039598",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762846"
+  },
+  {
+   "barcode": "4065166039390",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762831"
+  },
+  {
+   "barcode": "4065166039628",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762848"
+  },
+  {
+   "barcode": "4065166039550",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762843"
+  },
+  {
+   "barcode": "4065166039482",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762837"
+  },
+  {
+   "barcode": "4065166039543",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Mint",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#caeee1",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762842"
+  },
+  {
+   "barcode": "4065166039574",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Nature",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762844"
+  },
+  {
+   "barcode": "4065166039413",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Puderrosa",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#ffe4e1",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762833"
+  },
+  {
+   "barcode": "4065166039420",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762834"
+  },
+  {
+   "barcode": "4065166039406",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Senfgelb",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#ffdb58",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762832"
+  },
+  {
+   "barcode": "4065166039611",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Silber",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#d7d7d6",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762847"
+  },
+  {
+   "barcode": "4065166039536",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Türkisblau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#3d7c6b",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762841"
+  },
+  {
+   "barcode": "4065166039468",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Violett",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#613376",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762836"
+  },
+  {
+   "barcode": "4065166039376",
+   "brand": "Rico Design",
+   "name": "Nilli Nilli",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 25,
+   "meters": 65,
+   "fiber": [
+    {
+     "material": "Polyester",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/10002762829"
+  },
+  {
+   "barcode": "4050051562077",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "01",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#e0c3a5",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342796"
+  },
+  {
+   "barcode": "4050051561629",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": null,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/10001131754"
+  },
+  {
+   "barcode": "4050051562060",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342795"
+  },
+  {
+   "barcode": "4050051562145",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342800"
+  },
+  {
+   "barcode": "4050051561568",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Creme",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#fffdd0",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342752"
+  },
+  {
+   "barcode": "4050051561704",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Flieder",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342764"
+  },
+  {
+   "barcode": "4050051561582",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342755"
+  },
+  {
+   "barcode": "4051271449681",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Gelb 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342801"
+  },
+  {
+   "barcode": "4051271449483",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Gold",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffd700",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342810"
+  },
+  {
+   "barcode": "4050051562046",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Hellbraun",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#8b6c42",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342792"
+  },
+  {
+   "barcode": "4050051561599",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Hellrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffb6c1",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342756"
+  },
+  {
+   "barcode": "4050051561612",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Korall",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#a45f4c",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342758"
+  },
+  {
+   "barcode": "4050051561735",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Lila",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#b666d2",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342767"
+  },
+  {
+   "barcode": "4050051561780",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Mandarine",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#fea347",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342771"
+  },
+  {
+   "barcode": "4050051561872",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Nachtblau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#0f056b",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342780"
+  },
+  {
+   "barcode": "4050051562053",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Nature",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#fffff0",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342794"
+  },
+  {
+   "barcode": "4050051561995",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Olivegrün",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#808000",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342789"
+  },
+  {
+   "barcode": "4050051561797",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342772"
+  },
+  {
+   "barcode": "4051271450052",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ed83b4",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342807"
+  },
+  {
+   "barcode": "4050051561667",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342761"
+  },
+  {
+   "barcode": "4051271449742",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Pink 3",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffc0cb",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342803"
+  },
+  {
+   "barcode": "4050051561988",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Pistaziengrün",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#bef574",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342788"
+  },
+  {
+   "barcode": "4050051561742",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Puderrosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffe4e1",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342769"
+  },
+  {
+   "barcode": "4050051561605",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342757"
+  },
+  {
+   "barcode": "4050051561650",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Rosa 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#d1867c",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342759"
+  },
+  {
+   "barcode": "4050051561636",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Rosa 2",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#e9b4ce",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342768"
+  },
+  {
+   "barcode": "4050051561773",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Rost",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#b7410e",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342770"
+  },
+  {
+   "barcode": "4050051561803",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342773"
+  },
+  {
+   "barcode": "4050051562084",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Schokolade",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ae7649",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342797"
+  },
+  {
+   "barcode": "4050051562121",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Silber 1",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#c0c0c0",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342798"
+  },
+  {
+   "barcode": "4050051561575",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Vanilla",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#e1ce9a",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342754"
+  },
+  {
+   "barcode": "4050051561728",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Viola",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#c9a0dc",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342766"
+  },
+  {
+   "barcode": "4050051561711",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Violett",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#613376",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342765"
+  },
+  {
+   "barcode": "4050051561810",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Weinrot",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ac1e44",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342774"
+  },
+  {
+   "barcode": "4050051561551",
+   "brand": "Rico Design",
+   "name": "Ricorumi DK",
+   "colorName": "Weiss",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": null,
+   "meters": 57.5,
+   "fiber": [],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#efeae4",
+   "sourceUrl": "https://www.manor.ch/de/p/10000342751"
+  },
+  {
+   "barcode": "4065166017046",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10001391506"
+  },
+  {
+   "barcode": "4065166017008",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10001391511"
+  },
+  {
+   "barcode": "4065166017053",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/10001391507"
+  },
+  {
+   "barcode": "4065166017107",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Creme",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#fffdd0",
+   "sourceUrl": "https://www.manor.ch/de/p/10001391509"
+  },
+  {
+   "barcode": "4065166016926",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/10001389499"
+  },
+  {
+   "barcode": "4065166017060",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/10001391505"
+  },
+  {
+   "barcode": "4065166017039",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10002178584"
+  },
+  {
+   "barcode": "4065166017015",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001391508"
+  },
+  {
+   "barcode": "4065166017077",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001389500"
+  },
+  {
+   "barcode": "4065166017114",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001391504"
+  },
+  {
+   "barcode": "4065166017084",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001391503"
+  },
+  {
+   "barcode": "4065166017091",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001391501"
+  },
+  {
+   "barcode": "4065166017138",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001391510"
+  },
+  {
+   "barcode": "4065166017121",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10001391502"
+  },
+  {
+   "barcode": "4065166016964",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/10002178583"
+  },
+  {
+   "barcode": "4065166016940",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10002178581"
+  },
+  {
+   "barcode": "4065166016957",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 4
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/10002178582"
+  },
+  {
+   "barcode": "4065166016995",
+   "brand": "Rico Design",
+   "name": "Spin Spin dk",
+   "colorName": "Türkisblau",
+   "colorCode": null,
+   "weightClass": 3,
+   "grams": 25,
+   "meters": 115,
+   "fiber": [
+    {
+     "material": "Baumwolle",
+     "percent": 100
+    }
+   ],
+   "needleMm": {
+    "min": 4,
+    "max": 4
+   },
+   "colorHex": "#3d7c6b",
+   "sourceUrl": "https://www.manor.ch/de/p/10001391512"
+  },
+  {
+   "barcode": "4053859438209",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Altrosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#febfd2",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262106"
+  },
+  {
+   "barcode": "4053859402330",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Bordeaux",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#800000",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262107"
+  },
+  {
+   "barcode": "4053859402309",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Braun",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#c56958",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262102"
+  },
+  {
+   "barcode": "4053859402392",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Brombeere",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#811453",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262115"
+  },
+  {
+   "barcode": "4053859402439",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262117"
+  },
+  {
+   "barcode": "4053859402347",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Himbeere",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#c72c48",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262108"
+  },
+  {
+   "barcode": "4053859402514",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262122"
+  },
+  {
+   "barcode": "4053859402521",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262123"
+  },
+  {
+   "barcode": "4053859402507",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262121"
+  },
+  {
+   "barcode": "4053859402477",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262120"
+  },
+  {
+   "barcode": "4053859402446",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Multicolor",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": null,
+   "sourceUrl": "https://www.manor.ch/de/p/10004262118"
+  },
+  {
+   "barcode": "4053859438230",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Orange",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#d65e3a",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262104"
+  },
+  {
+   "barcode": "4053859402378",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Orchidee",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#da70d6",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262111"
+  },
+  {
+   "barcode": "4053859402354",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Pink",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#8f1c4c",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262109"
+  },
+  {
+   "barcode": "4053859402385",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262112"
+  },
+  {
+   "barcode": "4053859402316",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Terracotta",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#b7410e",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262103"
+  },
+  {
+   "barcode": "4053859402361",
+   "brand": "Schachenmayr",
+   "name": "Tuscany Tweed",
+   "colorName": "Violett 1",
+   "colorCode": null,
+   "weightClass": 2,
+   "grams": 50,
+   "meters": 170,
+   "fiber": [
+    {
+     "material": "Wolle",
+     "percent": 55
+    },
+    {
+     "material": "Viskose",
+     "percent": 30
+    },
+    {
+     "material": "Alpaka",
+     "percent": 15
+    }
+   ],
+   "needleMm": {
+    "min": 3,
+    "max": 3.5
+   },
+   "colorHex": "#4b3c4b",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262110"
+  },
+  {
+   "barcode": "4014816338154",
+   "brand": "Schoeller+Stahl",
+   "name": "Fortissima Lifestyle",
+   "colorName": "Beige",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#c2926f",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262754"
+  },
+  {
+   "barcode": "4014816338178",
+   "brand": "Schoeller+Stahl",
+   "name": "Fortissima Lifestyle",
+   "colorName": "Beige 1",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#e09398",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262755"
+  },
+  {
+   "barcode": "4014816338130",
+   "brand": "Schoeller+Stahl",
+   "name": "Fortissima Lifestyle",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262753"
+  },
+  {
+   "barcode": "4014816338215",
+   "brand": "Schoeller+Stahl",
+   "name": "Fortissima Lifestyle",
+   "colorName": "Brombeere",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#811453",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262757"
+  },
+  {
+   "barcode": "4014816338239",
+   "brand": "Schoeller+Stahl",
+   "name": "Fortissima Lifestyle",
+   "colorName": "Hellblau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#44aac6",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262758"
+  },
+  {
+   "barcode": "4014816338192",
+   "brand": "Schoeller+Stahl",
+   "name": "Fortissima Lifestyle",
+   "colorName": "Rosa",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#f095bf",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262756"
+  },
+  {
+   "barcode": "4014816341420",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Black",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#1f2d4a",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262766"
+  },
+  {
+   "barcode": "4014816341321",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Blau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#0000ff",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262761"
+  },
+  {
+   "barcode": "4014816341284",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Fuchsia",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#e49ab4",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262759"
+  },
+  {
+   "barcode": "4014816341307",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Gelb",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#ffff00",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262760"
+  },
+  {
+   "barcode": "4014816341345",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Grau",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#433b3c",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262762"
+  },
+  {
+   "barcode": "4014816341369",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Grün",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#6ec762",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262763"
+  },
+  {
+   "barcode": "4014816341406",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Rot",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#995166",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262765"
+  },
+  {
+   "barcode": "4014816341383",
+   "brand": "Schoeller+Stahl",
+   "name": "Sockina Classic Stripes",
+   "colorName": "Sand",
+   "colorCode": null,
+   "weightClass": 1,
+   "grams": 100,
+   "meters": 420,
+   "fiber": [
+    {
+     "material": "Schurwolle",
+     "percent": 75
+    },
+    {
+     "material": "Polyamid",
+     "percent": 25
+    }
+   ],
+   "needleMm": {
+    "min": 2.5,
+    "max": 3
+   },
+   "colorHex": "#e0cda9",
+   "sourceUrl": "https://www.manor.ch/de/p/10004262764"
+  }
+ ]
+}

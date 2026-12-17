@@ -7,6 +7,10 @@ Noch nicht entschieden (siehe offene Entscheidung 5 in [funktionen-machbarkeit.m
 
 Es gibt **keine offene, fertige Wolldatenbank** und **keine offene Datenbank Strichcode → Wolle**. Online-Wollshops zeigen den Strichcode aber oft pro Farbe an. Daraus haben wir einen Startbestand gebaut (siehe «Startbestand»).
 
+**Schweiz (16.12.2026):** Der Startbestand stammt aus einem niederländischen Shop; in der Schweiz gekaufte Knäuel waren beim Testen
+nicht drin. Für Schweizer Garne sind **Manor** und **Galaxus** die besten Quellen (Strichcode pro Farbe). Umgesetzt am 17.12.2026:
+Manor als «Garne aus dem Schweizer Handel», yarni.ch als **Garnkatalog ohne Strichcode** (siehe unten).
+
 | Quelle | Inhalt | Zugang | Bewertung |
 | --- | --- | --- | --- |
 | [Ravelry](https://www.ravelry.com) | Grösster Wollkatalog: Marke, Stärke, Lauflänge, Gewicht, Faser, Nadelstärke, Fotos | API mit kostenlosem Entwicklerkonto (ravelry.com/pro/developer) | Beste Daten. API-Bedingungen nur mit Login lesbar, **noch nicht geprüft** (kommerzielle Nutzung, Speichern/Cachen, Namensnennung). Kein Strichcode-Feld bekannt. |
@@ -14,6 +18,12 @@ Es gibt **keine offene, fertige Wolldatenbank** und **keine offene Datenbank Str
 | [Open Products Facts](https://world.openproductsfacts.org) | Offene Strichcode-Datenbank für Nicht-Lebensmittel | Freie API, ohne Login | Geprüft am 11.12.2026: nur etwa 15 Garne, meist nur Strichcode oder Marke + Name, keine Lauflänge, Faser oder Nadelstärke. **Als Datenquelle unbrauchbar**, aber möglicher Ort, um gesammelte Strichcodes zu teilen. Lizenz ODbL: eine daraus abgeleitete, veröffentlichte Datenbank muss unter derselben Lizenz offen sein. |
 | [Craft Yarn Council](https://www.craftyarncouncil.com/standards/yarn-weight-system) | Standard-Stärkeklassen 0 Lace … 7 Jumbo mit Nadelstärke und Maschenprobe | Öffentliche Referenz | Feste Grundlage für Regeln: Stärkeklasse → Nadelstärke, Maschenprobe |
 | [Yarnplaza / Wolplein](https://www.yarnplaza.com) (Wollshop) | Pro Farbe eine Produktseite mit **EAN-Strichcode**, Farbnummer, Gewicht, Lauflänge, Faser, Nadelstärke | Öffentliche Shop-Seiten (Shopify, Produktdaten als JSON) | Geprüft am 11.12.2026: **beste Quelle für Strichcode → Garn.** Daraus stammt unser Startbestand (siehe unten). Kein offizielles Datenangebot: vor einer Veröffentlichung im öffentlichen Repo klären, ob das erlaubt ist. |
+| [Manor](https://www.manor.ch/de/shop/heim-reisen/handarbeit-kurzwaren/garn/wolle/c/living-haberdashery-yarn-wool) (CH) | 648 Garne (16.12.2026), Marken Manor Home, RICO-Design, LANG, Hardicraft, Schachenmayr, Schoeller, gründl, Lana Grossa, Austermann, DMC. **Eine Seite pro Farbe mit EAN** (`gtin` im JSON-LD), Farbe, Marke, Nadelstärke, Material, Gewicht | Öffentliche Shop-Seiten | Geprüft am 16.12.2026: **beste Schweizer Quelle für Strichcode → Garn**, inkl. Hausmarke Manor Home, die es nur in der Schweiz gibt. Produktname oft allgemein («Strickgarn, Chenillove Super Big»), Garnlinie muss aus dem Titel gelesen werden. Erlaubnis zur Nutzung klären wie bei Yarnplaza. |
+| [Galaxus](https://www.galaxus.ch) (CH) | Garne mit Seite pro Farbe, **EAN im JSON-LD** (z. B. Lang Yarns Merino 150 Farbe 197 = 7611862357145), Lauflänge, Nadel, Material, Gewicht | Öffentliche Shop-Seiten | Geprüft am 16.12.2026: gute zweite Quelle, Sortiment noch nicht gezählt. |
+| [Junghans-Wolle](https://www.junghanswolle.ch/handarbeitsportal/garnfinder) (.ch) | Viele Marken (Lang Yarns, Lana Grossa, Schachenmayr, Rico, Katia, ONline …), Lauflänge, Material, Nadel, «Garnfinder» für Alternativgarne | Öffentliche Shop-Seiten | Geprüft am 16.12.2026: **nur ein EAN pro Garnlinie** (eine Farbe), nicht pro Farbe. Gut für Garnangaben, schwach für Strichcodes. Deutsche Firma, Versand in die Schweiz. |
+| [buttinette](https://basteln-ch.buttinette.com/shop/service/wolle-finder) (CH-Shop) | Bastel- und Wollshop, «Wolle-Finder», viele Eigenmarken | Öffentliche Shop-Seiten | Geprüft am 16.12.2026: EAN im JSON-LD, aber **nur einer pro Produktseite**; ob jede Farbe eine eigene Seite hat, noch offen. |
+| [yarni.ch](https://yarni.ch/marken/) (CH) | 445 Garne mit Farben, sehr gute Angaben: Lauflänge, Nadel, Maschenprobe 10 × 10 cm, Faser, Pflege, Verbrauch | Öffentliche WooCommerce-Schnittstelle (`/wp-json/wc/store/v1/products`) | Geprüft am 16.12.2026: **keine Strichcodes**, nur eigene Artikelnummern. Brauchbar, um Garnangaben zu ergänzen. |
+| [wolleundgarn.ch](https://www.wolleundgarn.ch/) (CH) | Kleiner Premium-Shop (z. B. Pascuali, Rosy Green, Lang Yarns) | Öffentliche Shop-Seiten | Geprüft am 16.12.2026: keine Strichcodes. |
 | [Open Filament Database](https://github.com/gitmedd/open-filament-database) | Offene JSON-Datenbank für 3D-Druck-Filament, Community pflegt per Pull Request | GitHub | Keine Wolle, aber Vorbild, falls wir eine eigene offene Liste aufbauen |
 
 Nicht brauchbar: kleine GitHub-Hobbyprojekte ohne Datensatz (yarniverse-explorer, YarnHelp, YarnProject),
@@ -92,6 +102,42 @@ Damit schon beim ersten Scan etwas gefunden wird: **667 Garne mit echtem Strichc
   immer die des Herstellers (z. B. DROPS Paris 75 «Room» = «Rahm», Alpaca 9057 «Zonnekus», Stylecraft 1204 «Camation»).
   10 Farben haben keinen Farbnamen (nur Nummer). Faser «mercerized cotton» (Catona) ist als «Baumwolle» gespeichert.
 - **Aktualisieren/Erweitern:** neue Linien auf dieselbe Art aus den Produktseiten holen; Werte nie von Hand ergänzen.
+
+## Garne aus dem Schweizer Handel (17.12.2026)
+
+Beim Testen fand der Scanner keines der in der Schweiz gekauften Knäuel. Darum zwei neue Quellen:
+
+**1. Manor, mit Strichcode** (`data/garne-schweiz.json`, **386 Farben** aus 50 Garnlinien): Rico Design, Manor Home (gibt es
+nur in der Schweiz), Lang Yarns, Hardicraft, Schachenmayr, Schoeller+Stahl, Gründl, Lana Grossa, DMC, Austermann.
+
+- **Quelle:** eine Manor-Seite pro Farbe mit dem Strichcode aus den Produktdaten (`sourceUrl`). Abgerufen am 17.12.2026 über die
+  Farb- und Grössen-Links der Garnseiten (Manor lädt die Liste nach; gefunden wurden 546 Seiten, davon 386 Strick-, Häkel- und
+  Sockengarne; Sets, Knüpf- und Bastelgarn sind weggelassen). Wahrscheinlich nicht ganz vollständig.
+- **Felder:** Marke, Garnlinie, Farbname, Farbton (`colorHex`, ausser «Multicolor»), Gramm, Meter, Nadel, Zusammensetzung.
+  Garndicke wie in der App aus der Nadel. Fehlt einer Farbe die Zusammensetzung, kommt sie von einer anderen Farbe derselben Linie.
+- **Schwäche:** Manor nennt eigene Farbnamen («Rosa», «Frühlingsgrün»), **keine Farbnummer** des Herstellers.
+- Wird wie der Startbestand mit `npm run import-startbestand` in Supabase geladen (schon vorhandene Strichcodes bleiben, wie sie sind).
+  Test: `lib/garne-schweiz.test.ts`.
+
+**2. yarni.ch, ohne Strichcode: Garnkatalog** (`data/garnkatalog.json`, **8566 Farben** aus 308 Garnen, `lib/garnkatalog.ts`):
+Lang Yarns (3471), Lana Grossa (2141), Sandnes Garn, Wooladdicts, Rico Design, Rowan, Schoeller+Stahl, Hoooked, DMC,
+Wool and the Gang, Pamir Fine Fibers, Schachenmayr, Austermann, Stafil.
+
+- **Quelle:** öffentliche Shop-Schnittstelle von yarni.ch (`/wp-json/wc/store/v1/products`), nur Produkte unter «Wolle».
+  Pro Farbe Name und Farbnummer (bei Lang z. B. «197.0107» = Garn 197, Farbe 0107), dazu Lauflänge, Gewicht, Nadel, Zusammensetzung.
+  Bei Lana Grossa, Austermann u. a. ist die Nummer eine Shop-Nummer (z. B. «YA-670109»), nicht die Nummer auf der Banderole.
+- **Warum ohne Strichcode:** yarni zeigt keine. Strichcodes werden nie erfunden oder aus Nummern abgeleitet.
+- **So lernt die App den Strichcode:** Unbekannter Strichcode → «Garn in der Liste suchen» (Freitext: Marke, Garn, Farbnummer)
+  oder Banderole fotografieren → passen Marke und Garn zum Katalog, fragt die App **«Ist es dieses Garn?»** (genaue Farbnummer
+  zuerst, sonst alle Farben). Gewähltes Garn füllt das Formular («Aus dem Garnkatalog · bitte prüfen»); beim Speichern landet
+  der Strichcode mit den Angaben in der gemeinsamen Wolldatenbank. Der nächste Scan findet das Garn direkt.
+- Farben, die es mit Strichcode schon gibt (Startbestand), fehlen im Katalog (37 Farben Lang Merino 120).
+- API: `GET /api/garnkatalog?q=…` bzw. `?brand=…&name=…&colorCode=…` (nur angemeldet). Der Katalog ist eine Datei, keine
+  Supabase-Tabelle: er ändert sich nur, wenn wir ihn neu einlesen, und braucht so keine Migration. Test: `lib/garnkatalog.test.ts`.
+
+**Nicht genutzt:** Galaxus hat Lang Yarns mit Strichcode pro Farbe (2754 Produkte), zeigt aber höchstens 204 pro Liste und
+sperrt automatische Abrufe. Junghans-Wolle und buttinette zeigen nur einen Strichcode pro Garn, wolleundgarn.ch keinen.
+Wie beim Startbestand gilt: vor einer Veröffentlichung im öffentlichen Repo klären, ob die Nutzung der Shop-Daten erlaubt ist.
 
 ## Design (11.12.2026)
 

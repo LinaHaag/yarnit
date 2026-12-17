@@ -6,7 +6,8 @@ import { startbestand } from "./startbestand";
 
 describe("Startbestand der Wolldatenbank", () => {
   it("jeder Eintrag passt zum Schema (keiner fällt still weg)", () => {
-    expect(Object.keys(startbestand())).toHaveLength(daten.garne.length);
+    const db = startbestand();
+    for (const g of daten.garne) expect(db[g.barcode], g.barcode).toBeDefined();
   });
 
   it("jeder Strichcode ist eine gültige, normalisierte GTIN und kommt nur einmal vor", () => {

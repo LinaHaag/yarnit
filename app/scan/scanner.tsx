@@ -14,9 +14,10 @@ import { parseLabelText } from "@/lib/parse-label-text";
 import { verkleinern } from "@/lib/hochladen";
 import { garnHinzufuegen } from "@/app/aktionen/material";
 import type { LabelReading, Yarn, YarnLine } from "@/lib/yarn-schema";
+import type { KatalogGarn } from "@/lib/garnkatalog";
 
 /** Woher die Werte im Formular kommen: bestimmt den Hinweis über dem Formular. */
-export type ReadingSource = "claude" | "ocr" | "manual";
+export type ReadingSource = "claude" | "ocr" | "manual" | "katalog";
 
 const EMPTY_READING: LabelReading = {
   brand: null, name: null, colorName: null, colorCode: null, dyeLot: null, weightClass: null,
@@ -35,6 +36,8 @@ type Step =
   | { kind: "unknown"; barcode: string | null }
   | { kind: "reading"; barcode: string | null; progress: number | null }
   | { kind: "confirm"; barcode: string | null; reading: LabelReading; source: ReadingSource; ohneStrichcode?: boolean }
+  /** «Ist es dieses Garn?»: Treffer aus dem Garnkatalog. `gelesen` = was von der Banderole kam (für «Keines davon»). */
+  | { kind: "katalog"; barcode: string | null; treffer: KatalogGarn[]; gelesen: { reading: LabelReading; source: ReadingSource } | null }
   | { kind: "saved"; info: Gespeichert }
   | { kind: "edit"; yarn: Yarn; zurueck: Step }
   | { kind: "updated"; yarn: Yarn };
@@ -154,8 +157,26 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
         return;
       }
     }
+    // Garn aus dem Garnkatalog? Dann fragen, statt alles abtippen zu lassen.
+    if (reading.brand && reading.name) {
+      const p = new URLSearchParams({ brand: reading.brand, name: reading.name, colorCode: reading.colorCode ?? "" });
+      const treffer = await katalogSuche(p);
+      if (!current()) return;
+      if (treffer.length) {
+        setStep({ kind: "katalog", barcode: code, treffer, gelesen: { reading, source } });
+        return;
+      }
+    }
     setStep({ kind: "confirm", barcode: code, reading, source });
   }
+
+  /** Ein Garn aus dem Katalog übernehmen: Angaben aus dem Shop, Partie (falls gelesen) bleibt. */
+  const ausKatalog = (barcode: string | null, g: KatalogGarn, gelesen: LabelReading | null) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Quelle nicht ins Formular
+    const { sourceUrl, ...felder } = g;
+    setError(null);
+    setStep({ kind: "confirm", barcode, reading: { ...EMPTY_READING, ...felder, dyeLot: gelesen?.dyeLot ?? null }, source: "katalog" });
+  };
 
   const reset = (neueFarbeVon: YarnLine | null = null) => {
     run.current++;
@@ -343,10 +364,29 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
           <FotoButton stil="primaer" onPhoto={(f) => readPhoto(f, step.barcode)}>
             Banderole fotografieren
           </FotoButton>
-          <Button stil="sekundaer" className="w-full" onClick={() => manuell(step.barcode)}>
+          <Button stil="sekundaer" className="w-full" onClick={() => setStep({ kind: "katalog", barcode: step.barcode, treffer: [], gelesen: null })}>
+            Garn in der Liste suchen
+          </Button>
+          <Button stil="text" className="w-full" onClick={() => manuell(step.barcode)}>
             Manuell erfassen
           </Button>
         </KameraScreen>
+      );
+
+    case "katalog":
+      return (
+        <KatalogWahl
+          barcode={step.barcode}
+          start={step.treffer}
+          ausBanderole={!!step.gelesen}
+          onWahl={(g) => ausKatalog(step.barcode, g, step.gelesen?.reading ?? null)}
+          onKeines={() =>
+            step.gelesen
+              ? setStep({ kind: "confirm", barcode: step.barcode, reading: step.gelesen.reading, source: step.gelesen.source })
+              : manuell(step.barcode)
+          }
+          onZurueck={() => setStep({ kind: "unknown", barcode: step.barcode })}
+        />
       );
 
     case "reading": {
@@ -573,6 +613,107 @@ function KameraScreen({
       </div>
       <div className="relative flex min-h-56 flex-1 flex-col">{kamera}</div>
       <BottomSheet>{children}</BottomSheet>
+    </main>
+  );
+}
+
+async function katalogSuche(p: URLSearchParams): Promise<KatalogGarn[]> {
+  const res = await fetch(`/api/garnkatalog?${p}`).catch(() => null);
+  return res?.ok ? ((await res.json()) as { garne: KatalogGarn[] }).garne : [];
+}
+
+/**
+ * «Ist es dieses Garn?»: Treffer aus dem Garnkatalog (Schweizer Shops, ohne Strichcode) plus Suchfeld.
+ * Wer eines wählt und speichert, verknüpft den gescannten Strichcode mit dem Garn – für alle.
+ */
+function KatalogWahl({
+  barcode,
+  start,
+  ausBanderole,
+  onWahl,
+  onKeines,
+  onZurueck,
+}: {
+  barcode: string | null;
+  start: KatalogGarn[];
+  ausBanderole: boolean;
+  onWahl: (g: KatalogGarn) => void;
+  onKeines: () => void;
+  onZurueck: () => void;
+}) {
+  const [q, setQ] = useState("");
+  const [treffer, setTreffer] = useState<KatalogGarn[]>(start);
+  const [sucht, setSucht] = useState(false);
+  const [gesucht, setGesucht] = useState(false);
+  const nr = useRef(0);
+
+  useEffect(() => {
+    const wort = q.trim();
+    if (wort.length < 2) return;
+    const id = ++nr.current;
+    const t = setTimeout(async () => {
+      setSucht(true);
+      const garne = await katalogSuche(new URLSearchParams({ q: wort }));
+      if (id !== nr.current) return;
+      setTreffer(garne);
+      setSucht(false);
+      setGesucht(true);
+    }, 250);
+    return () => clearTimeout(t);
+  }, [q]);
+
+  return (
+    <main className="flex min-h-dvh flex-col bg-hintergrund-seite">
+      <Kopfzeile titel={ausBanderole && !gesucht ? "Ist es dieses Garn?" : "Garn suchen"} onZurueck={onZurueck} />
+      <div className="flex flex-1 flex-col gap-3 px-4 pt-2 pb-6">
+        <p className="text-sm leading-5 text-text-sekundaer">
+          {ausBanderole && !gesucht
+            ? "Diese Garne passen zur Banderole. Tipp das richtige an – du kannst danach alles prüfen."
+            : "Garne aus Schweizer Shops. Suche nach Marke, Garn und Farbnummer, z. B. «Lang Merino 150 107»."}
+          {barcode && " Beim Speichern merkt sich Yarnit den Strichcode für alle."}
+        </p>
+        <Feld label="Suchen">
+          <input
+            className={eingabeClass()}
+            type="search"
+            autoComplete="off"
+            placeholder="Marke, Garn, Farbe"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </Feld>
+        {sucht && (
+          <p className="flex items-center gap-2 text-sm" role="status">
+            <Spinner size={14} /> Suche …
+          </p>
+        )}
+        <ul className="flex flex-col gap-2" aria-label="Treffer">
+          {treffer.map((g) => (
+            <li key={g.sourceUrl}>
+              <button
+                type="button"
+                onClick={() => onWahl(g)}
+                className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-grau-200 bg-white px-4 py-3 text-left"
+              >
+                <span className="size-6 shrink-0 rounded-full border border-grau-200" style={{ background: farbeAusName(g.colorName) ?? "#e5e5e5" }} />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="truncate text-base leading-6 font-medium">
+                    {g.brand} {g.name}
+                  </span>
+                  <span className="truncate text-sm leading-5 text-text-sekundaer">
+                    {[formatFarbe(g.colorCode, g.colorName), g.meters && g.grams ? `${g.grams} g / ${g.meters} m` : null].filter(Boolean).join(" · ")}
+                  </span>
+                </span>
+                <Icon name="weiter" size={18} />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {gesucht && !sucht && treffer.length === 0 && <p className="text-sm leading-5 text-text-sekundaer">Nichts gefunden. Versuch es mit weniger Wörtern.</p>}
+        <Button stil="text" className="mt-auto w-full" onClick={onKeines}>
+          {ausBanderole ? "Keines davon – Angaben selbst prüfen" : "Nicht dabei – manuell erfassen"}
+        </Button>
+      </div>
     </main>
   );
 }
