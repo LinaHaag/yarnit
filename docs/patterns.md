@@ -17,6 +17,19 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   `npm run import-katalog` (feste IDs `…0101` bis `…0105`, mehrmals laufen lassen ist gefahrlos). Im Detail Tag
   «Steckbrief» und unter «Anleitung» der Hinweis, die Anleitung beim Original zu holen und selbst zu erfassen. Volle
   Anleitungen erst mit Erlaubnis von Hobbii.
+- **Mehr Steckbriefe mit Bild** (16.12.2026, Entscheid Lara, seit 17.12.2026 in `main`; Katalog muss mit `npm run import-katalog` geladen werden):
+  91 weitere Gratis-Patterns von hobbii.ch (Liste «Gratis», Seiten 1 und 2; IDs `…0106` bis `…0196`), dazu Bilder
+  für alle 96. Hobbii hat rund 2'100 Gratis-Anleitungen (45 Seiten); weitere Seiten nach Bedarf. Begründung: Ohne Bild weiss man nicht, was man häkelt. **Bilder werden nicht kopiert**, sondern
+  live von Hobbiis CDN angezeigt (`bildUrl` in der Datei → `image_path` mit voller https-Adresse; `istExternesBild` in
+  `lib/daten.ts` gibt https-Adressen unverändert weiter, wie beim Vorschaubild aus dem Link-Import), mit «Bild: hobbii.ch»
+  im Detail (Seite des Originals).
+  Yarnit bleibt offen (keine Zugangsliste). **Rechtliche Grauzone, bewusst so entschieden:** Die Bilder sind
+  urheberrechtlich geschützt (© Hobbii bzw. Designer), es gibt keine Erlaubnis. Einbinden ohne Kopie gilt in der EU oft
+  als zulässig, sicher ist es nicht (Schweiz weniger klar). Risiko: Abmahnung oder gesperrte Bild-Adressen. Bei einer
+  Beschwerde oder vor einem grösseren Start: Bilder entfernen (`bildUrl` löschen, `npm run import-katalog`) oder
+  Erlaubnis von Hobbii holen. Nicht übernommen: «Everyday T-Shirt» und «Chic – Tasche» (tunesisch häkeln, kennt die App
+  nicht) und «Twinlace» (Seite nur auf Englisch). Garne und Nadeln stehen nicht auf Hobbiis Seite, nur in den PDFs: Diese
+  Steckbriefe haben deshalb keine Garnliste («Garn und Nadel stehen in der Anleitung beim Original»).
 - **Keine Wishlist:** Herz = merken. Gemerkte sind markiert und lassen sich filtern. **Meine Patterns** = eigene
   (hochgeladene/erfasste) plus gemerkte.
 - **Ordner** wählt man nicht beim Erfassen, sondern danach (Ordner-Icon im Detail, «Patterns hinzufügen» im Ordner).
@@ -31,6 +44,17 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
     «nicht lesbar», das PDF bleibt als Original.
   - **Link:** YouTube → Beschreibung des Videos (aus der Watch-Seite) wird zur Anleitung, Link und Länge werden
     gespeichert. Andere Webseiten → sichtbarer Text der Seite. Verlinkte PDFs werden wie PDFs gelesen.
+    Seit 17.12.2026: Titel ohne Seitenname, Vorsatz («Crochet the») und «Free Pattern»,
+    Sonderzeichen wie «&mdash;» richtig (`seitenTitel`). **Vorschaubild der Seite** (og:image) wird als Bild
+    **verlinkt, nicht kopiert** (`seitenBild`; `image_path` ist dann eine https-Adresse, `istExternesBild` in
+    `lib/daten.ts`). Verschwindet das Bild beim Original, ist es auch bei uns weg.
+  - **Blog-Anleitungen ohne Rundennummern** (seit 17.12.2026, `anleitungOhneNummern`): Findet das Auslesen keine
+    «Rd 1»-Angaben, erkennt es Rundenzeilen an Maschen-Kürzeln plus Maschenzahl («*inc* x 6 [12]», «6sc into MR»),
+    nummeriert sie («Rd 2: …»), fasst gleiche Runden hintereinander zusammen («Rd 7–9»), trennt Teile bei einem neuen
+    Magic Ring («Wings – MAKE 2» → Abschnitt mit 2 Wiederholungen) und lässt Zeilen wie «Change to black» als Hinweis
+    stehen. Text davor (Blog-Einleitung) fällt weg, Aufzählungen daraus kommen als «Vor dem Start» in die Hinweise;
+    nach dem Schlussgruss («Happy crocheting», Kommentare, Werbung) ist Schluss. Werbung in «*** … ***» fällt aus der
+    Kurzbeschreibung. Wer das Pattern vorher importiert hat, muss den Link neu einfügen.
   - **Fotos** («Anleitung scannen»): Seiten werden nur angehängt, alles andere von Hand.
   - **Manuell erfassen:** leerer Editor.
   - **Auslesen ohne KI** (seit 16.12.2026, `entwurfAusText` in `lib/pattern-text.ts`): Überschriften in GROSSBUCHSTABEN

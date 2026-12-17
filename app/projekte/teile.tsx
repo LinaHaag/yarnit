@@ -43,11 +43,11 @@ export function hauptAktion(a: Abschnitt, s: AbschnittStand | undefined, fertig 
 }
 
 /** Kleiner Rundenzähler (Home, Arbeitsmodus, aktueller Abschnitt). */
-export function RundenZaehler({ a, s, onChange, gross = false }: { a: Abschnitt; s: AbschnittStand | undefined; onChange: (n: AbschnittStand) => void; gross?: boolean }) {
+export function RundenZaehler({ a, s, onChange, gross = false, label = "Runde" }: { a: Abschnitt; s: AbschnittStand | undefined; onChange: (n: AbschnittStand) => void; gross?: boolean; label?: string }) {
   const runde = s?.round ?? 0;
   return (
     <div className={`flex items-center gap-3 ${gross ? "" : "text-sm"}`} role="group" aria-label="Rundenzähler">
-      <span className="font-semibold">Runde</span>
+      <span className="font-semibold">{label}</span>
       <button type="button" aria-label="Runde zurück" disabled={runde === 0} onClick={() => onChange(zaehlen(a, s, -1))} className={`flex ${gross ? "size-12" : "size-10"} cursor-pointer items-center justify-center rounded-full bg-creme-50 ring-1 ring-sand-100 ring-inset hover:bg-sand-100 disabled:opacity-40`}>
         <Icon name="minus" size={20} />
       </button>

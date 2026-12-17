@@ -295,11 +295,17 @@ export async function meineMasse(db: Db): Promise<Mass[]> {
 export const BUCKET = "yarnit";
 
 /** Kurzlebige Links zum Anzeigen. Unbekannte oder fremde Pfade fallen weg. */
+/** Bild nur verlinkt (z. B. Vorschaubild einer Webseite beim Link-Import): volle https-Adresse statt Pfad im Speicher. */
+export function istExternesBild(pfad: string | null | undefined): pfad is string {
+  return /^https:\/\//i.test(pfad ?? "");
+}
+
 export async function bildLinks(db: Db, pfade: (string | null | undefined)[]): Promise<Record<string, string>> {
-  const liste = [...new Set(pfade.filter((p): p is string => Boolean(p)))];
-  if (liste.length === 0) return {};
-  const { data } = await db.storage.from(BUCKET).createSignedUrls(liste, 60 * 60);
   const links: Record<string, string> = {};
+  for (const p of pfade) if (istExternesBild(p)) links[p] = p;
+  const liste = [...new Set(pfade.filter((p): p is string => Boolean(p) && !istExternesBild(p)))];
+  if (liste.length === 0) return links;
+  const { data } = await db.storage.from(BUCKET).createSignedUrls(liste, 60 * 60);
   for (const d of data ?? []) if (d.signedUrl && d.path) links[d.path] = d.signedUrl;
   return links;
 }

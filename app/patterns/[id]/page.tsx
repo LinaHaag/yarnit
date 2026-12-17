@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Bestaetigung, Bild, Garnkreis, Icon, KnopfPfeil, Kopfzeile, Tag, ZUBEHOER_ICON, buttonClass } from "@/app/ui/bausteine";
 import { Aufklappen } from "@/app/ui/interaktiv";
 import { Seite } from "@/app/ui/seite";
-import { bildLinks, einPattern, meineGarne, meineLikes, meineOrdner, meinZubehoer, sitzung } from "@/lib/daten";
+import { bildLinks, einPattern, istExternesBild, meineGarne, meineLikes, meineOrdner, meinZubehoer, sitzung } from "@/lib/daten";
 import { DICKE_KURZ, eigeneNadelnText, gramm, passendeGarne, verfuegbarkeit, zahl } from "@/lib/rechnen";
 import { TECHNIK_NAME, type Pattern, type PatternGarn, type StashYarn } from "@/lib/typen";
 import { HerzKnopf, OrdnerWahl, PatternMenue } from "../teile";
@@ -48,13 +48,19 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
         }
       />
       <article className="flex flex-col gap-5 px-5 pb-8">
-        {p.imagePath ? (
+        {p.imagePath && links[p.imagePath] ? (
           <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-sand-100">
             {/* Unscharfer Hintergrund aus demselben Bild, davor das ganze Bild in der Mitte. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- signierter Link */}
             <img src={links[p.imagePath]} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" />
             {/* eslint-disable-next-line @next/next/no-img-element -- signierter Link */}
             <img src={links[p.imagePath]} alt={`Bild: ${p.title}`} className="relative h-full w-full object-contain" />
+            {/* Verlinktes Bild: zeigen, woher es kommt (Seite des Originals). */}
+            {istExternesBild(p.imagePath) && (
+              <span className="absolute right-2 bottom-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] text-sand-800">
+                Bild: {p.sourceUrl ? new URL(p.sourceUrl).hostname.replace(/^www\./, "") : "extern"}
+              </span>
+            )}
           </div>
         ) : p.katalog ? (
           <Bild alt="" icon="patterns" className="aspect-[3/2] w-full rounded-lg" />
