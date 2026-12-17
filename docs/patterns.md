@@ -18,16 +18,16 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
   «Steckbrief» und unter «Anleitung» der Hinweis, die Anleitung beim Original zu holen und selbst zu erfassen. Volle
   Anleitungen erst mit Erlaubnis von Hobbii.
 - **Mehr Steckbriefe mit Bild** (16.12.2026, Entscheid Lara, Branch `feature/katalog-bilder`, noch nicht in `main`):
-  44 weitere Gratis-Patterns von hobbii.ch (Liste «Gratis», Seite 2) als Steckbriefe (IDs `…0106` bis `…0149`), dazu
-  Bilder für alle 49. Begründung: Ohne Bild weiss man nicht, was man häkelt. **Bilder werden nicht kopiert**, sondern
+  91 weitere Gratis-Patterns von hobbii.ch (Liste «Gratis», Seiten 1 und 2; IDs `…0106` bis `…0196`), dazu Bilder
+  für alle 96. Hobbii hat rund 2'100 Gratis-Anleitungen (45 Seiten); weitere Seiten nach Bedarf. Begründung: Ohne Bild weiss man nicht, was man häkelt. **Bilder werden nicht kopiert**, sondern
   live von Hobbiis CDN angezeigt (`bildUrl` in der Datei → `image_path`; erlaubt ist nur
   `cdn.shopify.com/s/files/1/0626/1935/3249/files/`, `EXTERNE_BILDER` in `lib/daten.ts`), mit «Bild: Hobbii» im Detail.
   Yarnit bleibt offen (keine Zugangsliste). **Rechtliche Grauzone, bewusst so entschieden:** Die Bilder sind
   urheberrechtlich geschützt (© Hobbii bzw. Designer), es gibt keine Erlaubnis. Einbinden ohne Kopie gilt in der EU oft
   als zulässig, sicher ist es nicht (Schweiz weniger klar). Risiko: Abmahnung oder gesperrte Bild-Adressen. Bei einer
   Beschwerde oder vor einem grösseren Start: Bilder entfernen (`bildUrl` löschen, `npm run import-katalog`) oder
-  Erlaubnis von Hobbii holen. Nicht übernommen: «Everyday T-Shirt» (tunesisch häkeln, kennt die App nicht) und
-  «Twinlace» (Seite nur auf Englisch). Garne und Nadeln stehen nicht auf Hobbiis Seite, nur in den PDFs: Diese
+  Erlaubnis von Hobbii holen. Nicht übernommen: «Everyday T-Shirt» und «Chic – Tasche» (tunesisch häkeln, kennt die App
+  nicht) und «Twinlace» (Seite nur auf Englisch). Garne und Nadeln stehen nicht auf Hobbiis Seite, nur in den PDFs: Diese
   Steckbriefe haben deshalb keine Garnliste («Garn und Nadel stehen in der Anleitung beim Original»).
 - **Keine Wishlist:** Herz = merken. Gemerkte sind markiert und lassen sich filtern. **Meine Patterns** = eigene
   (hochgeladene/erfasste) plus gemerkte.

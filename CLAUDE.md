@@ -40,7 +40,7 @@ Nicht zu zweit auf demselben Branch committen.
 - **Eigenes Material** (Etappe 1, [docs/material.md](docs/material.md)): Garn nach Nadelstärke, Garnprofil, Sammlungen,
   Favoriten, Zubehör (seit 16.12.2026 Rundstricknadeln mehrfach, Anzahl-Vorgabe 2/5); Scanner legt Garn ins Material, «Ohne Strichcode erfassen». Tabellen in
   `supabase/migrations/0002_lofi_mvp.sql` (muss im Supabase-SQL-Editor laufen), Fotos im privaten Bucket `yarnit`.
-- **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter, seit 16.12.2026 dazu 5 Hobbii-Steckbriefe mit Link, ohne Anleitung: `npm run import-katalog`). Auf Branch `feature/katalog-bilder` (noch nicht in `main`): 49 Steckbriefe mit Bild live von Hobbii (nicht kopiert, rechtliche Grauzone, siehe patterns.md) und
+- **Patterns** (Etappe 2, [docs/patterns.md](docs/patterns.md)): Entdecken (Beispiel-Patterns, Quellen Platzhalter, seit 16.12.2026 dazu 5 Hobbii-Steckbriefe mit Link, ohne Anleitung: `npm run import-katalog`). Auf Branch `feature/katalog-bilder` (noch nicht in `main`): 96 Steckbriefe mit Bild live von Hobbii (nicht kopiert, rechtliche Grauzone, siehe patterns.md) und
   Meine Patterns (eigene + gemerkte), Ordner, Filter, Detail mit «Alles da», Erfassen ohne KI (PDF-Text, YouTube-
   Beschreibung, Fotos anhängen, manuell), Editor für Anleitung in Abschnitten. Seit 16.12.2026 (`feature/pattern-auslesen`)
   liest es klar gegliederte Texte aus (Abschnitte, Garne mit Knäueln, Material, Abkürzungen und Hinweise), rechnet
