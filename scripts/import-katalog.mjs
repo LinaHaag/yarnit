@@ -22,7 +22,7 @@ const rows = daten.patterns.map((p) => ({
   technique: p.technique,
   object: p.object,
   description: p.description,
-  // Nur eine Adresse auf Hobbiis CDN (Anzeige, keine Kopie), siehe lib/daten.ts «EXTERNE_BILDER».
+  // Nur eine Adresse auf Hobbiis CDN (Anzeige, keine Kopie), siehe lib/daten.ts «istExternesBild».
   image_path: p.bildUrl ?? null,
   source_kind: "katalog",
   source_url: p.sourceUrl,

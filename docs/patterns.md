@@ -20,8 +20,9 @@ Stand: 16.12.2026. Lo-Fi: «05 Patterns» und «02 Hinzufügen – Pattern erfas
 - **Mehr Steckbriefe mit Bild** (16.12.2026, Entscheid Lara, Branch `feature/katalog-bilder`, noch nicht in `main`):
   91 weitere Gratis-Patterns von hobbii.ch (Liste «Gratis», Seiten 1 und 2; IDs `…0106` bis `…0196`), dazu Bilder
   für alle 96. Hobbii hat rund 2'100 Gratis-Anleitungen (45 Seiten); weitere Seiten nach Bedarf. Begründung: Ohne Bild weiss man nicht, was man häkelt. **Bilder werden nicht kopiert**, sondern
-  live von Hobbiis CDN angezeigt (`bildUrl` in der Datei → `image_path`; erlaubt ist nur
-  `cdn.shopify.com/s/files/1/0626/1935/3249/files/`, `EXTERNE_BILDER` in `lib/daten.ts`), mit «Bild: Hobbii» im Detail.
+  live von Hobbiis CDN angezeigt (`bildUrl` in der Datei → `image_path` mit voller https-Adresse; `istExternesBild` in
+  `lib/daten.ts` gibt https-Adressen unverändert weiter, wie beim Vorschaubild aus dem Link-Import), mit «Bild: hobbii.ch»
+  im Detail (Seite des Originals).
   Yarnit bleibt offen (keine Zugangsliste). **Rechtliche Grauzone, bewusst so entschieden:** Die Bilder sind
   urheberrechtlich geschützt (© Hobbii bzw. Designer), es gibt keine Erlaubnis. Einbinden ohne Kopie gilt in der EU oft
   als zulässig, sicher ist es nicht (Schweiz weniger klar). Risiko: Abmahnung oder gesperrte Bild-Adressen. Bei einer

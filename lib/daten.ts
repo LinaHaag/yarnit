@@ -294,17 +294,12 @@ export async function meineMasse(db: Db): Promise<Mass[]> {
 
 export const BUCKET = "yarnit";
 
-/**
- * Bilder der Hobbii-Steckbriefe in «Entdecken» liegen nicht bei uns, sondern werden direkt von Hobbiis CDN angezeigt
- * (keine Kopie, Entscheid Lara 16.12.2026, rechtliche Grauzone, siehe docs/patterns.md). Nur diese eine Adresse ist erlaubt.
- */
-const EXTERNE_BILDER = "https://cdn.shopify.com/s/files/1/0626/1935/3249/files/";
-
+/** Kurzlebige Links zum Anzeigen. Unbekannte oder fremde Pfade fallen weg. */
+/** Bild nur verlinkt (z. B. Vorschaubild einer Webseite beim Link-Import): volle https-Adresse statt Pfad im Speicher. */
 export function istExternesBild(pfad: string | null | undefined): pfad is string {
-  return Boolean(pfad?.startsWith(EXTERNE_BILDER));
+  return /^https:\/\//i.test(pfad ?? "");
 }
 
-/** Kurzlebige Links zum Anzeigen. Unbekannte oder fremde Pfade fallen weg; erlaubte externe Bilder bleiben wie sie sind. */
 export async function bildLinks(db: Db, pfade: (string | null | undefined)[]): Promise<Record<string, string>> {
   const links: Record<string, string> = {};
   for (const p of pfade) if (istExternesBild(p)) links[p] = p;

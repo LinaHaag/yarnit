@@ -55,8 +55,11 @@ export default async function PatternSeite({ params, searchParams }: PageProps<"
             <img src={links[p.imagePath]} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl" />
             {/* eslint-disable-next-line @next/next/no-img-element -- signierter Link */}
             <img src={links[p.imagePath]} alt={`Bild: ${p.title}`} className="relative h-full w-full object-contain" />
+            {/* Verlinktes Bild: zeigen, woher es kommt (Seite des Originals). */}
             {istExternesBild(p.imagePath) && (
-              <span className="absolute right-2 bottom-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] text-sand-800">Bild: Hobbii</span>
+              <span className="absolute right-2 bottom-2 rounded-full bg-white/85 px-2 py-0.5 text-[11px] text-sand-800">
+                Bild: {p.sourceUrl ? new URL(p.sourceUrl).hostname.replace(/^www\./, "") : "extern"}
+              </span>
             )}
           </div>
         ) : p.katalog ? (
