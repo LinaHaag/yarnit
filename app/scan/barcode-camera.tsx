@@ -19,7 +19,32 @@ function prepareOnce() {
 /** Warum die Kamera nicht läuft. `erneut`: ob ein Knopf «Kamera erlauben» Sinn ergibt. */
 export type CameraProblem = { text: string; erneut: boolean; hilfe?: string };
 
+const FORMATE = ["ean_13", "ean_8", "upc_a"] as const;
+
+/**
+ * Strichcode aus einem Foto lesen: für Browser ohne Live-Kamera (z. B. App-Browser auf dem iPhone) und
+ * für Fotos der Banderole. `null`, wenn keiner erkannt wird.
+ */
+export async function strichcodeAusFoto(bild: Blob): Promise<string | null> {
+  prepareOnce();
+  try {
+    const treffer = await new BarcodeDetector({ formats: [...FORMATE] }).detect(bild);
+    return treffer.find((t) => t.rawValue)?.rawValue ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** iPhone/iPad in einem App-Browser (Instagram, Facebook, Google-App, eingebettete Ansichten): dort fehlt oft die Live-Kamera. */
+export function appBrowserAufIos(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  return /iPhone|iPad|iPod/.test(ua) && (!/Safari\//.test(ua) || /FBAN|FBAV|Instagram|GSA\/|Line\//.test(ua));
+}
+
 export const VIDEO: MediaStreamConstraints = { video: { facingMode: { ideal: "environment" } }, audio: false };
+
+const SAFARI_TIPP = "Live scannen geht in Safari: über «…» oder «Teilen» → «In Safari öffnen».";
 
 /** Übersetzt einen getUserMedia-Fehler in eine verständliche Meldung. */
 export function cameraProblem(err: unknown): CameraProblem {
@@ -28,7 +53,9 @@ export function cameraProblem(err: unknown): CameraProblem {
     return {
       text: "Yarnit darf die Kamera noch nicht benutzen.",
       erneut: true,
-      hilfe: "Fragt der Browser nicht nach? Erlaube die Kamera in den Website-Einstellungen (Symbol links neben der Adresse) und lade die Seite neu.",
+      hilfe: appBrowserAufIos()
+        ? SAFARI_TIPP
+        : "Fragt der Browser nicht nach? Erlaube die Kamera in den Website-Einstellungen (Symbol links neben der Adresse) und lade die Seite neu.",
     };
   if (name === "NotFoundError" || name === "OverconstrainedError")
     return { text: "Keine Kamera gefunden. Du kannst den Strichcode eintippen.", erneut: false };
@@ -71,8 +98,9 @@ export default function BarcodeCamera({ onDetected, onUnavailable, onTorchSuppor
     async function start() {
       if (!navigator.mediaDevices?.getUserMedia) {
         callbacks.current.onUnavailable({
-          text: "Dieser Browser gibt keinen Kamerazugriff (nur über https oder localhost möglich). Du kannst den Strichcode eintippen.",
+          text: "In diesem Browser geht Live-Scannen nicht. Fotografiere den Strichcode oder tippe ihn ein.",
           erneut: false,
+          hilfe: appBrowserAufIos() ? SAFARI_TIPP : undefined,
         });
         return;
       }
@@ -95,7 +123,7 @@ export default function BarcodeCamera({ onDetected, onUnavailable, onTorchSuppor
       setRunning(true);
 
       prepareOnce();
-      const detector = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a"] });
+      const detector = new BarcodeDetector({ formats: [...FORMATE] });
 
       const tick = async () => {
         if (stopped) return;

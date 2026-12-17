@@ -3,7 +3,7 @@
 import { BegriffErklaert } from "@/app/ui/begriff";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import BarcodeCamera, { VIDEO, cameraProblem as toCameraProblem, type CameraProblem } from "./barcode-camera";
+import BarcodeCamera, { VIDEO, cameraProblem as toCameraProblem, strichcodeAusFoto, type CameraProblem } from "./barcode-camera";
 import YarnForm, { barcodeProblem, readingFromYarn, type GarnDaten } from "./yarn-form";
 import { formatFarbe, formatFaser, formatGarndicke, formatNadel } from "./yarn-card";
 import { farbeAusName } from "@/lib/garnfarbe";
@@ -67,6 +67,9 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
   const [weitere, setWeitere] = useState<YarnLine | null>(startWeitere);
   const [knaeuel, setKnaeuel] = useState(1);
   const [speichert, setSpeichert] = useState(false);
+  /** Strichcode-Foto (ohne Live-Kamera): wird gerade gelesen bzw. war nicht lesbar. */
+  const [fotoLiest, setFotoLiest] = useState(false);
+  const [fotoFehler, setFotoFehler] = useState<string | null>(null);
   // Jeder Lesevorgang bekommt eine Nummer; «Abbrechen» macht laufende Ergebnisse ungültig.
   const run = useRef(0);
 
@@ -106,11 +109,42 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
     [weitere],
   );
 
-  async function readPhoto(file: File, barcode: string | null) {
+  /** Foto nur vom Strichcode (Browser ohne Live-Kamera): lesen und nachschlagen wie beim Live-Scan. */
+  async function strichcodeFoto(file: File) {
+    const id = ++run.current;
+    setError(null);
+    setFotoFehler(null);
+    setFotoLiest(true);
+    const raw = await strichcodeAusFoto(file);
+    if (id !== run.current) return;
+    setFotoLiest(false);
+    if (raw) lookUp(raw);
+    else setFotoFehler("Auf dem Foto ist kein Strichcode zu erkennen. Näher ran, scharf und mit Licht, oder tippe die Zahlen ein.");
+  }
+
+  async function readPhoto(file: File, gescannt: string | null) {
     const id = ++run.current;
     const current = () => id === run.current;
+    let barcode = gescannt;
     setError(null);
+    setFotoFehler(null);
     setStep({ kind: "reading", barcode, progress: null });
+
+    // Ist auf dem Foto der Banderole auch der Strichcode zu sehen? Dann zuerst nachschlagen.
+    if (!barcode) {
+      const raw = await strichcodeAusFoto(file);
+      if (!current()) return;
+      barcode = raw ? normalizeGtin(raw) : null;
+      if (barcode) {
+        const res = await fetch(`/api/yarns/${barcode}`).catch(() => null);
+        if (!current()) return;
+        if (res?.ok) {
+          setStep({ kind: "found", yarn: ((await res.json()) as { yarn: Yarn }).yarn });
+          return;
+        }
+        setStep({ kind: "reading", barcode, progress: null });
+      }
+    }
     let image: Blob;
     try {
       image = await verkleinern(file);
@@ -183,6 +217,8 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
   const reset = (neueFarbeVon: YarnLine | null = null) => {
     run.current++;
     setError(null);
+    setFotoLiest(false);
+    setFotoFehler(null);
     setManualCode("");
     setTorch(false);
     setPhotoUrl(null);
@@ -278,9 +314,9 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
             )
           }
         >
-          {step.kind === "looking-up" ? (
+          {step.kind === "looking-up" || fotoLiest ? (
             <p className="flex items-center gap-2 py-6 text-base leading-6" role="status">
-              <Spinner /> Suche {step.barcode} …
+              <Spinner /> {step.kind === "looking-up" ? `Suche ${step.barcode} …` : "Strichcode wird gelesen …"}
             </p>
           ) : (
             <>
@@ -289,8 +325,16 @@ export default function Scanner({ startOhneStrichcode = false, startWeitere = nu
                   <p role="alert" className="text-center text-base leading-6 text-text-sekundaer">
                     {cameraProblem.text}
                   </p>
+                  <FotoButton stil="primaer" onPhoto={strichcodeFoto}>
+                    Strichcode fotografieren
+                  </FotoButton>
+                  {fotoFehler && (
+                    <p role="alert" className="text-center text-sm leading-5 text-status-fehler">
+                      {fotoFehler}
+                    </p>
+                  )}
                   {cameraProblem.erneut && (
-                    <Button className="w-full" laedt={asking} onClick={erlaubeKamera}>
+                    <Button stil="sekundaer" className="w-full" laedt={asking} onClick={erlaubeKamera}>
                       Kamera erlauben
                     </Button>
                   )}
